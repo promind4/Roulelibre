@@ -49,7 +49,7 @@ ULTRA = dict(
     eyebrow='Trottinette électrique · Augment',
     h1='Agaru Ultra&nbsp;: notre avis, son prix et la location',
     chapo='La trottinette la plus endurante de la gamme Augment&nbsp;: 70&nbsp;km annoncés, une batterie de 768&nbsp;Wh et un service de réparation compris en location. Ce qu’elle vaut, ce qu’elle coûte et à qui elle convient.',
-    hero=('agaru-studio-3-4-avant', 1536, 1024, 'Trottinette électrique Augment Agaru Ultra vue de trois quarts avant, potence noire marquée augment'),
+    hero=('agaru-selection-profil', 1536, 1024, 'Trottinette électrique Augment Agaru Ultra vue de trois quarts arrière'),
     bref=[
         'Trottinette électrique pliable limitée à 25&nbsp;km/h&nbsp;: 70&nbsp;km d’autonomie annoncée, 50 à 60&nbsp;km au quotidien, 20,7&nbsp;kg.',
         '%s à l’achat, ou en abonnement de %s à %s par mois selon la durée et l’acompte, réparations comprises.' % (eur(u['achat']), eur(mini), eur(maxi)),
@@ -96,10 +96,10 @@ ULTRA = dict(
 </table>
 </div>
 <figure class="pgal">
- <img src="/img/agaru-profil-plie-800.webp" width="800" height="330" alt="Agaru Ultra pliée, vue de profil" loading="lazy">
+ <img src="/img/agaru-profil-deplie-800.webp" width="800" height="863" alt="Agaru Ultra dépliée, vue de profil" loading="lazy">
  <img src="/img/agaru-cockpit-800.webp" width="800" height="526" alt="Guidon de l’Agaru Ultra avec son écran LED" loading="lazy">
- <img src="/img/agaru-plateau-frein-800.webp" width="800" height="728" alt="Plateau et frein à disque arrière de l’Agaru Ultra" loading="lazy">
- <img src="/img/agaru-studio-3-4-arriere-800.webp" width="800" height="533" alt="Agaru Ultra vue de trois quarts arrière" loading="lazy">
+ <img src="/img/agaru-selection-detail-800.webp" width="800" height="533" alt="Plateau et frein à disque arrière de l’Agaru Ultra" loading="lazy">
+ <img src="/img/agaru-profil-deplie-800.webp" width="800" height="863" alt="Agaru Ultra dépliée, vue de profil" loading="lazy">
 </figure>
 
 <h2 id="prix">Prix de l’Agaru Ultra&nbsp;: achat, financement ou abonnement</h2>
@@ -163,7 +163,7 @@ S360 = dict(
     eyebrow='Scooter électrique pliable · Augment',
     h1='Augment E-scooter 360&nbsp;: notre avis, son prix et la location',
     chapo='Un vrai scooter à 45&nbsp;km/h, avec une selle et de grandes roues, qui se replie pour entrer dans un ascenseur. Ce qu’il vaut, ce qu’il coûte, et ce qu’il demande en permis et en assurance.',
-    hero=('360-studio-3-4-avant', 1536, 1024, 'Scooter électrique pliable Augment E-scooter 360 vu de trois quarts avant'),
+    hero=('360-selection-avant', 1536, 1024, 'Scooter électrique pliable Augment E-scooter 360 vu de trois quarts avant'),
     bref=[
         'Scooter électrique pliable à assise, catégorie cyclomoteur (L1e)&nbsp;: 45&nbsp;km/h, 53&nbsp;km d’autonomie, 106&nbsp;km avec une seconde batterie, 36&nbsp;kg.',
         '%s à l’achat, ou en abonnement de %s à %s par mois selon la durée et l’acompte.' % (eur(c['achat']), eur(mini3), eur(maxi3)),
@@ -185,7 +185,7 @@ S360 = dict(
 <ul class="dash">
  <li><strong>36&nbsp;kg</strong>&nbsp;: il se roule une fois plié, mais ne se porte pas dans un escalier.</li>
  <li><strong>Les démarches</strong>&nbsp;: permis AM ou B, carte grise, plaque et assurance de cyclomoteur, comme pour tout scooter 45&nbsp;km/h.</li>
- <li><strong>Pas de réparation tout compris</strong>&nbsp;: contrairement aux trottinettes Agaru, le service couvre la garantie et les pièces d’usure, pas toutes les réparations. La couverture vol des trottinettes ne s’applique pas automatiquement au 360.</li>
+ <li><strong>Pas de réparation tout compris</strong>&nbsp;: contrairement aux trottinettes Agaru, garantie constructeur ; un service de pièces d’usure est proposé en option en location selon Augment. La couverture vol des trottinettes ne s’applique pas automatiquement au 360.</li>
  <li><strong>Le coût total en location</strong>&nbsp;: sur 36&nbsp;mois avec le plus petit acompte, environ %(cout36)s, contre %(achat)s à l’achat comptant.</li>
 </ul>
 <p><strong>Pour qui&nbsp;?</strong> Les citadins qui veulent la vitesse d’un scooter sans place de parking, et ceux qui vivent en étage avec ascenseur. <strong>Pas pour</strong> ceux qui roulent surtout sur pistes cyclables ou n’ont pas de permis&nbsp;: une trottinette comme l’<a href="/agaru-ultra">Agaru Ultra</a> suffit alors.</p>
@@ -211,10 +211,10 @@ S360 = dict(
 </table>
 </div>
 <figure class="pgal">
- <img src="/img/360-studio-profil-800.webp" width="800" height="533" alt="E-scooter 360 vu de profil" loading="lazy">
+ <img src="/img/360-selection-profil-800.webp" width="800" height="533" alt="E-scooter 360 vu de profil" loading="lazy">
  <img src="/img/360-vue-3-4-800.webp" width="800" height="697" alt="E-scooter 360 déplié, vue de trois quarts" loading="lazy">
  <img src="/img/360-roue-arriere-800.webp" width="800" height="906" alt="Roue arrière de l’E-scooter 360 avec frein à disque hydraulique et molette orange de pliage" loading="lazy">
- <img src="/img/360-app-800.webp" width="800" height="880" alt="Application mobile Augment pour l’E-scooter 360" loading="lazy">
+ <img src="/img/augment-app-net-800.webp" width="800" height="872" alt="Application mobile Augment pour l’E-scooter 360" loading="lazy">
 </figure>
 
 <h2 id="prix">Prix de l’E-scooter 360&nbsp;: achat, financement ou abonnement</h2>
@@ -271,7 +271,7 @@ SMART = dict(
     eyebrow='Trottinette électrique · Augment',
     h1='Agaru Smart&nbsp;: notre avis, son prix et ses limites',
     chapo='La trottinette d’entrée de gamme d’Augment&nbsp;: le même cadre et le même équipement que l’Agaru Ultra, avec une batterie plus petite, pour 150&nbsp;€ de moins. À qui elle suffit, et quand mieux vaut l’Ultra.',
-    hero=('agaru-studio-3-4-arriere', 1536, 1024, 'Trottinette électrique Augment Agaru Smart vue de trois quarts arrière'),
+    hero=('agaru-selection-profil', 1536, 1024, 'Trottinette électrique Augment Agaru Smart vue de trois quarts arrière'),
     bref=[
         'Trottinette électrique pliable limitée à 25&nbsp;km/h&nbsp;: 50&nbsp;km d’autonomie annoncée, 30 à 40&nbsp;km au quotidien, 20&nbsp;kg.',
         '%s à l’achat, ou %s par mois pendant %d&nbsp;mois en paiement en plusieurs fois. Elle ne se loue pas en France.' % (eur(sm['achat']), eur(fs['mensualite']), fs['mois']),
@@ -318,9 +318,9 @@ SMART = dict(
 </div>
 <figure class="pgal">
  <img src="/img/agaru-profil-deplie-800.webp" width="800" height="863" alt="Trottinette Agaru dépliée, vue de profil" loading="lazy">
- <img src="/img/agaru-profil-plie-800.webp" width="800" height="330" alt="Trottinette Agaru pliée, vue de profil" loading="lazy">
- <img src="/img/agaru-studio-detail-marque-800.webp" width="800" height="533" alt="Potence de la trottinette Agaru avec le logo augment" loading="lazy">
- <img src="/img/augment-app-800.webp" width="800" height="879" alt="Application mobile Augment pour les trottinettes Agaru" loading="lazy">
+ <img src="/img/agaru-selection-plie-800.webp" width="800" height="533" alt="Trottinette Agaru pliée, vue de profil" loading="lazy">
+ <img src="/img/agaru-selection-detail-800.webp" width="800" height="533" alt="Plateau et frein arrière de la trottinette Agaru" loading="lazy">
+ <img src="/img/augment-app-net-800.webp" width="800" height="872" alt="Application mobile Augment pour les trottinettes Agaru" loading="lazy">
 </figure>
 
 <h2 id="prix">Prix de l’Agaru Smart</h2>

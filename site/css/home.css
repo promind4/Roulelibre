@@ -81,7 +81,8 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
   border-radius: var(--radius-lg);
   padding: 8px 8px 22px;
   box-shadow: 0 1px 0 rgba(18,20,18,.03);
-  transition: box-shadow .3s var(--ease), border-color .3s var(--ease);
+  transition: box-shadow .3s var(--ease), border-color .3s var(--ease),
+              opacity .4s var(--ease), transform .4s var(--ease);
 }
 .model:hover { border-color: var(--line); box-shadow: var(--shadow); }
 .model > :not(.model__img) { margin-inline: clamp(14px, 1.5vw, 22px); }
@@ -459,3 +460,31 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 .hcard__cat { color: var(--accent); }
 .hcard__t { font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 1.18; letter-spacing: -.015em; }
 @media (max-width: 900px) { .hcards { grid-template-columns: 1fr; } }
+
+/* Alignement des valeurs et cartes à toutes les largeurs. */
+.facts__item { min-width: 0; }
+.facts__v { font-size: clamp(27px, 4vw, 68px); }
+.facts__v small, .facts__pre { font-size: max(12px, .27em); }
+.b360__stats .stat { display: grid; grid-template-rows: minmax(2.8em, auto) auto; align-content: start; min-width: 0; }
+.b360__stats .stat__v { align-self: start; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .model__price { grid-column: 1 / -1; grid-row: 4; margin-inline: 14px; }
+  .model__ctas { grid-column: 1 / -1; grid-row: 5; margin: 14px 14px 0; }
+  .model__note { grid-column: 1 / -1; grid-row: 6; margin-inline: 14px; }
+}
+@media (max-width: 420px) { .facts__v { font-size: clamp(27px, 8vw, 38px); } }
+
+/* Rythme des cartes, légendes et lisibilité. */
+@media (min-width: 901px) { .model__price { align-self: start; } .model .model__cond { margin-top: 0; } }
+.photo { aspect-ratio: auto; background: var(--white); }
+.photo img { aspect-ratio: 3 / 2; height: auto; }
+.photo figcaption { position: static; max-width: none; border-radius: 0; background: var(--ink); backdrop-filter: none; padding: 14px 18px; }
+.hcard__cat { color: #a33710; }
+.hcard img, .acard__img img { filter: saturate(.82); }
+@media (max-width: 640px) {
+  .section { padding-block: 56px; }
+  .section-head { margin-bottom: 32px; }
+  .model__img { aspect-ratio: 5 / 3; }
+  .avis__note { margin-top: 24px; }
+  .bento { gap: 16px; }
+}

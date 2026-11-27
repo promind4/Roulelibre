@@ -239,3 +239,15 @@
     io.observe(fin);
   }
 })();
+
+// Les illustrations des cartes restent fixes jusqu'au survol ou au focus.
+document.querySelectorAll('img[data-animation-src]').forEach(function (img) {
+  var card = img.closest('a'), still = img.getAttribute('src'), animated = img.dataset.animationSrc;
+  if (!card) return;
+  function play() { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) img.src = animated; }
+  function stop() { if (!card.matches(':hover') && !card.contains(document.activeElement)) img.src = still; }
+  card.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(); });
+  card.addEventListener('pointerleave', stop);
+  card.addEventListener('focusin', play);
+  card.addEventListener('focusout', function () { setTimeout(stop, 0); });
+});

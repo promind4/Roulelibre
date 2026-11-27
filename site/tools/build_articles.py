@@ -20,7 +20,9 @@ src = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', src, flags=re.S)
 head, rest = src.split('<main id="contenu">', 1)
 foot = rest.split('</main>', 1)[1]
 head = head.replace('css/legal.css', 'css/article.css')
-head = head.replace(' aria-current="page"', '').replace('<a href="conseils/index.html"><small>05</small>', '<a href="conseils/index.html" aria-current="page"><small>05</small>')
+head = head.replace(' aria-current="page"', '')
+head = re.sub(r'(<nav class="nav".*?</nav>)', lambda m: re.sub(r'<small>\s*\d+\s*</small>', '', m.group(1)), head, flags=re.S)
+head = head.replace('<a href="/conseils">', '<a href="/conseils" aria-current="page">')
 
 import posixpath
 
@@ -127,9 +129,13 @@ def vignette(a):
 
 def carte(a, small=False):
     img, alt = a['image']
-    return ('<li class="acard"><a href="%s.html"><span class="acard__img"><img src="../img/conseils/%s" width="800" height="533" alt="%s" loading="lazy" decoding="async"></span>'
+    thumb = vignette(a)
+    animation = ' data-animation-src="../img/conseils/%s"' % thumb if a.get('anim') else ''
+    if a.get('anim'):
+        thumb = 'fixe-' + thumb[5:]
+    return ('<li class="acard"><a href="%s.html"><span class="acard__img"><img src="../img/conseils/%s"%s width="800" height="533" alt="%s" loading="lazy" decoding="async"></span>'
             '<span class="acard__body"><span class="label acard__cat">%s</span><span class="acard__t">%s</span>%s<span class="acard__more">Lire l’article <span aria-hidden="true">→</span></span></span></a></li>'
-            ) % (a['slug'], vignette(a), esc(alt), a['categorie'], a['h1'], '' if small else '<span class="acard__d">%s</span>' % a['description'])
+            ) % (a['slug'], thumb, animation, esc(alt), a['categorie'], a['h1'], '' if small else '<span class="acard__d">%s</span>' % a['description'])
 
 for a in ARTICLES:
     url = '%s/conseils/%s' % (SITE, a['slug'])

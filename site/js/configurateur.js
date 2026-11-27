@@ -31,21 +31,18 @@
   var AGARU_VIEWS = [
     { letter: 'A', label: 'Profil déplié', src: 'img/agaru-profil-deplie.webp', w: 1589, h: 1715, main: true, posed: true,
       alt: 'Trottinette Agaru dépliée, vue de profil' },
-    { letter: 'B', label: '3/4 avant', src: 'img/agaru-studio-3-4-avant.webp', w: 1536, h: 1024, studio: true,
-      alt: 'Trottinette Agaru en vue de trois quarts avant, sur fond chaleureux',
-      caption: 'Vue de trois quarts avant : potence rigide, roue avant de 10 pouces avec réflecteur ambre, plateau antidérapant.' },
-    { letter: 'C', label: '3/4 arrière', src: 'img/agaru-studio-3-4-arriere.webp', w: 1536, h: 1024, studio: true,
-      alt: 'Trottinette Agaru en vue de trois quarts arrière, sur fond chaleureux',
-      caption: 'Vue de trois quarts arrière : garde-boue avec feu stop, frein à disque et réflecteur ambre.' },
-    { letter: 'D', label: 'Profil plié', src: 'img/agaru-profil-plie.webp', w: 1788, h: 737, posed: true,
-      alt: 'Trottinette Agaru repliée, vue de profil',
-      caption: 'Trottinette repliée : potence rabattue, crochet avant engagé dans le garde-boue arrière.' },
+    { letter: 'B', label: '3/4 arrière', src: 'img/agaru-selection-profil.webp', w: 1536, h: 1024, studio: true,
+      alt: 'Trottinette Agaru vue de trois quarts arrière sur fond neutre',
+      caption: 'Vue de trois quarts arrière : garde-boue, feu arrière et frein à disque.' },
+    { letter: 'C', label: 'Profil plié', src: 'img/agaru-selection-plie.webp', w: 1536, h: 1024, studio: true,
+      alt: 'Trottinette Agaru pliée, vue de profil sur fond neutre',
+      caption: 'Trottinette pliée, vue de profil.' },
     { letter: 'E', hidden: true, label: 'Cockpit LED', src: 'img/agaru-cockpit.webp', w: 1786, h: 1175,
       alt: 'Cockpit de l’Agaru : guidon, écran LED et commandes',
       caption: 'Guidon élargi, écran LED (vitesse, mode, niveau de batterie), bouton de fonction et commandes de clignotants gauche / droite.' },
-    { letter: 'F', label: 'Détail marque', src: 'img/agaru-studio-detail-marque.webp', w: 1536, h: 1024, studio: true,
-      alt: 'Gros plan sur la potence de l’Agaru et son inscription augment°',
-      caption: 'Gros plan : potence en alliage noir mat, marque augment° et écran LED.' },
+    { letter: 'F', label: 'Détail roue arrière', src: 'img/agaru-selection-detail.webp', w: 1536, h: 1024, studio: true,
+      alt: 'Gros plan sur la roue arrière et le frein de l’Agaru',
+      caption: 'Détail de la roue arrière et du frein à disque.' },
     { letter: 'G', label: 'Détail frein arrière', src: 'img/agaru-plateau-frein.webp', w: 1805, h: 1642,
       alt: 'Plateau de l’Agaru et frein à disque arrière',
       caption: 'Plateau avec batterie fixe intégrée, feu stop arrière et étrier de frein à disque mécanique arrière sur pneu 10 × 2,5 pouces.' },
@@ -56,11 +53,11 @@
   var S360_VIEWS = [
     { letter: 'A', label: 'Vue 3/4 dépliée', src: 'img/360-vue-3-4.webp', w: 1387, h: 1209, main: true, posed: true,
       alt: 'E-scooter 360 déplié, vue de trois quarts avant' },
-    { letter: 'B', label: 'Profil', src: 'img/360-studio-profil.webp', w: 1536, h: 1024, studio: true,
-      alt: 'E-scooter 360 en vue de profil, sur fond chaleureux',
+    { letter: 'B', label: 'Profil', src: 'img/360-selection-profil.webp', w: 1536, h: 1024, studio: true,
+      alt: 'E-scooter 360 en vue de profil, sur fond neutre',
       caption: 'De profil : cadre en un seul arc, colonne de batterie amovible sous la selle, pneus larges de 12 pouces.' },
-    { letter: 'C', label: '3/4 avant', src: 'img/360-studio-3-4-avant.webp', w: 1536, h: 1024, studio: true,
-      alt: 'E-scooter 360 en vue de trois quarts avant, sur fond chaleureux',
+    { letter: 'C', label: '3/4 avant', src: 'img/360-selection-avant.webp', w: 1536, h: 1024, studio: true,
+      alt: 'E-scooter 360 en vue de trois quarts avant, sur fond neutre',
       caption: 'Trois quarts avant : guidon avec rétroviseur, fourche noire, frein à disque avant.' },
     { letter: 'D', label: 'Roue arrière', src: 'img/360-roue-arriere.webp', w: 1446, h: 1638,
       alt: 'E-scooter 360, roue arrière, frein à disque et molette orange de pliage',
@@ -168,7 +165,7 @@
     serviceSmart: 'Service Agaru : réparations et remplacements couverts, disponible en option à l’achat (tarif sur augment.eco).',
     serviceUltraSub: 'Service Agaru inclus dans l’abonnement : « Réparations et remplacements gratuits. Tout est couvert. »',
     serviceUltraBuy: 'Service de réparation tout compris disponible en option à l’achat (tarif sur augment.eco).',
-    service360: 'E-scooter 360 : pièces d’usure disponibles, réparation tout compris non incluse. Garantie 2 ans, 5 ans sur le cadre aluminium.',
+    service360: 'E-scooter 360 : service pièces en option en location, réparation tout compris non incluse. Garantie 2 ans, 5 ans sur le cadre aluminium.',
     volBuy: 'Couverture contre le vol à l’achat : 70,80 € pour 24 mois, réglés à la commande.',
     volFin: 'Couverture contre le vol : mensualité avec couverture non affichée par Augment, précisée lors du paiement. Exemple ci-dessus pour le véhicule seul.',
     fin360: 'Augment affiche aussi pour le 360 la mention « Financement partenaire (bientôt disponible) ».',
@@ -210,7 +207,7 @@
       o.sub = { dur: dur, ac: ac, saving: saving, savingMax: M.sub.savings[dur][4], acomptes: M.sub.acomptes };
       o.price = {
         label: 'Total mensuel', big: EUR(monthly), unit: '/ mois',
-        sub: monthly !== base ? 'dont ' + EUR(base) + ' de prix mensuel de base' + (volOn ? ' + ' + EUR(VOL) + ' de couverture contre le vol' : '') + (helmetMonthly ? ' + ' + EUR(HELMET_SUB) + ' de casque (taille S)' : '') : 'Prix mensuel de base, sans option mensuelle',
+        sub: monthly !== base ? 'dont ' + EUR(base) + ' de prix mensuel de base' + (volOn ? ' + ' + EUR(VOL) + ' de couverture contre le vol facultative' : '') + (helmetMonthly ? ' + ' + EUR(HELMET_SUB) + ' de casque (taille S)' : '') : 'Prix mensuel de base, sans option mensuelle',
         terms: 'Durée minimale ' + dur + ' mois · acompte ' + EUR(acompte) + (oneTime ? ' · extras ' + EUR(oneTime) + ' à la commande' : '')
       };
       o.recap.push(row('Prix mensuel de base', EUR(base)));
@@ -312,7 +309,7 @@
     if (mode === 'sub') todo.push('durée ' + st.dur + ' mois et acompte de ' + EUR0(MODELS[st.model].sub.acomptes[st.ac]));
     if (mode === 'fin') todo.push('paiement en plusieurs fois (PayPal) à l’étape du paiement');
     if (st.helmet) todo.push('ajout du casque avec sa taille');
-    return 'Modèle et options déjà cochés sur augment.eco.' + (todo.length ? ' Il vous restera à choisir : ' + todo.join(' ; ') + '.' : '');
+    return 'Sur augment.eco, vérifiez le modèle et les options' + (todo.length ? ', puis choisissez : ' + todo.join(' ; ') : '') + '.';
   }
 
   /* Exposé pour les tests automatisés uniquement. */
@@ -652,7 +649,7 @@
     setText('[data-ess-name]', m.name);
     setText('[data-ess-lead]', m.agaru
       ? 'Agaru Smart et Agaru Ultra partagent le même moteur, les mêmes freins, les mêmes pneus et la même étanchéité. Seuls la batterie et le poids diffèrent.'
-      : 'Scooter à assise, catégorie L1e (cyclomoteur), 45 km/h. Garantie 2 ans, 5 ans sur le cadre aluminium ; pièces d’usure disponibles, réparation tout compris non incluse.');
+      : 'Scooter à assise, catégorie L1e (cyclomoteur), 45 km/h. Garantie 2 ans, 5 ans sur le cadre aluminium ; service pièces en option en location, réparation tout compris non incluse.');
     $('[data-stats]').innerHTML = m.stats.map(function (s) {
       return '<div class="stat"><span class="label">' + t(s[0]) + '</span><b class="stat__v">' + t(s[1]) + '<small>' + t(s[2]) + '</small></b>' +
         (s[3] ? '<span class="stat__sub">' + t(s[3]) + '</span>' : '') + '</div>';
@@ -671,10 +668,10 @@
     setText('[data-quote]', m.quote);
     setText('[data-app-text]', m.agaru ? TEXT.appAgaru : TEXT.app360);
     setText('[data-app-model]', m.name);
-    var img = $('[data-app-img]'), src = m.agaru ? 'img/augment-app.webp' : 'img/360-app.webp';
+    var img = $('[data-app-img]'), src = 'img/augment-app-net.webp';
     if (img.getAttribute('src') !== src) {
       img.src = src;
-      img.setAttribute('width', m.agaru ? 1274 : 1273);
+      img.setAttribute('width', 1201);
       img.alt = m.agaru ? 'Application mobile Augment sur smartphone' : 'Application mobile Augment pour l’E-scooter 360 sur smartphone';
     }
   }

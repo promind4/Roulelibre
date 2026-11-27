@@ -119,10 +119,10 @@ dict(
 <p>Le point qui change tout&nbsp;: en location, le <strong>service de réparation tout compris</strong> est inclus pour l’Agaru Ultra. Pneu crevé, frein usé, batterie fatiguée, accident&nbsp;: c’est pris en charge, et Augment vous envoie une trottinette de remplacement le temps de la réparation.</p>
 
 <h2 id="le-calcul">Le calcul, sans détour</h2>
-<p>Prenons l’Agaru Ultra, la plus louée de la gamme. Voici ce que vous payez au total selon la formule choisie (hors options comme la couverture vol à 2,95&nbsp;€/mois).</p>
+<p>Prenons l’Agaru Ultra. Exemples calculés à partir des tarifs relevés le 15 novembre 2026 en France : acompte + mensualités sur la durée minimale, hors options, assurance obligatoire et éventuels frais. La location ne rend pas le véhicule propriétaire ; une option d’achat éventuelle s’ajoute. Vérifiez les prix au moment de commander.</p>
 <div class="art-table-wrap">
 <table class="art-table">
- <caption>Coût total d’une Agaru Ultra selon la formule (tarifs augment.eco, France)</caption>
+ <caption>Coût sur la durée minimale, hors options (tarifs Augment relevés le 15/11/2026, France)</caption>
  <thead><tr><th scope="col">Formule</th><th scope="col">Acompte</th><th scope="col">Mensualité</th><th scope="col">Total payé</th></tr></thead>
  <tbody>
   <tr><th scope="row">Achat comptant</th><td>-</td><td>-</td><td><strong>549,00&nbsp;€</strong></td></tr>
@@ -156,17 +156,17 @@ dict(
 </ul>
 
 <h2 id="et-le-360">Et pour le scooter E-scooter 360&nbsp;?</h2>
-<p>Même logique, autres montants. Le 360 coûte 1&nbsp;990&nbsp;€ à l’achat. En location, comptez par exemple 2&nbsp;112,80&nbsp;€ sur 12&nbsp;mois avec 1&nbsp;490&nbsp;€ d’acompte, ou 2&nbsp;422,40&nbsp;€ sur 36&nbsp;mois avec le même acompte. Attention à une différence de taille&nbsp;: le 360 n’a pas le service de réparation tout compris des Agaru. Il bénéficie d’une garantie constructeur de 2&nbsp;ans (5&nbsp;ans sur le cadre) et d’un service de pièces d’usure. On en parle dans notre <a href="scooter-electrique-pliable-45-km-h.html">guide du scooter pliable 45&nbsp;km/h</a>.</p>
+<p>Même logique, autres montants. Le 360 coûte 1&nbsp;990&nbsp;€ à l’achat. En location, comptez par exemple 2&nbsp;112,80&nbsp;€ sur 12&nbsp;mois avec 1&nbsp;490&nbsp;€ d’acompte, ou 2&nbsp;422,40&nbsp;€ sur 36&nbsp;mois avec le même acompte. Attention à une différence de taille&nbsp;: le 360 n’a pas le service de réparation tout compris des Agaru. Il bénéficie d’une garantie constructeur de 2&nbsp;ans (5&nbsp;ans sur le cadre) et d’un service de pièces d’usure proposé en option en location selon Augment. On en parle dans notre <a href="scooter-electrique-pliable-45-km-h.html">guide du scooter pliable 45&nbsp;km/h</a>.</p>
 
 <h2 id="employeur">Un coup de pouce de votre employeur&nbsp;?</h2>
 <p>Si votre entreprise propose le forfait mobilités durables, une partie de vos frais de trottinette (achat ou location) peut être prise en charge, sans impôt ni cotisations jusqu’à un certain plafond. Ce n’est pas automatique&nbsp;: l’employeur décide s’il le propose et à quel montant. Renseignez-vous auprès de votre service RH, et lisez notre <a href="forfait-mobilites-durables-trottinette-electrique.html">guide du forfait mobilités durables</a>.</p>
 ''',
- cta=dict(titre='Faites le calcul avec votre budget', texte='Le simulateur reprend la grille réelle d’Augment&nbsp;: choisissez la durée, l’acompte et les options, et voyez la mensualité tout de suite.',
+ cta=dict(titre='Faites le calcul avec votre budget', texte='Le simulateur utilise les tarifs relevés le 15 novembre 2026&nbsp;: comparez durée, acompte et options, puis vérifiez les conditions au moment de commander.',
           boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Est-ce moins cher de louer ou d’acheter une trottinette électrique ?', 'Sur 12 mois avec l’acompte maximal, le coût d’une Agaru Ultra en location (554,40 €) est quasi identique au prix d’achat (549 €), réparations comprises. Sur 24 ou 36 mois, la location revient plus cher que l’achat comptant.'),
   ('Peut-on acheter la trottinette à la fin de la location ?', 'Oui. Augment propose une option d’achat à la fin de l’abonnement, ou à tout moment en payant le solde restant.'),
-  ('La location d’une trottinette Augment comprend-elle les réparations ?', 'Pour l’Agaru Ultra, oui : le service tout compris couvre les pannes, l’usure, les accidents, la batterie, les freins et les pneus, avec une trottinette de remplacement. Pour l’E-scooter 360, la garantie constructeur et un service de pièces d’usure s’appliquent.'),
+  ('La location d’une trottinette Augment comprend-elle les réparations ?', 'Pour l’Agaru Ultra, oui : le service tout compris couvre les pannes, l’usure, les accidents, la batterie, les freins et les pneus, avec une trottinette de remplacement. Pour l’E-scooter 360, la garantie constructeur et un service de pièces d’usure peut être proposé en option en location.'),
  ],
  sources=[('Tarifs, durées et acomptes : tunnel de commande augment.eco (France)', 'https://augment.eco/fr-fr/agaru-ultra/'), ('Essai 14 jours et option d’achat : FAQ augment.eco', 'https://augment.eco/fr-fr/agaru-smart/')],
  lies=['forfait-mobilites-durables-trottinette-electrique', 'trottinette-electrique-volee-que-faire', 'agaru-smart-ou-agaru-ultra-difference'],
@@ -359,15 +359,15 @@ dict(
  anim=True,
  lecture=5,
  en_bref=[
-  'Verrouillez immédiatement le moteur depuis votre application mobile pour la rendre inutilisable.',
+  'Si votre véhicule le permet, utilisez le verrouillage de l’application et signalez rapidement la disparition.',
   'Déposez plainte sous 24 à 48 heures au commissariat ou via la pré-plainte en ligne avec votre numéro de série.',
   'Déclarez le sinistre à votre assurance ou auprès de votre loueur dans les 2 jours ouvrés.',
-  'Avec l’option vol Augment (2,95 €/mois), vous recevez une nouvelle trottinette contre une franchise de 100 à 150 €.',
+  'Pour l’option vol Augment, vérifiez les conditions, les exclusions et la franchise applicables à votre contrat.',
  ],
  corps='''
 <h2 id="blocage-immediat">1. Bloquer la trottinette à distance dans l’application</h2>
-<p>Dès le constat de la disparition, ouvrez l’application mobile connectée à votre trottinette. Chez Augment, l’application permet de <strong>verrouiller électroniquement le moteur</strong> à distance. Une trottinette verrouillée résiste au roulement et devient totalement inerte : impossible de l’allumer ou de repartir avec l’assistance électrique.</p>
-<p>Cette manipulation empêche le voleur de s’en servir immédiatement et décourage la revente à la sauvette auprès d’un particulier.</p>
+<p>Dès le constat de la disparition, ouvrez l’application mobile connectée à votre trottinette. Chez Augment, l’application permet de <strong>verrouiller électroniquement le moteur</strong> à distance. Le verrouillage numérique ne remplace pas un antivol physique et ne garantit pas la récupération du véhicule.</p>
+<p>Consultez l’application et les consignes du fabricant pour connaître les fonctions disponibles sur votre modèle.</p>
 
 <h2 id="depot-plainte">2. Déposer plainte auprès de la police ou de la gendarmerie</h2>
 <p>Le dépôt de plainte est un préalable légal indispensable pour faire jouer n’importe quelle assurance ou garantie. Vous disposez généralement de <strong>24 à 48 heures</strong> après le vol.</p>
@@ -384,7 +384,7 @@ dict(
 <p>La prise en charge dépend directement de votre contrat :</p>
 <ul class="dash">
  <li><strong>Si vous avez acheté votre trottinette</strong> : votre assurance responsabilité civile obligatoire ne couvre pas le vol. Seule une garantie spécifique « vol et dommages » (optionnelle, de 5 à 15 €/mois) ou une extension de votre multirisque habitation avec option villégiature interviendra, souvent avec une vétusté importante et une franchise de 100 à 300 €.</li>
- <li><strong>Si vous louez chez Augment</strong> : avec l’option couverture vol à <strong>2,95 € par mois</strong>, vous êtes protégé en cas de vol avec effraction d’un antivol homologué. Après validation du dossier de plainte, Augment vous expédie une trottinette de remplacement contre le paiement d’une franchise forfaitaire (100 € pour l’Agaru Smart, 150 € pour l’Agaru Ultra).</li>
+ <li><strong>Si vous louez chez Augment</strong> : avec l’option couverture vol à <strong>2,95 € par mois</strong>, vous êtes protégé en cas de vol avec effraction d’un antivol homologué. Après validation du dossier de plainte, Augment vous expédie une trottinette de remplacement contre le paiement d’une franchise qui dépend notamment de la présence de la batterie, selon les conditions du contrat.</li>
  </ul>
 <aside class="tip"><p class="tip__t">Attention à la règle de l’antivol</p><p>Pour que la couverture vol fonctionne, que ce soit chez un assureur ou chez un loueur, votre trottinette doit obligatoirement avoir été attachée à un point fixe à l’aide d’un antivol en U ou pliant homologué (vendu ou certifié par la marque). Un simple câble fin en spirale entraîne presque systématiquement un refus de prise en charge.</p></aside>
 
@@ -431,7 +431,7 @@ dict(
 <p>Toutes les trottinettes électriques ne sont pas égales face à l’eau. Beaucoup de modèles d’entrée de gamme n’affichent qu’une certification IPX4 (résistance aux éclaboussures légères). L’Agaru d’Augment bénéficie d’un indice <strong>IPX5</strong> sur l’ensemble de sa structure.</p>
 <p>Concrètement :</p>
 <ul class="check">
- <li><strong>Ce qui est couvert :</strong> rouler sous une pluie battante continue, les projections d’eau soulevées par la roue avant et le nettoyage au jet d’eau basse pression sans solvant.</li>
+ <li><strong>Ce qui est couvert :</strong> résistance aux projections d’eau selon l’indice annoncé. Consultez les consignes du fabricant avant de rouler sous la pluie ; évitez le jet et l’immersion.</li>
  <li><strong>Ce qui est interdit :</strong> plonger la trottinette dans une flaque dont le niveau dépasse le bas du plateau, l’immersion totale ou l’utilisation d’un nettoyeur haute pression (Kärcher) qui forcerait les joints des roulements de roue.</li>
  </ul>
 <p>La batterie de l’Agaru étant logée dans le plateau aluminium sous un joint hermétique, elle ne craint pas l’eau ruisselante du dessus. Mais traverser une flaque de 10 centimètres de profondeur reste le meilleur moyen d’endommager le contrôleur moteur.</p>
@@ -453,7 +453,7 @@ dict(
 <h2 id="pression-pneus">Pneus à air vs pneus pleins : la différence vitale</h2>
 <p>L’Agaru Smart et l’Agaru Ultra sont équipées de <strong>pneus de 10 × 2,5 pouces avec chambre à air</strong>. C’est un choix technique décisif pour l’hiver : la gomme souple et la déformation naturelle de l’air épousent les micro-aspérités de la route et évacuent l’eau grâce aux rainures.</p>
 <p>À l’inverse, les trottinettes à pneus pleins en gomme rigide (souvent vantées pour ne jamais crever) n’ont aucune adhérence sur chaussée humide : la surface de contact est minuscule et le pneu glisse au moindre freinage d’urgence.</p>
-<aside class="tip"><p class="tip__t">L’astuce pression pour l’hiver</p><p>Sur sol sec, la pression recommandée est de 3,5 bars (50 PSI). En période de pluies régulières ou sur chaussée grasse, baisser la pression à <strong>3,1 ou 3,2 bars</strong> élargit la bande de roulement de 15 % et améliore considérablement le grip sans risquer de pincer la chambre à air.</p></aside>
+<aside class="tip"><p class="tip__t">L’astuce pression pour l’hiver</p><p>Respectez la pression recommandée par le fabricant pour le modèle et vérifiez-la régulièrement. Sur chaussée humide, ralentissez, augmentez les distances et évitez les marquages et plaques métalliques.</p></aside>
 
 <h2 id="entretien-retour">Que faire en arrivant chez soi&nbsp;?</h2>
 <ul class="dash">
@@ -709,51 +709,28 @@ dict(
  anim=True,
  lecture=5,
  en_bref=[
-  'À bord des TGV InOui, TER et Ouigo, votre trottinette voyage gratuitement si elle est pliée et mesure moins de 130 × 90 cm.',
-  'Elle doit obligatoirement être pliée dès l’accès aux quais et pendant toute la durée du trajet.',
-  'Rangez-la dans les racks à bagages bas situés à l’entrée des voitures, jamais dans le couloir central.',
-  'Il est formellement interdit de recharger sa trottinette sur les prises 220V à bord des trains.',
+  'En TGV INOUI, une trottinette doit être pliée et respecter les dimensions maximales de 90 × 130 × 50 cm ; une housse est recommandée.',
+  'À partir du 13 décembre 2026, SNCF Connect annonce des restrictions supplémentaires, notamment pour les modèles à assise et les pneus de plus de 6 cm.',
+  'Les règles varient selon le transporteur et la ligne : vérifiez-les avant de réserver, notamment pour OUIGO et les TER.',
+  'Ne rechargez pas la batterie d’un engin motorisé à bord ; rangez le véhicule sans gêner les passages.',
  ],
  corps='''
-<h2 id="regles-sncf">Les règles officielles à la SNCF (TGV, Ouigo et TER)</h2>
-<p>La SNCF assimile la trottinette électrique pliée à un <strong>bagage à main ordinaire</strong>. À ce titre, son transport est entièrement gratuit et ne nécessite aucun billet supplémentaire ni réservation de place vélo.</p>
-<p>Vous devez toutefois respecter trois critères impératifs :</p>
-<ol>
- <li><strong>Le pliage obligatoire :</strong> vous devez plier la potence avant de franchir les portiques d’accès ou de descendre sur le quai. Rouler sur le quai ou dans les couloirs de gare est passible d’une amende forfaitaire de 150 €.</li>
- <li><strong>Les dimensions maximales :</strong> le bagage ne doit pas dépasser <strong>130 × 90 cm</strong> une fois replié. L’Agaru d’Augment affiche 118 × 48 cm repliée : elle rentre largement dans les clous réglementaires.</li>
- <li><strong>L’étiquetage visible :</strong> comme pour n’importe quelle valise, une étiquette avec votre nom, prénom et numéro de téléphone doit être attachée au guidon ou au cadre.</li>
-</ol>
-
-<h2 id="ou-la-ranger">Où la ranger dans la rame&nbsp;?</h2>
-<p>C’est le point de friction le plus fréquent avec les chefs de bord. La règle de sécurité ferroviaire est intransigeante : <strong>aucun bagage ne doit entraver les voies de circulation</strong> ou l’accès aux issues de secours.</p>
-<ul class="check">
- <li><strong>L’emplacement idéal :</strong> les racks à bagages horizontaux situés à l’entrée des voitures. Placez la trottinette sur l’étagère du bas, plateau vers le fond et guidon vers l’avant pour éviter qu’elle ne glisse au freinage.</li>
- <li><strong>L’espace entre deux sièges dos à dos :</strong> dans beaucoup de TGV et de rames TER, l’espace triangulaire formé par deux dossiers dos à dos accueille parfaitement une trottinette pliée posée sur la tranche.</li>
- <li><strong>Ce qui est strictement interdit :</strong> laisser la trottinette dans le couloir central entre les sièges, la poser sur la plateforme d’entrée devant les portes d’évacuation ou la monter sur les porte-bagages suspendus au-dessus de la tête des voyageurs (risque mortel en cas de freinage d’urgence).</li>
-</ul>
-
-<h2 id="metro-rer-transilien">Qu’en est-il dans le métro, le RER et le tramway&nbsp;?</h2>
-<p>En Île-de-France (réseau RATP et Île-de-France Mobilités) ainsi que dans les réseaux de transport urbain des grandes métropoles (TBM à Bordeaux, TCL à Lyon, RTM à Marseille) :</p>
-<ul class="dash">
- <li>La trottinette pliée tenue à la main est acceptée <strong>à toute heure</strong> sans supplément.</li>
- <li>La trottinette dépliée est formellement interdite à bord des bus, tramways et rames de métro.</li>
- <li>Aux heures de pointe (7h30-9h30 et 16h30-19h00), tenez la trottinette verticalement posée sur sa roue avant entre vos jambes pour limiter l’encombrement au sol et ne pas salir les passagers voisins.</li>
-</ul>
-
-<h2 id="recharge-train">Peut-on recharger sa trottinette dans le train&nbsp;?</h2>
-<p>La réponse est un <strong>NON catégorique</strong>. Les prises électriques 220V mises à disposition des voyageurs en 1<sup>re</sup> ou 2<sup>nde</sup> classe dans les TGV sont calibrées pour des appareils à faible puissance (ordinateurs portables, smartphones, rasoirs, puissance maximale autorisée de 100 à 150 W).</p>
-<p>Le chargeur d’une trottinette électrique demande entre 120 W et 250 W avec un appel de courant important à l’allumage. Brancher votre chargeur de trottinette déclenche les disjoncteurs différentiels de la rame et expose à une verbalisation immédiate par les agents du train.</p>
-<aside class="tip"><p class="tip__t">Le conseil multimodal Roulelibre</p><p>Avec ses 20,7 kg, porter une Agaru Ultra dans les escaliers des gares sans escalator devient vite fatigant. L’astuce : laissez le crochet de potence engagé dans le garde-boue arrière, tenez la potence d’une main et faites rouler l’engin sur sa seule roue avant comme un chariot à roulettes. Vous ne portez ainsi qu’un tiers du poids réel.</p></aside>
+<h2 id="regles-sncf">Avant de partir : vérifiez votre train</h2>
+<p>Les conditions dépendent du transporteur, de la ligne et de la date. Pour TGV INOUI, SNCF Connect indique qu’une trottinette pliée peut être transportée dans la limite de 90 × 130 × 50 cm. La housse est recommandée ; elle doit être rangée dans un espace à bagages sans bloquer les passages.</p>
+<p>À partir du <strong>13 décembre 2026</strong>, SNCF Connect annonce notamment l’interdiction des trottinettes avec assise et de celles dont les pneus dépassent 6 cm de largeur à bord des trains concernés. Ne présumez pas que l’E-scooter 360 ou l’Agaru sera accepté : vérifiez les caractéristiques et les conditions applicables à votre trajet auprès du transporteur.</p>
+<h2 id="rangement">Pliage, poids et rangement</h2>
+<p>Vérifiez les trois dimensions une fois pliée, la possibilité de porter le véhicule seul et l’espace disponible à bord. Le poids peut rendre les escaliers et correspondances difficiles, même si le gabarit convient. Comparez les <a href="../comparateur.html">poids et caractéristiques des modèles</a> avant de choisir.</p>
+<h2 id="recharge">Recharge à bord</h2>
+<p>Sur les trains concernés, SNCF Connect interdit la recharge des batteries d’engins motorisés à bord. Rechargez avant le départ et consultez la politique du transporteur pour les conditions spécifiques, notamment internationales.</p>
 ''',
  cta=dict(titre='Facilitez vos trajets du quotidien', texte='Découvrez comment la trottinette électrique pliable remplace avantageusement la voiture en complément des transports en commun.',
           boutons=['<a class="btn btn--primary" href="forfait-mobilites-durables-trottinette-electrique.html">Voir le forfait mobilités durables <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--secondary" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
-  ('Faut-il payer un billet supplémentaire pour une trottinette dans le TGV ?', 'Non. Contrairement aux vélos non démontés qui nécessitent un billet spécifique à 10 €, une trottinette électrique pliée voyage gratuitement en tant que bagage à main ordinaire.'),
-  ('Une housse de transport est-elle obligatoire dans le train ?', 'Elle n’est pas obligatoire à bord des trains SNCF ordinaires tant que la trottinette est pliée et propre. Elle reste toutefois vivement recommandée lors des fortes affluences pour éviter les remarques et protéger le cadre.'),
-  ('Peut-on emporter un scooter électrique pliable comme l’E-scooter 360 dans le train ?', 'L’E-scooter 360 plié mesure 126,5 cm de long et pèse 36 kg. Il entre tout juste dans le gabarit bagage de 130 cm, mais son poids important le rend très difficile à manipuler sur les quais. En pratique, la SNCF tolère les cyclomoteurs pliants dans les rames TER peu bondées avec espace vélos, mais peut refuser l’accès en TGV si le chef de bord estime que le poids nuit à la sécurité.'),
-  ('Que risque-t-on si l’on roule en trottinette dans une gare ?', 'Circuler sur un engin à moteur dans l’enceinte d’une gare ou sur les quais est passible d’une amende de 150 € pour mise en danger de la sécurité des voyageurs.'),
+  ('Une trottinette pliée est-elle acceptée en TGV INOUI ?', 'SNCF Connect indique un gabarit maximal de 90 × 130 × 50 cm et recommande une housse. Des restrictions supplémentaires sont annoncées à compter du 13 décembre 2026 : vérifiez les règles avant le voyage.'),
+  ('Peut-on emporter un E-scooter 360 dans le train ?', 'Ne présumez pas qu’un véhicule à assise sera accepté. SNCF Connect annonce une restriction pour les trottinettes à assise à compter du 13 décembre 2026 : vérifiez auprès du transporteur.'),
+  ('Peut-on recharger la batterie à bord ?', 'SNCF Connect interdit la recharge des batteries d’engins motorisés à bord des trains concernés.'),
  ],
- sources=[('Règles relatives aux bagages à bord des trains TGV et TER : SNCF Voyageurs', 'https://www.sncf-voyageurs.com/fr/voyagez-avec-nous/en-france/tgv-inoui/services-a-bord/bagages/'),
+ sources=[('Règles relatives aux bagages à bord des trains TGV et TER : SNCF Voyageurs', 'https://www.sncf-connect.com/bons-plans/tgv-bagages'),
           ('Règlement général des transports d’Île-de-France Mobilités / RATP', 'https://www.ratp.fr/regles-d-usage-et-de-securite'),
           ('Dimensions et pliage de l’Agaru : augment.eco/fr-fr/agaru-ultra', 'https://augment.eco/fr-fr/agaru-ultra/')],
  lies=['trottinette-electrique-volee-que-faire', 'forfait-mobilites-durables-trottinette-electrique', 'trottinette-electrique-assurance-reglementation'],
@@ -777,6 +754,7 @@ dict(
   'Avant de vous abonner&nbsp;: lisez les conditions, gardez tout par écrit et faites confirmer la fin de votre contrat.',
  ],
  corps='''
+<p><strong>Notre méthode&nbsp;:</strong> les caractéristiques et garanties ci-dessous proviennent des informations publiées par Augment ; les notes et témoignages proviennent de Trustpilot, tous pays confondus. Ils ne constituent pas un essai réalisé par Roulelibre et ne garantissent pas votre expérience. Les chiffres sont ceux du relevé indiqué.</p>
 <h2 id="qui-est-augment">Augment, qui est-ce&nbsp;?</h2>
 <p>Selon son site, Augment a été créée en 2015 en Autriche, d’abord dans le ski, avant de se tourner vers la micromobilité. Son service d’abonnement de trottinettes électriques a démarré en 2020 en Finlande, en Autriche et en Suède. L’entreprise annonce aujourd’hui plus de 80 salariés et une présence dans 11 pays, dont la France.</p>
 <p>En France, elle vend trois véhicules&nbsp;: les trottinettes <a href="/agaru-smart">Agaru Smart</a> et <a href="/agaru-ultra">Agaru Ultra</a>, et le scooter pliable <a href="/e-scooter-360">E-scooter 360</a>. L’Ultra et le 360 se louent par abonnement de 12 à 36&nbsp;mois, les trois s’achètent comptant ou en plusieurs fois.</p>
@@ -818,8 +796,11 @@ dict(
 
 <h2 id="service-compris">Le service tout compris, concrètement</h2>
 <p>D’après Augment, l’abonnement de l’Agaru Ultra couvre les réparations et remplacements gratuits, les trottinettes de rechange et les pièces détachées, l’usure naturelle, les accidents et les pannes. La couverture contre le vol est une option à 2,95&nbsp;€ par mois.</p>
-<p>Le scooter E-scooter 360 fonctionne autrement&nbsp;: garantie de 2&nbsp;ans (5&nbsp;ans sur le cadre) et service de pièces d’usure, mais pas de réparation tout compris. Pour joindre Augment, le site propose un centre d’aide et un chat.</p>
+<p>Le scooter E-scooter 360 fonctionne autrement&nbsp;: garantie de 2&nbsp;ans (5&nbsp;ans sur le cadre) et service de pièces d’usure proposé en option en location, mais pas de réparation tout compris. Pour joindre Augment, le site propose un centre d’aide et un chat.</p>
 
+<h2 id="comparer-services">Réparations et vol : que vérifier&nbsp;?</h2>
+<div class="art-table-wrap"><table class="art-table"><caption>Points à vérifier selon la formule</caption><thead><tr><th scope="col">Sujet</th><th scope="col">Agaru Ultra en abonnement</th><th scope="col">E-scooter 360</th></tr></thead><tbody><tr><th scope="row">Réparations</th><td>Service tout compris annoncé par Augment ; vérifier les conditions et exclusions.</td><td>Pas de réparation tout compris ; service de pièces proposé en option en location.</td></tr><tr><th scope="row">Vol</th><td>Couverture facultative : vérifier tarif, franchise et conditions au contrat.</td><td>Ne pas présumer que la couverture Agaru s’applique : vérifier auprès d’Augment.</td></tr></tbody></table></div>
+<p>Les modalités et prix peuvent évoluer : consultez les conditions proposées au moment de la commande. La couverture vol ne remplace pas l’assurance responsabilité civile obligatoire.</p>
 <h2 id="conseils">Nos conseils avant de vous abonner</h2>
 <ol>
  <li><strong>Lisez les conditions générales</strong>&nbsp;: durée, fin de contrat, restitution, frais de retour.</li>

@@ -94,7 +94,12 @@ h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; }
 }
 .btn:active { transform: translateY(1px); }
 .btn .arr { transition: transform .25s var(--ease); }
-.btn:hover .arr { transform: translateX(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn--primary:focus-visible .arr { transform: translateX(4px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover .arr { transform: translateX(4px); }
+}
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { background: #FF7240; }
 .btn--ink { background: var(--ink); color: var(--white); }
@@ -173,7 +178,11 @@ h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; }
   .nav.is-open { transform: none; opacity: 1; visibility: visible; }
   .nav a:not(.btn) { height: 58px; border-radius: 0; border-bottom: 1px solid var(--line-soft); font-size: 18px; padding: 0 4px; }
   .nav a:not(.btn):hover { background: transparent; color: var(--accent); }
-  .nav a[aria-current="page"] { background: transparent; color: var(--ink); font-weight: 700; }
+  .nav a[aria-current="page"] { position: relative; background: transparent; color: var(--ink); font-weight: 700; }
+  .nav a[aria-current="page"]::after {
+    content: ""; position: absolute; inset-inline-end: 4px; top: calc(50% - 1px);
+    width: 16px; height: 2px; background: var(--accent);
+  }
   .nav .nav__cta { display: inline-flex; margin-top: 20px; }
 }
 
@@ -266,9 +275,10 @@ h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; }
 
 /* ---------- Animations d'entrée ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-js) .reveal:not(.is-in):not(:focus-within) { opacity: 0; transform: translateY(10px); }
+  .reveal { transition: opacity .4s var(--ease), transform .4s var(--ease); }
+}
 
 /* ---------- Lien d'évitement ---------- */
 .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--white); font-weight: 600; }
