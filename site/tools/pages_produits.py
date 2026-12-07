@@ -43,8 +43,9 @@ cout36 = 5900 + 36 * g['36']['5900']
 ULTRA = dict(
     fichier='agaru-ultra.html',
     nom='Agaru Ultra',
-    titre='Agaru Ultra : avis, prix, location et fiche technique',
-    description='Agaru Ultra d’Augment : 70 km d’autonomie, 768 Wh, 20,7 kg. %s à l’achat ou location dès %s/mois, réparations comprises. Avis et fiche technique.'
+    titre='Agaru Ultra : prix %s, location dès %s/mois, avis'
+          % (eur(u['achat']).replace('&nbsp;', ' '), eur(mini).replace('&nbsp;', ' ')),
+    description='Agaru Ultra d’Augment : %s comptant ou dès %s/mois, réparations comprises. 70 km d’autonomie, 20,7 kg : notre avis, ses limites et sa fiche technique.'
                 % (eur(u['achat']).replace('&nbsp;', ' '), eur(mini).replace('&nbsp;', ' ')),
     eyebrow='Trottinette électrique · Augment',
     h1='Agaru Ultra&nbsp;: notre avis, son prix et la location',
@@ -157,9 +158,10 @@ batt = c['accessoires'].get('360-1080-Wh-Battery-Extra-Charge-ONE_TIME-69000', [
 S360 = dict(
     fichier='e-scooter-360.html',
     nom='E-scooter 360',
-    titre='Augment 360 : avis, prix, location du scooter pliable',
-    description='E-scooter 360 d’Augment : scooter électrique pliable 45 km/h, 53 à 106 km d’autonomie, 36 kg. %s à l’achat ou location dès %s/mois. Avis et permis.'
-                % (eur(c['achat']).replace('&nbsp;', ' '), eur(mini3).replace('&nbsp;', ' ')),
+    titre='Augment 360 prix : %s ou dès %s/mois, notre avis'
+          % (eur(c['achat']).replace('&nbsp;', ' '), eur(mini3).replace('&nbsp;', ' ')),
+    description='Prix de l’Augment 360 : %s comptant ou de %s à %s par mois en location. Notre avis, 53 à 106 km d’autonomie, permis AM et assurance.'
+                % (eur(c['achat']).replace('&nbsp;', ' '), eur(mini3).replace('&nbsp;', ' '), eur(maxi3).replace('&nbsp;', ' ')),
     eyebrow='Scooter électrique pliable · Augment',
     h1='Augment E-scooter 360&nbsp;: notre avis, son prix et la location',
     chapo='Un vrai scooter à 45&nbsp;km/h, avec une selle et de grandes roues, qui se replie pour entrer dans un ascenseur. Ce qu’il vaut, ce qu’il coûte, et ce qu’il demande en permis et en assurance.',
