@@ -25,10 +25,17 @@ def product(name, desc, img, price, url):
 PRODUCTS = [
     product('Agaru Smart', 'Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.', 'agaru-profil-deplie.webp', '399', 'https://augment.eco/fr-fr/agaru-smart/'),
     product('Agaru Ultra', 'Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg. Location dès 12,95 €/mois.', 'agaru-profil-deplie.webp', '549', 'https://augment.eco/fr-fr/agaru-ultra/'),
+    {'@type': 'Product', 'name': 'Circular 210 Super', 'brand': AUGMENT,
+     'description': 'Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible. Uniquement en abonnement, dès 9,95 €/mois.',
+     'image': SITE + '/img/circular-210-super.webp',
+     'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': '9.95', 'url': 'https://augment.eco/fr-fr/circular-210-super/',
+                'availability': 'https://schema.org/InStock', 'seller': SELLER, 'itemCondition': 'https://schema.org/RefurbishedCondition',
+                'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '9.95', 'priceCurrency': 'EUR', 'unitText': 'MONTH',
+                                       'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'MON'}}}},
     product('E-scooter 360', 'Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg. Location dès 25,90 €/mois.', '360-vue-3-4.webp', '1990', 'https://augment.eco/fr-fr/augment-360/'),
 ]
 
-PAGES_PRODUITS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart'}
+PAGES_PRODUITS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super'}
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Cours d’Albret', 'addressLocality': 'Bordeaux', 'postalCode': '33000', 'addressCountry': 'FR'},
@@ -63,8 +70,9 @@ PAGES = {
     'agaru-ultra.html': ('/agaru-ultra', 'website'),
     'e-scooter-360.html': ('/e-scooter-360', 'website'),
     'agaru-smart.html': ('/agaru-smart', 'website'),
+    'circular-210-super.html': ('/circular-210-super', 'website'),
 }
-LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'a-propos.html': 'Qui sommes-nous', 'comparateur.html': 'Comparatif', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
+LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'comparateur.html': 'Comparatif', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
 
 def umami_tag():
@@ -142,7 +150,7 @@ for f, (path, kind) in PAGES.items():
                       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUCTS)]})
         graph.append(faqpage(FAQ))
     if f == 'comparateur.html':
-        graph.append({'@type': 'ItemList', 'name': 'Comparatif Agaru Smart, Agaru Ultra, E-scooter 360',
+        graph.append({'@type': 'ItemList', 'name': 'Comparatif Agaru Smart, Agaru Ultra, E-scooter 360, Circular 210 Super',
                       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUCTS)]})
         pairs = faq_from_page(html)
         if pairs:
@@ -202,12 +210,13 @@ io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
 
 io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
-> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
+> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
 
 ## Pages
 
 - [Accueil](%s/) : la gamme, la location expliquée, avis clients, FAQ
-- [Comparatif](%s/comparateur) : les 3 modèles critère par critère, guides pratiques, FAQ technique
+- [Comparatif](%s/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
+- Fiches produits : %s/agaru-ultra, %s/agaru-smart, %s/e-scooter-360, %s/circular-210-super
 - [Simulateur de location](%s/configurateur) : prix mensuel selon la durée, l'acompte et les options
 - [Vidéos](%s/videos) : tests et avis vidéo
 
@@ -215,10 +224,11 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 - Agaru Smart : 399 € à l'achat, ou 19,33 €/mois sur 24 mois (PayPal, TAEG 15,99 %%). Location non proposée en France.
 - Agaru Ultra : 549 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 59 à 399 €, de 12,95 à 44,95 €/mois. Réparations comprises dans l'abonnement.
+- Circular 210 Super (reconditionnée) : abonnement seul, 12, 24 ou 36 mois, acompte de 24 à 96 €, de 9,95 à 24,95 €/mois. Réparations comprises.
 - E-scooter 360 : 1 990 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 290 à 1 490 €, de 25,90 à 159,90 €/mois.
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, SITE, SITE, SITE, SITE))
+''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')

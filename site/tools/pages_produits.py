@@ -358,6 +358,107 @@ SMART = dict(
 )
 
 
+# ---------------------------------------------------------------------------------------------------- Circular 210 Super
+ci = R['circular-210-super']
+gc = ci['grille']
+minic = min(v for d in gc.values() for v in d.values())
+maxic = max(v for d in gc.values() for v in d.values())
+ac_min_c = min(int(a) for a in gc['36'])
+ac_max_c = max(int(a) for a in gc['36'])
+cout36_c_min = ac_min_c + 36 * gc['36'][str(ac_min_c)]
+cout36_c_max = ac_max_c + 36 * gc['36'][str(ac_max_c)]
+vol_c = (ci.get('services') or {}).get('Theft-coverage')
+
+CIRCULAR = dict(
+    fichier='circular-210-super.html',
+    nom='Circular 210 Super',
+    titre='Circular 210 Super : avis, prix et location (reconditionnée)',
+    description='Circular 210 Super d’Augment : trottinette électrique reconditionnée, 14,5 kg, 20 à 25 km d’autonomie. Abonnement seul dès %s/mois, réparations comprises.'
+                % eur(minic).replace('&nbsp;', ' '),
+    eyebrow='Trottinette reconditionnée · Augment',
+    h1='Circular 210 Super&nbsp;: notre avis sur la trottinette reconditionnée d’Augment',
+    chapo='La plus légère et la moins chère des offres Augment&nbsp;: une trottinette reconditionnée «&nbsp;comme neuve&nbsp;», louée avec les réparations comprises. À qui elle convient, et ce qu’elle ne fait pas.',
+    hero=('circular-210-super', 1600, 1054, 'Une femme roule en trottinette électrique Augment Circular 210 Super dans une rue ensoleillée'),
+    bref=[
+        'Trottinette électrique reconditionnée, limitée à 25&nbsp;km/h&nbsp;: 20 à 25&nbsp;km d’autonomie annoncée, 14,5&nbsp;kg, batterie amovible.',
+        'Uniquement en abonnement (12, 24 ou 36&nbsp;mois)&nbsp;: de %s à %s par mois selon la durée et l’acompte, réparations comprises.' % (eur(minic), eur(maxic)),
+        'La moins chère et la plus légère de la gamme Augment, mais avec trois fois moins d’autonomie que l’Agaru Ultra.',
+        'Nouveauté repérée le 7&nbsp;décembre 2026. Nous ne l’avons pas encore essayée&nbsp;: cette fiche s’appuie sur la fiche officielle d’Augment.',
+    ],
+    corps='''
+<h2 id="avis">Notre avis sur la Circular 210 Super</h2>
+<p>La Circular 210 Super vise les petits trajets du quotidien&nbsp;: aller à la gare, au bureau ou en cours, à quelques kilomètres de chez soi. Son intérêt tient en trois mots&nbsp;: légère, reconditionnée et abordable. Elle ne cherche pas à rivaliser avec l’Agaru Ultra sur l’autonomie.</p>
+<h3>Les points forts</h3>
+<ul class="check">
+ <li><strong>Le prix</strong>&nbsp;: dès %(mini)s par mois, c’est l’abonnement le moins cher d’Augment (l’Agaru Ultra commence à %(ultra)s).</li>
+ <li><strong>14,5&nbsp;kg</strong>&nbsp;: plus de 6&nbsp;kg de moins que les Agaru, elle se porte beaucoup plus facilement dans un escalier ou un train.</li>
+ <li><strong>Reconditionnée</strong>&nbsp;: une trottinette remise en état «&nbsp;comme neuve&nbsp;» plutôt que fabriquée de zéro, un vrai plus pour l’empreinte écologique.</li>
+ <li><strong>La batterie amovible</strong>&nbsp;: elle se retire pour être rechargée chez vous ou au bureau.</li>
+ <li><strong>Le service compris</strong>&nbsp;: réparations et remplacements gratuits, usure naturelle, accidents et pannes, selon Augment.</li>
+</ul>
+<h3>Les points faibles</h3>
+<ul class="dash">
+ <li><strong>L’autonomie</strong>&nbsp;: 20 à 25&nbsp;km annoncés, donc moins au quotidien et encore moins en hiver. Au-delà de 8 à 10&nbsp;km aller-retour, il faudra recharger chaque jour.</li>
+ <li><strong>Le freinage</strong>&nbsp;: un frein électronique à l’avant et un frein arrière à pied, sans frein à disque.</li>
+ <li><strong>Pas d’achat possible</strong>&nbsp;: elle n’existe qu’en abonnement. Sur 36&nbsp;mois, comptez de %(c36max)s à %(c36min)s au total selon l’acompte.</li>
+ <li><strong>Moins de détails publiés</strong>&nbsp;: Augment n’indique ni l’indice d’étanchéité, ni le temps de charge, ni la capacité de la batterie en Wh.</li>
+</ul>
+<p><strong>Pour qui&nbsp;?</strong> Les trajets courts, ceux qui doivent porter leur trottinette, les petits budgets qui veulent les réparations comprises. <strong>Pas pour</strong> les trajets de plus de 10&nbsp;km par jour ou les fortes pentes&nbsp;: l’<a href="/agaru-ultra">Agaru Ultra</a> est alors plus adaptée.</p>
+
+<h2 id="fiche-technique">Fiche technique de la Circular 210 Super</h2>
+<div class="art-table-wrap">
+<table class="art-table art-table--fiche">
+ <caption>Caractéristiques de la Circular 210 Super (fiche officielle augment.eco)</caption>
+ <tbody>
+  <tr><th scope="row">Catégorie</th><td>Trottinette électrique (EDPM), reconditionnée</td></tr>
+  <tr><th scope="row">Vitesse maximale</th><td>25&nbsp;km/h</td></tr>
+  <tr><th scope="row">Autonomie</th><td>20 à 25&nbsp;km (annoncée)</td></tr>
+  <tr><th scope="row">Moteur</th><td>400&nbsp;W, couple 21&nbsp;Nm</td></tr>
+  <tr><th scope="row">Batterie</th><td>48&nbsp;V, amovible (capacité non communiquée)</td></tr>
+  <tr><th scope="row">Pente maximale</th><td>20&nbsp;%%</td></tr>
+  <tr><th scope="row">Poids</th><td>14,5&nbsp;kg</td></tr>
+  <tr><th scope="row">Pneus</th><td>10 pouces, à air</td></tr>
+  <tr><th scope="row">Freinage</th><td>Frein électronique antiblocage (eABS) à l’avant, frein arrière mécanique à pied</td></tr>
+  <tr><th scope="row">Étanchéité, temps de charge</th><td>Non communiqués par Augment</td></tr>
+ </tbody>
+</table>
+</div>
+<figure class="pgal pgal--un">
+ <img src="/img/circular-210-super-portrait-800.webp" width="800" height="1494" alt="Circular 210 Super en mouvement sur un trottoir" loading="lazy">
+</figure>
+
+<h2 id="prix">Prix de la Circular 210 Super en abonnement</h2>
+<p>La Circular 210 Super ne se vend pas&nbsp;: elle se loue pour 12, 24 ou 36&nbsp;mois, avec un acompte au choix. La mensualité comprend les réparations et les remplacements.</p>
+%(grille)s
+<p>Avec le plus gros acompte (%(acmax)s), la mensualité tombe à %(mini)s sur 36&nbsp;mois. %(vol)sPour comparer avec les autres modèles, utilisez le <a href="/configurateur">simulateur de location</a> et notre guide <a href="/conseils/trottinette-electrique-loa-leasing-paiement-plusieurs-fois">LOA, leasing ou paiement en plusieurs fois</a>.</p>
+
+<h2 id="reconditionnee">Une trottinette reconditionnée, ça change quoi&nbsp;?</h2>
+<p>Une trottinette reconditionnée a déjà servi&nbsp;: elle est contrôlée, remise en état et vendue ou louée à nouveau. Augment la présente comme «&nbsp;reconditionnée comme neuve&nbsp;». Prolonger la vie d’un engin existant évite d’en fabriquer un nouveau, et c’est la fabrication, batterie comprise, qui pèse le plus dans le bilan carbone d’une trottinette (voir notre article sur <a href="/conseils/trottinette-electrique-ecologique">l’impact écologique de la trottinette électrique</a>). Avec l’abonnement, les réparations restent à la charge d’Augment pendant toute la durée du contrat.</p>
+
+<h2 id="alternatives">Circular 210 Super ou Agaru&nbsp;?</h2>
+<p>La Circular coûte moins cher chaque mois et pèse 6&nbsp;kg de moins. Les <a href="/agaru-ultra">Agaru Ultra</a> et <a href="/agaru-smart">Agaru Smart</a> offrent deux à trois fois plus d’autonomie, un frein à disque, l’étanchéité IPX5 et des clignotants intégrés. Pour rouler à 45&nbsp;km/h avec une selle, il y a l’<a href="/e-scooter-360">E-scooter 360</a>. Tous les écarts sont dans notre <a href="/comparateur">comparatif</a>.</p>
+''' % dict(mini=eur(minic), ultra=eur(min(v for d in R['agaru-ultra']['grille'].values() for v in d.values())), c36min=eur(cout36_c_min), c36max=eur(cout36_c_max),
+           grille=grille_html(gc, 'Circular 210 Super'), acmax=eur(ac_max_c),
+           vol=('La couverture contre le vol s’ajoute pour %s par mois. ' % eur(vol_c)) if vol_c else ''),
+    cta_t='La Circular 210 Super vous tente&nbsp;?',
+    cta_x='Vérifiez l’offre et sa disponibilité sur le site d’Augment, puis choisissez votre durée.',
+    cta_b=['<a class="btn btn--primary" href="/comparateur">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>',
+           '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">Voir la Circular 210 Super sur augment.eco <span class="arr" aria-hidden="true">→</span></a>'
+           % AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fcircular-210-super%2F')],
+    faq=[
+        ('Qu’est-ce que la Circular 210 Super ?', 'Une trottinette électrique reconditionnée proposée par Augment uniquement en abonnement : 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible, réparations comprises.'),
+        ('Combien coûte la Circular 210 Super ?', 'De %s à %s par mois selon la durée (12, 24 ou 36 mois) et l’acompte. Elle ne se vend pas à l’achat.' % (H.unescape(eur(minic)), H.unescape(eur(maxic)))),
+        ('Quelle est l’autonomie de la Circular 210 Super ?', 'Augment annonce 20 à 25 km. Au quotidien, comptez moins, surtout en hiver : elle convient aux trajets courts.'),
+        ('Une trottinette reconditionnée est-elle fiable ?', 'Elle est contrôlée et remise en état avant d’être relouée, et l’abonnement Augment couvre les réparations et remplacements pendant toute sa durée.'),
+        ('Circular 210 Super ou Agaru Ultra ?', 'La Circular est moins chère et plus légère (14,5 kg contre 20,7 kg). L’Agaru Ultra roule deux à trois fois plus loin, freine avec un disque et peut aussi s’acheter.'),
+    ],
+    sources=[
+        ('https://augment.eco/fr-fr/circular-210-super/', 'Fiche Circular 210 Super, augment.eco (caractéristiques), et tunnel de commande (prix relevés le 07/12/2026)'),
+        ('https://www.service-public.gouv.fr/particuliers/vosdroits/F308', 'Engins de déplacement personnel motorisés, service-public.gouv.fr'),
+    ],
+)
+
+
 # ---------------------------------------------------------------------------------------------------- gabarit
 def page(p):
     src = io.open(S + 'mentions-legales.html', encoding='utf-8').read()
@@ -412,5 +513,5 @@ def page(p):
 
 
 if __name__ == '__main__':
-    for p in (ULTRA, S360, SMART):
+    for p in (ULTRA, S360, SMART, CIRCULAR):
         page(p)

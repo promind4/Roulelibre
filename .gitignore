@@ -29,3 +29,7 @@ venv/
 
 # Copie produite par Vercel au déploiement (site sans tools/)
 dist/
+
+# seo-autopilot : chemins d'identifiants locaux
+.seo-agent/local.json
+.seo-agent/history/

@@ -1,11 +1,12 @@
 # Roulelibre
 
-> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
+> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
 
 ## Pages
 
 - [Accueil](https://www.roulelibre.fr/) : la gamme, la location expliquée, avis clients, FAQ
-- [Comparatif](https://www.roulelibre.fr/comparateur) : les 3 modèles critère par critère, guides pratiques, FAQ technique
+- [Comparatif](https://www.roulelibre.fr/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
+- Fiches produits : https://www.roulelibre.fr/agaru-ultra, https://www.roulelibre.fr/agaru-smart, https://www.roulelibre.fr/e-scooter-360, https://www.roulelibre.fr/circular-210-super
 - [Simulateur de location](https://www.roulelibre.fr/configurateur) : prix mensuel selon la durée, l'acompte et les options
 - [Vidéos](https://www.roulelibre.fr/videos) : tests et avis vidéo
 
@@ -13,6 +14,7 @@
 
 - Agaru Smart : 399 € à l'achat, ou 19,33 €/mois sur 24 mois (PayPal, TAEG 15,99 %). Location non proposée en France.
 - Agaru Ultra : 549 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 59 à 399 €, de 12,95 à 44,95 €/mois. Réparations comprises dans l'abonnement.
+- Circular 210 Super (reconditionnée) : abonnement seul, 12, 24 ou 36 mois, acompte de 24 à 96 €, de 9,95 à 24,95 €/mois. Réparations comprises.
 - E-scooter 360 : 1 990 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 290 à 1 490 €, de 25,90 à 159,90 €/mois.
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 

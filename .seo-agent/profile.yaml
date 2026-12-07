@@ -1,0 +1,196 @@
+# seo-autopilot — profil du site Roulelibre (roulelibre.fr)
+# Ce fichier est à VOUS : l'agent le lit, ne le réécrit jamais. L'état (relevés, changements) va dans .seo-agent/history/
+# sur la branche dédiée repo.branches.history. Les chemins d'identifiants sont dans .seo-agent/local.json (ignoré par git).
+
+site:
+  name: Roulelibre
+  url: https://www.roulelibre.fr          # hôte canonique : www (l'apex roulelibre.fr redirige en 308)
+  locale: fr-FR
+  launch_date: 2026-11-08                 # mise en ligne ; période par défaut des relevés
+  vertical: "Comparatif et guides affiliés des véhicules Augment (trottinettes Agaru Smart et Ultra, scooter pliable E-scooter 360) : location, achat, réglementation. Affiliation AWIN, France uniquement. Éditeur : Azura (entreprise individuelle)."
+
+repo:
+  path: D:/AUGMENT ECO                    # racine git ; le site statique est dans le sous-dossier site/
+  remote: https://github.com/promind4/Roulelibre.git
+  branches:
+    work: main                            # publication directe (choix de l'éditeur du 07/12/2026) : branches locales éphémères fusionnées dans main
+    prod: main                            # branche déployée sur Vercel
+    protected: []
+    history: seo-agent/history            # relevés append-only, poussés directement, jamais fusionnés ailleurs
+
+content:
+  adapter: other
+  adapter_name: static-html-python-generators
+  site_dir: site
+  clean_urls: true                        # URL propres (/page, jamais /page.html)
+  source_file: site/tools/articles_contenu.py
+  array_name: ARTICLES                    # une entrée dict(slug=..., titre_seo=..., corps=..., faq=..., sources=..., lies=[...])
+  route_pattern: "site/conseils/{slug}.html  (adresse publique /conseils/{slug})"
+  # Les pages HTML sont GÉNÉRÉES : ne jamais les éditer à la main. Modifier la source, puis lancer la recette.
+  build_commands:                         # dans cet ordre exact (set_domain.py doit passer APRÈS build_articles.py)
+    - python site/tools/pages_produits.py
+    - python site/tools/build_articles.py
+    - python site/tools/set_domain.py
+  verify_commands:
+    - python site/tools/serve.py 8091     # serveur local qui imite Vercel (à lancer en arrière-plan)
+    - python site/tools/verifier_liens.py http://127.0.0.1:8091
+  generators:
+    articles: site/tools/articles_contenu.py + site/tools/build_articles.py
+    fiches_produits: site/tools/pages_produits.py      # /agaru-ultra, /agaru-smart, /e-scooter-360 (prix lus dans le relevé)
+    illustrations_animees: site/tools/illustrations_conseils.py + site/tools/rendre_og.py
+    seo_balises_sitemap: site/tools/set_domain.py      # canonical, Open Graph, JSON-LD, sitemap, robots, llms.txt, balise Umami
+    faq_accueil: site/tools/faq_accueil.py
+  known_duplicate_systems:
+    - description: "Pages HTML générées dans site/ (conseils/*.html, agaru-*.html, e-scooter-360.html, index/comparateur/configurateur partiellement)"
+      action: "ne pas éditer le HTML : modifier le générateur ou sa source, puis relancer build_commands"
+    - description: "Anciennes images d'articles (img/conseils/art-*.webp, guide-*.webp...) conservées mais non utilisées"
+      action: "ne pas les réutiliser : les articles utilisent des illustrations animées SVG (anim-*.svg)"
+  niche_keyword_bias: true
+
+design:
+  watch_paths:
+    - site/css/style.css
+    - site/css/article.css
+    - site/css/comparateur.css
+    - site/css/configurateur.css
+    - site/tools/partials/**
+    - site/tools/illustrations_conseils.py
+    - site/js/main.js
+
+quality:
+  max_revision_rounds: 2
+
+catalog:
+  adapter: custom-api
+  # Source de vérité des prix = tunnel de commande d'augment.eco (édition France), relevé par le tracker du site.
+  tables_or_endpoints:
+    - site/tools/data/releve_dernier.json   # produit par python site/tools/tracker_prix.py [--appliquer]
+  snapshot_script: adapters/augment-catalog.py   # relatif à scripts/ du plugin
+  snapshot_source: site/tools/data/releve_dernier.json
+  price_history_reliable: true            # prix courants relevés dans le tunnel ; l'historique = nos propres instantanés datés
+  known_issues:
+    - "Le relevé tracker_prix.py n'est pas planifié : le lancer avant tout audit de fraîcheur (dernier relevé : voir releve_dernier.json)."
+    - "L'Agaru Smart n'a pas d'abonnement en France ; le 360 n'a ni réparation tout compris ni couverture vol."
+
+data_sources_for_differentiation:
+  proprietary_available: true             # coûts totaux calculés depuis la grille complète du tunnel (durée x acompte), critiques Trustpilot synthétisées
+  fallback_methods:
+    - "tableaux de coût total réel (acompte + mensualités) par formule, calculés à partir du relevé"
+    - "points faibles et limites annoncés (location plus chère que le comptant, 360 sans réparation tout compris)"
+    - "synthèse des essais vidéo publics (La Provence, Scooterhelden) sans jamais inventer un essai personnel"
+
+analytics:
+  gsc_property: sc-domain:roulelibre.fr
+  gsc_credentials_env: SEO_GSC_CREDENTIALS      # sinon .seo-agent/local.json -> gsc_credentials
+  ga4_property_id: none                          # pas de GA4 : l'audience est mesurée par Umami
+  mcp:
+    gsc: scripts/gsc-fetch.py (compte de service, lecture seule)
+    ga4: none
+  umami:
+    base_url: https://stats.lespace-libre.fr     # Umami auto-hébergé (VPS)
+    website_id: 83d57f28-0970-4d96-a352-9bd3412190a3
+    tracking_since: 2026-11-15                   # le site a été créé dans Umami à cette date : pas de données avant
+    key: ".seo-agent/local.json -> umami_key_file (ou UMAMI_API_KEY)"
+    events: [clic-partenaire, simulateur-choix, galerie-vue, faq-ouverte, video-ouverte, clic-sortant, defilement, temps-lecture, article-lu-fin, cookies]
+
+data_hygiene:
+  target_countries: ["France"]
+  target_country_codes: ["FR"]
+  exclude_internal_cities: ["Bordeaux"]          # ville de l'éditeur
+  min_engagement_duration_sec: 5
+  owner_exclusion: "ouvrir ?umami=off sur chaque navigateur du propriétaire (stockage local) : les visites du propriétaire restent comptées avant cela"
+
+market_watch:
+  enabled: false                                  # veille matériel audio de FluxLab : sans objet ici (nouveaux modèles Augment détectés par le tracker de prix)
+  brands: []
+  verticals: []
+
+keywords:                                         # détecteur d'opportunités (scripts/keywords.py)
+  seeds:                                          # graines pour les suggestions de recherche Google
+    - trottinette électrique
+    - location trottinette électrique
+    - abonnement trottinette électrique
+    - scooter électrique pliable
+    - augment 360
+    - agaru ultra
+    - augment trottinette
+    - trottinette électrique assurance
+    - batterie trottinette électrique
+    - trottinette électrique pluie
+    - trottinette électrique train
+    - forfait mobilités durables trottinette
+    - trottinette électrique volée
+    - scooter électrique 45 km/h
+    - trottinette électrique loa
+  question_prefixes: [comment, quelle, pourquoi, combien]
+  topic_terms: [trottinette, scooter, augment, agaru, edpm, cyclomoteur, mobilite, "360"]
+  exclude_terms: [lime, dott, voi, tier, bird, xiaomi, ninebot, segway, kugoo, urban glide, urbanglide, wispeed, joyor, dualtron, kaabo,
+                  enfant, occasion, leboncoin, decathlon, rachete, debrider, debridage, augmenter vitesse, bruxelles, belgique, suisse, quebec,
+                  ne s allume plus, panne, reparer]   # hors gamme, illégal (débridage), hors France (AWIN France uniquement), dépannage d'autres marques
+
+maintenance:                                      # contrôles d'entretien (scripts/maintenance.py), lancés depuis repo.path
+  checks:
+    - name: Prix augment.eco identiques au site
+      run: python site/tools/tracker_prix.py
+      ok_pattern: "Aucun écart"
+      timeout: 300
+      if_not_ok: "relancer avec --appliquer sur une branche de travail, relire le diff, régénérer (build_commands), PR"
+    - name: Liens internes du site en ligne
+      run: python site/tools/verifier_liens.py https://www.roulelibre.fr
+      ok_pattern: "Tout est bon"
+      timeout: 600
+      if_not_ok: "corriger la source du lien cassé (générateur), régénérer, PR"
+  skip_link_hosts: [awin1.com, augment.eco, fonts.googleapis.com, fonts.gstatic.com, i.ytimg.com]
+  stale_days: 120
+
+goal:
+  mode: consolidate-existing
+  priority_order:
+    - fix-factual-drift
+    - consolidate-striking-distance
+    - close-content-gaps
+    - build-authority-clusters
+
+cadence:
+  new_articles_per_week: [1, 1]
+  cooldown_days_per_target: 7
+
+guardrails:
+  never_noindex_automatically: true
+  never_major_restructure_automatically: true
+  never_scrape_serps: true
+  never_expose_secrets: true
+  publish_mode: direct                            # choix explicite de l'éditeur (07/12/2026) : publication sans relecture humaine
+  target_branch: main
+  direct_publish:                                 # garde-fous obligatoires (principe d'intégrité #21)
+    max_new_articles_per_run: 1
+    max_page_edits_per_run: 2
+    require_critic_approval: true                 # relecture indépendante (sous-agent) : « approve » obligatoire
+    require_local_link_check: true                # verifier_liens.py en local : « Tout est bon »
+    require_post_publish_verify: true             # contrôle de la page en ligne après déploiement
+    auto_revert_on_failure: true                  # échec en ligne = git revert + push + rapport (jamais de force push)
+    never_touch:                                  # fichiers que l'agent ne modifie jamais
+      - site/mentions-legales.html
+      - site/confidentialite.html
+      - site/a-propos.html
+      - site/tools/page_apropos.py
+      - site/favicon.svg
+      - site/img/logo-mark.svg
+      - vercel.json
+      - .seo-agent/profile.yaml
+    notify: true                                  # rapport à l'éditeur après chaque cycle : ce qui est parti en ligne
+  history_branch: seo-agent/history
+  # Garde-fous propres à Roulelibre (détaillés dans ROULELIBRE-REGLES.md, lu avant toute action)
+  never_invent_experience: true                   # jamais d'essai, de test ni de photo personnels inventés
+  never_add_author_name: true                     # signature collective « rédaction de Roulelibre · Relu par l'éditeur », pas de faux auteur
+  never_publish_personal_data: true               # nom de l'éditeur seulement dans les mentions légales ; jamais d'e-mail personnel, téléphone, adresse
+  prices_from_tracker_only: true                  # tout prix vient du relevé augment.eco, jamais saisi à la main
+  no_third_party_ratings_in_schema: true          # pas de note Trustpilot dans les données structurées
+  never_post_affiliate_links_externally: true
+
+context_files:
+  - .seo-agent/ROULELIBRE-REGLES.md
+  - MOTS_CLES.md
+  - COCON.md
+  - TACHES_SEO.md
+  - LIENS_EXTERNES.md

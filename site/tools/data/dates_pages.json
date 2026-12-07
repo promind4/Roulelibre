@@ -1,42 +1,46 @@
 {
  "a-propos.html": {
-  "empreinte": "9f6b1417b7e7cc515859810f7ec64fcde3036b61",
-  "maj": "2026-11-16"
+  "empreinte": "d647fcd89e00fddaaef7a45854a365f2e06ec63f",
+  "maj": "2026-12-07"
  },
  "agaru-smart.html": {
-  "empreinte": "4a15bbf4d90db7a9dacccbbfbecc42b9eaec0353",
-  "maj": "2026-11-16"
+  "empreinte": "ea06fedd811b6db5398438087b9f8125fef54f68",
+  "maj": "2026-12-07"
  },
  "agaru-ultra.html": {
-  "empreinte": "4520794c09449c2bac8005cca819b8bef10b038f",
-  "maj": "2026-11-16"
+  "empreinte": "20602d67fdb84c1c9ce998e80e52bcea1a33cdac",
+  "maj": "2026-12-07"
+ },
+ "circular-210-super.html": {
+  "empreinte": "7b9d9c62e3e5cf48266f45a1af724b7494283f51",
+  "maj": "2026-12-07"
  },
  "comparateur.html": {
-  "empreinte": "a9179ea1a5fcf467666c34f91f6ba00bac24734d",
-  "maj": "2026-11-16"
+  "empreinte": "69f6a2e157fd08a2c595a75fd4f37b79145dd8a0",
+  "maj": "2026-12-07"
  },
  "confidentialite.html": {
-  "empreinte": "cb16e4a87f27cb80b34b73a19a4574d23575b84b",
-  "maj": "2026-11-16"
+  "empreinte": "a18e2fba3b0f3730cb556a13f9ba363b2ca061d1",
+  "maj": "2026-12-07"
  },
  "configurateur.html": {
-  "empreinte": "6295265f21fe77a2a140723e3c802e82a4a8a65b",
-  "maj": "2026-11-16"
+  "empreinte": "a009e90096b4d563db00a61bfb68e5fbc8bfe6f7",
+  "maj": "2026-12-07"
  },
  "e-scooter-360.html": {
-  "empreinte": "b5ec554982559fcc9395195051835ba49d86a21d",
-  "maj": "2026-11-16"
+  "empreinte": "0b3b5fc419720732963d0a4a7cfdecce32bdac98",
+  "maj": "2026-12-07"
  },
  "index.html": {
-  "empreinte": "423e1c22747013e6ad45990bce94a4b0ef2fa708",
-  "maj": "2026-11-16"
+  "empreinte": "e3201caa03a98daeb81053b0cd40b5b6c5aa6f44",
+  "maj": "2026-12-07"
  },
  "mentions-legales.html": {
-  "empreinte": "0bcb364872e5dbc1f61aa7d1a4320517718098c6",
-  "maj": "2026-11-16"
+  "empreinte": "6969a23dea3291b1ab4bf87106f885003723309f",
+  "maj": "2026-12-07"
  },
  "videos.html": {
-  "empreinte": "1681f9220cba3921db30595f3fe7cec9bb5f5889",
-  "maj": "2026-11-16"
+  "empreinte": "180cb6ac5b2e79def656d78bf3d7693d061aec22",
+  "maj": "2026-12-07"
  }
 }

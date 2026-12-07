@@ -85,7 +85,7 @@ for nom in etat:
 # ---- application automatique (valeurs sans ambiguïté seulement) ----
 toutes = []
 for nom, e in etat.items():
-    toutes += [e['achat']]
+    toutes += [e['achat']] if e.get('achat') is not None else []   # la Circular 210 Super n'a pas de prix d'achat (abonnement seul)
     if e.get('financement'):
         toutes += [e['financement']['mensualite'], e['financement']['total']]
     for g in (e.get('grille') or {}).values():
