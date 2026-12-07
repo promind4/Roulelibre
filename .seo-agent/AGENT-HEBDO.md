@@ -6,7 +6,7 @@ Scripts : `D:/CLAUDE/plugins/seo-autopilot/scripts/` (noté `S/` ci-dessous). Pr
 ## 0. Préparer
 - `python S/validate-profile.py .seo-agent/profile.yaml` : s'il est invalide, s'arrêter (lecture seule) et le signaler.
 - Lire `ROULELIBRE-REGLES.md`, `MOTS_CLES.md`, `TACHES_SEO.md`, `.seo-agent/history/changes.jsonl` (ce qui a déjà été fait et quand).
-- `git status` doit être propre ; partir de `main` à jour (`git pull`).
+- Aucune modification **suivie** non commitée (`git status --porcelain --untracked-files=no` vide ; les fichiers non suivis de l'éditeur sont ignorés et jamais ajoutés) ; partir de `main` à jour (`git pull`). Ne jamais faire `git add -A` : ajouter uniquement les fichiers modifiés par le cycle.
 
 ## 1. Observer
 - `python S/observe.py --profile .seo-agent/profile.yaml --inspect --write-history --md .seo-agent/history/rapports/<date>-releve.md`
