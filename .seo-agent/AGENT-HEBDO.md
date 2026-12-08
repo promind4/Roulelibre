@@ -50,6 +50,14 @@ Puis : fusion de la branche locale dans `main`, `git push origin main`, attendre
 `node S/post-publish-verify.mjs <url> --expected-author "Par la rédaction de Roulelibre|Relu par"` + un `--forbid` par texte de `local.json`.
 Échec en ligne : `git revert <commit>` + `git push origin main` immédiatement, puis le signaler. Jamais de force push, jamais de suppression de page.
 
+## 8 bis. Faire indexer (après chaque publication réussie)
+- `python S/index-notify.py --profile .seo-agent/profile.yaml --urls <chaque URL publiée ou modifiée>`
+  - renvoie le sitemap à Google (API Search Console) : signal officiel de mise à jour ;
+  - notifie Bing et les autres moteurs IndexNow page par page ;
+  - donne l'état d'indexation Google de chaque URL.
+- Le bouton « Demander l'indexation » de Google n'existe pas dans l'API, et l'API Indexing de Google est interdite pour ce site (réservée aux offres d'emploi et vidéos en direct) : ne jamais l'utiliser.
+- Au cycle suivant, relancer `index-notify.py --inspect-only --urls ...` sur les URL de la semaine précédente ; celles toujours non indexées vont dans le rapport, rubrique « à demander manuellement dans Search Console ».
+
 ## 9. Consigner (pour mesurer dans 4 semaines)
 Ajouter une ligne à `.seo-agent/history/changes.jsonl` :
 `{"date", "page", "type", "requetes_visees", "avant": {impressions, clics, position, pages_vues}, "commit", "status": "merged", "merged_date"}`.

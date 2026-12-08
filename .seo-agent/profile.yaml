@@ -128,6 +128,11 @@ keywords:                                         # détecteur d'opportunités (
                   enfant, occasion, leboncoin, decathlon, rachete, debrider, debridage, augmenter vitesse, bruxelles, belgique, suisse, quebec,
                   ne s allume plus, panne, reparer]   # hors gamme, illégal (débridage), hors France (AWIN France uniquement), dépannage d'autres marques
 
+indexing:                                         # signalement aux moteurs après publication (scripts/index-notify.py)
+  sitemap_url: https://www.roulelibre.fr/sitemap.xml   # renvoyé à Google par l'API Search Console (compte de service : utilisateur complet)
+  indexnow_key: 8fd973e1a5b559eebb07e2ea445d8c18     # clé publique IndexNow (Bing, Yandex...) ; fichier site/<clé>.txt publié à la racine
+  google_indexing_api: false                      # réservée par Google aux offres d'emploi et vidéos en direct : jamais pour ce site
+
 maintenance:                                      # contrôles d'entretien (scripts/maintenance.py), lancés depuis repo.path
   checks:
     - name: Prix augment.eco identiques au site
