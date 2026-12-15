@@ -1,0 +1,366 @@
+{
+ "index.html": [
+  {
+   "@type": "ItemList",
+   "name": "Véhicules électriques Augment vendus en France",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "Product",
+      "name": "Agaru Smart",
+      "description": "Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "399",
+       "url": "https://augment.eco/fr-fr/agaru-smart/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "Product",
+      "name": "Agaru Ultra",
+      "description": "Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg. Location dès 12,95 €/mois.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "549",
+       "url": "https://augment.eco/fr-fr/agaru-ultra/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "Product",
+      "name": "Circular 210 Super",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "description": "Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible. Uniquement en abonnement, dès 9,95 €/mois.",
+      "image": "https://www.roulelibre.fr/img/circular-210-super.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "9.95",
+       "url": "https://augment.eco/fr-fr/circular-210-super/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       },
+       "itemCondition": "https://schema.org/RefurbishedCondition",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "9.95",
+        "priceCurrency": "EUR",
+        "unitText": "MONTH",
+        "referenceQuantity": {
+         "@type": "QuantitativeValue",
+         "value": 1,
+         "unitCode": "MON"
+        }
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "Product",
+      "name": "E-scooter 360",
+      "description": "Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg. Location dès 25,90 €/mois.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/360-vue-3-4.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "1990",
+       "url": "https://augment.eco/fr-fr/augment-360/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "comparateur.html": [
+  {
+   "@type": "ItemList",
+   "name": "Comparatif Agaru Smart, Agaru Ultra, E-scooter 360, Circular 210 Super",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "Product",
+      "name": "Agaru Smart",
+      "description": "Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "399",
+       "url": "https://augment.eco/fr-fr/agaru-smart/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "Product",
+      "name": "Agaru Ultra",
+      "description": "Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg. Location dès 12,95 €/mois.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "549",
+       "url": "https://augment.eco/fr-fr/agaru-ultra/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "Product",
+      "name": "Circular 210 Super",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "description": "Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible. Uniquement en abonnement, dès 9,95 €/mois.",
+      "image": "https://www.roulelibre.fr/img/circular-210-super.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "9.95",
+       "url": "https://augment.eco/fr-fr/circular-210-super/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       },
+       "itemCondition": "https://schema.org/RefurbishedCondition",
+       "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "9.95",
+        "priceCurrency": "EUR",
+        "unitText": "MONTH",
+        "referenceQuantity": {
+         "@type": "QuantitativeValue",
+         "value": 1,
+         "unitCode": "MON"
+        }
+       }
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "Product",
+      "name": "E-scooter 360",
+      "description": "Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg. Location dès 25,90 €/mois.",
+      "brand": {
+       "@type": "Brand",
+       "name": "Augment"
+      },
+      "image": "https://www.roulelibre.fr/img/360-vue-3-4.webp",
+      "offers": {
+       "@type": "Offer",
+       "priceCurrency": "EUR",
+       "price": "1990",
+       "url": "https://augment.eco/fr-fr/augment-360/",
+       "availability": "https://schema.org/InStock",
+       "seller": {
+        "@type": "Organization",
+        "name": "Augment Mobility",
+        "url": "https://augment.eco/fr-fr/"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "agaru-smart.html": [
+  {
+   "@type": "Product",
+   "name": "Agaru Smart",
+   "description": "Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.",
+   "brand": {
+    "@type": "Brand",
+    "name": "Augment"
+   },
+   "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "399",
+    "url": "https://augment.eco/fr-fr/agaru-smart/",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@type": "Organization",
+     "name": "Augment Mobility",
+     "url": "https://augment.eco/fr-fr/"
+    }
+   },
+   "@id": "https://www.roulelibre.fr/agaru-smart#produit",
+   "url": "https://www.roulelibre.fr/agaru-smart"
+  }
+ ],
+ "agaru-ultra.html": [
+  {
+   "@type": "Product",
+   "name": "Agaru Ultra",
+   "description": "Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg. Location dès 12,95 €/mois.",
+   "brand": {
+    "@type": "Brand",
+    "name": "Augment"
+   },
+   "image": "https://www.roulelibre.fr/img/agaru-profil-deplie.webp",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "549",
+    "url": "https://augment.eco/fr-fr/agaru-ultra/",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@type": "Organization",
+     "name": "Augment Mobility",
+     "url": "https://augment.eco/fr-fr/"
+    }
+   },
+   "@id": "https://www.roulelibre.fr/agaru-ultra#produit",
+   "url": "https://www.roulelibre.fr/agaru-ultra"
+  }
+ ],
+ "circular-210-super.html": [
+  {
+   "@type": "Product",
+   "name": "Circular 210 Super",
+   "brand": {
+    "@type": "Brand",
+    "name": "Augment"
+   },
+   "description": "Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible. Uniquement en abonnement, dès 9,95 €/mois.",
+   "image": "https://www.roulelibre.fr/img/circular-210-super.webp",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "9.95",
+    "url": "https://augment.eco/fr-fr/circular-210-super/",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@type": "Organization",
+     "name": "Augment Mobility",
+     "url": "https://augment.eco/fr-fr/"
+    },
+    "itemCondition": "https://schema.org/RefurbishedCondition",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "9.95",
+     "priceCurrency": "EUR",
+     "unitText": "MONTH",
+     "referenceQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 1,
+      "unitCode": "MON"
+     }
+    }
+   },
+   "@id": "https://www.roulelibre.fr/circular-210-super#produit",
+   "url": "https://www.roulelibre.fr/circular-210-super"
+  }
+ ],
+ "e-scooter-360.html": [
+  {
+   "@type": "Product",
+   "name": "E-scooter 360",
+   "description": "Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg. Location dès 25,90 €/mois.",
+   "brand": {
+    "@type": "Brand",
+    "name": "Augment"
+   },
+   "image": "https://www.roulelibre.fr/img/360-vue-3-4.webp",
+   "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "1990",
+    "url": "https://augment.eco/fr-fr/augment-360/",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+     "@type": "Organization",
+     "name": "Augment Mobility",
+     "url": "https://augment.eco/fr-fr/"
+    }
+   },
+   "@id": "https://www.roulelibre.fr/e-scooter-360#produit",
+   "url": "https://www.roulelibre.fr/e-scooter-360"
+  }
+ ]
+}
