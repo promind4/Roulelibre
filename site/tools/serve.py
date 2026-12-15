@@ -2,7 +2,7 @@
 """Serveur local qui imite Vercel (cleanUrls : /conseils/mon-article sert conseils/mon-article.html, et .html est redirigé).
     python tools/serve.py [port]      (sert le dossier du site)
 Sert exactement les mêmes adresses qu'en production, ce qui permet de détecter les liens relatifs cassés."""
-import os, sys, http.server, urllib.parse
+import os, sys, socket, http.server, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8090
@@ -50,5 +50,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Serveur(http.server.ThreadingHTTPServer):
+    # Sous Windows, SO_REUSEADDR permet de se lier à un port déjà occupé : on le désactive pour refuser un port pris.
+    allow_reuse_address = os.name != 'nt'
+
+
+def port_deja_pris(port):
+    # Windows laisse parfois lier toutes les interfaces alors que 127.0.0.1:port est déjà occupé : on teste la connexion.
+    try:
+        socket.create_connection(('127.0.0.1', port), timeout=1).close()
+        return True
+    except OSError:
+        return False
+
+
 if __name__ == '__main__':
-    http.server.ThreadingHTTPServer(('', PORT), Handler).serve_forever()
+    if port_deja_pris(PORT):
+        sys.exit('Port %d déjà utilisé par un autre serveur. Choisir un autre port.' % PORT)
+    try:
+        serveur = Serveur(('', PORT), Handler)
+    except OSError as e:
+        sys.exit('Port %d indisponible (%s). Choisir un autre port.' % (PORT, e))
+    serveur.serve_forever()

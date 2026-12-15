@@ -4,31 +4,75 @@
     python site/tools/build.py --prix        relève d'abord les prix (augment.eco, flux AWIN) et met à jour l'historique
     python site/tools/build.py --verifier    lance aussi le serveur local et verifier_liens.py
 Ordre imposé : prix -> pages_produits -> build_articles -> set_domain -> tests (-> liens)."""
-import os, sys, time, subprocess
+import os, sys, time, socket, subprocess
 
 T = os.path.dirname(os.path.abspath(__file__))
 ENV = dict(os.environ, PYTHONIOENCODING='utf-8')
 
 
+def libelle(cmd):
+    """Nom lisible d'une étape : « pytest » pour python -m pytest, sinon le nom du script."""
+    if cmd[0] == '-m' and len(cmd) > 1:
+        return cmd[1]
+    return os.path.basename(cmd[0])
+
+
+def code_acceptable(script, code):
+    """tracker_prix.py renvoie 1 quand des prix diffèrent de ceux du site : c'est un avertissement, pas une panne."""
+    return code == 0 or (os.path.basename(script) == 'tracker_prix.py' and code == 1)
+
+
 def etape(*cmd):
-    print('==>', ' '.join(os.path.basename(c) for c in cmd), flush=True)
+    print('==>', libelle(cmd), flush=True)
     r = subprocess.run([sys.executable, *cmd], env=ENV)
+    if r.returncode and not code_acceptable(cmd[0], r.returncode):
+        sys.exit('Arrêt : %s a échoué (code %d)' % (libelle(cmd), r.returncode))
     if r.returncode:
-        sys.exit('Arrêt : %s a échoué (code %d)' % (os.path.basename(cmd[0]), r.returncode))
+        print('Avertissement : Prix modifiés sur augment.eco : voir site/tools/data/rapport.md', flush=True)
 
 
-if '--prix' in sys.argv:
-    for s in ('tracker_prix.py', 'flux_awin.py', 'historique_prix.py'):
+def port_libre():
+    s = socket.socket()
+    s.bind(('127.0.0.1', 0))
+    port = s.getsockname()[1]
+    s.close()
+    return port
+
+
+def attendre(serveur, port, delai=5.0):
+    """Attend que le serveur accepte les connexions ; False s'il s'est arrêté ou ne répond pas."""
+    fin = time.time() + delai
+    while time.time() < fin:
+        if serveur.poll() is not None:
+            return False
+        try:
+            socket.create_connection(('127.0.0.1', port), timeout=0.5).close()
+            return True
+        except OSError:
+            time.sleep(0.2)
+    return False
+
+
+def main():
+    if '--prix' in sys.argv:
+        for s in ('tracker_prix.py', 'flux_awin.py', 'historique_prix.py'):
+            etape(os.path.join(T, s))
+    for s in ('pages_produits.py', 'build_articles.py', 'set_domain.py'):
         etape(os.path.join(T, s))
-for s in ('pages_produits.py', 'build_articles.py', 'set_domain.py'):
-    etape(os.path.join(T, s))
-etape('-m', 'pytest', '-q', os.path.join(T, 'tests'))
-if '--verifier' in sys.argv:
-    serveur = subprocess.Popen([sys.executable, os.path.join(T, 'serve.py'), '8091'], env=ENV,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        time.sleep(1.5)
-        etape(os.path.join(T, 'verifier_liens.py'), 'http://127.0.0.1:8091')
-    finally:
-        serveur.terminate()
-print('Construction terminée.')
+    etape('-m', 'pytest', '-q', os.path.join(T, 'tests'))
+    if '--verifier' in sys.argv:
+        port = port_libre()
+        serveur = subprocess.Popen([sys.executable, os.path.join(T, 'serve.py'), str(port)], env=ENV,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            if not attendre(serveur, port):
+                sys.exit("Arrêt : le serveur local n'a pas démarré sur le port %d." % port)
+            etape(os.path.join(T, 'verifier_liens.py'), 'http://127.0.0.1:%d' % port)
+        finally:
+            serveur.terminate()
+            serveur.wait()
+    print('Construction terminée.')
+
+
+if __name__ == '__main__':
+    main()

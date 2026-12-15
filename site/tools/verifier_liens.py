@@ -21,8 +21,13 @@ def get(url):
         return 0, url, str(e).encode()
 
 
-sm = get(BASE + '/sitemap.xml')[2].decode('utf-8', 'replace')
+st_sm, _, corps_sm = get(BASE + '/sitemap.xml')
+if st_sm != 200:
+    sys.exit('ERREUR : %s/sitemap.xml ne répond pas (statut %s). Aucun serveur ne tourne à cette adresse ?' % (BASE, st_sm))
+sm = corps_sm.decode('utf-8', 'replace')
 pages = [urllib.parse.urlsplit(u).path or '/' for u in re.findall(r'<loc>([^<]+)</loc>', sm)]
+if not pages:
+    sys.exit('ERREUR : le sitemap est vide, aucune page à vérifier.')
 cache, bad, n = {}, [], 0
 for path in pages:
     url = BASE + path
