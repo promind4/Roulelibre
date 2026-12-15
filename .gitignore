@@ -36,3 +36,19 @@ dist/
 
 # dossier de rangement local (images sources, documents de pilotage) : hors dépôt
 AUGMENT ECO D/
+
+# --- Dépôt réduit à ce qui sert à publier le site (décision du 15/12/2026) ---
+# Documents de pilotage, images sources et références restent EN LOCAL (dossier « AUGMENT ECO D »).
+/*.md
+/*.png
+/*.pdf
+/*.zip
+/_design/
+/visuels/
+/AGARU SMART/
+/AGARU ULTRA/
+/E SCOOTER 360/
+/CIRCULAR 210 SUPER/
+/AUGM IMAGE/
+/_gsc_*.py
+/.seo-agent/

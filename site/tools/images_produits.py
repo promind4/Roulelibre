@@ -9,7 +9,7 @@ from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
 SRC = os.path.dirname(os.path.dirname(ROOT.rstrip('/'))).replace('\\', '/') + '/'
-SRC = 'D:/AUGMENT ECO/'
+SRC = 'D:/AUGMENT ECO/AUGMENT ECO D/'
 OUT = ROOT + 'img/'
 
 # nom du fichier du site : (dossier source, fichier source)
