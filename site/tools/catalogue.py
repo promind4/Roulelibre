@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""Catalogue multi-marques : la seule source de vérité des produits du site.
+Un fichier JSON par modèle dans tools/data/catalogue/, plus marques.json.
+Les prix ne sont jamais dans le catalogue : ils viennent du relevé augment.eco (tools/data/releve_dernier.json,
+tools/tracker_prix.py) ou du flux AWIN (tools/data/flux/<marque>_dernier.json, tools/flux_awin.py).
+Un modèle n'apparaît sur le site que si "publie" vaut true (specs vérifiées et texte original écrit)."""
+import io, os, glob, json, html, urllib.parse
+
+S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
+DOSSIER = S + 'tools/data/catalogue/'
+AFFID = '3099440'
+BADGES = {('achat',): ('Achat', 'buy'), ('location',): ('Location', 'rent'), ('achat', 'location'): ('Location ou achat', 'rent')}
+
+
+def _lire(chemin):
+    return json.load(io.open(chemin, encoding='utf-8'))
+
+
+def marques(dossier=DOSSIER):
+    return _lire(dossier + 'marques.json')
+
+
+def charger(dossier=DOSSIER, publies_seulement=True):
+    produits = [_lire(p) for p in glob.glob(dossier + '*.json') if not p.replace(chr(92), '/').endswith('/marques.json')]
+    if publies_seulement:
+        produits = [p for p in produits if p.get('publie')]
+    return sorted(produits, key=lambda p: (p['ordre'], p['slug']))
+
+
+def badge(produit):
+    """(libellé, code couleur) du mode d'acquisition, calculé depuis produit['modes'] : jamais écrit à la main."""
+    return BADGES[tuple(sorted(produit['modes']))]
+
+
+def releve_augment():
+    return _lire(S + 'tools/data/releve_dernier.json')
+
+
+def flux(marque):
+    chemin = S + 'tools/data/flux/%s_dernier.json' % marque
+    return _lire(chemin) if os.path.exists(chemin) else {'offres': {}}
+
+
+def offre(produit, releve=None, flux_marque=None):
+    """Offre du moment, montants en centimes : {achat, mensuel_min, url, stock, vu_le}. None si la source n'a rien."""
+    src = produit['source_prix']
+    if src['type'] == 'tracker-augment':
+        r = (releve if releve is not None else releve_augment())[src['cle']]
+        g = r.get('grille')
+        return {'achat': r.get('achat'), 'mensuel_min': min(v for d in g.values() for v in d.values()) if g else None,
+                'url': produit['url_marchand'], 'stock': r.get('stock'), 'vu_le': None}
+    if src['type'] == 'awin-flux':
+        offres = (flux_marque if flux_marque is not None else flux(produit['marque']))['offres'].get(produit['slug'], [])
+        if not offres:
+            return None
+        o = min(offres, key=lambda x: x['prix'])
+        return {'achat': o['prix'], 'mensuel_min': None, 'url': o['url_affiliee'], 'stock': 'in-stock', 'vu_le': o['vu_le']}
+    raise ValueError('source_prix inconnue : %s' % src['type'])
+
+
+def url_affiliee(marque, url_cible, mq=None):
+    """Lien profond AWIN (déjà échappé pour un attribut HTML)."""
+    mid = (mq or marques())[marque]['awinmid']
+    return 'https://www.awin1.com/cread.php?awinmid=%s&amp;awinaffid=%s&amp;ued=%s&amp;platform=pl' % (
+        mid, AFFID, urllib.parse.quote(url_cible, safe=''))
+
+
+def lien_partenaire(produit, texte, classe='btn btn--ink', url=None, mq=None):
+    """Bouton partenaire : rel="sponsored noopener" et data-marque / data-produit pour la mesure Umami.
+    url : lien affilié déjà construit (flux AWIN) ; sinon lien profond vers produit['url_marchand']."""
+    href = html.escape(url, quote=True) if url else url_affiliee(produit['marque'], produit['url_marchand'], mq)
+    return ('<a class="%s" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire" data-marque="%s" data-produit="%s">'
+            '%s <span class="arr" aria-hidden="true">→</span></a>') % (
+        classe, href, produit['marque'], produit.get('id_mesure', produit['slug']), texte)

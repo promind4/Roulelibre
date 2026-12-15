@@ -1,0 +1,13 @@
+{
+ "slug": "e-scooter-360", "nom": "E-scooter 360", "marque": "augment", "ordre": 4, "publie": true, "id_mesure": "escooter-360",
+ "famille": "cyclomoteur-45", "categorie": "scooter", "modes": ["achat", "location"], "etat": "neuf",
+ "page": "e-scooter-360.html", "image": "360-vue-3-4.webp",
+ "url_marchand": "https://augment.eco/fr-fr/augment-360/",
+ "source_prix": {"type": "tracker-augment", "cle": "augment-360"},
+ "description": "Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg.",
+ "specs": {
+  "vitesse_max": {"valeur": 45, "unite": "km/h", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "autonomie": {"valeur": 53, "unite": "km", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "poids": {"valeur": 36, "unite": "kg", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"}
+ }
+}

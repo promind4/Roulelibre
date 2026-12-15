@@ -1,0 +1,4 @@
+{
+ "augment": {"nom": "Augment", "awinmid": 131358, "vendeur": {"nom": "Augment Mobility", "url": "https://augment.eco/fr-fr/"}},
+ "isinwheel": {"nom": "isinwheel", "awinmid": 59757, "vendeur": {"nom": "isinwheel", "url": "https://www.isinwheel.fr/"}, "flux_awin": {"feed_id": "87805"}}
+}
