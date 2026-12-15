@@ -13,29 +13,75 @@ OG = SITE + '/img/og.jpg'
 sys.path.insert(0, S + 'tools')
 from faq_accueil import FAQ
 
-AUGMENT = {'@type': 'Brand', 'name': 'Augment'}
-SELLER = {'@type': 'Organization', 'name': 'Augment Mobility', 'url': 'https://augment.eco/fr-fr/'}
+from catalogue import charger, marques, offre, releve_augment
 
-def product(name, desc, img, price, url):
-    return {'@type': 'Product', 'name': name, 'description': desc, 'brand': AUGMENT,
-            'image': SITE + '/img/' + img,
-            'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': price, 'url': url,
-                       'availability': 'https://schema.org/InStock', 'seller': SELLER}}
+CATALOGUE = charger()
+MARQUES = marques()
+RELEVE = releve_augment()
+DISPO = {'in-stock': 'https://schema.org/InStock'}
 
-PRODUCTS = [
-    product('Agaru Smart', 'Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.', 'agaru-profil-deplie.webp', '399', 'https://augment.eco/fr-fr/agaru-smart/'),
-    product('Agaru Ultra', 'Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg. Location dès 12,95 €/mois.', 'agaru-profil-deplie.webp', '549', 'https://augment.eco/fr-fr/agaru-ultra/'),
-    {'@type': 'Product', 'name': 'Circular 210 Super', 'brand': AUGMENT,
-     'description': 'Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible. Uniquement en abonnement, dès 9,95 €/mois.',
-     'image': SITE + '/img/circular-210-super.webp',
-     'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': '9.95', 'url': 'https://augment.eco/fr-fr/circular-210-super/',
-                'availability': 'https://schema.org/InStock', 'seller': SELLER, 'itemCondition': 'https://schema.org/RefurbishedCondition',
-                'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '9.95', 'priceCurrency': 'EUR', 'unitText': 'MONTH',
-                                       'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'MON'}}}},
-    product('E-scooter 360', 'Scooter électrique pliable à assise, 45 km/h, 53 km d’autonomie (106 km avec une seconde batterie), 36 kg. Location dès 25,90 €/mois.', '360-vue-3-4.webp', '1990', 'https://augment.eco/fr-fr/augment-360/'),
-]
 
-PAGES_PRODUITS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super'}
+def eur_fr(c):
+    """Centimes -> '12,95' ou '1 990' (espace simple), pour les textes."""
+    v = c / 100.0
+    e, _, d = (('%d' % v) if v == int(v) else ('%.2f' % v)).partition('.')
+    return '{:,}'.format(int(e)).replace(',', ' ') + (',' + d if d else '')
+
+
+def prix_ld(c):
+    v = c / 100.0
+    return ('%d' % v) if v == int(v) else ('%.2f' % v)
+
+
+def product(p):
+    """Balisage Product d'un modèle du catalogue : prix et disponibilité viennent du relevé, jamais du code."""
+    o, mq = offre(p, RELEVE), MARQUES[p['marque']]
+    desc = p['description']
+    if o['mensuel_min'] and 'location' in p['modes']:
+        desc += (' Uniquement en abonnement, dès %s €/mois.' if p['modes'] == ['location'] else ' Location dès %s €/mois.') % eur_fr(o['mensuel_min'])
+    offer = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': prix_ld(o['achat'] or o['mensuel_min']), 'url': p['url_marchand'],
+             'availability': DISPO.get(o['stock'], 'https://schema.org/OutOfStock'),
+             'seller': {'@type': 'Organization', 'name': mq['vendeur']['nom'], 'url': mq['vendeur']['url']}}
+    if p.get('etat') == 'reconditionne':
+        offer['itemCondition'] = 'https://schema.org/RefurbishedCondition'
+    if not o['achat']:
+        offer['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': prix_ld(o['mensuel_min']), 'priceCurrency': 'EUR', 'unitText': 'MONTH',
+                                       'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'MON'}}
+    return {'@type': 'Product', 'name': p['nom'], 'description': desc, 'brand': {'@type': 'Brand', 'name': mq['nom']},
+            'image': SITE + '/img/' + p['image'], 'offers': offer}
+
+
+PRODUCTS = [product(p) for p in CATALOGUE]
+PAGES_PRODUITS = {p['page']: p['nom'] for p in CATALOGUE}
+
+
+def durees(g):
+    d = sorted(g, key=int)
+    return ', '.join(d[:-1]) + ' ou ' + d[-1]
+
+
+def bornes(g):
+    acomptes = sorted(int(a) for a in next(iter(g.values())))
+    mens = [v for x in g.values() for v in x.values()]
+    return acomptes[0], acomptes[-1], min(mens), max(mens)
+
+
+def prix_llms(R):
+    """Section « Prix » de llms.txt, calculée depuis le relevé augment.eco (réécrite pour toutes les marques au lot 4)."""
+    s, u, c, x = R['agaru-smart'], R['agaru-ultra'], R['circular-210-super'], R['augment-360']
+    f = s['financement']
+    lignes = ['- Agaru Smart : %s € à l\'achat, ou %s €/mois sur %d mois (PayPal, TAEG %s %%). Location non proposée en France.'
+              % (eur_fr(s['achat']), eur_fr(f['mensualite']), f['mois'], ('%.2f' % (f['taeg'] * 100)).replace('.', ','))]
+    a0, a1, m0, m1 = bornes(u['grille'])
+    lignes.append('- Agaru Ultra : %s € à l\'achat. Location : %s mois, acompte de %s à %s €, de %s à %s €/mois. Réparations comprises dans l\'abonnement.'
+                  % (eur_fr(u['achat']), durees(u['grille']), eur_fr(a0), eur_fr(a1), eur_fr(m0), eur_fr(m1)))
+    a0, a1, m0, m1 = bornes(c['grille'])
+    lignes.append('- Circular 210 Super (reconditionnée) : abonnement seul, %s mois, acompte de %s à %s €, de %s à %s €/mois. Réparations comprises.'
+                  % (durees(c['grille']), eur_fr(a0), eur_fr(a1), eur_fr(m0), eur_fr(m1)))
+    a0, a1, m0, m1 = bornes(x['grille'])
+    lignes.append('- E-scooter 360 : %s € à l\'achat. Location : %s mois, acompte de %s à %s €, de %s à %s €/mois.'
+                  % (eur_fr(x['achat']), durees(x['grille']), eur_fr(a0), eur_fr(a1), eur_fr(m0), eur_fr(m1)))
+    return '\n'.join(lignes)
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Cours d’Albret', 'addressLocality': 'Bordeaux', 'postalCode': '33000', 'addressCountry': 'FR'},
@@ -223,13 +269,10 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 ## Prix (France, relevés sur augment.eco)
 
-- Agaru Smart : 399 € à l'achat, ou 19,33 €/mois sur 24 mois (PayPal, TAEG 15,99 %%). Location non proposée en France.
-- Agaru Ultra : 549 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 59 à 399 €, de 12,95 à 44,95 €/mois. Réparations comprises dans l'abonnement.
-- Circular 210 Super (reconditionnée) : abonnement seul, 12, 24 ou 36 mois, acompte de 24 à 96 €, de 9,95 à 24,95 €/mois. Réparations comprises.
-- E-scooter 360 : 1 990 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 290 à 1 490 €, de 25,90 à 159,90 €/mois.
+%s
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE))
+''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, prix_llms(RELEVE)))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')
