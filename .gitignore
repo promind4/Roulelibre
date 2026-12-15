@@ -33,3 +33,6 @@ dist/
 # seo-autopilot : chemins d'identifiants locaux
 .seo-agent/local.json
 .seo-agent/history/
+
+# dossier de rangement local (images sources, documents de pilotage) : hors dépôt
+AUGMENT ECO D/

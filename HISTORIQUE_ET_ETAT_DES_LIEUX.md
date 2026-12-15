@@ -1,6 +1,6 @@
 # Roulelibre : historique et état des lieux (au 15/12/2026)
 
-Document de reprise pour démarrer une nouvelle conversation sans rien perdre. Rédigé en français, sans aucun identifiant ni donnée personnelle (les chemins d'identifiants sont dans `.seo-agent/local.json`, ignoré par git).
+Document de reprise pour démarrer une nouvelle conversation sans rien perdre. **La suite du projet est la refonte multi-marques décrite au §12 ; le protocole de sauvegarde GitHub à suivre en premier est au §13.** Rédigé en français, sans aucun identifiant ni donnée personnelle (les chemins d'identifiants sont dans `.seo-agent/local.json`, ignoré par git).
 
 ## 1. Le site en une page
 
@@ -34,8 +34,11 @@ D:\AUGMENT ECO\                 racine git (branche main)
 │   └── tools\                  générateurs et outils (NON déployés : exclus par vercel.json)
 ├── .seo-agent\                 profil et règles de l'agent SEO (voir §7)
 ├── vercel.json                 build, redirections (roulelibree.vercel.app -> www), en-têtes, noindex sur *.vercel.app
-├── MOTS_CLES.md  COCON.md  TACHES.md  TACHES_SEO.md  LIENS_EXTERNES.md   documents de pilotage
-└── AGARU ULTRA\, E SCOOTER 360\, CIRCULAR 210 SUPER\, visuels\            sources d'images (voir §9 : supprimées du disque)
+├── AUGMENT ECO D\              dossier de rangement LOCAL (352 Mo, hors git) : images sources des produits
+│                               (AGARU ULTRA, AGARU SMART, E SCOOTER 360, CIRCULAR 210 SUPER, AUGM IMAGE) et documents
+│                               de pilotage (MOTS_CLES.md, COCON.md, TACHES.md, TACHES_SEO.md, LIENS_EXTERNES.md,
+│                               BRIEF_VISUELS.md, NOMS.md, PROMPTS_CHATGPT.md)
+└── HISTORIQUE_ET_ETAT_DES_LIEUX.md   ce document
 ```
 
 ### Générateurs (ne jamais éditer le HTML généré)
@@ -129,7 +132,10 @@ Scripts ajoutés au plugin (v0.2.0), dans `scripts/` :
 
 ## 9. Ce qui est à votre attention (problèmes constatés)
 
-1. **294 fichiers suivis par git ont disparu du disque** (constaté le 15/12 ; je ne les ai pas supprimés). Ce sont : les images sources des produits (`AGARU ULTRA`, `AGARU SMART`, `E SCOOTER 360`, `CIRCULAR 210 SUPER`, `AUGM IMAGE`), les images générées (`visuels/generes`, `visuels/site-non-utilisees`, `visuels/logo`, `visuels/_sauvegarde_img_avant_perf`, etc.). Sans doute un nettoyage pour libérer de l'espace (les disques étaient à 96 % et 89 %). Conséquences : (a) **l'agent refuse de publier** tant que l'arbre git n'est pas propre, ce qui a interrompu le cycle du 15/12 ; (b) `images_produits.py` ne peut plus régénérer les images depuis les originaux. Tout est récupérable depuis l'historique git. Choix à faire : `git restore` des fichiers, ou valider la suppression (`git rm`) et commiter. Le site en ligne n'est pas touché (les images publiées sont dans `site/img/`).
+1. **Les images sources et les documents de pilotage ont été déplacés dans `AUGMENT ECO D\`** (rangement de l'éditeur, 352 Mo). Git voit donc 294 fichiers « supprimés » à leur ancien emplacement et le dossier `AUGMENT ECO D\` comme non suivi (il est maintenant dans `.gitignore`). Conséquences :
+   - **l'agent refuse de publier tant que l'arbre git n'est pas propre** : c'est ce qui a interrompu le cycle du 15/12. Il faut commiter ces suppressions (les fichiers restent dans l'historique git et dans `AUGMENT ECO D\`) ;
+   - les chemins vers ces documents ont changé : le profil de l'agent (`context_files`) et `AGENT-HEBDO.md` ont été mis à jour ; `site/tools/images_produits.py` (ligne `SRC = 'D:/AUGMENT ECO/'`) pointe encore vers l'ancien emplacement des images sources et doit être corrigé avant de ré-exporter des images ;
+   - **le dossier `visuels\` (images générées, propositions de logo, sauvegardes) est introuvable** sur le disque, ni à la racine ni dans `AUGMENT ECO D\`. À vérifier avec l'éditeur ; il reste récupérable dans l'historique git (`git restore --source <commit> -- visuels`). Le site en ligne n'est pas touché (les images publiées sont dans `site\img\`).
 2. **Commit non poussé** : `350d529` (indexation automatique + fichier clé IndexNow `site/<clé>.txt`). Le fichier clé doit être en ligne pour qu'IndexNow soit accepté. `git push origin main`.
 3. **Contrôle après publication** : `post-publish-verify.mjs` signale à tort le logo comme « image cassée » (chemin relatif mal résolu). Une correction a été refusée deux fois pendant la session ; l'agent est prévenu de ce faux positif.
 4. **Générateur non idempotent** : `set_domain.py` ajoute une ligne vide avant `<!-- SEO:START -->` à chaque passage, ce qui modifie les 23 pages et bouge leur `dateModified`. L'agent annule ces modifications parasites ; à corriger dans `set_domain.py`.
@@ -141,10 +147,10 @@ Scripts ajoutés au plugin (v0.2.0), dans `scripts/` :
 
 | Fichier | Contenu |
 |---|---|
-| `TACHES_SEO.md` | liste de tâches SEO validées point par point |
-| `MOTS_CLES.md` | carte des mots-clés par page et validation par Search Console |
-| `COCON.md` | cocon sémantique des articles |
-| `LIENS_EXTERNES.md` | plan de netlinking (forums, médias, YouTubeurs), règles et modèle de message |
+| `AUGMENT ECO D/TACHES_SEO.md` | liste de tâches SEO validées point par point |
+| `AUGMENT ECO D/MOTS_CLES.md` | carte des mots-clés par page et validation par Search Console |
+| `AUGMENT ECO D/COCON.md` | cocon sémantique des articles |
+| `AUGMENT ECO D/LIENS_EXTERNES.md` | plan de netlinking (forums, médias, YouTubeurs), règles et modèle de message |
 | `.seo-agent/*` | profil, règles et déroulé de l'agent |
 | `site/tools/data/` | relevés de prix, états, `gsc_*.json`, `umami.json` |
 
@@ -152,7 +158,7 @@ Scripts ajoutés au plugin (v0.2.0), dans `scripts/` :
 
 Coller ce message :
 
-> Je reprends le projet **Roulelibre** (D:\AUGMENT ECO, site statique sur Vercel). Lis d'abord `HISTORIQUE_ET_ETAT_DES_LIEUX.md`, puis `.seo-agent/ROULELIBRE-REGLES.md` et `TACHES_SEO.md`. Réponds en français. Ne publie rien sans respecter les règles du fichier. Points en attente : [coller la liste du §9].
+> Je reprends le projet **Roulelibre** (D:\AUGMENT ECO, site statique sur Vercel). Lis d'abord `HISTORIQUE_ET_ETAT_DES_LIEUX.md` en entier (surtout les §12 et §13), puis `.seo-agent/ROULELIBRE-REGLES.md` et `AUGMENT ECO D/TACHES_SEO.md`. Réponds en français. Ne publie rien sans respecter les règles du fichier. Commence par le protocole de sauvegarde du §13 avant toute modification.
 
 Commandes utiles pour se repérer :
 
@@ -161,3 +167,36 @@ python D:/CLAUDE/plugins/seo-autopilot/scripts/validate-profile.py "D:/AUGMENT E
 python D:/CLAUDE/plugins/seo-autopilot/scripts/observe.py --profile "D:/AUGMENT ECO/.seo-agent/profile.yaml" --md rapport.md
 git -C "D:/AUGMENT ECO" status -sb
 ```
+
+## 12. Chantier suivant : refonte multi-marques
+
+**Contexte (décision de l'éditeur, décembre 2026).** Jusqu'ici Roulelibre ne promeut qu'**une seule marque, Augment** (affiliation AWIN). L'éditeur a obtenu **un nouveau partenaire d'affiliation sur AWIN** et veut **refondre le site pour ajouter d'autres produits** et réajuster l'ensemble (positionnement, navigation, accueil, comparatif, fiches). Le site existant doit rester intact comme version de référence.
+
+**Ce qui est propre à Augment dans le code actuel** (à généraliser, pas à refaire de zéro) :
+- `site/tools/tracker_prix.py` et `tools/data/releve_dernier.json` / `etat_site.json` : relevé des prix **d'une seule source** (augment.eco). Un nouveau partenaire demande sa propre source de prix ou un flux AWIN (flux produits, API), à étudier.
+- `site/tools/pages_produits.py` : une fiche par produit Augment, données et textes écrits en dur par produit ; à transformer en générateur piloté par un catalogue (fichier de données par marque).
+- `site/tools/set_domain.py` : liste `PRODUCTS` (balisage Product), `llms.txt`, résumés. `site/js/configurateur.js` : simulateur à deux familles (Agaru, 360), conçu pour la location Augment. `site/js/main.js` : détection du produit dans les clics partenaires (`clic-partenaire`).
+- Textes : accueil, comparatif (14 critères Augment), « Qui sommes-nous » (méthode et financement ne parlent que d'Augment), pages légales, bandeau du haut (offre Augment), cocon des articles (`COCON.md`).
+- Agent SEO : `profile.yaml` (catalogue, graines de mots-clés, mots exclus), `maintenance.py` (contrôle du tracker Augment), règle « gamme actuelle seulement ».
+- Règles AWIN à relire pour le nouveau partenaire : pays autorisés, liens profonds, commissions, mentions obligatoires, interdits (enchères sur la marque, coupons...). Celles d'Augment : France uniquement, 50 € par conversion, liens profonds autorisés.
+
+**Questions à poser à l'éditeur au démarrage** (aucune réponse n'est connue au 15/12) : quel est le nouveau partenaire et quels produits (catégorie) ? Le nom « Roulelibre » et le thème mobilité électrique tiennent-ils, ou le positionnement s'élargit-il ? Y a-t-il un flux ou une API de prix chez ce partenaire ? Les produits Augment restent-ils au premier plan ? Calendrier et ordre des priorités ?
+
+**Ce qui doit être préservé** : les règles éditoriales du §6 (pas d'auteur inventé, pas d'essai inventé, pas de donnée personnelle, prix issus d'une source relevée), les 23 URL actuelles et leur indexation (toute adresse supprimée ou renommée doit avoir une redirection 308 dans `vercel.json`), l'ordre de génération du §3, le suivi Umami et l'indexation automatique.
+
+## 13. Protocole GitHub : sauvegarder la version actuelle, puis travailler sur une nouvelle branche
+
+Dépôt : **https://github.com/promind4/Roulelibre.git**. Il n'existe aujourd'hui que la branche `main`, qui est **la version en ligne** (Vercel déploie `main` automatiquement). **On ne construit pas la refonte sur `main`.**
+
+À faire dans cet ordre, en demandant l'accord de l'éditeur avant chaque `git push` (le contrôle d'autorisation de l'application peut les refuser : ne jamais contourner, laisser la commande à l'éditeur) :
+
+1. **Remettre l'arbre git d'aplomb.** `git status`. Les 294 suppressions sont des fichiers déplacés dans `AUGMENT ECO D\` (voir §9) : les commiter avec le message « chore: images sources et documents déplacés hors du dépôt », après avoir vérifié que `AUGMENT ECO D/` est bien dans `.gitignore`.
+2. **Pousser les commits locaux en attente** (indexation automatique `350d529`, ce document, correction des chemins de l'agent), sinon la sauvegarde ne les contiendrait pas : `git push origin main`.
+3. **Sauvegarder la version actuelle** sur GitHub, de deux façons complémentaires :
+   - une étiquette : `git tag -a v1-augment-seul-2026-12 -m "Roulelibre, version Augment seul, avant la refonte multi-marques"` puis `git push origin v1-augment-seul-2026-12` ;
+   - une branche de sauvegarde : `git branch sauvegarde/augment-seul-2026-12 main` puis `git push origin sauvegarde/augment-seul-2026-12`.
+4. **Créer la branche de refonte à partir de `main`** : `git switch -c refonte/multi-marques` puis `git push -u origin refonte/multi-marques`. Tout le travail de refonte se fait là. Vercel crée automatiquement un **aperçu** par branche (adresse affichée dans les déploiements Vercel), à utiliser pour relire avant toute mise en ligne.
+5. **Protéger `main` pendant la refonte.** Décision à prendre avec l'éditeur : l'agent SEO de la tâche `roulelibre-agent-seo-hebdo` publie **directement sur `main` chaque lundi à 8 h**. Pendant la refonte, soit on le **met en pause** (recommandé : désactiver la tâche planifiée), soit on accepte que ses petites modifications (titres, descriptions, prix, un article par semaine) soient ensuite reportées dans la branche de refonte (`git merge main`). Sans cette décision, les deux branches divergent.
+6. **Mise en production de la refonte** (plus tard) : fusion de `refonte/multi-marques` dans `main` seulement après relecture de l'aperçu Vercel, contrôle des 23 anciennes URL (200 ou redirection 308), `verifier_liens.py`, accord explicite de l'éditeur. En cas de problème, la sauvegarde du point 3 permet de revenir à la version actuelle.
+
+Premier réflexe à avoir au début de la nouvelle conversation : confirmer à l'éditeur que ces six points sont compris, puis exécuter les points 1 à 4.

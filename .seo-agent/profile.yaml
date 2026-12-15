@@ -195,7 +195,7 @@ guardrails:
 
 context_files:
   - .seo-agent/ROULELIBRE-REGLES.md
-  - MOTS_CLES.md
-  - COCON.md
-  - TACHES_SEO.md
-  - LIENS_EXTERNES.md
+  - AUGMENT ECO D/MOTS_CLES.md
+  - AUGMENT ECO D/COCON.md
+  - AUGMENT ECO D/TACHES_SEO.md
+  - AUGMENT ECO D/LIENS_EXTERNES.md
