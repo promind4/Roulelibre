@@ -8,7 +8,10 @@ import io, os, re, json, html as H
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
-AWIN = 'https://www.awin1.com/cread.php?awinmid=131358&amp;awinaffid=3099440&amp;ued={}&amp;platform=pl'
+import sys
+sys.path.insert(0, S + 'tools')
+from catalogue import charger, lien_partenaire
+CAT = {p['slug']: p for p in charger()}
 
 
 def eur(cents, dec=True):
@@ -127,8 +130,7 @@ ULTRA = dict(
     cta_t='Prête à rouler en Agaru Ultra&nbsp;?',
     cta_x='Simulez votre mensualité, puis finalisez votre commande sur le site d’Augment.',
     cta_b=['<a class="btn btn--primary" href="/configurateur?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
-           '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">Voir l’Agaru Ultra sur augment.eco <span class="arr" aria-hidden="true">→</span></a>'
-           % AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-ultra%2F')],
+           lien_partenaire(CAT['agaru-ultra'], 'Voir l’Agaru Ultra sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie réelle de l’Agaru Ultra ?', 'Augment annonce jusqu’à 70 km. Au quotidien, comptez 50 à 60 km selon votre poids, le relief, le mode de vitesse et la température : le froid peut retirer 20 à 30 % d’autonomie.'),
         ('Combien coûte la location de l’Agaru Ultra ?', 'De %s à %s par mois selon la durée (12, 24 ou 36 mois) et l’acompte choisi, réparations comprises. La couverture contre le vol s’ajoute pour 2,95 € par mois.' % (H.unescape(eur(mini)), H.unescape(eur(maxi)))),
@@ -242,8 +244,7 @@ S360 = dict(
     cta_t='Envie de rouler en E-scooter 360&nbsp;?',
     cta_x='Simulez votre mensualité, puis finalisez votre commande sur le site d’Augment.',
     cta_b=['<a class="btn btn--primary" href="/configurateur?model=360">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
-           '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">Voir le 360 sur augment.eco <span class="arr" aria-hidden="true">→</span></a>'
-           % AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Faugment-360%2F')],
+           lien_partenaire(CAT['e-scooter-360'], 'Voir le 360 sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie de l’E-scooter 360 ?', 'Augment annonce 53 km avec une batterie de 1 080 Wh, et jusqu’à 106 km avec une seconde batterie en option. La vitesse, le poids, le relief et le froid réduisent ce chiffre au quotidien.'),
         ('Faut-il un permis pour l’E-scooter 360 ?', 'Oui. Il roule à 45 km/h : il faut le permis AM (ex-BSR) ou le permis B. Les personnes nées avant le 1er janvier 1988 en sont dispensées.'),
@@ -343,8 +344,7 @@ SMART = dict(
     cta_t='L’Agaru Smart vous convient&nbsp;?',
     cta_x='Vérifiez le prix avec vos options, puis commandez sur le site d’Augment.',
     cta_b=['<a class="btn btn--primary" href="/configurateur?model=smart">Voir le prix détaillé <span class="arr" aria-hidden="true">→</span></a>',
-           '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">Voir l’Agaru Smart sur augment.eco <span class="arr" aria-hidden="true">→</span></a>'
-           % AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-smart%2F')],
+           lien_partenaire(CAT['agaru-smart'], 'Voir l’Agaru Smart sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie réelle de l’Agaru Smart ?', 'Augment annonce jusqu’à 50 km. Au quotidien, comptez 30 à 40 km selon votre poids, le relief, le mode de vitesse et la température.'),
         ('Peut-on louer l’Agaru Smart ?', 'Non, pas en France : la Smart se vend comptant ou en paiement en plusieurs fois. Pour un abonnement, il faut choisir l’Agaru Ultra.'),
@@ -445,8 +445,7 @@ CIRCULAR = dict(
     cta_t='La Circular 210 Super vous tente&nbsp;?',
     cta_x='Vérifiez l’offre et sa disponibilité sur le site d’Augment, puis choisissez votre durée.',
     cta_b=['<a class="btn btn--primary" href="/comparateur">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>',
-           '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">Voir la Circular 210 Super sur augment.eco <span class="arr" aria-hidden="true">→</span></a>'
-           % AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fcircular-210-super%2F')],
+           lien_partenaire(CAT['circular-210-super'], 'Voir la Circular 210 Super sur augment.eco')],
     faq=[
         ('Qu’est-ce que la Circular 210 Super ?', 'Une trottinette électrique reconditionnée proposée par Augment uniquement en abonnement : 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible, réparations comprises.'),
         ('Combien coûte la Circular 210 Super ?', 'De %s à %s par mois selon la durée (12, 24 ou 36 mois) et l’acompte. Elle ne se vend pas à l’achat.' % (H.unescape(eur(minic)), H.unescape(eur(maxic)))),
