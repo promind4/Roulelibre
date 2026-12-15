@@ -10,7 +10,7 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92),
 R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, lien_partenaire
+from catalogue import charger, date_releve, lien_partenaire
 CAT = {p['slug']: p for p in charger()}
 
 
@@ -474,9 +474,8 @@ def page(p):
     img, w, h, alt = p['hero']
     faq = ''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>'
                   % (q.replace(' ?', '&nbsp;?'), a) for q, a in p['faq'])
-    import datetime
     mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-    d = datetime.date.today()
+    d = date_releve()
     maj = '%d %s %d' % (d.day, mois[d.month - 1], d.year)
     main = '''<main id="contenu">
   <article class="art art--produit">

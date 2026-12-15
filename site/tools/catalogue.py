@@ -4,7 +4,7 @@ Un fichier JSON par modèle dans tools/data/catalogue/, plus marques.json.
 Les prix ne sont jamais dans le catalogue : ils viennent du relevé augment.eco (tools/data/releve_dernier.json,
 tools/tracker_prix.py) ou du flux AWIN (tools/data/flux/<marque>_dernier.json, tools/flux_awin.py).
 Un modèle n'apparaît sur le site que si "publie" vaut true (specs vérifiées et texte original écrit)."""
-import io, os, glob, json, html, urllib.parse
+import io, os, re, glob, json, html, datetime, urllib.parse
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 DOSSIER = S + 'tools/data/catalogue/'
@@ -72,3 +72,13 @@ def lien_partenaire(produit, texte, classe='btn btn--ink', url=None, mq=None):
     return ('<a class="%s" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire" data-marque="%s" data-produit="%s">'
             '%s <span class="arr" aria-hidden="true">→</span></a>') % (
         classe, href, produit['marque'], produit.get('id_mesure', produit['slug']), texte)
+
+
+def date_releve(dossier=None):
+    """Date du dernier relevé augment.eco, lue dans le nom du fichier releve_AAAA-MM-JJ.json le plus récent."""
+    d = dossier or S + 'tools/data/'
+    jours = sorted(m.group(1) for f in glob.glob(d + 'releve_*.json')
+                   for m in [re.search(r'releve_(\d{4}-\d{2}-\d{2})\.json$', f.replace(chr(92), '/'))] if m)
+    if not jours:
+        raise FileNotFoundError('aucun relevé daté dans %s' % d)
+    return datetime.date.fromisoformat(jours[-1])
