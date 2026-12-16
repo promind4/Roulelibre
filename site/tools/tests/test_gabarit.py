@@ -11,11 +11,21 @@ MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août
 
 
 def _norm(t):
-    return re.sub(r'main\.js\?v=[0-9a-z]+', 'main.js?v=X', t.replace(chr(13) + chr(10), chr(10)))
+    return re.sub(r'(main\.js|style\.css|article\.css)\?v=[0-9a-z]+', r'\1?v=X', t.replace(chr(13) + chr(10), chr(10)))
+
+
+DECISION = re.compile(r'[ ]*<div class="wrap art__decision-wrap">.*?</aside></div>\n')
+ALTS = re.compile(r'[ ]*<section class="art__alts".*?</section>\n')
+
+
+def _sans_ajouts(t):
+    """Retire l'encadré de décision et les cartes alternatives (ajoutés au lot 3)."""
+    return ALTS.sub('', DECISION.sub('', t))
 
 
 def test_fiches_augment_inchangees():
-    """Référence figée (tests/reference/fiches/) : le gabarit régénère les 4 fiches Augment à l'identique.
+    """Référence figée (tests/reference/fiches/) : hors encadré de décision et cartes alternatives, ajoutés
+    volontairement au lot 3, le gabarit régénère les 4 fiches Augment à l'identique. Le reste de la fiche reste protégé.
     La date « Prix vérifiés le » est forcée par p['date_prix'] à celle de la référence, pour que le test
     ne dépende pas du dernier relevé ; la lecture de date_releve() reste couverte par test_date_prix."""
     with tempfile.TemporaryDirectory() as d:
@@ -25,7 +35,45 @@ def test_fiches_augment_inchangees():
             j, m, a = re.search(r'Prix vérifiés le (\d+) (\S+) (\d{4})', ref).groups()
             q = dict(p, date_prix=datetime.date(int(a), MOIS.index(m) + 1, int(j)))
             pages_produits.page(q, dossier=d)
-            assert _norm(aide.lire(d + p['fichier'])) == _norm(ref), p['fichier']
+            neuf = aide.lire(d + p['fichier'])
+            assert DECISION.search(neuf) and ALTS.search(neuf), p['fichier']
+            assert _norm(_sans_ajouts(neuf)) == _norm(ref), p['fichier']
+
+
+def _fiches():
+    from fiches_isinwheel import publiees
+    return [pages_produits.ULTRA, pages_produits.S360, pages_produits.SMART, pages_produits.CIRCULAR] + publiees()
+
+
+def test_encadre_et_cartes_dans_chaque_fiche():
+    with tempfile.TemporaryDirectory() as d:
+        d = d.replace(chr(92), '/') + '/'
+        for p in _fiches():
+            pages_produits.page(p, dossier=d)
+            h = aide.lire(d + p['fichier'])
+            assert len(p['alternatives']) == 2 and p['slug'] not in p['alternatives'], p['fichier']
+            assert h.count('class="decision"') == 1 and h.count('class="carte"') == 2, p['fichier']
+            assert h.index('art__decision-wrap') < h.index('art__hero'), p['fichier']
+            assert h.index('class="art__alts"') < h.index('art__cta'), p['fichier']
+            assert h.index('class="decision"') < h.index('class="art__alts"'), p['fichier']
+            # aucune carte ne pointe vers sa propre fiche
+            alts = ALTS.search(h).group(0)
+            assert 'href="/%s"' % p['fichier'][:-5] not in alts, p['fichier']
+            assert len(re.findall(r'class="carte__lien" href="/', alts)) == 2, p['fichier']
+            # le bouton de l'encadré ajoute exactement un lien partenaire
+            dec = DECISION.search(h).group(0)
+            assert dec.count('rel="sponsored noopener"') == 1 and 'data-produit="' in dec, p['fichier']
+            assert 'AggregateRating' not in h, p['fichier']
+
+
+def test_un_lien_partenaire_de_plus():
+    """Chaque fiche compte un lien partenaire de plus que sans encadré : celui du bouton de l'encadré."""
+    with tempfile.TemporaryDirectory() as d:
+        d = d.replace(chr(92), '/') + '/'
+        for p in _fiches():
+            pages_produits.page(p, dossier=d)
+            h = aide.lire(d + p['fichier'])
+            assert h.count('awin1') - _sans_ajouts(h).count('awin1') == 1, p['fichier']
 
 
 def test_date_prix():

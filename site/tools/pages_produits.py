@@ -11,7 +11,10 @@ R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
 from catalogue import charger, date_releve, lien_partenaire, eur
+from composants import encadre_decision, cartes_alternatives
+from versions import remplacer_versions
 CAT = {p['slug']: p for p in charger()}
+TOUS = {p['slug']: p for p in charger(publies_seulement=False)}
 
 
 def grille_html(g, nom):
@@ -35,6 +38,9 @@ f = u['financement']
 cout36 = 5900 + 36 * g['36']['5900']
 
 ULTRA = dict(
+    slug='agaru-ultra',
+    alternatives=['isinwheel-gt2', 'circular-210-super'],
+    texte_bouton='Voir l’Agaru Ultra sur augment.eco',
     fichier='agaru-ultra.html',
     nom='Agaru Ultra',
     titre='Agaru Ultra : prix %s, location dès %s/mois, avis'
@@ -149,6 +155,9 @@ cout36_3 = ac_min3 + 36 * g3['36'][str(ac_min3)]
 batt = c['accessoires'].get('360-1080-Wh-Battery-Extra-Charge-ONE_TIME-69000', [69000])[0]
 
 S360 = dict(
+    slug='e-scooter-360',
+    alternatives=['agaru-ultra', 'isinwheel-gt2'],
+    texte_bouton='Voir le 360 sur augment.eco',
     fichier='e-scooter-360.html',
     nom='E-scooter 360',
     titre='Augment 360 prix : %s ou dès %s/mois, notre avis'
@@ -257,6 +266,9 @@ sm = R['agaru-smart']
 fs = sm['financement']
 
 SMART = dict(
+    slug='agaru-smart',
+    alternatives=['isinwheel-s9max', 'agaru-ultra'],
+    texte_bouton='Voir l’Agaru Smart sur augment.eco',
     fichier='agaru-smart.html',
     nom='Agaru Smart',
     titre='Agaru Smart : avis, prix et fiche technique',
@@ -363,6 +375,9 @@ cout36_c_max = ac_max_c + 36 * gc['36'][str(ac_max_c)]
 vol_c = (ci.get('services') or {}).get('Theft-coverage')
 
 CIRCULAR = dict(
+    slug='circular-210-super',
+    alternatives=['agaru-ultra', 'isinwheel-s9'],
+    texte_bouton='Voir la Circular 210 Super sur augment.eco',
     fichier='circular-210-super.html',
     nom='Circular 210 Super',
     titre='Circular 210 Super : avis, prix et location (reconditionnée)',
@@ -457,6 +472,7 @@ def page(p, dossier=S):
     head, rest = src.split('<main id="contenu">', 1)
     foot = rest.split('</main>', 1)[1]
     head = head.replace('css/legal.css', 'css/article.css').replace(' aria-current="page"', '')
+    head = remplacer_versions(head)
     head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % p['titre'], head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(p['description']), head, count=1)
     head = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', head, count=1)
@@ -484,7 +500,8 @@ def page(p, dossier=S):
       <p class="lead art__chapo">%(chapo)s</p>
       <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span><span>Prix vérifiés le %(maj)s</span></p>
     </header>
-    <figure class="wrap art__hero art__hero--produit">
+    <div class="wrap art__decision-wrap">%(decision)s</div>
+    <figure class="wrap art__hero art__hero--produit%(hero_cls)s">
       %(hero_img)s
     </figure>
     <div class="wrap art__layout">
@@ -492,6 +509,7 @@ def page(p, dossier=S):
       <div class="art__body">
         <div class="art__brief"><p class="art__brief-t">En bref</p><ul>%(bref)s</ul></div>
 %(corps)s
+        %(alts)s
         <section class="art__cta" aria-label="Passer à l’action">
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
@@ -503,8 +521,9 @@ def page(p, dossier=S):
       </div>
     </div>
   </article>
-</main>''' % dict(p, maj=maj, hero_img=hero_img, marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
+                  decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))
     io.open(dossier + p['fichier'], 'w', encoding='utf-8', newline='').write(head + main + foot)
     print(p['fichier'], 'ok')

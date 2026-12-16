@@ -25,3 +25,13 @@ def test_product_sans_offre_n_emet_pas_d_offer(monkeypatch):
 def test_image_produit_locale_ou_distante():
     assert C.image_produit({'image': 'agaru.webp'}, 'https://www.roulelibre.fr') == 'https://www.roulelibre.fr/img/agaru.webp'
     assert C.image_produit({'image': 'https://cdn.example/x.jpg'}, 'https://www.roulelibre.fr') == 'https://cdn.example/x.jpg'
+
+
+def test_images_de_exclut_les_cartes_alternatives(monkeypatch):
+    """Les images des cartes « À comparer aussi » appartiennent à d'autres produits : hors du sitemap de la fiche."""
+    import composants as K
+    sd = charger_set_domain(monkeypatch)
+    tous = {p['slug']: p for p in C.charger(publies_seulement=False)}
+    page = ('<main id="contenu"><figure><img src="/img/propre.webp" alt="Produit"></figure>%s</main>'
+            % K.cartes_alternatives(['isinwheel-s9max', 'agaru-ultra'], tous))
+    assert sd.images_de(page) == [sd.SITE + '/img/propre.webp']

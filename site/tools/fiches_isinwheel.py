@@ -81,6 +81,7 @@ ag = offre(pg)['achat']
 
 S9 = dict(
     slug='isinwheel-s9',
+    alternatives=['isinwheel-s9max', 'circular-210-super'],
     fichier='isinwheel-s9.html',
     nom='isinwheel S9',
     titre='isinwheel S9 : prix %s, avis et fiche technique' % brut(eur(a9)),
@@ -156,6 +157,7 @@ S9 = dict(
     cta_t='La S9 vous convient&nbsp;?',
     cta_x='Comparez-la aux autres modèles, puis vérifiez le prix du jour sur le site d’isinwheel.',
     cta_b=[BOUTON_COMPARER, lien_partenaire(p9, 'Voir la S9 sur isinwheel.fr')],
+    texte_bouton='Voir la S9 sur isinwheel.fr',
     faq=[
         ('Quelle est l’autonomie de l’isinwheel S9 ?', 'isinwheel annonce 25 km avec une batterie de 36 V et 6 Ah. Au quotidien, comptez moins selon votre poids, le relief et la température : elle convient aux trajets courts.'),
         ('Combien pèse l’isinwheel S9 ?', '11,3 kg (poids net). Pliée, elle mesure 115 × 43 × 49 cm.'),
@@ -173,6 +175,7 @@ S9 = dict(
 # ---------------------------------------------------------------------------------------------------- isinwheel S9MAX
 S9MAX = dict(
     slug='isinwheel-s9max',
+    alternatives=['isinwheel-s9', 'agaru-ultra'],
     fichier='isinwheel-s9max.html',
     nom='isinwheel S9MAX',
     titre='isinwheel S9MAX : prix %s, avis et fiche technique' % brut(eur(a9m)),
@@ -251,6 +254,7 @@ S9MAX = dict(
     cta_t='La S9MAX vous convient&nbsp;?',
     cta_x='Comparez-la aux autres modèles, puis vérifiez le prix du jour sur le site d’isinwheel.',
     cta_b=[BOUTON_COMPARER, lien_partenaire(p9m, 'Voir la S9MAX sur isinwheel.fr')],
+    texte_bouton='Voir la S9MAX sur isinwheel.fr',
     faq=[
         ('Quelle est l’autonomie de l’isinwheel S9MAX ?', 'isinwheel annonce 40 km avec une batterie de 374 Wh. Au quotidien, comptez moins selon votre poids, le relief, le mode de vitesse et la température.'),
         ('Les pneus pleins de la S9MAX sont-ils confortables ?', 'Ils ne crèvent pas, mais ils sont plus fermes que des pneus à air. Les suspensions avant et arrière compensent en partie, sans tout absorber sur les pavés.'),
@@ -268,6 +272,7 @@ S9MAX = dict(
 # ---------------------------------------------------------------------------------------------------- isinwheel GT2
 GT2 = dict(
     slug='isinwheel-gt2',
+    alternatives=['isinwheel-s9max', 'agaru-ultra'],
     fichier='isinwheel-gt2.html',
     nom='isinwheel GT2',
     titre='isinwheel GT2 tout-terrain : prix %s, avis' % brut(eur(ag)),
@@ -352,6 +357,7 @@ GT2 = dict(
     cta_t='La GT2 vous convient&nbsp;?',
     cta_x='Comparez-la aux autres modèles, puis vérifiez le prix du jour sur le site d’isinwheel.',
     cta_b=[BOUTON_COMPARER, lien_partenaire(pg, 'Voir la GT2 sur isinwheel.fr')],
+    texte_bouton='Voir la GT2 sur isinwheel.fr',
     faq=[
         ('Quelle est l’autonomie de l’isinwheel GT2 ?', 'isinwheel annonce 60 km avec une batterie amovible de 720 Wh. Sur chemin, en côte ou par temps froid, comptez moins.'),
         ('Peut-on débrider la GT2 ?', reponse_debridage('GT2', 45, 'La fiche officielle d’isinwheel n’en parle pas, mais l’essai de NeozOne décrit un mode débridé jusqu’à 45 km/h.')),

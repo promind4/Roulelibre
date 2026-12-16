@@ -20,6 +20,14 @@
   --accent-soft: #FFE6DA;
   --ok: #1F6B45;
   --ok-soft: #E1EFE6;
+  --rent: #FF5A1F;        /* mode location (= accent) */
+  --rent-soft: #FFE6DA;
+  --rent-ink: #1A0A03;
+  --buy: #2F4A5C;         /* mode achat (ardoise) */
+  --buy-soft: #DCE5EA;
+  --warn: #8A4B00;        /* avertissement réglementaire */
+  --warn-soft: #FFF1D6;
+  --warn-line: #E0A23A;
 
   --f-display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
   --f-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -226,6 +234,17 @@ h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; }
 .tag--ink { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .tag--accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .tag--ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+/* ---------- Mode d'acquisition (calculé depuis le catalogue : jamais la couleur seule) ---------- */
+.badge-mode { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.badge-mode--rent { background: var(--rent); color: var(--rent-ink); }
+.badge-mode--buy { background: var(--buy-soft); color: var(--buy); box-shadow: inset 0 0 0 1px rgba(47,74,92,.25); }
+
+/* ---------- Avertissement réglementaire ---------- */
+.notice-reg { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border-radius: 10px;
+  background: var(--warn-soft); border-left: 4px solid var(--warn-line); color: var(--warn); font-size: 13.5px; line-height: 1.5; }
+.notice-reg svg { flex: none; margin-top: 2px; }
 
 /* ---------- Mentions prix ---------- */
 .price-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); max-width: 90ch; margin: 0; }

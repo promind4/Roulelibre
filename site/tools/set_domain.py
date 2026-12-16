@@ -177,9 +177,11 @@ def date_page(key, html):
     return e['maj']
 
 def images_de(html):
-    """Images de contenu de la page (dans <main>, avec un texte alternatif), dans leur plus grande taille, en URL absolue."""
+    """Images de contenu de la page (dans <main>, avec un texte alternatif), dans leur plus grande taille, en URL absolue.
+    Les cartes « À comparer aussi » (section art__alts) montrent d'autres produits : leurs images sont exclues."""
     m = re.search(r'<main.*?</main>', html, re.S)
     zone, out = (m.group(0) if m else html), []
+    zone = re.sub(r'<section class="art__alts".*?</section>', '', zone, flags=re.S)
     for tag in re.findall(r'<img\b[^>]*>', zone):
         alt = re.search(r'alt="([^"]*)"', tag)
         if not alt or not alt.group(1).strip():

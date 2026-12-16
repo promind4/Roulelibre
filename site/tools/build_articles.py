@@ -7,6 +7,7 @@ import io, re, os, sys, json, datetime, hashlib, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/') + '/'
 sys.path.insert(0, ROOT + 'tools')
 from articles_contenu import ARTICLES
+from versions import remplacer_versions
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.roulelibre.fr').rstrip('/')
 NAME = sys.argv[2] if len(sys.argv) > 2 else 'Roulelibre'
@@ -20,6 +21,7 @@ src = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', src, flags=re.S)
 head, rest = src.split('<main id="contenu">', 1)
 foot = rest.split('</main>', 1)[1]
 head = head.replace('css/legal.css', 'css/article.css')
+head = remplacer_versions(head)
 head = head.replace(' aria-current="page"', '')
 head = re.sub(r'(<nav class="nav".*?</nav>)', lambda m: re.sub(r'<small>\s*\d+\s*</small>', '', m.group(1)), head, flags=re.S)
 head = head.replace('<a href="/conseils">', '<a href="/conseils" aria-current="page">')

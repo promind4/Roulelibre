@@ -9,6 +9,7 @@
  "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
  "autonomie": {"valeur": 60, "unite": "km", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
  "batterie": {"valeur": 720, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "vitesse_debridee": {"valeur": 45, "unite": "km/h", "source_url": "https://www.neozone.org/tests/je-teste-la-trottinette-electrique-isninwheel-gt2-45-km-h-de-vitesse-de-pointe/", "verifie_le": "2026-12-16", "note": "essai NeozOne du 08/12/2025 ; non mentionné par la fiche officielle"},
  "poids": {"valeur": 22.5, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16", "note": "22 kg dans le bandeau de la page"},
  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"}
  }
