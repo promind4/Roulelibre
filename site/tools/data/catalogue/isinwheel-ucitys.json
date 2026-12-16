@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_02f690bf-cece-4846-aae5-4d1125af1667.jpg?v=1778584691",
- "image_l": 1000,
- "image_h": 1000,
+ "image": "produits/isinwheel-ucitys.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_02f690bf-cece-4846-aae5-4d1125af1667.jpg?v=1778584691",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-ucity-velo-electrique-de-ville",
  "source_prix": {
   "type": "awin-flux"

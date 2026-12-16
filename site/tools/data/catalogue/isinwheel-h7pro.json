@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_793669fc-6eb0-47bc-bd40-fc20b6caa840.jpg?v=1757578766",
- "image_l": 2000,
- "image_h": 2000,
+ "image": "produits/isinwheel-h7pro.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_793669fc-6eb0-47bc-bd40-fc20b6caa840.jpg?v=1757578766",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
  "source_prix": {
   "type": "awin-flux"

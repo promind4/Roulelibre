@@ -1,7 +1,7 @@
 {
  "slug": "isinwheel-s9", "nom": "isinwheel S9", "marque": "isinwheel", "ordre": 10, "publie": true,
  "famille": "adulte-25", "categorie": "trottinette", "modes": ["achat"], "etat": "neuf",
- "page": "isinwheel-s9.html", "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/S9-BTS-1.png?v=1785206762", "image_l": 1254, "image_h": 1254,
+ "page": "isinwheel-s9.html", "image": "produits/isinwheel-s9.webp", "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/S9-BTS-1.png?v=1785206762", "image_marchand_l": 1254, "image_marchand_h": 1254,
  "url_marchand": "https://www.isinwheel.fr/products/trottinette-electrique-s9",
  "source_prix": {"type": "awin-flux"},
  "description": "Trottinette électrique pliable, bridée à 25 km/h, 25 km d’autonomie annoncée, moteur 350 W, 11,3 kg, garantie 2 ans.",

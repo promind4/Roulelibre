@@ -33,7 +33,7 @@ def test_trois_fiches_dans_l_ordre():
     for f in fiches_isinwheel.FICHES:
         assert f['marchand'] == 'isinwheel.fr'
         assert f['date_prix'] == catalogue.date_prix(TOUS[f['slug']])
-        assert f['hero_distant'][:3] == (TOUS[f['slug']]['image'], TOUS[f['slug']]['image_l'], TOUS[f['slug']]['image_h'])
+        assert f['hero_distant'][:3] == (TOUS[f['slug']]['image_marchand'], TOUS[f['slug']]['image_marchand_l'], TOUS[f['slug']]['image_marchand_h'])
 
 
 def test_prix_du_flux_et_lien_partenaire(pages):

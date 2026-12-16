@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/mini9_02459fa5-342b-4fb1-8bd3-1646e1296634.jpg?v=1753670787",
- "image_l": 1600,
- "image_h": 1600,
+ "image": "produits/isinwheel-minispider.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/mini9_02459fa5-342b-4fb1-8bd3-1646e1296634.jpg?v=1753670787",
+ "image_marchand_l": 1600,
+ "image_marchand_h": 1600,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
  "source_prix": {
   "type": "awin-flux"

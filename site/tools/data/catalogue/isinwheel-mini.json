@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/00_fa9ab49d-9dce-45eb-b0e9-41dd5559a0f1.jpg?v=1764214355",
- "image_l": 1600,
- "image_h": 1600,
+ "image": "produits/isinwheel-mini.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/00_fa9ab49d-9dce-45eb-b0e9-41dd5559a0f1.jpg?v=1764214355",
+ "image_marchand_l": 1600,
+ "image_marchand_h": 1600,
  "url_marchand": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
  "source_prix": {
   "type": "awin-flux"

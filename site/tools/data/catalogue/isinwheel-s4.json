@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s41010.png?v=1786436021",
- "image_l": 800,
- "image_h": 800,
+ "image": "produits/isinwheel-s4.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s41010.png?v=1786436021",
+ "image_marchand_l": 800,
+ "image_marchand_h": 800,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
  "source_prix": {
   "type": "awin-flux"

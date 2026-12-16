@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/d1-l.291.jpg?v=1787708027",
- "image_l": 2560,
- "image_h": 2560,
+ "image": "produits/isinwheel-d1-l.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/d1-l.291.jpg?v=1787708027",
+ "image_marchand_l": 2560,
+ "image_marchand_h": 2560,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
  "source_prix": {
   "type": "awin-flux"

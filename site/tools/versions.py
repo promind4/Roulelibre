@@ -5,8 +5,8 @@ Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produ
 import re
 
 STYLE_CSS = '20261218b'
-MAIN_JS = '20261218a'
-ARTICLE_CSS = '20261218b'
+MAIN_JS = '20261219a'
+ARTICLE_CSS = '20261219a'
 HOME_CSS = '20261218b'          # home.css : accueil et page Augment
 
 

@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_01ae3358-1c70-423f-863b-5048e22284cc.jpg?v=1762420923",
- "image_l": 1920,
- "image_h": 1920,
+ "image": "produits/isinwheel-s-nova-pro.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_01ae3358-1c70-423f-863b-5048e22284cc.jpg?v=1762420923",
+ "image_marchand_l": 1920,
+ "image_marchand_h": 1920,
  "url_marchand": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
  "source_prix": {
   "type": "awin-flux"

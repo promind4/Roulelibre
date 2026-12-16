@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/0.1.jpg?v=1728375614",
- "image_l": 1600,
- "image_h": 1600,
+ "image": "produits/isinwheel-gt1.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/0.1.jpg?v=1728375614",
+ "image_marchand_l": 1600,
+ "image_marchand_h": 1600,
  "url_marchand": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
  "source_prix": {
   "type": "awin-flux"

@@ -290,6 +290,22 @@ document.querySelectorAll('img[data-animation-src]').forEach(function (img) {
   card.addEventListener('focusout', function () { setTimeout(stop, 0); });
 });
 
+// Galerie de la fiche produit : une vignette remplace l'image principale (sans JS, la vignette ouvre l'image).
+document.querySelectorAll('[data-galerie]').forEach(function (zone) {
+  var grande = zone.querySelector('.fiche__img img');
+  if (!grande) return;
+  zone.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-vignette]');
+    if (!a) return;
+    e.preventDefault();
+    var img = a.querySelector('img');
+    grande.removeAttribute('srcset');
+    grande.src = a.getAttribute('href');
+    grande.referrerPolicy = img.referrerPolicy;
+    zone.querySelectorAll('[data-vignette]').forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
+  });
+});
+
 // Filtres de la page de marque (/marques/isinwheel) : un bouton pressé à la fois (aria-pressed) ; « Tous » montre tous les
 // groupes. Sans JS, la barre reste masquée (hidden) et tous les modèles restent visibles, groupés par catégorie.
 document.querySelectorAll('[data-filtres]').forEach(function (barre) {

@@ -28,7 +28,7 @@ def test_champs_obligatoires(p):
     assert p['categorie'] in CATEGORIES
     if p['categorie'] == 'trottinette':
         assert p['usage'] in USAGES and isinstance(p.get('siege', False), bool)
-    assert p['image'].startswith('https://cdn.shopify.com/') and p['image_l'] > 0 and p['image_h'] > 0
+    assert p['image'].startswith('produits/') and p['image_marchand'].startswith('https://cdn.shopify.com/') and p['image_marchand_l'] > 0 and p['image_marchand_h'] > 0
     assert p['url_marchand'].startswith('https://www.isinwheel.fr/products/')
     assert p['description'] and len(p['points_forts']) == 3
 

@@ -113,9 +113,9 @@ def test_carte_produit_isinwheel():
     p = TOUS['isinwheel-gt2']
     h = K.carte_produit(p)
     assert 'href="/trottinettes/isinwheel-gt2"' in h and 'awin1' not in h
-    assert 'src="%s"' % p['image'].replace('&', '&amp;') in h
-    assert 'referrerpolicy="no-referrer"' in h and 'badge-mode' not in h
-    assert 'width="%d" height="%d"' % (p['image_l'], p['image_h']) in h
+    assert 'src="/img/produits/isinwheel-gt2-800.webp"' in h
+    assert 'referrerpolicy' not in h and 'badge-mode' not in h
+    assert 'width="800" height="800"' in h
 
 
 def test_image_carte_echappe_et_dimensions_reelles():

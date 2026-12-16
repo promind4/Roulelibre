@@ -51,6 +51,26 @@ def image_principale(p):
     return '<img src="%s"%s width="%d" height="%d" alt="%s" fetchpriority="high">' % (esc(src), srcset, w, h, esc(p['nom']))
 
 
+def galerie(p):
+    """Zone image de la fiche : image principale (détourée) et, sous elle, les vignettes à faire défiler (détourée, puis photo
+    du marchand). Sans JS, chaque vignette ouvre l'image. Une seule image : pas de vignettes."""
+    vues = [(image_principale(p), p['nom'], None)]
+    mq = p.get('image_marchand')
+    if mq:
+        w, h = p.get('image_marchand_l', 800), p.get('image_marchand_h', 800)
+        vues.append(('<img src="%s" width="%d" height="%d" alt="%s, photo du marchand" referrerpolicy="no-referrer">'
+                     % (esc(mq), w, h, esc(p['nom'])), p['nom'], mq))
+    if len(vues) == 1:
+        return '<figure class="fiche__img%s">%s</figure>' % (' fiche__img--photo' if est_photo(p) else '', vues[0][0])
+    src0, _, _ = image_carte(p)
+    vign = ['<li><a href="%s" data-vignette aria-current="true" aria-label="Voir l’image 1">'
+            '<img src="%s" width="96" height="96" alt="" loading="lazy"></a></li>' % (esc('/img/' + p['image']), esc(src0))]
+    vign.append('<li><a href="%s" data-vignette aria-label="Voir l’image 2"><img src="%s" width="96" height="96" alt="" '
+                'loading="lazy" referrerpolicy="no-referrer"></a></li>' % (esc(mq), esc(mq)))
+    return ('<div class="fiche__media" data-galerie><figure class="fiche__img">%s</figure>'
+            '<ul class="fiche__vignettes" aria-label="Images du produit">%s</ul></div>') % (vues[0][0], ''.join(vign))
+
+
 def fiche(p, dossier=S):
     o = offre(p)
     titre, desc = titre_et_description(p, o)
@@ -80,7 +100,7 @@ def fiche(p, dossier=S):
     <div class="wrap">
       %(fil)s
       <div class="fiche__top">
-        <figure class="fiche__img%(photo)s">%(img)s</figure>
+        %(img)s
         <div class="fiche__infos">
           <p class="eyebrow">%(type)s · %(marque)s</p>
           <h1>%(nom)s</h1>
@@ -104,7 +124,7 @@ def fiche(p, dossier=S):
     </div>
   </article>
 </main>''' % dict(
-        fil=fil_ariane(p, dossier), img=image_principale(p), photo=' fiche__img--photo' if est_photo(p) else '', type=TYPES[p['categorie']], marque=esc(mq['nom']), nom=esc(p['nom']),
+        fil=fil_ariane(p, dossier), img=galerie(p), type=TYPES[p['categorie']], marque=esc(mq['nom']), nom=esc(p['nom']),
         mode='<div class="fiche__mode">%s</div>' % mode if mode else '', domaine=domaine(p), note='<p class="fiche__note">Le prix affiché par le marchand au moment de la commande fait foi.</p>' if o else '',
         prix=prix_html(p, o).replace('decision__prix', 'fiche__prix'),
         simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), specs=specs_fiche(p), alerte=alerte_vitesse(p),

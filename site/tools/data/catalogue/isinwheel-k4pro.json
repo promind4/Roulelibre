@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K4pro_-111_1800x1800_44129178-fcdd-45ed-8342-5e9bc6cbb2c7.webp?v=1790747925",
- "image_l": 1254,
- "image_h": 1254,
+ "image": "produits/isinwheel-k4pro.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K4pro_-111_1800x1800_44129178-fcdd-45ed-8342-5e9bc6cbb2c7.webp?v=1790747925",
+ "image_marchand_l": 1254,
+ "image_marchand_h": 1254,
  "url_marchand": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
  "source_prix": {
   "type": "awin-flux"

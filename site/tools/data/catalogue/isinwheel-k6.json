@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K6_1800x1800_54d44fa1-cb52-4cf8-9221-ac9e2b9013d1.webp?v=1794385022",
- "image_l": 1000,
- "image_h": 1000,
+ "image": "produits/isinwheel-k6.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K6_1800x1800_54d44fa1-cb52-4cf8-9221-ac9e2b9013d1.webp?v=1794385022",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
  "url_marchand": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
  "source_prix": {
   "type": "awin-flux"

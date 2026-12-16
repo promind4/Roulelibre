@@ -10,9 +10,10 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/D2_ab01654c-f1ed-4777-93f4-9c22f4e060bf.jpg?v=1785925981",
- "image_l": 1600,
- "image_h": 1600,
+ "image": "produits/isinwheel-d2.webp",
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/D2_ab01654c-f1ed-4777-93f4-9c22f4e060bf.jpg?v=1785925981",
+ "image_marchand_l": 1600,
+ "image_marchand_h": 1600,
  "url_marchand": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
  "source_prix": {
   "type": "awin-flux"

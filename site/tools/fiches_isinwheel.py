@@ -89,7 +89,7 @@ S9 = dict(
     eyebrow='Trottinette électrique · isinwheel',
     h1='isinwheel S9&nbsp;: notre avis, son prix et ses limites',
     chapo='Une petite trottinette pour les trajets courts&nbsp;: 11,3&nbsp;kg à porter, un moteur de 350&nbsp;W et une garantie de 2&nbsp;ans. Sa limite&nbsp;: une petite batterie, pour 25&nbsp;km d’autonomie annoncée.',
-    hero_distant=(p9['image'], p9['image_l'], p9['image_h'], 'Trottinette électrique isinwheel S9, photo du fabricant'),
+    hero_distant=(p9['image_marchand'], p9['image_marchand_l'], p9['image_marchand_h'], 'Trottinette électrique isinwheel S9, photo du fabricant'),
     bref=[
         'Trottinette électrique pliable de 11,3&nbsp;kg&nbsp;: moteur de 350&nbsp;W, batterie 36&nbsp;V 6&nbsp;Ah, 25&nbsp;km d’autonomie annoncée.',
         '%s à l’achat chez isinwheel, livraison gratuite en France. Pas de location, pas de réparations comprises.' % eur(a9),
@@ -183,7 +183,7 @@ S9MAX = dict(
     eyebrow='Trottinette électrique · isinwheel',
     h1='isinwheel S9MAX&nbsp;: notre avis, son prix et ses limites',
     chapo='Une trottinette urbaine pensée contre les crevaisons&nbsp;: pneus pleins de 10&nbsp;pouces, suspensions avant et arrière, 40&nbsp;km d’autonomie annoncée. En contrepartie, elle roule plus ferme et n’est garantie qu’un an.',
-    hero_distant=(p9m['image'], p9m['image_l'], p9m['image_h'], 'Trottinette électrique isinwheel S9MAX, photo du fabricant'),
+    hero_distant=(p9m['image_marchand'], p9m['image_marchand_l'], p9m['image_marchand_h'], 'Trottinette électrique isinwheel S9MAX, photo du fabricant'),
     bref=[
         'Trottinette électrique pliable de 16,5&nbsp;kg&nbsp;: moteur de 500&nbsp;W, batterie de 374&nbsp;Wh, 40&nbsp;km d’autonomie annoncée, pneus pleins de 10&nbsp;pouces.',
         '%s à l’achat chez isinwheel, livraison gratuite en France. Pas de location, garantie d’un an.' % eur(a9m),
@@ -280,7 +280,7 @@ GT2 = dict(
     eyebrow='Trottinette tout-terrain · isinwheel',
     h1='isinwheel GT2&nbsp;: notre avis sur la trottinette tout-terrain',
     chapo='Une trottinette taillée pour les chemins&nbsp;: pneus tout-terrain de 11&nbsp;pouces, quatre ressorts de suspension, batterie amovible de 720&nbsp;Wh. Avec son siège en option, elle relève a priori du cyclomobile léger.',
-    hero_distant=(pg['image'], pg['image_l'], pg['image_h'], 'Trottinette électrique tout-terrain isinwheel GT2, photo du fabricant'),
+    hero_distant=(pg['image_marchand'], pg['image_marchand_l'], pg['image_marchand_h'], 'Trottinette électrique tout-terrain isinwheel GT2, photo du fabricant'),
     bref=[
         'Trottinette électrique tout-terrain de 22 à 22,5&nbsp;kg&nbsp;: moteur de 1&nbsp;200&nbsp;W, batterie amovible de 720&nbsp;Wh, 60&nbsp;km d’autonomie annoncée.',
         '%s à l’achat chez isinwheel, siège en option. Garantie d’un an, et de 6&nbsp;mois seulement sur la batterie.' % eur(ag),
