@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\',
 sys.path.insert(0, ROOT + 'tools')
 from articles_contenu import ARTICLES
 from versions import remplacer_versions
+from liens import absolutise
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.roulelibre.fr').rstrip('/')
 NAME = sys.argv[2] if len(sys.argv) > 2 else 'Roulelibre'
@@ -25,44 +26,6 @@ head = remplacer_versions(head)
 head = head.replace(' aria-current="page"', '')
 head = re.sub(r'(<nav class="nav".*?</nav>)', lambda m: re.sub(r'<small>\s*\d+\s*</small>', '', m.group(1)), head, flags=re.S)
 head = head.replace('<a href="/conseils">', '<a href="/conseils" aria-current="page">')
-
-import posixpath
-
-def _propre(path):
-    """Chemin absolu sans .html (Vercel sert les URL propres, cleanUrls) : /x/index -> /x, /index -> /."""
-    if path.endswith('.html'):
-        path = path[:-5]
-    if path == '/index':
-        return '/'
-    if path.endswith('/index'):
-        return path[:-6] or '/'
-    return path
-
-def _resoudre(val, base):
-    if re.match(r'(https?:|#|mailto:|data:|//|tel:|javascript:)', val) or val == '':
-        return val
-    m = re.match(r'([^?#]*)(.*)', val, re.S)
-    path, tail = m.group(1), m.group(2)
-    if path == '':
-        return val
-    if not path.startswith('/'):
-        path = posixpath.normpath(posixpath.join(base, path))
-    return _propre(path) + tail
-
-def absolutise(html, base):
-    """Réécrit les liens relatifs en liens absolus depuis la racine du site. Une page servie sans barre finale
-    (/conseils) résout les liens relatifs depuis / et non depuis /conseils/ : les liens absolus évitent ce piège."""
-    def fix(m):
-        attr, val = m.group(1), m.group(2)
-        if attr == 'srcset':
-            parts = []
-            for p in val.split(','):
-                bits = p.strip().split(' ', 1)
-                bits[0] = _resoudre(bits[0], base)
-                parts.append(' '.join(bits))
-            return '%s="%s"' % (attr, ', '.join(parts))
-        return '%s="%s"' % (attr, _resoudre(val, base))
-    return re.sub(r'\b(href|src|srcset)="([^"]*)"', fix, html)
 
 head, foot = absolutise(head, '/'), absolutise(foot, '/')
 BY = {a['slug']: a for a in ARTICLES}

@@ -4,15 +4,15 @@
   "maj": "2026-12-15"
  },
  "agaru-smart.html": {
-  "empreinte": "90ecc4bbfd4f4ccad6b3c88846b21b4dfb163baa",
+  "empreinte": "49572d4920e5689ee1d7e7c234938c4522d002bc",
   "maj": "2026-12-16"
  },
  "agaru-ultra.html": {
-  "empreinte": "5ef85c0bed8edc148905de55078759abe8009bab",
+  "empreinte": "cdb04c2433782096f35f8f71f4d91ea1487c4494",
   "maj": "2026-12-16"
  },
  "circular-210-super.html": {
-  "empreinte": "718e6089e516780c2264cb018b24610291c1c648",
+  "empreinte": "04ca26ee160b29a2d6ab4d2ad3f8bf74c99a1d7b",
   "maj": "2026-12-16"
  },
  "comparateur.html": {
@@ -28,7 +28,7 @@
   "maj": "2026-12-15"
  },
  "e-scooter-360.html": {
-  "empreinte": "07853fd9acb621a7f1aafdec96ee9c4f032c473b",
+  "empreinte": "6f721eb3cb5c5add5cc7d41b0a0f8c6225c1766c",
   "maj": "2026-12-16"
  },
  "index.html": {
@@ -36,20 +36,48 @@
   "maj": "2026-12-15"
  },
  "isinwheel-gt2.html": {
-  "empreinte": "30d79ed9c3ea68cb4026475d41b159fd07937a4c",
+  "empreinte": "ca26ec722a3cc56c42ae8751aad1aedd671082d5",
   "maj": "2026-12-16"
  },
  "isinwheel-s9.html": {
-  "empreinte": "c5fa7f18931307a8ef43b03390b01d96d042180d",
+  "empreinte": "cab0806135e44cafa9d3ef94763cce6a4748a4c2",
   "maj": "2026-12-16"
  },
  "isinwheel-s9max.html": {
-  "empreinte": "cfb0ebae9cfe7e820802f68e18bd2d15d6f87a32",
+  "empreinte": "a2895ee521e75f2f254823d750f3911479b975b1",
   "maj": "2026-12-16"
  },
  "mentions-legales.html": {
   "empreinte": "2332106ef7c7b995cf46c46f50b6862563a48173",
   "maj": "2026-12-15"
+ },
+ "scooters-electriques/e-scooter-360.html": {
+  "empreinte": "4f3f5ab6b732308cdfcc57a93445e7ea994ed8ec",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/agaru-smart.html": {
+  "empreinte": "09afdffa45d3515e6fcba1d682843ad5a2722d04",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/agaru-ultra.html": {
+  "empreinte": "214af0ce7920d6e9ae83f75a0dc50749e864e367",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/circular-210-super.html": {
+  "empreinte": "77c50afcd876895525f70c23c6b4c5b90d2329b0",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/isinwheel-gt2.html": {
+  "empreinte": "20bd28f5396750cf95d151b202c368cef63233e4",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/isinwheel-s9.html": {
+  "empreinte": "1bdbf8979963ad1ba0694b219b2d3a5d1dc8c46c",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/isinwheel-s9max.html": {
+  "empreinte": "14c85284d72e7982af579238f8b521fc5da88f7b",
+  "maj": "2026-12-16"
  },
  "videos.html": {
   "empreinte": "5499cf95f2ff18593805932aa03c050050e56ca9",

@@ -11,6 +11,32 @@
  "autonomie": {"valeur": 40, "unite": "km", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
  "batterie": {"valeur": 374, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
  "poids": {"valeur": 16.5, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
- "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"}
- }
+ "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "moteur": {"valeur": "500 W", "unite": "", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "charge_max": {"valeur": 120, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "pneus": {"valeur": "Pleins, 10 pouces", "unite": "", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "suspensions": {"valeur": "Avant et arrière", "unite": "", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "freins": {"valeur": "Disque et freinage électronique E-ABS", "unite": "", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "etancheite": {"valeur": "IP54", "unite": "", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"}
+ },
+ "usage": "urbaine", "alternatives": ["isinwheel-s9", "agaru-ultra"],
+ "points_forts": [
+  "Pneus pleins de 10 pouces : pas de crevaison",
+  "Suspensions à l’avant et à l’arrière",
+  "40 km d’autonomie annoncée, batterie de 374 Wh"
+ ],
+ "pour_qui": [
+  "Trajets urbains quotidiens de moyenne distance",
+  "Ceux qui ne veulent plus gérer de crevaison",
+  "Ceux qui veulent plus d’autonomie que la S9 : 40 km annoncés contre 25 km"
+ ],
+ "moins_adapte": [
+  "Les rues abîmées et les pavés : les pneus pleins restent plus fermes que des pneus à air",
+  "Ceux qui veulent les réparations comprises : elle ne se loue pas et n’est garantie qu’un an"
+ ],
+ "faq": [
+  ["Combien de temps pour recharger l’isinwheel S9MAX ?", "4 à 6 h, selon la fiche officielle d’isinwheel."],
+  ["Quelle différence entre la S9 et la S9MAX ?", "La S9MAX annonce 40 km contre 25 km, avec des pneus pleins et une double suspension. Elle pèse 16,5 kg contre 11,3 kg et n’est garantie qu’un an, contre 2 ans pour la S9."],
+  ["Quelle charge maximale accepte l’isinwheel S9MAX ?", "120 kg, selon la fiche officielle d’isinwheel."]
+ ]
 }

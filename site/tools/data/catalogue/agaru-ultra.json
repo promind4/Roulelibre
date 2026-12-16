@@ -9,6 +9,30 @@
   "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
   "autonomie": {"valeur": 70, "unite": "km", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
   "batterie": {"valeur": 768, "unite": "Wh", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
-  "poids": {"valeur": 20.7, "unite": "kg", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"}
- }
+  "poids": {"valeur": 20.7, "unite": "kg", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
+  "moteur": {"valeur": "500 W (800 W en crête), couple 26 Nm", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
+  "pneus": {"valeur": "10 × 2,5 pouces, à air", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
+  "freins": {"valeur": "Disque mécanique à l’arrière, frein électronique (eABS) à l’avant", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"},
+  "etancheite": {"valeur": "IPX5", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-ultra/", "verifie_le": "2026-12-15"}
+ },
+ "usage": "urbaine", "alternatives": ["isinwheel-gt2", "circular-210-super"],
+ "points_forts": [
+  "70 km d’autonomie annoncée, 50 à 60 km au quotidien",
+  "En location, réparations et remplacements compris, batterie incluse",
+  "Étanche IPX5, écran LED et antivol digital dans l’application"
+ ],
+ "pour_qui": [
+  "Trajets quotidiens de 10 à 25 km aller-retour, sans recharger tous les soirs",
+  "Salariés qui roulent tous les jours et ne veulent pas gérer l’entretien",
+  "Ceux qui préfèrent un budget mensuel fixe, sans frais de réparation imprévus"
+ ],
+ "moins_adapte": [
+  "Ceux qui doivent la monter chez eux tous les jours : elle pèse 20,7 kg",
+  "Ceux qui roulent peu : l’Agaru Smart, au même cadre, suffit et coûte moins cher"
+ ],
+ "faq": [
+  ["Quelle différence avec l’Agaru Smart ?", "Le cadre, le moteur et l’équipement sont les mêmes. L’Ultra a une batterie de 768 Wh contre 499 Wh, pèse 700 g de plus et se loue, ce que la Smart ne permet pas en France."],
+  ["Combien de temps pour recharger l’Agaru Ultra ?", "Environ 7 h 30 pour une charge complète, de 0 à 100 %, selon la fiche constructeur."],
+  ["Que comprend la location de l’Agaru Ultra ?", "Les réparations et le remplacement des pièces, batterie comprise, pendant toute la durée de l’abonnement, avec une option d’achat en fin de contrat. La couverture contre le vol est en option."]
+ ]
 }

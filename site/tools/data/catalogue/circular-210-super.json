@@ -8,6 +8,29 @@
  "specs": {
   "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"},
   "autonomie": {"valeur": 25, "unite": "km", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"},
-  "poids": {"valeur": 14.5, "unite": "kg", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"}
- }
+  "poids": {"valeur": 14.5, "unite": "kg", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"},
+  "moteur": {"valeur": "400 W, couple 21 Nm", "unite": "", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"},
+  "pneus": {"valeur": "10 pouces, à air", "unite": "", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"},
+  "freins": {"valeur": "Frein électronique antiblocage (eABS) à l’avant, frein arrière mécanique à pied", "unite": "", "source_url": "https://augment.eco/fr-fr/circular-210-super/", "verifie_le": "2026-12-15"}
+ },
+ "usage": "urbaine", "alternatives": ["agaru-ultra", "isinwheel-s9"],
+ "points_forts": [
+  "14,5 kg, plus de 6 kg de moins que les Agaru",
+  "Réparations comprises : usure, accidents et pannes, selon Augment",
+  "Batterie amovible, à recharger chez soi ou au bureau"
+ ],
+ "pour_qui": [
+  "Petits trajets : la gare, le bureau ou les cours, à quelques kilomètres de chez soi",
+  "Ceux qui doivent porter leur trottinette dans un escalier ou un train",
+  "Les petits budgets qui veulent les réparations comprises"
+ ],
+ "moins_adapte": [
+  "Les trajets de plus de 10 km par jour et les fortes pentes",
+  "Ceux qui veulent l’acheter : elle n’existe qu’en abonnement"
+ ],
+ "faq": [
+  ["Comment freine la Circular 210 Super ?", "Avec un frein électronique antiblocage (eABS) à l’avant et un frein arrière mécanique à pied. Elle n’a pas de frein à disque."],
+  ["La Circular 210 Super est-elle étanche ?", "Augment n’indique pas son indice d’étanchéité, ni son temps de charge, ni la capacité de sa batterie en Wh."],
+  ["Peut-on retirer la batterie de la Circular 210 Super ?", "Oui. Sa batterie de 48 V est amovible : elle se retire pour être rechargée chez vous ou au bureau."]
+ ]
 }

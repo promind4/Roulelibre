@@ -8,6 +8,32 @@
  "specs": {
   "vitesse_max": {"valeur": 45, "unite": "km/h", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
   "autonomie": {"valeur": 53, "unite": "km", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
-  "poids": {"valeur": 36, "unite": "kg", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"}
- }
+  "poids": {"valeur": 36, "unite": "kg", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "batterie": {"valeur": 1080, "unite": "Wh", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15", "note": "amovible, 5,2 kg ; logement pour 2 batteries"},
+  "moteur": {"valeur": "2 140 W, couple 105 Nm", "unite": "", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "pneus": {"valeur": "120/90-R10 tubeless (18,5 pouces), compatibles pneus hiver", "unite": "", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "freins": {"valeur": "Disques hydrauliques", "unite": "", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "etancheite": {"valeur": "IPX4", "unite": "", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15"},
+  "garantie": {"valeur": 24, "unite": "mois", "source_url": "https://augment.eco/fr-fr/augment-360/", "verifie_le": "2026-12-15", "note": "5 ans sur le cadre aluminium"}
+ },
+ "usage": "urbaine", "alternatives": ["agaru-ultra", "isinwheel-gt2"],
+ "points_forts": [
+  "Replié, 1 265 × 350 × 1 180 mm : il entre dans la plupart des ascenseurs",
+  "45 km/h : il suit la circulation en ville",
+  "Batterie amovible de 1 080 Wh, 106 km avec une seconde batterie en option"
+ ],
+ "pour_qui": [
+  "Citadins qui veulent la vitesse d’un scooter sans place de parking",
+  "Ceux qui vivent en étage avec ascenseur et veulent le ranger chez eux",
+  "Trajets quotidiens sur des routes à 50 km/h, à la place d’un scooter thermique"
+ ],
+ "moins_adapte": [
+  "Ceux qui roulent surtout sur pistes cyclables, ou qui n’ont pas le permis AM ou B",
+  "Un logement sans ascenseur : à 36 kg, il se roule mais ne se porte pas dans un escalier"
+ ],
+ "faq": [
+  ["Faut-il une carte grise et une assurance pour l’E-scooter 360 ?", "Oui. C’est un cyclomoteur (L1e) : il lui faut une carte grise, une plaque et une assurance de véhicule motorisé, comme pour tout scooter 45 km/h."],
+  ["Quel équipement faut-il pour rouler en E-scooter 360 ?", "Un casque homologué et des gants, comme sur tout cyclomoteur."],
+  ["Quelle est la garantie de l’E-scooter 360 ?", "2 ans, et 5 ans sur le cadre en aluminium, selon Augment."]
+ ]
 }

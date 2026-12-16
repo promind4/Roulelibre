@@ -9,6 +9,30 @@
   "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
   "autonomie": {"valeur": 50, "unite": "km", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
   "batterie": {"valeur": 499, "unite": "Wh", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
-  "poids": {"valeur": 20, "unite": "kg", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"}
- }
+  "poids": {"valeur": 20, "unite": "kg", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
+  "moteur": {"valeur": "500 W (800 W en crête), couple 26 Nm", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
+  "pneus": {"valeur": "10 × 2,5 pouces, à air", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
+  "freins": {"valeur": "Disque mécanique à l’arrière, frein électronique (eABS) à l’avant", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"},
+  "etancheite": {"valeur": "IPX5", "unite": "", "source_url": "https://augment.eco/fr-fr/agaru-smart/", "verifie_le": "2026-12-15"}
+ },
+ "usage": "urbaine", "alternatives": ["isinwheel-s9max", "agaru-ultra"],
+ "points_forts": [
+  "Même cadre, même moteur et mêmes équipements que l’Agaru Ultra, pour moins cher",
+  "Étanche IPX5, écran LED et antivol digital dans l’application",
+  "Charge complète en 5 h environ, contre 7 h 30 pour l’Ultra"
+ ],
+ "pour_qui": [
+  "Trajets courts, jusqu’à une quinzaine de kilomètres aller-retour",
+  "Ceux qui préfèrent acheter plutôt que louer",
+  "Un budget serré, sans renoncer à l’équipement de l’Ultra"
+ ],
+ "moins_adapte": [
+  "Plus de 30 km par jour : 30 à 40 km d’autonomie au quotidien, moins en hiver",
+  "Ceux qui veulent un abonnement avec réparations comprises : elle ne se loue pas en France"
+ ],
+ "faq": [
+  ["Combien pèse l’Agaru Smart ?", "20 kg, à peine moins que l’Agaru Ultra (20,7 kg). Elle reste lourde à porter dans les escaliers."],
+  ["Peut-on payer l’Agaru Smart en plusieurs fois ?", "Oui, avec un crédit PayPal sur plusieurs mois. Un crédit vous engage et doit être remboursé."],
+  ["Les réparations sont-elles comprises avec l’Agaru Smart ?", "Non, pas d’office : le service de réparation tout compris est une option à l’achat."]
+ ]
 }

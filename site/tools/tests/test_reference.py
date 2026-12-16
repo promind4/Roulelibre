@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Le balisage Product/ItemList, les prix de llms.txt et les 23 URL de la version Augment seul ne doivent pas changer au lot 1."""
+"""Le balisage Product (sur les fiches depuis le lot B)/ItemList, les prix de llms.txt et les 23 URL de la version Augment seul ne doivent pas changer au lot 1."""
 import io, json, re
 import aide
 

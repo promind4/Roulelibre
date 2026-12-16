@@ -119,6 +119,7 @@
 
 /* ---------- Encadré de décision (fiches produits) ---------- */
 .art__decision-wrap { margin-top: clamp(20px, 2.4vw, 32px); }
+.art__vers-fiche { display: inline-block; margin-bottom: 10px; font-weight: 600; }
 .decision { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 28px; background: var(--white);
   border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: clamp(16px, 2vw, 24px) clamp(18px, 2.4vw, 28px); }
 .decision__haut { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -154,4 +155,42 @@
 .carte__prix .price { font-family: var(--f-display); font-weight: 700; font-size: 22px; }
 .carte__prix .decision__ou { font-size: 13px; }
 .carte__date { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.carte__voir { margin-top: 6px; font-weight: 600; font-size: 14px; }
 .carte .badge-mode { align-self: flex-start; }
+
+/* ---------- Fiche produit (/trottinettes/<slug>) ---------- */
+.fiche { padding-bottom: clamp(40px, 6vw, 88px); }
+.fiche .art__crumbs { margin-top: clamp(18px, 2.4vw, 28px); }
+.fiche__top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(16px, 2vw, 24px); }
+.fiche__img { margin: 0; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); aspect-ratio: 1 / 1; display: grid; place-items: center; overflow: hidden; }
+.fiche__img img { width: 100%; height: 100%; object-fit: contain; }
+.fiche__infos h1 { margin: .2em 0 .35em; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; }
+.fiche__mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.fiche__date { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); }
+.fiche__prix { margin: 14px 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.fiche__prix .price { font-family: var(--f-display); font-weight: 700; font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -.03em; }
+.fiche__simu { margin: 0 0 6px; font-size: 14.5px; }
+.fiche__forts { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 8px; }
+.fiche__forts li { position: relative; padding-left: 26px; }
+.fiche__forts li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
+.fiche__specs { margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.fiche__specs div { background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; }
+.fiche__specs dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.fiche__specs dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
+.fiche__cta .btn { width: 100%; justify-content: center; }
+.fiche__note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.fiche__bloc { margin-top: clamp(36px, 5vw, 64px); }
+.fiche__pourqui { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fiche__pourqui > div { background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: 18px 22px; }
+.fiche__pourqui h3 { margin: 0 0 8px; font-size: 17px; }
+.fiche__pourqui ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.fiche__tech summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius); font-weight: 600; }
+.fiche__tech summary::-webkit-details-marker { display: none; }
+.fiche__tech summary::after { content: "+"; font-size: 26px; line-height: 1; }
+.fiche__tech[open] summary::after { content: "−"; }
+.fiche__tech[open] summary { margin-bottom: 12px; }
+.fiche__avis { margin-top: clamp(28px, 4vw, 44px); }
+@media (max-width: 760px) {
+  .fiche__top, .fiche__pourqui { grid-template-columns: minmax(0, 1fr); }
+  .fiche .btn { white-space: normal; height: auto; min-height: var(--h); padding: 12px 22px; text-align: center; }
+}

@@ -11,6 +11,30 @@
  "autonomie": {"valeur": 25, "unite": "km", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "batterie": {"valeur": 216, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16", "note": "calculé : 36 V × 6 Ah"},
  "poids": {"valeur": 11.3, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
- "garantie": {"valeur": 24, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"}
- }
+ "garantie": {"valeur": 24, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
+ "moteur": {"valeur": "350 W (500 W en crête)", "unite": "", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
+ "charge_max": {"valeur": 120, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
+ "freins": {"valeur": "Disque à l’arrière et frein électronique", "unite": "", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
+ "etancheite": {"valeur": "IP54", "unite": "", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"}
+ },
+ "usage": "urbaine", "alternatives": ["isinwheel-s9max", "circular-210-super"],
+ "points_forts": [
+  "11,3 kg : elle se porte sans trop de peine dans un escalier ou un train",
+  "Garantie de 2 ans, contre 1 an pour la S9MAX et la GT2",
+  "Frein à disque arrière, frein électronique et régulateur de vitesse"
+ ],
+ "pour_qui": [
+  "Petits trajets : rejoindre une gare, un arrêt de tram ou le bureau",
+  "Ceux qui doivent porter leur trottinette",
+  "Les petits budgets"
+ ],
+ "moins_adapte": [
+  "Plus d’une dizaine de kilomètres par jour : 25 km annoncés, moins au quotidien",
+  "Les côtes raides : moteur de 350 W et 20 % de pente maximale annoncée"
+ ],
+ "faq": [
+  ["Combien de temps pour recharger l’isinwheel S9 ?", "4 à 5 h, selon la fiche officielle d’isinwheel."],
+  ["Quelle charge maximale accepte l’isinwheel S9 ?", "120 kg, selon la fiche officielle d’isinwheel."],
+  ["L’isinwheel S9 résiste-t-elle à la pluie ?", "Elle est protégée IP54 contre les projections d’eau, selon isinwheel."]
+ ]
 }

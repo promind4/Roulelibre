@@ -67,8 +67,8 @@ ultra = offre(ULTRA)
 _grille_ultra = [v for d in releve_augment()['agaru-ultra']['grille'].values() for v in d.values()]
 ULTRA_LOC = 'L’<a href="/agaru-ultra">Agaru Ultra</a> d’Augment se loue de %s à %s par mois selon la durée et l’acompte, réparations comprises.' % (
     eur(min(_grille_ultra)), eur(max(_grille_ultra)))
-SM = {k: num(v['valeur']) for k, v in SMART['specs'].items()}
-UL = {k: num(v['valeur']) for k, v in ULTRA['specs'].items()}
+SM = {k: num(v['valeur']) for k, v in SMART['specs'].items() if not isinstance(v['valeur'], str)}
+UL = {k: num(v['valeur']) for k, v in ULTRA['specs'].items() if not isinstance(v['valeur'], str)}
 
 
 # ---------------------------------------------------------------------------------------------------- isinwheel S9
@@ -81,10 +81,10 @@ ag = offre(pg)['achat']
 
 S9 = dict(
     slug='isinwheel-s9',
-    alternatives=['isinwheel-s9max', 'circular-210-super'],
+    alternatives=TOUS['isinwheel-s9']['alternatives'],
     fichier='isinwheel-s9.html',
     nom='isinwheel S9',
-    titre='isinwheel S9 : prix %s, avis et fiche technique' % brut(eur(a9)),
+    titre='isinwheel S9 : prix %s, avis détaillé' % brut(eur(a9)),
     description='isinwheel S9 à %s : trottinette électrique pliable de 11,3 kg, 25 km d’autonomie annoncée, garantie 2 ans. Notre avis, ses limites et le débridage.'
                 % brut(eur(a9)),
     eyebrow='Trottinette électrique · isinwheel',
@@ -175,10 +175,10 @@ S9 = dict(
 # ---------------------------------------------------------------------------------------------------- isinwheel S9MAX
 S9MAX = dict(
     slug='isinwheel-s9max',
-    alternatives=['isinwheel-s9', 'agaru-ultra'],
+    alternatives=TOUS['isinwheel-s9max']['alternatives'],
     fichier='isinwheel-s9max.html',
     nom='isinwheel S9MAX',
-    titre='isinwheel S9MAX : prix %s, avis et fiche technique' % brut(eur(a9m)),
+    titre='isinwheel S9MAX : prix %s, avis détaillé' % brut(eur(a9m)),
     description='isinwheel S9MAX à %s : pneus pleins, double suspension, 40 km d’autonomie annoncée, 16,5 kg. Notre avis, ses limites et la question du débridage.'
                 % brut(eur(a9m)),
     eyebrow='Trottinette électrique · isinwheel',
@@ -272,7 +272,7 @@ S9MAX = dict(
 # ---------------------------------------------------------------------------------------------------- isinwheel GT2
 GT2 = dict(
     slug='isinwheel-gt2',
-    alternatives=['isinwheel-s9max', 'agaru-ultra'],
+    alternatives=TOUS['isinwheel-gt2']['alternatives'],
     fichier='isinwheel-gt2.html',
     nom='isinwheel GT2',
     titre='isinwheel GT2 tout-terrain : prix %s, avis' % brut(eur(ag)),

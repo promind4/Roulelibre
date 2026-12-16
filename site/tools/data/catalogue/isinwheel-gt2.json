@@ -11,6 +11,32 @@
  "batterie": {"valeur": 720, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
  "vitesse_debridee": {"valeur": 45, "unite": "km/h", "source_url": "https://www.neozone.org/tests/je-teste-la-trottinette-electrique-isninwheel-gt2-45-km-h-de-vitesse-de-pointe/", "verifie_le": "2026-12-16", "note": "essai NeozOne du 08/12/2025 ; non mentionné par la fiche officielle"},
  "poids": {"valeur": 22.5, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16", "note": "22 kg dans le bandeau de la page"},
- "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"}
- }
+ "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "moteur": {"valeur": "1 200 W (puissance maximale)", "unite": "", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "charge_max": {"valeur": 150, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "pneus": {"valeur": "Tout-terrain, 11 pouces", "unite": "", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "suspensions": {"valeur": "Quatre ressorts, avant et arrière", "unite": "", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "freins": {"valeur": "Disques à l’avant et à l’arrière, freins électroniques", "unite": "", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "etancheite": {"valeur": "IPX4 (circuits IP65)", "unite": "", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"}
+ },
+ "usage": "tout-terrain", "alternatives": ["isinwheel-s9max", "agaru-ultra"],
+ "points_forts": [
+  "Pneus tout-terrain de 11 pouces et quatre ressorts de suspension",
+  "60 km annoncés avec une batterie amovible de 720 Wh",
+  "Freins à disque à l’avant et à l’arrière, doublés de freins électroniques"
+ ],
+ "pour_qui": [
+  "Ceux qui quittent souvent le bitume : chemins, graviers, routes de campagne",
+  "Les parcours vallonnés : 35 % de pente maximale annoncée",
+  "Ceux qui ont de la place pour la ranger"
+ ],
+ "moins_adapte": [
+  "Les trajets urbains avec escaliers ou transports en commun : elle pèse 22 à 22,5 kg",
+  "Ceux qui tiennent à une longue garantie : 1 an, et 6 mois pour la batterie"
+ ],
+ "faq": [
+  ["Combien de temps pour recharger l’isinwheel GT2 ?", "6 à 7 h pour une charge complète, selon la fiche officielle d’isinwheel."],
+  ["Quelle autonomie la presse a-t-elle mesurée sur la GT2 ?", "Dans son essai publié le 8 décembre 2025, NeozOne a mesuré environ 50 km en usage mixte, pour 60 km annoncés par isinwheel."],
+  ["Quelle charge maximale accepte l’isinwheel GT2 ?", "150 kg, selon la fiche officielle d’isinwheel, qui recommande la GT2 à partir de 14 ans."]
+ ]
 }

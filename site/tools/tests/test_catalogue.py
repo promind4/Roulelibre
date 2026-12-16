@@ -56,3 +56,18 @@ def test_lien_partenaire_flux_echappe_les_esperluettes_et_garde_id_mesure():
     p = {'slug': 'e-scooter-360', 'id_mesure': 'escooter-360', 'marque': 'augment'}
     a = C.lien_partenaire(p, 'Voir', url='https://www.awin1.com/pclick.php?p=1&a=3099440&m=59757')
     assert 'href="https://www.awin1.com/pclick.php?p=1&amp;a=3099440&amp;m=59757"' in a and 'data-produit="escooter-360"' in a
+
+
+def test_chemin_et_url_fiche():
+    from catalogue import chemin_fiche, url_fiche, charger
+    P = {p['slug']: p for p in charger()}
+    assert chemin_fiche(P['isinwheel-s9']) == 'trottinettes/isinwheel-s9.html'
+    assert url_fiche(P['isinwheel-s9']) == '/trottinettes/isinwheel-s9'
+    assert chemin_fiche(P['e-scooter-360']) == 'scooters-electriques/e-scooter-360.html'
+    assert url_fiche(P['e-scooter-360']) == '/scooters-electriques/e-scooter-360'
+
+
+def test_url_avis():
+    from catalogue import url_avis, charger
+    P = {p['slug']: p for p in charger()}
+    assert url_avis(P['agaru-ultra']) == '/agaru-ultra'

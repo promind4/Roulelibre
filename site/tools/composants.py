@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Composants HTML réutilisables des fiches et des listes (badge de mode, encadré de décision, carte produit).
 Toutes les données viennent du catalogue et des relevés : aucun prix ni caractéristique écrit ici."""
-import html, os, urllib.parse
-from catalogue import S, badge, offre, date_prix, eur, lien_partenaire, marques
+import html, os, re, urllib.parse
+from catalogue import S, badge, offre, date_prix, eur, lien_partenaire, marques, url_fiche
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 ALERTE = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
@@ -10,10 +10,60 @@ ALERTE = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="c
 SPECS_CLES = (('vitesse_max', 'Vitesse maximale'), ('autonomie', 'Autonomie annoncée'), ('poids', 'Poids'))
 
 
+LIBELLES = {'vitesse_max': 'Vitesse maximale', 'autonomie': 'Autonomie annoncée', 'poids': 'Poids', 'charge_max': 'Charge maximale',
+            'garantie': 'Garantie', 'batterie': 'Batterie', 'moteur': 'Moteur', 'roues': 'Roues', 'pneus': 'Pneus', 'freins': 'Freins',
+            'suspensions': 'Suspensions', 'etancheite': 'Étanchéité', 'vitesse_debridee': 'Vitesse une fois débridée (interdit sur la voie publique)'}
+SPECS_FICHE = ('vitesse_max', 'autonomie', 'poids', 'charge_max', 'garantie')
+ORDRE_TECH = ('vitesse_max', 'autonomie', 'batterie', 'moteur', 'poids', 'charge_max', 'roues', 'pneus', 'freins', 'suspensions', 'etancheite', 'garantie', 'vitesse_debridee')
+
+
 def valeur_spec(s):
     v = s['valeur']
+    if isinstance(v, str):
+        return html.escape(v)
     txt = ('%g' % v).replace('.', ',')
     return '%s&nbsp;%s' % (txt, html.escape(s['unite']))
+
+
+def typo(t):
+    """Texte brut du catalogue -> HTML : échappé, espaces insécables français."""
+    t = html.escape(t, quote=False)
+    t = re.sub(r' ([?!:;»])', r'&nbsp;\1', t)
+    t = t.replace('« ', '«&nbsp;')
+    t = re.sub(r'(\d) (?=\d{3}(?!\d))', r'\1&nbsp;', t)                          # 1 080 : chiffres groupés
+    t = re.sub(r'(\d) (km/h|km|kg|Wh|W|V|Ah|Nm|mm|g|h|mois|ans|pouces|%|€)(?!\w)', r'\1&nbsp;\2', t)
+    return t
+
+
+def niveaux_ariane(p):
+    """[(libellé, chemin de la page de catégorie)] entre l'accueil et la fiche."""
+    if p['categorie'] == 'scooter':
+        return [('Scooters électriques', 'scooters-electriques/index.html')]
+    mode = ('À louer', 'trottinettes/a-louer.html') if 'location' in p['modes'] else ('À acheter', 'trottinettes/a-acheter.html')
+    return [('Trottinettes', 'trottinettes/index.html'), mode]
+
+
+def fil_ariane(p, dossier=S):
+    """Fil d'Ariane de la fiche : un niveau n'est un lien que si sa page existe déjà (catégories créées au lot C)."""
+    morceaux = ['<a href="/">Accueil</a>']
+    for lib, chemin in niveaux_ariane(p):
+        url = '/' + chemin[:-5].replace('/index', '')
+        morceaux.append('<a href="%s">%s</a>' % (url, lib) if os.path.exists(dossier + chemin) else '<span>%s</span>' % lib)
+    morceaux.append('<span aria-current="page">%s</span>' % html.escape(p['nom']))
+    return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % '<span aria-hidden="true">/</span>'.join(morceaux)
+
+
+def specs_fiche(p):
+    specs = p.get('specs', {})
+    return '<dl class="fiche__specs">%s</dl>' % ''.join(
+        '<div><dt>%s</dt><dd>%s</dd></div>' % (LIBELLES[k], valeur_spec(specs[k])) for k in SPECS_FICHE if k in specs)
+
+
+def fiche_technique(p):
+    specs = p.get('specs', {})
+    lignes = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (LIBELLES[k], valeur_spec(specs[k])) for k in ORDRE_TECH if k in specs)
+    return ('<div class="art-table-wrap"><table class="art-table art-table--fiche"><caption>Caractéristiques de %s (fiche constructeur)</caption>'
+            '<tbody>%s</tbody></table></div>') % (html.escape(p['nom']), lignes)
 
 
 def date_fr(d):
@@ -79,12 +129,13 @@ def carte_produit(p):
     o = offre(p)
     src, w, h = image_carte(p)
     ref = ' referrerpolicy="no-referrer"' if src.startswith('http') else ''
-    url = '/' + p['page'][:-5]
+    url = url_fiche(p)
     nom = html.escape(p['nom'])
     return ('<article class="carte"><a class="carte__lien" href="%s">'
             '<span class="carte__img"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"%s></span>'
             '<span class="carte__corps">%s<span class="carte__nom">%s</span>%s'
-            '<span class="carte__date">Prix relevé le %s</span></span></a></article>') % (
+            '<span class="carte__date">Prix relevé le %s</span>'
+            '<span class="carte__voir">Voir la fiche</span></span></a></article>') % (
         url, html.escape(src, quote=True), w, h, nom, ref, badge_mode(p), nom,
         prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'),
         date_fr(date_prix(p)))

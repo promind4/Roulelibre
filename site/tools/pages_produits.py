@@ -10,7 +10,7 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92),
 R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, date_releve, lien_partenaire, eur
+from catalogue import charger, date_releve, lien_partenaire, eur, url_fiche
 from composants import encadre_decision, cartes_alternatives
 from versions import remplacer_versions
 CAT = {p['slug']: p for p in charger()}
@@ -39,7 +39,7 @@ cout36 = 5900 + 36 * g['36']['5900']
 
 ULTRA = dict(
     slug='agaru-ultra',
-    alternatives=['isinwheel-gt2', 'circular-210-super'],
+    alternatives=TOUS['agaru-ultra']['alternatives'],
     texte_bouton='Voir l’Agaru Ultra sur augment.eco',
     fichier='agaru-ultra.html',
     nom='Agaru Ultra',
@@ -156,7 +156,7 @@ batt = c['accessoires'].get('360-1080-Wh-Battery-Extra-Charge-ONE_TIME-69000', [
 
 S360 = dict(
     slug='e-scooter-360',
-    alternatives=['agaru-ultra', 'isinwheel-gt2'],
+    alternatives=TOUS['e-scooter-360']['alternatives'],
     texte_bouton='Voir le 360 sur augment.eco',
     fichier='e-scooter-360.html',
     nom='E-scooter 360',
@@ -267,11 +267,11 @@ fs = sm['financement']
 
 SMART = dict(
     slug='agaru-smart',
-    alternatives=['isinwheel-s9max', 'agaru-ultra'],
+    alternatives=TOUS['agaru-smart']['alternatives'],
     texte_bouton='Voir l’Agaru Smart sur augment.eco',
     fichier='agaru-smart.html',
     nom='Agaru Smart',
-    titre='Agaru Smart : avis, prix et fiche technique',
+    titre='Agaru Smart : avis détaillé, prix et limites',
     description='Agaru Smart d’Augment : trottinette électrique pliable, 50 km d’autonomie, 499 Wh, 20 kg, %s. Avis, fiche technique et différences avec l’Ultra.'
                 % eur(sm['achat']).replace('&nbsp;', ' '),
     eyebrow='Trottinette électrique · Augment',
@@ -376,7 +376,7 @@ vol_c = (ci.get('services') or {}).get('Theft-coverage')
 
 CIRCULAR = dict(
     slug='circular-210-super',
-    alternatives=['agaru-ultra', 'isinwheel-s9'],
+    alternatives=TOUS['circular-210-super']['alternatives'],
     texte_bouton='Voir la Circular 210 Super sur augment.eco',
     fichier='circular-210-super.html',
     nom='Circular 210 Super',
@@ -500,7 +500,7 @@ def page(p, dossier=S):
       <p class="lead art__chapo">%(chapo)s</p>
       <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span><span>Prix vérifiés le %(maj)s</span></p>
     </header>
-    <div class="wrap art__decision-wrap">%(decision)s</div>
+    <div class="wrap art__decision-wrap"><a class="art__vers-fiche" href="%(fiche)s">Voir la fiche produit, le prix et les caractéristiques <span aria-hidden="true">→</span></a>%(decision)s</div>
     <figure class="wrap art__hero art__hero--produit%(hero_cls)s">
       %(hero_img)s
     </figure>
@@ -521,7 +521,7 @@ def page(p, dossier=S):
       </div>
     </div>
   </article>
-</main>''' % dict(p, maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, fiche=url_fiche(TOUS[p['slug']]), maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

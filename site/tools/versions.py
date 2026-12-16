@@ -3,7 +3,7 @@
 La version de style.css reste tenue dans partials/head.html. À incrémenter ici quand article.css change."""
 import re
 
-ARTICLE_CSS = '20261216c'
+ARTICLE_CSS = '20261217b'
 
 
 def remplacer_versions(html):

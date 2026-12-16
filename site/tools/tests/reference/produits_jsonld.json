@@ -247,7 +247,7 @@
    ]
   }
  ],
- "agaru-smart.html": [
+ "trottinettes/agaru-smart.html": [
   {
    "@type": "Product",
    "name": "Agaru Smart",
@@ -269,11 +269,11 @@
      "url": "https://augment.eco/fr-fr/"
     }
    },
-   "@id": "https://www.roulelibre.fr/agaru-smart#produit",
-   "url": "https://www.roulelibre.fr/agaru-smart"
+   "@id": "https://www.roulelibre.fr/trottinettes/agaru-smart#produit",
+   "url": "https://www.roulelibre.fr/trottinettes/agaru-smart"
   }
  ],
- "agaru-ultra.html": [
+ "trottinettes/agaru-ultra.html": [
   {
    "@type": "Product",
    "name": "Agaru Ultra",
@@ -295,11 +295,11 @@
      "url": "https://augment.eco/fr-fr/"
     }
    },
-   "@id": "https://www.roulelibre.fr/agaru-ultra#produit",
-   "url": "https://www.roulelibre.fr/agaru-ultra"
+   "@id": "https://www.roulelibre.fr/trottinettes/agaru-ultra#produit",
+   "url": "https://www.roulelibre.fr/trottinettes/agaru-ultra"
   }
  ],
- "circular-210-super.html": [
+ "trottinettes/circular-210-super.html": [
   {
    "@type": "Product",
    "name": "Circular 210 Super",
@@ -333,11 +333,11 @@
      }
     }
    },
-   "@id": "https://www.roulelibre.fr/circular-210-super#produit",
-   "url": "https://www.roulelibre.fr/circular-210-super"
+   "@id": "https://www.roulelibre.fr/trottinettes/circular-210-super#produit",
+   "url": "https://www.roulelibre.fr/trottinettes/circular-210-super"
   }
  ],
- "e-scooter-360.html": [
+ "scooters-electriques/e-scooter-360.html": [
   {
    "@type": "Product",
    "name": "E-scooter 360",
@@ -359,8 +359,8 @@
      "url": "https://augment.eco/fr-fr/"
     }
    },
-   "@id": "https://www.roulelibre.fr/e-scooter-360#produit",
-   "url": "https://www.roulelibre.fr/e-scooter-360"
+   "@id": "https://www.roulelibre.fr/scooters-electriques/e-scooter-360#produit",
+   "url": "https://www.roulelibre.fr/scooters-electriques/e-scooter-360"
   }
  ]
 }

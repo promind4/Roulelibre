@@ -105,3 +105,17 @@ def test_page_parametree():
     assert 'le prix affiché sur isinwheel.fr au moment de la commande fait foi' in h
     assert '<img src="https://cdn.example/x.jpg?v=1&amp;w=800" width="1000" height="1000"' in h
     assert 'srcset' not in h.split('art__hero', 1)[1].split('</figure>', 1)[0]
+
+
+def test_avis_renvoie_vers_la_fiche():
+    """Chaque avis commence son bloc de décision par un lien vers la fiche, et aucun titre ne dit « fiche technique »."""
+    with tempfile.TemporaryDirectory() as d:
+        d = d.replace(chr(92), '/') + '/'
+        for p in _fiches():
+            pages_produits.page(p, dossier=d)
+            h = aide.lire(d + p['fichier'])
+            fiche = catalogue.url_fiche(pages_produits.TOUS[p['slug']])
+            attendu = '<div class="wrap art__decision-wrap"><a class="art__vers-fiche" href="%s">' % fiche
+            assert attendu in h, p['fichier']
+            titre = re.search(r'<title>(.*?)</title>', h).group(1)
+            assert 'fiche technique' not in titre.lower(), (p['fichier'], titre)

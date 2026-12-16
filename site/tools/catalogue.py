@@ -108,3 +108,20 @@ def image_produit(produit, site):
     """URL absolue de l'image principale : fichier local de site/img/ ou image distante fournie par le flux."""
     img = produit['image']
     return img if img.startswith(('http://', 'https://')) else site.rstrip('/') + '/img/' + img
+
+
+DOSSIERS = {'trottinette': 'trottinettes', 'scooter': 'scooters-electriques'}
+
+
+def chemin_fiche(produit):
+    """Fichier de la fiche produit, relatif à site/ : trottinettes/<slug>.html ou scooters-electriques/<slug>.html."""
+    return '%s/%s.html' % (DOSSIERS[produit['categorie']], produit['slug'])
+
+
+def url_fiche(produit):
+    return '/' + chemin_fiche(produit)[:-5]
+
+
+def url_avis(produit):
+    """Adresse de la page « avis » (page modèle historique, à la racine)."""
+    return '/' + produit['page'][:-5]

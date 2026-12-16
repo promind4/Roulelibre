@@ -6,7 +6,7 @@
 
 - [Accueil](https://www.roulelibre.fr/) : la gamme, la location expliquée, avis clients, FAQ
 - [Comparatif](https://www.roulelibre.fr/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
-- Fiches produits : https://www.roulelibre.fr/agaru-ultra, https://www.roulelibre.fr/agaru-smart, https://www.roulelibre.fr/e-scooter-360, https://www.roulelibre.fr/circular-210-super
+- Fiches produits : https://www.roulelibre.fr/trottinettes/agaru-ultra, https://www.roulelibre.fr/trottinettes/agaru-smart, https://www.roulelibre.fr/scooters-electriques/e-scooter-360, https://www.roulelibre.fr/trottinettes/circular-210-super
 - [Simulateur de location](https://www.roulelibre.fr/configurateur) : prix mensuel selon la durée, l'acompte et les options
 - [Vidéos](https://www.roulelibre.fr/videos) : tests et avis vidéo
 
@@ -22,6 +22,6 @@ Source officielle et prix faisant foi : https://augment.eco/fr-fr/
 
 ## Autres marques (France, achat seul)
 
-- [isinwheel S9](https://www.roulelibre.fr/isinwheel-s9) : 178,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
-- [isinwheel S9MAX](https://www.roulelibre.fr/isinwheel-s9max) : 298,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
-- [isinwheel GT2](https://www.roulelibre.fr/isinwheel-gt2) : 528,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
+- [isinwheel S9](https://www.roulelibre.fr/trottinettes/isinwheel-s9) : 178,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
+- [isinwheel S9MAX](https://www.roulelibre.fr/trottinettes/isinwheel-s9max) : 298,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
+- [isinwheel GT2](https://www.roulelibre.fr/trottinettes/isinwheel-gt2) : 528,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).

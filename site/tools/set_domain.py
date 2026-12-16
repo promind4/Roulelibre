@@ -13,7 +13,8 @@ OG = SITE + '/img/og.jpg'
 sys.path.insert(0, S + 'tools')
 from faq_accueil import FAQ
 
-from catalogue import charger, date_prix, image_produit, marques, offre, releve_augment
+from catalogue import charger, chemin_fiche, date_prix, image_produit, marques, offre, releve_augment, url_fiche
+import composants
 
 CATALOGUE = charger()
 MARQUES = marques()
@@ -56,7 +57,7 @@ def product(p):
 
 
 PRODUCTS = [product(p) for p in CATALOGUE]
-PAGES_PRODUITS = {p['page']: p['nom'] for p in CATALOGUE}
+PAGES_PRODUITS = {chemin_fiche(p): p['nom'] for p in CATALOGUE}  # le Product est porté par la fiche, pas par l'avis
 PRODUITS_ACCUEIL = [product(p) for p in CATALOGUE if p['marque'] == 'augment']  # jusqu'au lot 4 (accueil et comparatif multi-marques)
 
 
@@ -98,8 +99,8 @@ def prix_llms_autres(R):
         if not o or not o['achat']:
             continue
         domaine = re.sub(r'^www\.', '', urllib.parse.urlparse(MARQUES[p['marque']]['vendeur']['url']).netloc)
-        lignes.append('- [%s](%s/%s) : %s € à l\'achat (prix relevé le %s sur %s, lien partenaire AWIN).'
-                      % (p['nom'], SITE, p['page'][:-5], eur_fr(o['achat']), date_prix(p, R).strftime('%d/%m/%Y'), domaine))
+        lignes.append('- [%s](%s%s) : %s € à l\'achat (prix relevé le %s sur %s, lien partenaire AWIN).'
+                      % (p['nom'], SITE, url_fiche(p), eur_fr(o['achat']), date_prix(p, R).strftime('%d/%m/%Y'), domaine))
     return '\n## Autres marques (France, achat seul)\n\n' + '\n'.join(lignes) + '\n' if lignes else ''
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
@@ -111,6 +112,22 @@ def crumbs(label, path):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': label, 'item': SITE + path}]}
+
+def crumbs_multi(niveaux):
+    """Fil d'Ariane à plusieurs niveaux : [(libellé, chemin)] ; le premier est l'accueil."""
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': lib, 'item': SITE + path} for i, (lib, path) in enumerate(niveaux)]}
+
+
+def crumbs_fiche(p):
+    """Fil de la fiche ; les niveaux dont la page n'existe pas encore (catégories, lot C) sont omis et les positions renumérotées."""
+    niv = [('Accueil', '/')]
+    for lib, chemin in composants.niveaux_ariane(p):
+        if os.path.exists(S + chemin):
+            niv.append((lib, '/' + chemin[:-5].replace('/index', '')))
+    niv.append((p['nom'], url_fiche(p)))
+    return crumbs_multi(niv)
+
 
 def faq_from_page(html):
     out = []
@@ -132,16 +149,19 @@ PAGES = {
     'a-propos.html': ('/a-propos', 'website'),
     'mentions-legales.html': ('/mentions-legales', 'website'),
     'confidentialite.html': ('/confidentialite', 'website'),
-    'agaru-ultra.html': ('/agaru-ultra', 'website'),
-    'e-scooter-360.html': ('/e-scooter-360', 'website'),
-    'agaru-smart.html': ('/agaru-smart', 'website'),
-    'circular-210-super.html': ('/circular-210-super', 'website'),
+    'agaru-ultra.html': ('/agaru-ultra', 'article'),
+    'e-scooter-360.html': ('/e-scooter-360', 'article'),
+    'agaru-smart.html': ('/agaru-smart', 'article'),
+    'circular-210-super.html': ('/circular-210-super', 'article'),
 }
 LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'comparateur.html': 'Comparatif', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
 for p in CATALOGUE:
-    PAGES.setdefault(p['page'], ('/' + p['page'][:-5], 'website'))
+    PAGES.setdefault(p['page'], ('/' + p['page'][:-5], 'article'))
     LABELS.setdefault(p['page'], p['nom'])
+    PAGES[chemin_fiche(p)] = (url_fiche(p), 'product')
+FICHES = {chemin_fiche(p): p for p in CATALOGUE}
+AVIS = {p['page']: p for p in CATALOGUE}
 
 def umami_tag():
     """Balise Umami (auto-hébergé sur le VPS) : écrite seulement si tools/data/umami.json contient un website_id."""
@@ -226,6 +246,14 @@ for f, (path, kind) in PAGES.items():
         pairs = faq_from_page(html)
         if pairs:
             graph.append(faqpage(pairs))
+    if f in AVIS:
+        p_avis = AVIS[f]
+        graph.append({'@type': 'Article', '@id': url + '#article', 'headline': title, 'description': desc, 'dateModified': maj, 'inLanguage': 'fr-FR',
+                      'author': {'@id': SITE + '/#editeur'}, 'publisher': {'@id': SITE + '/#editeur'},
+                      'about': {'@id': SITE + url_fiche(p_avis) + '#produit'}, 'image': image_produit(p_avis, SITE)})
+        pairs = faq_from_page(html)
+        if pairs:
+            graph.append(faqpage(pairs))
     if f in PAGES_PRODUITS:
         pr = dict(next(x for x in PRODUCTS if x['name'] == PAGES_PRODUITS[f]))
         pr['@id'] = url + '#produit'
@@ -234,7 +262,9 @@ for f, (path, kind) in PAGES.items():
         pairs = faq_from_page(html)
         if pairs:
             graph.append(faqpage(pairs))
-    if f in LABELS:
+    if f in FICHES:
+        graph.append(crumbs_fiche(FICHES[f]))
+    elif f in LABELS:
         graph.append(crumbs(LABELS[f], path))
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     block = ('\n<!-- SEO:START -->\n'
@@ -279,6 +309,7 @@ io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
     '# Robot d’entraînement seul (Common Crawl) : non nécessaire.\nUser-agent: CCBot\nDisallow: /\n\n'
     'Sitemap: %s/sitemap.xml\n' % SITE)
 
+FICHES_LLMS = ', '.join(SITE + url_fiche(p) for s_ in ('agaru-ultra', 'agaru-smart', 'e-scooter-360', 'circular-210-super') for p in CATALOGUE if p['slug'] == s_)
 io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 > Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
@@ -287,7 +318,7 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 - [Accueil](%s/) : la gamme, la location expliquée, avis clients, FAQ
 - [Comparatif](%s/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
-- Fiches produits : %s/agaru-ultra, %s/agaru-smart, %s/e-scooter-360, %s/circular-210-super
+- Fiches produits : %s
 - [Simulateur de location](%s/configurateur) : prix mensuel selon la durée, l'acompte et les options
 - [Vidéos](%s/videos) : tests et avis vidéo
 
@@ -297,6 +328,6 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
+''' % (NAME, SITE, SITE, FICHES_LLMS, SITE, SITE, prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')
