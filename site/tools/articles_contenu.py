@@ -292,6 +292,7 @@ dict(
 # ---------------------------------------------------------------------------------------------
 dict(
  slug='scooter-electrique-pliable-45-km-h',
+ catalogue='scooter',          # bloc « Modèles du catalogue » (tools/composants.modeles_du_guide) : scooters d'abord
  categorie='Scooter 45 km/h',
  titre_seo='Scooter électrique pliable 45 km/h : permis et assurance',
  description='Permis AM, carte grise, assurance, casque, rangement en appartement : le guide simple du scooter électrique pliable 45 km/h, avec l’E-scooter 360.',
@@ -536,7 +537,7 @@ dict(
 <p>Avec ses <strong>36 kg</strong>, l’E-scooter 360 ne se porte pas dans des escaliers étroits au quotidien. En revanche, son pliage ultra-compact (sa roue arrière pivote sous la selle) lui permet de rentrer dans les ascenseurs parisiens les plus exigus. Et surtout : <strong>sa batterie de 5,2 kg est amovible</strong>. Vous pouvez laisser le châssis dans un local à vélos ou dans le coffre d’une voiture et ne monter que la batterie chez vous pour la recharger en quelques heures sur une prise secteur ordinaire.</p>
 ''',
  cta=dict(titre='Simulez votre véhicule idéal', texte='Comparez en direct les mensualités de location de l’Agaru Ultra et de l’E-scooter 360 selon votre durée d’engagement.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--secondary" href="../configurateur.html">Accéder au simulateur <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../configurateur.html">Accéder au simulateur <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
   ('Peut-on rouler sur les pistes cyclables avec un scooter électrique 45 km/h ?', 'Non. Tout véhicule homologué dans la catégorie cyclomoteur L1e (capable d’atteindre 45 km/h) a l’obligation de circuler sur la chaussée et n’a pas le droit d’emprunter les pistes ou bandes cyclables.'),
   ('Quel est le principal avantage de l’E-scooter 360 par rapport à un scooter classique ?', 'Son châssis pliable breveté et sa batterie amovible : vous pouvez le ranger directement dans votre appartement ou au bureau sans avoir besoin d’un garage fermé ni d’une borne de recharge dans la rue.'),
@@ -685,7 +686,7 @@ dict(
 </ul>
 ''',
  cta=dict(titre='Quel modèle correspond à votre budget&nbsp;?', texte='Simulez votre achat ou votre location et calculez vos économies mensuelles sur l’Agaru Ultra dans notre outil interactif.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--secondary" href="../comparateur.html#gamme">Comparer les 14 critères <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../comparateur.html#gamme">Comparer les 14 critères <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
   ('L’Agaru Ultra est-elle plus rapide que l’Agaru Smart ?', 'Non. Les deux modèles sont légalement bridés à 25 km/h conformément au Code de la route pour les engins de déplacement personnel motorisés. En revanche, l’Ultra maintient sa vitesse maximale plus facilement dans les montées lorsque la batterie faiblit.'),
   ('Peut-on louer l’Agaru Smart ?', 'Non, sur le marché français, Augment ne propose la formule d’abonnement avec réparations incluses que sur l’Agaru Ultra et l’E-scooter 360. L’Agaru Smart est réservée à l’achat comptant ou au paiement échelonné.'),
@@ -724,7 +725,7 @@ dict(
 <p>Sur les trains concernés, SNCF Connect interdit la recharge des batteries d’engins motorisés à bord. Rechargez avant le départ et consultez la politique du transporteur pour les conditions spécifiques, notamment internationales.</p>
 ''',
  cta=dict(titre='Facilitez vos trajets du quotidien', texte='Découvrez comment la trottinette électrique pliable remplace avantageusement la voiture en complément des transports en commun.',
-          boutons=['<a class="btn btn--primary" href="forfait-mobilites-durables-trottinette-electrique.html">Voir le forfait mobilités durables <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--secondary" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="forfait-mobilites-durables-trottinette-electrique.html">Voir le forfait mobilités durables <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
   ('Une trottinette pliée est-elle acceptée en TGV INOUI ?', 'SNCF Connect indique un gabarit maximal de 90 × 130 × 50 cm et recommande une housse. Des restrictions supplémentaires sont annoncées à compter du 13 décembre 2026 : vérifiez les règles avant le voyage.'),
   ('Peut-on emporter un E-scooter 360 dans le train ?', 'Ne présumez pas qu’un véhicule à assise sera accepté. SNCF Connect annonce une restriction pour les trottinettes à assise à compter du 13 décembre 2026 : vérifiez auprès du transporteur.'),
@@ -817,7 +818,7 @@ dict(
 ''',
  cta=dict(titre='Vous hésitez encore&nbsp;?', texte='Comparez les trois modèles, puis simulez le coût réel de la location ou de l’achat avant de vous décider.',
           boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif <span class="arr" aria-hidden="true">→</span></a>',
-                   '<a class="btn btn--secondary" href="../configurateur.html">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>']),
+                   '<a class="btn btn--ink" href="../configurateur.html">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
   ('Augment est-il une entreprise fiable ?', 'Augment existe depuis 2015, opère dans 11 pays et compte plus de 80 salariés selon son site. Sur Trustpilot, 80 % des près de 5 300 avis donnent 4 ou 5 étoiles, et 13 % une seule étoile.'),
   ('Comment contacter le service client Augment ?', 'Par le centre d’aide (help.augment.eco) et par le chat du site augment.eco. Gardez une trace écrite de vos échanges et notez vos numéros de dossier.'),
@@ -903,7 +904,7 @@ dict(
 ''',
  cta=dict(titre='Calculez votre mensualité', texte='Choisissez le modèle, la durée et l’acompte : le simulateur affiche la mensualité et le coût total, au prix d’augment.eco.',
           boutons=['<a class="btn btn--primary" href="../configurateur.html">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
-                   '<a class="btn btn--secondary" href="louer-ou-acheter-trottinette-electrique.html">Louer ou acheter&nbsp;? <span class="arr" aria-hidden="true">→</span></a>']),
+                   '<a class="btn btn--ink" href="louer-ou-acheter-trottinette-electrique.html">Louer ou acheter&nbsp;? <span class="arr" aria-hidden="true">→</span></a>']),
  faq=[
   ('Quelle est la différence entre LOA et abonnement ?', 'La LOA est une location assortie d’une option d’achat, encadrée comme un crédit à la consommation. L’abonnement Augment est une location longue durée avec un service de réparation compris et une option d’achat proposée par Augment en fin de contrat.'),
   ('Le paiement en plusieurs fois est-il un crédit ?', 'Oui. Chez Augment, il passe par un crédit PayPal sur 24 mois au TAEG fixe de 15,99 %. Sur l’Agaru Ultra, le crédit coûte 89,19 € au total.'),

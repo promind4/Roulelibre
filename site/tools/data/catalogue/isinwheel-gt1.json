@@ -26,6 +26,13 @@
    "verifie_le": "2026-12-16",
    "note": "vitesse par défaut indiquée dans le tableau de la fiche"
   },
+  "vitesse_debridee": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16",
+   "note": "Après le déverrouillage 15/25/35/45 km/h (tableau de la fiche)"
+  },
   "autonomie": {
    "valeur": 45,
    "unite": "km",

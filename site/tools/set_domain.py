@@ -60,6 +60,7 @@ def product(p):
 
 
 PRODUCTS = [product(p) for p in CATALOGUE]
+AVEC_OFFRE = {x['name'] for x in PRODUCTS if 'offers' in x}   # Google exige offers, review ou aggregateRating : sans prix connu, pas de Product
 PAGES_PRODUITS = {chemin_fiche(p): p['nom'] for p in CATALOGUE}  # le Product est porté par la fiche, pas par l'avis
 AUGMENT_PUBLIES = [p for p in CATALOGUE if p['marque'] == 'augment']   # page Augment et comparatif Augment (ItemList vers les fiches)
 
@@ -215,6 +216,7 @@ PAGES = {
     'a-propos.html': ('/a-propos', 'website'),
     'mentions-legales.html': ('/mentions-legales', 'website'),
     'confidentialite.html': ('/confidentialite', 'website'),
+    '404.html': ('/404', 'website'),
     'agaru-ultra.html': ('/agaru-ultra', 'article'),
     'e-scooter-360.html': ('/e-scooter-360', 'article'),
     'agaru-smart.html': ('/agaru-smart', 'article'),
@@ -343,16 +345,17 @@ for f, (path, kind) in PAGES.items():
         p_avis = AVIS[f]
         article = {'@type': 'Article', '@id': url + '#article', 'headline': title, 'description': desc, 'dateModified': maj, 'inLanguage': 'fr-FR',
                    'author': {'@id': SITE + '/#editeur'}, 'publisher': {'@id': SITE + '/#editeur'},
-                   'about': {'@id': SITE + url_fiche(p_avis) + '#produit'}, 'image': image_produit(p_avis, SITE)}
+                   'about': {'@id': SITE + url_fiche(p_avis) + ('#produit' if p_avis['nom'] in AVEC_OFFRE else '#page')}, 'image': image_produit(p_avis, SITE)}
         if date_publication(f):
             article['datePublished'] = date_publication(f)
         graph.append(article)
         ajouter_faq(graph, html)
     if f in PAGES_PRODUITS:
-        pr = dict(next(x for x in PRODUCTS if x['name'] == PAGES_PRODUITS[f]))
-        pr['@id'] = url + '#produit'
-        pr['url'] = url
-        graph.append(pr)
+        if PAGES_PRODUITS[f] in AVEC_OFFRE:
+            pr = dict(next(x for x in PRODUCTS if x['name'] == PAGES_PRODUITS[f]))
+            pr['@id'] = url + '#produit'
+            pr['url'] = url
+            graph.append(pr)
         ajouter_faq(graph, html)
     if f in FICHES:
         graph.append(crumbs_fiche(FICHES[f]))

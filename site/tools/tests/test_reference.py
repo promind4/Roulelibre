@@ -24,10 +24,18 @@ def test_un_seul_product_par_modele_les_listes_pointent_vers_les_fiches():
             continue
         for n in aide.noeuds_produits(page):
             if n['@type'] == 'Product':
+                assert 'offers' in n, f
                 vus.append(n['name'])
             else:
                 assert all('item' not in it and it['url'].startswith('https://www.roulelibre.fr/') for it in n['itemListElement']), f
-    assert sorted(vus) == sorted(p['nom'] for p in charger())
+    from catalogue import offre, releve_augment
+    releve = releve_augment()
+    avec_offre = []
+    for p in charger():
+        o = offre(p, releve)
+        if o and (o['achat'] or o['mensuel_min']):
+            avec_offre.append(p['nom'])
+    assert sorted(vus) == sorted(avec_offre)      # exactement un Product par modèle ayant une offre, aucun pour les autres
     augment = ['https://www.roulelibre.fr' + url_fiche(p) for p in charger() if p['marque'] == 'augment']
     for page in ('location-trottinette-electrique.html', 'comparateur.html'):
         (liste,) = aide.noeuds_produits(page)

@@ -26,6 +26,13 @@
    "verifie_le": "2026-12-16",
    "note": "vitesse par défaut indiquée dans le tableau de la fiche"
   },
+  "vitesse_debridee": {
+   "valeur": 50,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16",
+   "note": "Vitesse de déverrouillage 20/30/40/50 km/h (tableau de la fiche)"
+  },
   "batterie": {
    "valeur": "48 V, 15,6 Ah",
    "unite": "",

@@ -9,7 +9,9 @@
    - title : titre en français (traduit si la vidéo est dans une autre langue)
    - partner : true pour une vidéo d'un partenaire commercial d'Augment (sponsoring, etc.)
    La vidéo doit autoriser l'intégration (vérifier avec https://www.youtube.com/oembed?url=<lien>).
-   Le lecteur (youtube-nocookie.com) ne se charge qu'au clic du visiteur. */
+   Le lecteur (youtube-nocookie.com) ne se charge qu'au clic du visiteur.
+   Une liste data-videos vide affiche toutes les vidéos ; data-videos="agaru" n'affiche que ce modèle
+   (page Vidéos : un groupe [data-video-group] par modèle, masqué quand le filtre n'y laisse aucune vidéo). */
 (function () {
   'use strict';
 
@@ -65,7 +67,10 @@
   /* ---------- Cartes ---------- */
   var lists = document.querySelectorAll('[data-videos]');
   if (!lists.length) return;
-  lists.forEach(function (ul) { ul.innerHTML = VIDEOS.map(card).join(''); });
+  lists.forEach(function (ul) {
+    var m = ul.getAttribute('data-videos');
+    ul.innerHTML = VIDEOS.map(function (v, i) { return !m || v.model === m ? card(v, i) : ''; }).join('');
+  });
 
   /* ---------- Carrousel (accueil) : flèches à la souris, glisser au doigt ---------- */
   document.querySelectorAll('[data-carousel]').forEach(function (box) {
@@ -100,6 +105,9 @@
       document.querySelectorAll('[data-videos] .video').forEach(function (li) {
         var show = f === 'all' || (f === 'official' ? li.dataset.official === '1' : li.dataset.model === f);
         li.hidden = !show;
+      });
+      document.querySelectorAll('[data-video-group]').forEach(function (g) {
+        g.hidden = !g.querySelector('.video:not([hidden])');
       });
     });
   }

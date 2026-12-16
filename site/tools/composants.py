@@ -186,3 +186,104 @@ def cartes_alternatives(slugs, tous):
         return ''
     return ('<section class="art__alts" aria-labelledby="alts-t"><h2 id="alts-t">À comparer aussi</h2>'
             '<div class="cartes">%s</div></section>') % ''.join(carte_produit(p) for p in publies)
+
+
+# ---------- Maillage des guides Conseils vers les fiches (tools/build_articles.py) ----------
+_BLOQUANTS = {'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'caption', 'th', 'td', 'button', 'summary', 'figcaption'}
+_VIDES = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr'}
+
+
+def _motif_nom(nom):
+    return r'(?<![\w-])%s(?![\w-])' % r'(?:\s|&nbsp;)+'.join(re.escape(m) for m in nom.split())
+
+
+def _textes_liables(corps):
+    """(début, fin) des morceaux de texte d'un paragraphe ou d'une liste, hors titres, tableaux et liens."""
+    pile, pos, morceaux = [], 0, []
+    for m in re.finditer(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>', corps):
+        if m.start() > pos and not _BLOQUANTS.intersection(pile) and {'p', 'li'}.intersection(pile):
+            morceaux.append((pos, m.start()))
+        tag = m.group(2).lower()
+        if m.group(1):
+            if tag in pile:
+                del pile[len(pile) - 1 - pile[::-1].index(tag):]
+        elif not m.group(3) and tag not in _VIDES:
+            pile.append(tag)
+        pos = m.end()
+    return morceaux
+
+
+def _premiere_mention(corps, p, morceaux):
+    for debut, fin in morceaux:
+        m = re.compile(_motif_nom(p['nom'])).search(corps, debut, fin)
+        if m:
+            return m
+    return None
+
+
+def modeles_cites(corps, produits):
+    """Modèles publiés nommés dans le texte d'un guide (hors titres et tableaux), dans l'ordre de leur première mention."""
+    morceaux = _textes_liables(corps)
+    vus = [(m.start(), p) for p in produits for m in [_premiere_mention(corps, p, morceaux)] if m]
+    return [p for _, p in sorted(vus, key=lambda x: x[0])]
+
+
+def lier_modeles(corps, produits):
+    """Lien vers la fiche à la première mention de chaque modèle publié. Un lien existant vers l'ancienne page « avis »
+    dont le texte est le nom du modèle pointe désormais vers la fiche ; un modèle déjà lié à sa fiche n'est pas relié."""
+    for p in produits:
+        if p.get('page'):
+            corps = re.sub(r'<a href="/%s">(%s)</a>' % (re.escape(p['page'][:-5]), _motif_nom(p['nom'])),
+                           lambda m: '<a href="%s">%s</a>' % (url_fiche(p), m.group(1)), corps)
+    morceaux = _textes_liables(corps)
+    ajouts = []
+    for p in produits:
+        if 'href="%s"' % url_fiche(p) in corps:
+            continue
+        m = _premiere_mention(corps, p, morceaux)
+        if m:
+            ajouts.append((m.start(), m.end(), url_fiche(p)))
+    for debut, fin, url in sorted(ajouts, reverse=True):
+        corps = '%s<a href="%s">%s</a>%s' % (corps[:debut], url, corps[debut:fin], corps[fin:])
+    return corps
+
+
+def _de_la_categorie(p, categorie):
+    if categorie == 'scooter':
+        return p['categorie'] == 'scooter'
+    return p['categorie'] == 'trottinette' and p.get('usage') == 'urbaine'
+
+
+def modeles_du_guide(article, produits, n=3):
+    """Cartes du bloc « Modèles du catalogue » : les modèles nommés dans le guide (corps, titres et tableaux compris,
+    « en bref ») d'abord, puis ceux de la catégorie du guide
+    (article['catalogue'] : 'scooter', sinon trottinettes urbaines), d'une autre marque d'abord, dans l'ordre du catalogue."""
+    texte = re.sub(r'<[^>]+>', ' ', ' '.join([article['corps']] + list(article.get('en_bref', []))))
+    nommes = [(m.start(), p) for p in produits for m in [re.search(_motif_nom(p['nom']), texte)] if m]
+    choix = [p for _, p in sorted(nommes, key=lambda x: x[0])][:n]
+    for categorie in (article.get('catalogue'), None):
+        reste = [p for p in produits if _de_la_categorie(p, categorie) and p not in choix]
+        while reste and len(choix) < n:
+            marques_vues = {c['marque'] for c in choix}
+            p = next((q for q in reste if q['marque'] not in marques_vues), reste[0])
+            choix.append(p)
+            reste.remove(p)
+    return choix
+
+
+def bloc_catalogue(produits):
+    return ('<section class="art__alts" aria-labelledby="cat-art"><h2 id="cat-art">Modèles du catalogue</h2>'
+            '<div class="cartes">%s</div></section>') % ''.join(carte_produit(p) for p in produits)
+
+
+def boutons_avec_fiche(boutons, produits):
+    """Ajoute « Voir la fiche » devant un bouton marchand qui mène à la page d'un modèle publié (lien profond AWIN)."""
+    par_url = {p['url_marchand']: p for p in produits}
+    sortie = []
+    for b in boutons:
+        m = re.search(r'[?&;]ued=([^&"]+)', b)
+        p = par_url.get(urllib.parse.unquote(m.group(1))) if m else None
+        if p and 'href="%s"' % url_fiche(p) not in ''.join(boutons):
+            sortie.append('<a class="btn btn--light" href="%s">Voir la fiche <span class="arr" aria-hidden="true">→</span></a>' % url_fiche(p))
+        sortie.append(b)
+    return sortie

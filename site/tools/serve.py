@@ -41,6 +41,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.path = path + '.html' + ('?' + p.query if p.query else '')
         return super().do_GET()
 
+    def send_error(self, code, message=None, explain=None):
+        """Comme Vercel : une adresse inconnue renvoie le code 404 avec le contenu de 404.html (s'il existe)."""
+        page = os.path.join(ROOT, '404.html')
+        if code != 404 or not os.path.exists(page):
+            return super().send_error(code, message, explain)
+        corps = open(page, 'rb').read()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(corps)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(corps)
+
     def end_headers(self):
         # Pas de cache en local : le navigateur affiche toujours la dernière version générée
         self.send_header('Cache-Control', 'no-store')

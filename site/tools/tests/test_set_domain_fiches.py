@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import io, json, re
 import aide
-from catalogue import charger, chemin_fiche, url_fiche
+from catalogue import charger, chemin_fiche, offre, releve_augment, url_fiche
 
 
 def _ld(chemin):
@@ -9,17 +9,33 @@ def _ld(chemin):
     return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1).replace('<\\/', '</'))['@graph']
 
 
-def test_product_sur_la_fiche_seulement():
+def _a_une_offre(p):
+    o = offre(p, releve_augment())
+    return bool(o and (o['achat'] or o['mensuel_min']))
+
+
+def test_product_sur_la_fiche_seulement_si_elle_a_une_offre():
+    """Google exige offers : une fiche sans prix connu garde WebPage + BreadcrumbList (+ FAQPage), sans Product ; jamais deux Product."""
     aide.run('set_domain.py')
+    avec = sans = 0
     for p in charger():
-        types_fiche = [g['@type'] for g in _ld(chemin_fiche(p))]
-        assert 'Product' in types_fiche, p['slug']
+        fiche = _ld(chemin_fiche(p))
+        produits = [g for g in fiche if g['@type'] == 'Product']
+        if _a_une_offre(p):
+            avec += 1
+            assert len(produits) == 1 and 'offers' in produits[0], p['slug']
+        else:
+            sans += 1
+            assert produits == [], p['slug']
+            assert {'WebPage', 'BreadcrumbList'} <= {g['@type'] for g in fiche}, p['slug']
         if not p['page']:
             continue
-        types_avis = [g['@type'] for g in _ld(p['page'])]
-        assert 'Product' in types_fiche and 'Product' not in types_avis, p['slug']
+        assert 'Product' not in [g['@type'] for g in _ld(p['page'])], p['slug']
         art = next(g for g in _ld(p['page']) if g['@type'] == 'Article')
-        assert art['about']['@id'].endswith(url_fiche(p) + '#produit')
+        assert art['about']['@id'] == 'https://www.roulelibre.fr' + url_fiche(p) + ('#produit' if produits else '#page'), p['slug']
+        cible = [g for g in fiche if g.get('@id') == art['about']['@id']]
+        assert len(cible) == 1, p['slug']       # l'about pointe vers un nœud qui existe sur la fiche
+    assert avec and sans
 
 
 def test_fil_ariane_fiche():

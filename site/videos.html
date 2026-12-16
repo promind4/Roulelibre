@@ -20,7 +20,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=20261216c">
+<link rel="stylesheet" href="css/style.css?v=20261216d">
 
 <!-- SEO:START -->
 <link rel="canonical" href="https://www.roulelibre.fr/videos">
@@ -77,7 +77,7 @@
           <p class="eyebrow">Vus sur YouTube</p>
           <h1 id="titre-page">Vidéos de test.</h1>
         </div>
-        <p>Essais de médias et de chaînes spécialisées, et vidéos officielles d’Augment, signalées comme telles. Cliquez sur une vidéo pour la regarder ici, sans quitter le site.</p>
+        <p>Les essais en vidéo des modèles du catalogue, classés par modèle&nbsp;: médias, chaînes spécialisées et vidéos publiées par les marques, signalées comme officielles. Cliquez sur une vidéo pour la regarder ici, sans quitter le site.</p>
       </div>
 
       <fieldset class="videos__filters" data-video-filters>
@@ -90,7 +90,17 @@
         </div>
       </fieldset>
 
-      <ul class="videos__grid" role="list" data-videos></ul>
+      <!-- Un groupe par modèle, dans l'ordre du catalogue ; data-videos="<model>" reprend le champ model de js/videos.js. -->
+      <div class="videos__groupe" data-video-group>
+        <h2 class="videos__modele" id="v-agaru">Agaru</h2>
+        <p class="videos__fiches">Voir les fiches <a href="/trottinettes/agaru-smart">Agaru Smart</a> et <a href="/trottinettes/agaru-ultra">Agaru Ultra</a></p>
+        <ul class="videos__grid" role="list" data-videos="agaru" aria-labelledby="v-agaru"></ul>
+      </div>
+      <div class="videos__groupe" data-video-group>
+        <h2 class="videos__modele" id="v-360">E-scooter 360</h2>
+        <p class="videos__fiches">Voir la fiche <a href="/scooters-electriques/e-scooter-360">E-scooter 360</a></p>
+        <ul class="videos__grid" role="list" data-videos="360" aria-labelledby="v-360"></ul>
+      </div>
       <noscript><p class="videos__note">Activez JavaScript pour afficher les vidéos.</p></noscript>
     </div>
   </section>
@@ -98,7 +108,7 @@
   <section class="section vtext" aria-labelledby="vtext-title">
     <div class="wrap vtext__inner">
       <h2 id="vtext-title">Ce que montrent ces essais.</h2>
-      <p>Avant de louer ou d’acheter, rien ne vaut le véhicule en mouvement. Les tests indépendants montrent l’Agaru en ville et l’E-scooter 360 sur route&nbsp;: accélération, confort sur les pavés, pliage et rangement, autonomie annoncée face à l’usage réel. Plusieurs essais du 360 viennent de médias allemands, le scooter étant vendu en Allemagne avant la France&nbsp;: les titres sont traduits ici, les vidéos restent dans leur langue d’origine.</p>
+      <p>Rien ne vaut le véhicule en mouvement. Les tests indépendants montrent l’Agaru en ville et l’E-scooter 360 sur route&nbsp;: accélération, confort sur les pavés, pliage et rangement, autonomie annoncée face à l’usage réel. Plusieurs essais du 360 viennent de médias allemands, le scooter étant vendu en Allemagne avant la France&nbsp;: les titres sont traduits ici, les vidéos restent dans leur langue d’origine.</p>
       <p>Les vidéos publiées par Augment sont signalées comme officielles, et celles de ses partenaires comme telles. Pour comparer les modèles chiffres en main, voyez notre <a href="/comparateur">comparatif</a>&nbsp;; pour connaître le prix par mois, le <a href="/configurateur">simulateur de location</a>.</p>
       <ul class="vtext__list" role="list">
           <li><a href="https://www.youtube.com/watch?v=mEkZi-Sf6LI&amp;t=46s" target="_blank" rel="noopener">[J’ai testé pour vous] la trottinette d’Augment Eco</a><span>Agaru (trottinette) · La Provence Médias · Français</span></li>
@@ -189,6 +199,6 @@
 </div>
 
 <script src="js/main.js?v=20261216c" defer></script>
-<script src="js/videos.js?v=20261207a" defer></script>
+<script src="js/videos.js?v=20261216a" defer></script>
 </body>
 </html>

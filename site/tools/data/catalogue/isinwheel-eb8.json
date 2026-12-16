@@ -25,6 +25,13 @@
    "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
    "verifie_le": "2026-12-16"
   },
+  "vitesse_debridee": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16",
+   "note": "Après débridage (6/10/15/20/45 km/h) ; vitesse maximale prioritaire 45 km/h"
+  },
   "autonomie": {
    "valeur": 145,
    "unite": "km",

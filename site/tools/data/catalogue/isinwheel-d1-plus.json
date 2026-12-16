@@ -26,6 +26,13 @@
    "verifie_le": "2026-12-16",
    "note": "vitesse d’origine indiquée dans le tableau de la fiche"
   },
+  "vitesse_debridee": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16",
+   "note": "Vitesse après débridage 15/25/35/45 km/h (tableau de la fiche)"
+  },
   "autonomie": {
    "valeur": 65,
    "unite": "km",

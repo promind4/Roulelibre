@@ -29,7 +29,7 @@
 .art__body h2 { margin-top: 2.1em; font-size: clamp(25px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -.02em; color: var(--ink); scroll-margin-top: 100px; text-wrap: balance; }
 .art__body h2 + p { margin-top: .6em; }
 .art__body p { margin-bottom: 0; }
-.art__body a:not(.btn) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.art__body a:not(.btn):not(.carte__lien):not(.carte__lien *) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .art__body strong { color: var(--ink); font-weight: 600; }
 .art__body ul { padding-left: 1.2em; }
 .art__body ol { padding-left: 1.4em; }
@@ -242,7 +242,7 @@
 .cat__texte a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .cat .art__faq { max-width: 720px; }
 .cat__voir ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 720px; }
-.cat__voir a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.cat__voir a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .cat .btn { white-space: normal; height: auto; min-height: var(--h); padding: 12px 22px; text-align: center; }
   .cat__encart .btn { width: 100%; justify-content: center; }

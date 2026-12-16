@@ -25,3 +25,16 @@ def test_images_du_marchand():
     assert 'GT2-3.webp' in tous['isinwheel-gt2']['image']
     for slug in ('isinwheel-s9', 'isinwheel-s9max', 'isinwheel-gt2'):
         assert tous[slug]['image'].startswith('https://cdn.shopify.com/s/files/1/0594/3469/6868/'), slug
+
+
+def test_vitesses_debridees_sourcees():
+    """Toute vitesse débridée annoncée dépasse la vitesse par défaut et porte sa source (page produit du marchand, ou essai pour la GT2)."""
+    n = 0
+    for p in C.charger(publies_seulement=False):
+        if p['marque'] != 'isinwheel' or 'vitesse_debridee' not in p['specs']:
+            continue
+        n += 1
+        d, v = p['specs']['vitesse_debridee'], p['specs']['vitesse_max']
+        assert d['valeur'] > v['valeur'], p['slug']
+        assert d['unite'] == 'km/h' and d['verifie_le'] and d['source_url'].startswith('https://'), p['slug']
+    assert n >= 12

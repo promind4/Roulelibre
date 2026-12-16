@@ -26,6 +26,13 @@
    "verifie_le": "2026-12-16",
    "note": "vitesse par défaut indiquée dans le tableau de la fiche"
   },
+  "vitesse_debridee": {
+   "valeur": 50,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16",
+   "note": "Vitesses débridées 20/30/40/50 km/h (tableau de la fiche)"
+  },
   "autonomie": {
    "valeur": 60,
    "unite": "km",

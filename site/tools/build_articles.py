@@ -10,6 +10,8 @@ from articles_contenu import ARTICLES
 from versions import remplacer_versions
 from entete import remplacer as remplacer_entete, remplacer_pied
 from liens import absolutise
+from catalogue import charger, url_fiche
+from composants import lier_modeles, modeles_du_guide, bloc_catalogue, boutons_avec_fiche
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.roulelibre.fr').rstrip('/')
 NAME = sys.argv[2] if len(sys.argv) > 2 else 'Roulelibre'
@@ -28,6 +30,9 @@ head = remplacer_entete(head, 'conseils/index.html')   # en-tête commun, rubriq
 
 head, foot = absolutise(head, '/'), absolutise(foot, '/')
 BY = {a['slug']: a for a in ARTICLES}
+# Maillage vers les fiches (composants.py) : ajouté à la génération, hors empreinte ci-dessous (navigation, pas contenu rédactionnel).
+PUBLIES = charger()
+FICHE = {p['slug']: url_fiche(p) for p in PUBLIES}
 
 # Dates honnêtes : « Mis à jour le » ne change que si le contenu visible de l'article change
 # (titre, chapô, corps, FAQ, sources, image), pas à chaque génération. Mémoire : tools/data/dates_articles.json.
@@ -138,9 +143,10 @@ for a in ARTICLES:
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
-          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
+          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif de la gamme Augment</a>, les fiches <a href="%(f_ultra)s">Agaru Ultra</a>, <a href="%(f_smart)s">Agaru Smart</a>, <a href="%(f_circular)s">Circular 210 Super</a> et <a href="%(f_360)s">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
+        %(catalogue)s
         <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>Prix relevés sur augment.eco (France). <a href="../a-propos.html#methode">Notre méthode</a>.</p></section>
       </div>
     </div>
@@ -150,8 +156,10 @@ for a in ARTICLES:
                       ('<img src="../img/conseils/%s.webp" srcset="../img/conseils/%s-800.webp 800w, ../img/conseils/%s.webp 1536w" sizes="(max-width: 1100px) 100vw, 1100px" width="1536" height="1024" alt="%s" fetchpriority="high">' % (img, img, img, esc(alt))),
                  cat=a['categorie'], h1=a['h1'], chapo=a['chapo'], name=NAME, maj=date_fr(D[a['slug']]['maj']), lecture=a['lecture'], img=img, alt=esc(alt),
                  toc=''.join('<a href="#%s">%s</a>' % (i, t) for i, t in toc),
-                 bref=''.join('<li>%s</li>' % b for b in a['en_bref']), corps=a['corps'],
-                 cta_t=cta['titre'], cta_x=cta['texte'], cta_b=''.join(cta['boutons']),
+                 bref=''.join('<li>%s</li>' % b for b in a['en_bref']), corps=lier_modeles(a['corps'], PUBLIES),
+                 cta_t=cta['titre'], cta_x=cta['texte'], cta_b=''.join(boutons_avec_fiche(cta['boutons'], PUBLIES)),
+                 catalogue=bloc_catalogue(modeles_du_guide(a, PUBLIES)),
+                 f_ultra=FICHE['agaru-ultra'], f_smart=FICHE['agaru-smart'], f_circular=FICHE['circular-210-super'], f_360=FICHE['e-scooter-360'],
                  faq=''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>' % (q.replace(' ?', '&nbsp;?'), r) for q, r in a['faq']),
                  sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, t) for t, u in a['sources']),
                  lies=''.join(carte(BY[s], small=True) for s in a['lies'] if s in BY))

@@ -26,6 +26,13 @@
    "verifie_le": "2026-12-16",
    "note": "vitesse par défaut indiquée dans le tableau de la fiche"
   },
+  "vitesse_debridee": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16",
+   "note": "Après débridage (15/20/25/32/45 km/h) ; vitesse maximale prioritaire 45 km/h"
+  },
   "batterie": {
    "valeur": "48 V, 13 Ah",
    "unite": "",
