@@ -103,7 +103,7 @@ def carte(a, small=False):
     if a.get('anim'):
         thumb = 'fixe-' + thumb[5:]
     return ('<li class="acard"><a href="%s.html"><span class="acard__img"><img src="../img/conseils/%s"%s width="800" height="533" alt="%s" loading="lazy" decoding="async"></span>'
-            '<span class="acard__body"><span class="label acard__cat">%s</span><span class="acard__t">%s</span>%s<span class="acard__more">Lire l’article <span aria-hidden="true">→</span></span></span></a></li>'
+            '<span class="acard__body"><span class="label acard__cat">%s</span><span class="acard__t">%s</span>%s<span class="acard__more">Lire l’article</span></span></a></li>'
             ) % (a['slug'], thumb, animation, esc(alt), a['categorie'], a['h1'], '' if small else '<span class="acard__d">%s</span>' % a['description'])
 
 for a in ARTICLES:
@@ -126,7 +126,6 @@ for a in ARTICLES:
   <article class="art">
     <header class="wrap art__head">
       <nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><a href="index.html">Conseils</a><span aria-hidden="true">/</span><span>%(cat)s</span></nav>
-      <p class="eyebrow">%(cat)s</p>
       <h1>%(h1)s</h1>
       <p class="lead art__chapo">%(chapo)s</p>
       <p class="art__meta"><span>Par <a href="../a-propos.html">la rédaction de %(name)s</a></span><span>Relu par <a href="../a-propos.html#qui">l’éditeur</a></span><span>Mis à jour le %(maj)s</span><span>%(lecture)d&nbsp;min de lecture</span></p>
@@ -179,8 +178,7 @@ ld = {'@context': 'https://schema.org', '@graph': [
 main = '''<main id="contenu">
   <section class="wrap art__head art__head--list">
     <nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><span>Conseils</span></nav>
-    <p class="eyebrow">Conseils</p>
-    <h1>Bien choisir, bien rouler.</h1>
+    <h1>Bien choisir, bien rouler</h1>
     <p class="lead art__chapo">Des guides simples pour bien choisir, rouler en règle et tirer le meilleur de votre trottinette ou de votre scooter électrique.</p>
   </section>
   <section class="wrap art__list" aria-label="Articles"><ul class="acards acards--big">%s</ul></section>

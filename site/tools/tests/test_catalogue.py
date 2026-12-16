@@ -55,8 +55,7 @@ def test_lien_partenaire_augment_identique_a_l_existant_avec_marque_et_produit()
     assert C.lien_partenaire(ultra, 'Voir l’Agaru Ultra sur augment.eco', mq={'augment': {'awinmid': 131358}}) == (
         '<a class="btn btn--ink" href="https://www.awin1.com/cread.php?awinmid=131358&amp;awinaffid=3099440&amp;'
         'ued=https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-ultra%2F&amp;platform=pl" target="_blank" rel="sponsored noopener" '
-        'data-marque="augment" data-produit="agaru-ultra">Voir l’Agaru Ultra sur augment.eco '
-        '<span class="arr" aria-hidden="true">→</span></a>')
+        'data-marque="augment" data-produit="agaru-ultra">Voir l’Agaru Ultra sur augment.eco</a>')     # plus de flèche (lot F)
 
 
 def test_lien_partenaire_flux_echappe_les_esperluettes_et_garde_id_mesure():

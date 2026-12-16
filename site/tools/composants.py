@@ -2,7 +2,7 @@
 """Composants HTML réutilisables des fiches et des listes (badge de mode, encadré de décision, carte produit).
 Toutes les données viennent du catalogue et des relevés : aucun prix ni caractéristique écrit ici."""
 import html, os, re, urllib.parse
-from catalogue import S, badge, offre, date_prix, eur, lien_partenaire, marques, url_fiche
+from catalogue import S, badge, offre, eur, lien_partenaire, marques, url_fiche
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 ALERTE = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
@@ -127,18 +127,12 @@ def prix_html(p, o):
     return '<p class="decision__prix"><span class="price"><span class="price__from">dès&nbsp;</span>%s<small>/mois</small></span></p>' % eur(o['mensuel_min'])
 
 
-def ligne_date(p, gabarit):
-    """Ligne « Prix relevé le … » ; '' quand aucun prix n'est connu."""
-    d = date_prix(p)
-    return gabarit % (date_fr(d), domaine(p)) if d else ''
-
-
 def encadre_decision(p, texte_bouton=None):
     o = offre(p)
     specs = p.get('specs', {})
     dl = ''.join(_spec(p, k) for k, _ in SPECS_CLES if k in specs)
     bouton = lien_partenaire(p, texte_bouton or 'Voir l’offre sur %s' % domaine(p))
-    haut = badge_mode(p) + ligne_date(p, '<p class="decision__date">Prix relevé le %s sur %s</p>')
+    haut = badge_mode(p)          # date du relevé : données et JSON-LD seulement, jamais affichée (lot F)
     return ('<aside class="decision" aria-label="L’essentiel">%s'
             '%s<dl class="decision__specs">%s</dl>%s<div class="decision__cta">%s</div></aside>') % (
         '<div class="decision__haut">%s</div>' % haut if haut else '', prix_html(p, o), dl, alerte_vitesse(p), bouton)
@@ -163,20 +157,37 @@ def image_carte(p):
     return '/img/' + img, w, h
 
 
+def est_photo(p):
+    """Vrai pour une photo d'ambiance locale (image opaque dont les coins ne sont pas blancs) : elle remplit le cadre
+    (object-fit: cover) au lieu d'y être posée comme un détourage ou une photo de catalogue sur fond blanc.
+    Images distantes du flux : photos de catalogue sur fond blanc, jamais traitées comme photos d'ambiance."""
+    img = p['image']
+    if img.startswith(('http://', 'https://')):
+        return False
+    try:
+        from PIL import Image
+        with Image.open(S + 'img/' + img) as im:
+            if 'A' in im.getbands():
+                return False
+            rgb = im.convert('RGB')
+            coins = [rgb.getpixel((x, y)) for x in (0, im.width - 1) for y in (0, im.height - 1)]
+    except Exception:
+        return False
+    return any(min(c) < 235 for c in coins)
+
+
 def carte_produit(p):
     o = offre(p)
     src, w, h = image_carte(p)
     ref = ' referrerpolicy="no-referrer"' if src.startswith('http') else ''
     url = url_fiche(p)
     nom = html.escape(p['nom'])
-    d = date_prix(p)
     return ('<article class="carte"><a class="carte__lien" href="%s">'
-            '<span class="carte__img"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"%s></span>'
-            '<span class="carte__corps"><span class="carte__nom">%s</span>%s%s'
+            '<span class="carte__img%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"%s></span>'
+            '<span class="carte__corps"><span class="carte__nom">%s</span>%s'
             '<span class="carte__voir">Voir la fiche</span></span></a></article>') % (
-        url, html.escape(src, quote=True), w, h, nom, ref, nom,
-        prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'),
-        '<span class="carte__date">Prix relevé le %s</span>' % date_fr(d) if d else '')
+        url, ' carte__img--photo' if est_photo(p) else '', html.escape(src, quote=True), w, h, nom, ref, nom,
+        prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'))
 
 
 def cartes_alternatives(slugs, tous):
@@ -284,6 +295,6 @@ def boutons_avec_fiche(boutons, produits):
         m = re.search(r'[?&;]ued=([^&"]+)', b)
         p = par_url.get(urllib.parse.unquote(m.group(1))) if m else None
         if p and 'href="%s"' % url_fiche(p) not in ''.join(boutons):
-            sortie.append('<a class="btn btn--light" href="%s">Voir la fiche <span class="arr" aria-hidden="true">→</span></a>' % url_fiche(p))
+            sortie.append('<a class="btn btn--light" href="%s">Voir la fiche</a>' % url_fiche(p))
         sortie.append(b)
     return sortie

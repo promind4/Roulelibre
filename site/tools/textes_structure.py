@@ -23,9 +23,9 @@ au plus ; page isinwheel : chapo d'une phrase, 4 puces, 2 questions. Jamais de m
 """
 
 ACCUEIL = {
-    # APR « aucun véhicule n'est vendu ici » ; CAT categorie, source_url = fiches des fabricants ; composants « Prix relevé le … »
+    # APR « aucun véhicule n'est vendu ici » ; CAT categorie, source_url = fiches des fabricants ; prix relevés chez les marchands (date non affichée, lot F)
     'chapo': 'Trottinettes, vélos et scooters électriques de plusieurs marques, comparés à partir des fiches des fabricants, '
-             'avec des prix datés. La commande se fait sur le site du marchand.',
+             'avec les prix relevés chez les marchands. La commande se fait sur le site du marchand.',
     'faq': [
         # REG « La vitesse maximale est de 25 km/h » ; « En ville : sur les pistes et bandes cyclables… Sinon, sur les routes limitées à 50 km/h » ;
         # « Sur le trottoir : non, sauf autorisation locale » ; composants VOIE_PRIVEE « Usage sur voie privée en France »
@@ -41,9 +41,9 @@ ACCUEIL = {
         ('À partir de quel âge peut-on rouler en trottinette électrique ?',
          'À partir de 14 ans, depuis le décret du 31 août 2023. Pour un scooter électrique 45 km/h, il faut en plus le permis '
          'AM, accessible dès 14 ans, ou le permis B.'),
-        # composants « Prix relevé le … » ; fiches « Le prix affiché par <marchand> au moment de la commande fait foi »
+        # relevés des prix (tools/data, flux AWIN) ; fiches « Le prix affiché par le marchand au moment de la commande fait foi »
         ('Les prix affichés sont-ils à jour ?',
-         'Chaque prix porte sa date de relevé. Le prix affiché par le marchand au moment de la commande fait foi.'),
+         'Les prix sont relevés régulièrement chez les marchands. Le prix affiché par le marchand au moment de la commande fait foi.'),
     ],
 }
 
@@ -245,18 +245,6 @@ ISINWHEEL = {
     # marques.json vendeur isinwheel.fr ; CAT categories des modèles isinwheel (trottinette, velo, trottinette-enfant, moto-enfant)
     'chapo': 'Trottinettes, vélos électriques et véhicules pour enfant de la marque isinwheel, vendus en France sur '
              'isinwheel.fr.',
-    # Affichées sous le chapo, avant les modèles (#modeles).
-    'puces': [
-        # marques.json vendeur « https://www.isinwheel.fr/ » ; AVI « Achat seul : pas de location »
-        'Boutique en France : isinwheel.fr, à l’achat.',
-        # AVI S9/S9MAX/GT2 « livraison gratuite en France… selon isinwheel »
-        'Livraison gratuite en France, selon la marque.',
-        # AVI garanties S9 2 ans, S9MAX et GT2 1 an, batterie GT2 6 mois ; CAT specs garantie
-        'Garantie variable selon les modèles : elle figure sur chaque fiche quand la marque l’indique.',
-        # CAT vitesse_max ; REG « La vitesse maximale est de 25 km/h » ; composants VOIE_PRIVEE
-        'Trottinettes limitées à 25 km/h pour la voie publique ; les modèles plus rapides sont réservés aux voies privées '
-        'en France.',
-    ],
     'texte': [],
     'faq': [
         # marques.json ; AVI « livraison gratuite en France » ; fiches « Le prix affiché par isinwheel.fr au moment de la commande fait foi »

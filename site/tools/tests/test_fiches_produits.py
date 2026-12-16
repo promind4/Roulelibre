@@ -29,7 +29,11 @@ def test_une_fiche_par_modele_publie():
         h, m = _main(d, p)
         assert h.count('<h1') == 1 and p['nom'] in m
         assert m.count('rel="sponsored noopener"') == 1          # un seul bouton marchand dans la fiche
-        assert ('Prix relevé le' in m.split('art__alts')[0]) == (offre(p) is not None), p['slug']
+        assert 'Prix relevé' not in m and 'fiche__date' not in m          # date du relevé non affichée (lot F)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+        assert 'relevé le' not in desc.lower() and not re.search(r'\d{1,2} \w+ 20\d\d', desc), p['slug']   # ni date dans la meta (lot F)
+        assert ('au moment de la commande fait foi' in m.split('art__alts')[0]) == (offre(p) is not None), p['slug']
+        assert '→' not in m and 'class="arr"' not in m
         alts = [a for a in p['alternatives'] if a in PAR_SLUG]
         assert m.count('class="carte"') == len(alts), p['slug']
         for a in alts:

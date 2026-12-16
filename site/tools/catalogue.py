@@ -93,7 +93,7 @@ def lien_partenaire(produit, texte, classe='btn btn--ink', url=None, mq=None):
     url : lien affilié déjà construit (flux AWIN) ; sinon lien profond vers produit['url_marchand']."""
     href = html.escape(url, quote=True) if url else url_affiliee(produit['marque'], produit['url_marchand'], mq)
     return ('<a class="%s" href="%s" target="_blank" rel="sponsored noopener" data-marque="%s" data-produit="%s">'
-            '%s <span class="arr" aria-hidden="true">→</span></a>') % (
+            '%s</a>') % (
         classe, href, produit['marque'], produit.get('id_mesure', produit['slug']), texte)
 
 

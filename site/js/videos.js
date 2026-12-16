@@ -127,7 +127,7 @@
       '<div class="player__foot">' +
         '<button class="btn btn--ghost btn--sm player__nav" type="button" data-player-prev><span aria-hidden="true">←</span> Précédente</button>' +
         '<a class="player__yt" href="https://www.youtube.com/" data-player-yt target="_blank" rel="noopener">Voir sur YouTube <span aria-hidden="true">↗</span></a>' +
-        '<button class="btn btn--ghost btn--sm player__nav" type="button" data-player-next>Suivante <span aria-hidden="true">→</span></button>' +
+        '<button class="btn btn--ghost btn--sm player__nav" type="button" data-player-next>Suivante</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(dlg);

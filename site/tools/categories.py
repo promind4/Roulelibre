@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Pages de catégories par type de véhicule et page de marque, générées depuis le catalogue :
-    /trottinettes (trottinettes adultes : tableau comparatif + cartes Urbaines / Tout-terrain), /trottinettes/urbaines,
+    /trottinettes (trottinettes adultes : cartes Urbaines / Tout-terrain ; tableau comparatif désactivé, voir AFFICHER_TABLEAU), /trottinettes/urbaines,
     /trottinettes/tout-terrain, /velos-electriques, /enfants (trottinettes et motos pour enfant), /scooters-electriques,
-    /marques/isinwheel (tous les modèles de la marque, groupés par type, ancre #modeles).
+    /marques/isinwheel (tous les modèles de la marque, groupés par type, ancre #modeles, filtres par type dans la page).
     python tools/categories.py      (après pages_produits.py, avant fiches_produits.py : les fils d'Ariane des fiches lient les catégories)
 Textes : textes_structure.py (bruts, typographie par composants.typo). Produits, prix et caractéristiques : catalogue et relevés.
 Une catégorie sans produit n'est pas générée."""
@@ -10,8 +10,8 @@ import io, os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, offre, date_prix, lien_partenaire, marques, url_fiche, url_avis
-from composants import prix_html, carte_produit, typo, valeur_spec, date_fr, url_page, voie_privee
+from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_avis
+from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee
 from gabarit import gabarit, ecrire
 from textes_structure import CATEGORIES, ISINWHEEL
 
@@ -40,7 +40,6 @@ GROUPES = {
            ('moto-enfant', 'Motos électriques pour enfant', lambda p: p['categorie'] == 'moto-enfant'),
            ('scooter', 'Scooters électriques', lambda p: p['categorie'] == 'scooter')],
 }
-INDEX = ('trottinettes/index.html', 'velos-electriques/index.html', 'enfants/index.html', 'scooters-electriques/index.html')
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {
     'trottinettes/index.html': [REG],
@@ -59,6 +58,8 @@ LIENS_TEXTE = {
                                 ('une trottinette tout-terrain se juge', 'une trottinette tout-terrain', 'trottinettes/tout-terrain.html')],
     'trottinettes/tout-terrain.html': [('une trottinette urbaine sera', 'une trottinette urbaine', 'trottinettes/urbaines.html')],
 }
+# Tableau comparatif de /trottinettes : masqué au lot F (à redessiner). Passer à True pour le réafficher.
+AFFICHER_TABLEAU = False
 COLONNES = (('vitesse_max', 'Vitesse'), ('autonomie', 'Autonomie'), ('poids', 'Poids'), ('garantie', 'Garantie'))
 SEP = '<span aria-hidden="true">/</span>'
 
@@ -85,27 +86,10 @@ def fil(chemin, libelle):
     return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % SEP.join(morceaux)
 
 
-def eyebrow(chemin, libelle):
-    if chemin == ISIN:
-        return 'Marque'
-    if chemin in INDEX:
-        return 'Catalogue'
-    return 'Trottinettes · %s' % esc(libelle)
-
-
 def filtres(chemin, generees):
     liens = ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib))
                     for c, lib, _ in PAGES if c != ISIN and c in generees)
     return '<nav class="cat__filtres" aria-label="Filtrer le catalogue"><ul>%s</ul></nav>' % liens
-
-
-def periode_prix(produits):
-    jours = sorted({date_prix(p) for p in produits} - {None})
-    if not jours:
-        return 'Prix'
-    if len(jours) == 1:
-        return 'Prix relevés le %s' % date_fr(jours[0])
-    return 'Prix relevés entre le %s et le %s' % (date_fr(jours[0]), date_fr(jours[-1]))
 
 
 def case(p, k):
@@ -116,7 +100,8 @@ def case(p, k):
 
 
 def tableau(produits):
-    """Comparatif des trottinettes adultes, toutes marques : une ligne par modèle publié ; « — » quand le catalogue n'a pas la donnée."""
+    """Comparatif des trottinettes adultes, toutes marques : une ligne par modèle publié ; « — » quand le catalogue n'a pas la donnée.
+    Non affiché tant que AFFICHER_TABLEAU vaut False ; jamais de date de relevé dans la légende (lot F)."""
     tete = ''.join('<th scope="col">%s</th>' % t for t in ('Modèle', 'Prix') + tuple(l for _, l in COLONNES))
     lignes = []
     for p in produits:
@@ -127,28 +112,58 @@ def tableau(produits):
     return ('''<section class="cat__bloc" aria-labelledby="comparatif-t">
         <h2 id="comparatif-t">Le comparatif</h2>
         <div class="art-table-wrap"><table class="art-table cat__table">
-          <caption>%s sur les sites des marchands ; caractéristiques annoncées par les fabricants. « —&nbsp;» : donnée absente de notre catalogue.</caption>
+          <caption>Prix relevés sur les sites des marchands ; caractéristiques annoncées par les fabricants. « —&nbsp;» : donnée absente de notre catalogue.</caption>
           <thead><tr>%s</tr></thead>
           <tbody>
           %s
           </tbody>
         </table></div>
-      </section>''' % (periode_prix(produits), tete, '\n          '.join(lignes)))
+      </section>''' % (tete, '\n          '.join(lignes)))
 
 
 def grille(produits):
     return '<div class="cat__grille">%s</div>' % ''.join(carte_produit(p) for p in produits)
 
 
+# Filtres de la page de marque (boutons, filtrage dans la page par main.js) : (clé, libellé, groupes de GROUPES[ISIN] montrés).
+# Sans JS, la barre reste masquée (attribut hidden) et tous les modèles restent visibles, groupés par catégorie.
+FILTRES_MARQUE = [('urbaine', 'Trottinettes urbaines', ('urbaine',)), ('tout-terrain', 'Trottinettes tout-terrain', ('tout-terrain',)),
+                  ('velo', 'Vélos électriques', ('velo',)), ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant'))]
+
+
+def filtre_de(groupe):
+    """Clé de filtre d'un groupe de la page de marque ('moto-enfant' -> 'enfants'), ou le groupe lui-même s'il n'a pas de filtre."""
+    return next((k for k, _, gs in FILTRES_MARQUE if groupe in gs), groupe)
+
+
+def barre_filtres(groupes):
+    """Boutons Tous + un par filtre qui a des modèles (aria-pressed), pilotant #modeles."""
+    presents = {filtre_de(u) for u in groupes}
+    boutons = [('tous', 'Tous')] + [(k, lib) for k, lib, _ in FILTRES_MARQUE if k in presents]
+    return ('<div class="cat__tri" role="group" aria-label="Filtrer les modèles" data-filtres aria-controls="modeles" hidden>%s</div>'
+            % ''.join('<button class="cat__tri-btn" type="button" data-filtre="%s" aria-pressed="%s">%s</button>'
+                      % (k, 'true' if k == 'tous' else 'false', esc(lib)) for k, lib in boutons))
+
+
 def cartes(chemin, produits):
-    """Cartes des modèles ; groupées sous des intertitres pour /trottinettes, /enfants et la page de marque (GROUPES)."""
+    """Cartes des modèles ; groupées sous des intertitres pour /trottinettes, /enfants et la page de marque (GROUPES).
+    Page de marque : chaque groupe et chaque carte portent leur clé de filtre (data-filtre), précédés de la barre de filtres."""
+    if chemin == ISIN:
+        blocs, groupes = [], []
+        for u, lib, f in GROUPES[chemin]:
+            g = [p for p in produits if f(p)]
+            if not g:
+                continue
+            groupes.append(u)
+            k = filtre_de(u)
+            cartes_g = grille(g).replace('<article class="carte">', '<article class="carte" data-filtre="%s">' % k)
+            blocs.append('<section class="cat__bloc" aria-labelledby="g-%s" data-filtre="%s"><h2 id="g-%s">%s</h2>%s</section>'
+                         % (u, k, u, lib, cartes_g))
+        return '%s<div class="cat__modeles" id="modeles">%s</div>' % (barre_filtres(groupes), '\n      '.join(blocs))
     if chemin in GROUPES:
-        blocs = ['<section class="cat__bloc" aria-labelledby="g-%s"><h2 id="g-%s">%s</h2>%s</section>' % (u, u, lib, grille(g))
-                 for u, lib, f in GROUPES[chemin] for g in [[p for p in produits if f(p)]] if g]
-        bloc = '\n      '.join(blocs)
-    else:
-        bloc = '<section class="cat__bloc" aria-label="Modèles">%s</section>' % grille(produits)
-    return '<div class="cat__modeles" id="modeles">%s</div>' % bloc if chemin == ISIN else bloc
+        return '\n      '.join('<section class="cat__bloc" aria-labelledby="g-%s"><h2 id="g-%s">%s</h2>%s</section>' % (u, u, lib, grille(g))
+                                for u, lib, f in GROUPES[chemin] for g in [[p for p in produits if f(p)]] if g)
+    return '<section class="cat__bloc" aria-label="Modèles">%s</section>' % grille(produits)
 
 
 def encart_scooters(generees):
@@ -156,7 +171,7 @@ def encart_scooters(generees):
         return ''
     t = CATEGORIES['scooters-electriques']
     return ('<aside class="cat__encart" aria-labelledby="scoot-t"><div><h2 id="scoot-t">%s</h2><p>%s</p></div>'
-            '<a class="btn btn--ghost" href="/scooters-electriques">Voir les scooters électriques <span class="arr" aria-hidden="true">→</span></a></aside>'
+            '<a class="btn btn--ghost" href="/scooters-electriques">Voir les scooters électriques</a></aside>'
             % (typo(t['h1']), typo(t['chapo'])))
 
 
@@ -185,11 +200,6 @@ def texte(chemin, generees):
             % (''.join('<p>%s</p>' % x for x in paras), '<ul class="cat__puces">%s</ul>' % ''.join(puce(x) for x in puces) if puces else ''))
 
 
-def essentiel():
-    """Puces essentielles de la page de marque, sous le chapo (textes_structure.ISINWHEEL['puces'])."""
-    return '<ul class="cat__essentiel">%s</ul>' % ''.join('<li>%s</li>' % typo(x) for x in ISINWHEEL['puces'])
-
-
 def faq(chemin):
     if not textes(chemin)['faq']:
         return ''
@@ -214,18 +224,18 @@ def voir_aussi(chemin, produits):
 
 
 def entete_marque():
-    """Puces essentielles puis bouton secondaire vers la racine du marchand (rel="sponsored"), sans note sur le financement :
-    une seule mention dans le pied de page (lot D)."""
+    """Bouton secondaire vers la racine du marchand (rel="sponsored"), sans note sur le financement : une seule mention
+    dans le pied de page (lot D). Plus de puces sous le chapo (lot F) : le catalogue de la marque passe en premier."""
     mq = marques()['isinwheel']
     racine = {'marque': 'isinwheel', 'slug': 'isinwheel', 'url_marchand': mq['vendeur']['url']}
-    return '%s<div class="cat__marque">%s</div>' % (essentiel(), lien_partenaire(racine, 'Voir isinwheel.fr', classe='btn btn--ghost'))
+    return '<div class="cat__marque">%s</div>' % (lien_partenaire(racine, 'Voir isinwheel.fr', classe='btn btn--ghost'))
 
 
 def page(chemin, libelle, produits, generees, tous, dossier=S):
     t = textes(chemin)
     head, foot = gabarit(chemin, t['titre'], t['chapo'])
     blocs = [filtres(chemin, generees) if chemin != ISIN else '']
-    if chemin == 'trottinettes/index.html':
+    if chemin == 'trottinettes/index.html' and AFFICHER_TABLEAU:
         blocs.append(tableau(produits))
     blocs.append(cartes(chemin, produits))
     if chemin == 'trottinettes/index.html':
@@ -237,7 +247,6 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
     <div class="wrap">
       %(fil)s
       <header class="cat__head">
-        <p class="eyebrow">%(eyebrow)s</p>
         <h1>%(h1)s</h1>
         <p class="art__chapo">%(chapo)s</p>
         %(marque)s
@@ -245,7 +254,7 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
       %(blocs)s
     </div>
   </article>
-</main>''' % dict(fil=fil(chemin, libelle), eyebrow=eyebrow(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']),
+</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']),
                   marque=entete_marque() if chemin == ISIN else '', blocs='\n      '.join(b for b in blocs if b))
     ecrire(dossier, chemin, head, main, foot)
 

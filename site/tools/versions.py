@@ -4,10 +4,10 @@ Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produ
 (pages écrites à la main et partials/head.html). À incrémenter ici quand style.css, main.js, article.css ou home.css changent."""
 import re
 
-STYLE_CSS = '20261216d'
-MAIN_JS = '20261216c'
-ARTICLE_CSS = '20261217g'
-HOME_CSS = '20261217c'          # home.css : accueil et page Augment
+STYLE_CSS = '20261218b'
+MAIN_JS = '20261218a'
+ARTICLE_CSS = '20261218b'
+HOME_CSS = '20261218b'          # home.css : accueil et page Augment
 
 
 def remplacer_versions(html):

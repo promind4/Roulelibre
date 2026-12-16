@@ -7,11 +7,14 @@ import entete
 
 def test_menu_complet():
     h = entete.entete()
-    for lib in ('Catalogue', 'Augment', 'isinwheel', 'Guides &amp; conseils', 'Vidéos', 'Voir le catalogue'):
+    for lib in ('Catalogue', 'Augment', 'isinwheel', 'Guides &amp; conseils', 'Vidéos'):
         assert lib in h, lib
+    # lot F : plus de bouton « Voir le catalogue » en doublon de l'entrée « Catalogue », plus de flèche
+    assert 'Voir le catalogue' not in h and 'header__cta' not in h and 'nav__cta' not in h
+    assert '→' not in h and 'notice__arr' not in h
     for url in ('/trottinettes', '/trottinettes/urbaines', '/trottinettes/tout-terrain', '/velos-electriques', '/enfants',
                 '/scooters-electriques', '/location-trottinette-electrique', '/configurateur', '/comparateur', '/marques/isinwheel',
-                '/marques/isinwheel#modeles', '/conseils', '/videos'):
+                '/conseils', '/videos'):
         assert 'href="%s"' % url in h, url
     assert 'a-louer' not in h and 'a-acheter' not in h
     assert 'awin1' not in h.split('<header', 1)[1]          # plus de lien partenaire dans le menu
@@ -21,7 +24,7 @@ def test_menu_complet():
 def test_sous_menus_accessibles():
     h = entete.entete()
     boutons = re.findall(r'<button class="nav__btn"[^>]*>', h)
-    assert len(boutons) == 3
+    assert len(boutons) == 2                                 # Catalogue et Augment ; isinwheel est un lien simple (lot F)
     for b in boutons:
         assert 'aria-expanded="false"' in b and 'aria-controls="' in b
 
@@ -76,16 +79,17 @@ def test_pied_une_seule_mention_commerciale():
     assert 'isinwheel' in re.search(r'<p class="footer__about">(.*?)</p>', p).group(1) or 'plusieurs marques' in p
 
 
-def test_sous_menus_catalogue_et_isinwheel():
+def test_sous_menu_catalogue_et_lien_isinwheel():
     h = entete.entete()
     cat = re.search(r'<ul class="nav__sub" id="sm-catalogue">(.*?)</ul>', h).group(1)
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', cat) == [
         ('/trottinettes', 'Toutes les trottinettes'), ('/trottinettes/urbaines', 'Trottinettes urbaines'),
         ('/trottinettes/tout-terrain', 'Trottinettes tout-terrain'), ('/velos-electriques', 'Vélos électriques'),
         ('/enfants', 'Enfants'), ('/scooters-electriques', 'Scooters électriques')]
-    isin = re.search(r'<ul class="nav__sub" id="sm-isinwheel">(.*?)</ul>', h).group(1)
-    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', isin) == [
-        ('/marques/isinwheel', 'Présentation'), ('/marques/isinwheel#modeles', 'Tous les modèles isinwheel')]
+    # lot F : plus de sous-menu isinwheel, un clic mène directement à la page de la marque
+    assert 'sm-isinwheel' not in h and '#modeles' not in h
+    assert '<li class="nav__item"><a href="/marques/isinwheel">isinwheel</a></li>' in h
+    assert '<li class="nav__item"><a href="/marques/isinwheel" aria-current="page">isinwheel</a></li>' in entete.entete('marques/isinwheel.html')
 
 
 def test_pages_ont_l_entete_commun():

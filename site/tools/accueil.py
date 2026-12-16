@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """Accueil généraliste (index.html), généré depuis le catalogue.
     python tools/accueil.py      (après fiches_produits.py et categories.py, avant build_articles.py et set_domain.py)
-Le <head>, le héros (même <picture>), le bloc des guides (hconseils) et le pied de page viennent de la page Augment
-(location-trottinette-electrique.html, l'ancien accueil) ; l'en-tête vient d'entete.py. Textes : textes_structure.ACCUEIL.
-Sections : héros, bande des catégories (nombre de modèles calculé), sélection courte (8 modèles au plus, au moins un par
-catégorie, ordre du catalogue), marques, guides, FAQ. Plus d'angle « louer ou acheter » : la location est présentée sur la
-page Augment. Cartes, prix et nombres : catalogue et relevés, jamais écrits ici. Aucun lien partenaire dans <main>."""
+Le <head>, le héros (même <picture>), la section des vidéos, le bloc des guides (hconseils) et le pied de page viennent de la
+page Augment (location-trottinette-electrique.html, l'ancien accueil) ; l'en-tête vient d'entete.py. Textes : textes_structure.ACCUEIL.
+Sections : héros, encarts illustrés des catégories (nombre de modèles calculé), sélection courte (8 modèles au plus, au
+moins un par catégorie, ordre du catalogue), vidéos (carrousel rempli par js/videos.js), guides, FAQ. Plus d'angle
+« louer ou acheter » : la location est présentée sur la page Augment. Cartes, prix et nombres : catalogue et relevés,
+jamais écrits ici. Aucun lien partenaire dans <main>."""
 import io, os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
 from catalogue import charger, marques
-from composants import carte_produit, typo, url_page
+from composants import carte_produit, image_carte, typo, url_page
 import categories
 from entete import remplacer as remplacer_entete, remplacer_pied
 from gabarit import ecrire
@@ -22,18 +23,18 @@ from versions import remplacer_versions
 SOURCE = 'location-trottinette-electrique.html'
 TITRE = 'Trottinette électrique : bien choisir son modèle, comparatif et prix | Roulelibre'
 MAX_SELECTION = 8
-# Page de chaque marque et ce qu'elle propose ; None : la liste des types de véhicules est calculée depuis le catalogue.
-MARQUES_PAGES = {
-    'augment': ('location-trottinette-electrique.html', 'Location ou achat, réparations comprises en location'),
-    'isinwheel': ('marques/isinwheel.html', None),
-}
-# Bande des catégories : (page de categories.py, libellé de la carte) ; le nombre de modèles vient du filtre de categories.PAGES.
-CATEGORIES_ACCUEIL = [('trottinettes/index.html', 'Trottinettes'), ('velos-electriques/index.html', 'Vélos électriques'),
-                      ('enfants/index.html', 'Enfants'), ('scooters-electriques/index.html', 'Scooters électriques')]
+# Encarts des catégories : (page de categories.py, libellé, image) ; le nombre de modèles vient du filtre de categories.PAGES.
+# Images PROVISOIRES (lot F, en attendant les visuels dédiés) : photo du site ('photo', fichier de img/) ou photo de catalogue
+# d'un modèle de la catégorie ('produit', slug ; repli sur le premier modèle de la catégorie si ce slug n'y est plus).
+CATEGORIES_ACCUEIL = [('trottinettes/index.html', 'Trottinettes', ('photo', 'photo-quotidien-800.webp')),
+                      ('velos-electriques/index.html', 'Vélos électriques', ('produit', 'isinwheel-m60')),
+                      ('enfants/index.html', 'Enfants', ('produit', 'isinwheel-a12')),
+                      ('scooters-electriques/index.html', 'Scooters électriques', ('photo', 'photo-360-ville-800.webp'))]
 TYPES = (('trottinette', 'trottinettes'), ('velo', 'vélos électriques'), ('trottinette-enfant', 'véhicules pour enfant'),
          ('moto-enfant', 'véhicules pour enfant'), ('scooter', 'scooters électriques'))
 SECURITE_ROUTIERE = 'https://www.securite-routiere.gouv.fr/reglementation-liee-aux-modes-de-deplacements/reglementation-des-edpm'
-ARR = '<span class="arr" aria-hidden="true">→</span>'
+# Section Vidéos reprise de la page Augment (data-videos vide : toutes les vidéos), avec ce titre, sans surtitre.
+TITRE_VIDEOS = 'Les essais en vidéo'
 
 
 def esc(s):
@@ -72,7 +73,7 @@ def types_de(produits):
 def description(produits):
     types = types_de(produits)
     autres = ', ainsi que ' + liste(['les ' + t for t in types[1:]]) if len(types) > 1 else ''
-    return ('Comparez les trottinettes électriques %s%s : prix relevés et datés, caractéristiques des fabricants.'
+    return ('Comparez les trottinettes électriques %s%s : prix relevés chez les marchands, caractéristiques des fabricants.'
             % (noms_marques(produits), autres))
 
 
@@ -95,8 +96,8 @@ def tete(src, produits):
     """<head> et en-tête de la page Augment : titre, description, feuilles (home.css + article.css pour les cartes)."""
     head = src.split('<main id="contenu">', 1)[0]
     head = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', head, flags=re.S)
-    # Préconnexions propres à la page Augment (augment.eco, vidéos, lien partenaire) : rien de tel sur l'accueil.
-    head = re.sub(r'<link rel="preconnect" href="https://(www\.awin1\.com|augment\.eco|i\.ytimg\.com)">\n', '', head)
+    # Préconnexions propres à la page Augment (augment.eco, lien partenaire) ; celle des miniatures YouTube reste (vidéos).
+    head = re.sub(r'<link rel="preconnect" href="https://(www\.awin1\.com|augment\.eco)">\n', '', head)
     head = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % esc(TITRE), head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">',
                   lambda m: '<meta name="description" content="%s">' % esc(description(produits)), head, count=1)
@@ -107,8 +108,10 @@ def tete(src, produits):
 
 
 def pied(src):
+    """Pied de la page Augment, scripts compris : main.js et videos.js (carrousel des vidéos), avec leurs versions."""
     foot = src.split('</main>', 1)[1]
-    foot = re.sub(r'<script src="js/videos\.js\?v=[0-9a-z]+" defer></script>\n', '', foot)   # pas de vidéo sur l'accueil
+    if not re.search(r'<script src="js/videos\.js\?v=[0-9a-z]+" defer></script>', foot):
+        raise ValueError('videos.js absent du pied de %s' % SOURCE)
     return absolutise(remplacer_pied(remplacer_versions(foot)), '/')
 
 
@@ -120,28 +123,46 @@ def heros(src):
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <h1 id="hero-title">Bien choisir sa <span class="hero__mark">trottinette électrique</span>.</h1>
+        <h1 id="hero-title">Bien choisir sa <span class="hero__mark">trottinette électrique</span></h1>
         <p class="lead">%s</p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="/trottinettes">Voir les trottinettes %s</a>
+          <a class="btn btn--primary" href="/trottinettes">Voir les trottinettes</a>
           <a class="btn btn--ghost" href="/velos-electriques">Vélos électriques</a>
         </div>
       </div>
     </div>
-  </section>''' % (pic, typo(ACCUEIL['chapo']), ARR)
+  </section>''' % (pic, typo(ACCUEIL['chapo']))
+
+
+def image_categorie(image, modeles):
+    """(src, largeur, hauteur, photo ?) de l'image d'un encart : photo du site, ou photo de catalogue d'un modèle."""
+    genre, val = image
+    if genre == 'photo':
+        from PIL import Image
+        with Image.open(S + 'img/' + val) as im:
+            return '/img/' + val, im.size[0], im.size[1], True
+    p = next((p for p in modeles if p['slug'] == val), modeles[0])
+    src, w, h = image_carte(p)
+    return src, w, h, False
 
 
 def bande_categories(produits):
-    """Cartes-liens vers chaque catégorie qui a des modèles, avec leur nombre (calculé)."""
+    """Encarts illustrés vers chaque catégorie qui a des modèles : image (provisoire), nom, nombre de modèles (calculé)."""
     filtres = {c: f for c, _, f in categories.PAGES}
     cartes = []
-    for chemin, lib in CATEGORIES_ACCUEIL:
-        n = len([p for p in produits if filtres[chemin](p)])
-        if n:
-            cartes.append('<a class="cats__carte" href="%s"><span class="cats__nom">%s</span>'
-                          '<span class="cats__n">%d modèle%s</span><span class="cats__voir" aria-hidden="true">→</span></a>'
-                          % (url_page(chemin), esc(lib), n, 's' if n > 1 else ''))
-    return '''<!-- ============================== CATÉGORIES ============================== -->
+    for chemin, lib, image in CATEGORIES_ACCUEIL:
+        modeles = [p for p in produits if filtres[chemin](p)]
+        if not modeles:
+            continue
+        src, w, h, photo = image_categorie(image, modeles)
+        n = len(modeles)
+        cartes.append('<a class="cats__carte" href="%s"><span class="cats__img%s"><img src="%s" width="%d" height="%d" alt="" '
+                      'loading="lazy" decoding="async"%s></span><span class="cats__corps"><span class="cats__nom">%s</span>'
+                      '<span class="cats__n">%d modèle%s</span></span></a>'
+                      % (url_page(chemin), '' if photo else ' cats__img--produit', esc(src), w, h,
+                         ' referrerpolicy="no-referrer"' if src.startswith('http') else '', esc(lib), n, 's' if n > 1 else ''))
+    return '''<!-- ============================== CATÉGORIES ==============================
+       Images provisoires (accueil.CATEGORIES_ACCUEIL), à remplacer par les visuels dédiés. -->
   <section class="section cats" id="categories" aria-labelledby="cats-title">
     <div class="wrap">
       <h2 class="cats__titre" id="cats-title">Le catalogue par type de véhicule</h2>
@@ -157,50 +178,24 @@ def selections(produits):
   <section class="section selection" id="selection" aria-labelledby="selection-title">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">Nos sélections</p>
-          <h2 id="selection-title">Les modèles comparés.</h2>
-        </div>
-        <p>Chaque carte mène à la fiche du modèle&nbsp;: caractéristiques du fabricant et prix daté.</p>
+        <h2 id="selection-title">Les modèles comparés</h2>
+        <p>Chaque carte mène à la fiche du modèle&nbsp;: caractéristiques du fabricant et prix relevé chez le marchand.</p>
       </div>
       <div class="cat__grille">%s</div>
-      <p class="selection__plus"><a class="btn btn--ghost" href="/trottinettes">Voir tout le catalogue %s</a></p>
+      <p class="selection__plus"><a class="btn btn--ghost" href="/trottinettes">Voir tout le catalogue</a></p>
     </div>
-  </section>''' % (''.join(carte_produit(p) for p in selection(produits)), ARR)
+  </section>''' % ''.join(carte_produit(p) for p in selection(produits))
 
 
-def cartes_marques(produits):
-    mq, ordre = marques(), []
-    for p in produits:
-        if p['marque'] not in ordre:
-            ordre.append(p['marque'])
-    cartes = []
-    for m in ordre:
-        if m not in MARQUES_PAGES:
-            raise ValueError('marque « %s » sans page ni texte dans accueil.MARQUES_PAGES' % m)
-        chemin, texte = MARQUES_PAGES[m]
-        n = len([p for p in produits if p['marque'] == m])
-        if texte is None:
-            t = types_de([p for p in produits if p['marque'] == m])
-            texte = liste(t)[0].upper() + liste(t)[1:]
-        cartes.append('<a class="marque" href="%s"><span class="marque__nom">%s</span><span class="marque__t">%s</span>'
-                      '<span class="marque__n">%d modèle%s sur le site</span><span class="marque__voir">Voir la page %s</span></a>'
-                      % (url_page(chemin), esc(mq[m]['nom']), esc(texte), n, 's' if n > 1 else '', ARR))
-    return '''<!-- ============================== LES MARQUES ============================== -->
-  <section class="section marques" id="marques" aria-labelledby="marques-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Les marques</p>
-          <h2 id="marques-title">Les marques du comparatif.</h2>
-        </div>
-        <p>Chaque marque a sa page&nbsp;: ce qu’elle vend en France et tous ses modèles.</p>
-      </div>
-      <div class="marques__grille">
-        %s
-      </div>
-    </div>
-  </section>''' % '\n        '.join(cartes)
+def videos(src):
+    """Section Vidéos de la page Augment (carrousel, liste data-videos vide = toutes les vidéos de js/videos.js),
+    sans surtitre et avec un titre sobre (TITRE_VIDEOS)."""
+    bloc = absolutise(extraire(src, r'<section class="section section--ink videos" id="videos".*?</section>'), '/')
+    bloc = re.sub(r'<div class="section-head">\s*<div>\s*<p class="eyebrow">.*?</p>\s*<h2 id="videos-title">.*?</h2>\s*</div>',
+                  lambda m: '<div class="section-head">\n        <h2 id="videos-title">%s</h2>' % TITRE_VIDEOS, bloc, count=1, flags=re.S)
+    if 'id="videos-title">%s<' % TITRE_VIDEOS not in bloc or not re.search(r'data-videos[ >]', bloc):
+        raise ValueError('section des vidéos de %s : en-tête ou liste data-videos inattendus' % SOURCE)
+    return '<!-- ============================== VIDÉOS (reprises de la page Augment) ============================== -->\n  ' + bloc
 
 
 # Bloc des guides repris de la page Augment, sans l'angle « louer ou acheter » (réservé à la page Augment) : la carte du guide
@@ -241,8 +236,7 @@ def faq():
   <section class="section hfaq" id="faq" aria-labelledby="faq-title">
     <div class="wrap hfaq__grid">
       <div class="hfaq__head">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2 id="faq-title">Trottinette électrique&nbsp;: vos questions.</h2>
+        <h2 id="faq-title">Trottinette électrique&nbsp;: vos questions</h2>
       </div>
       <div class="hfaq__list">%s
         <p class="hfaq__src">Sources&nbsp;: règles des engins de déplacement personnels motorisés sur <a href="%s" rel="noopener" target="_blank">securite-routiere.gouv.fr</a>, prix et conditions sur les sites des marchands. <a href="/a-propos">Notre méthode</a>.</p>
@@ -255,7 +249,7 @@ def generer(dossier=S):
     produits = charger()
     src = io.open(S + SOURCE, encoding='utf-8').read()
     main = '<main id="contenu">\n\n  %s\n</main>' % '\n\n  '.join(
-        [heros(src), bande_categories(produits), selections(produits), cartes_marques(produits), conseils(src), faq()])
+        [heros(src), bande_categories(produits), selections(produits), videos(src), conseils(src), faq()])
     ecrire(dossier, 'index.html', tete(src, produits), main, pied(src))
 
 

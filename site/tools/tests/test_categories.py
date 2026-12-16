@@ -63,7 +63,7 @@ def test_sept_pages_et_cartes_exactes():
     for chemin, attendus in ATTENDU.items():
         h, m = _main(d, chemin)
         assert h.count('<h1') == 1, chemin
-        cartes = re.findall(r'<article class="carte"><a class="carte__lien" href="([^"]+)"', m)
+        cartes = re.findall(r'<article class="carte"[^>]*><a class="carte__lien" href="([^"]+)"', m)
         assert cartes, chemin
         assert sorted(cartes) == sorted(url_fiche(p) for p in attendus), chemin
         assert not re.search(r'(href|src)="(?!/|https?:|#|mailto:)', h), 'lien relatif dans ' + chemin
@@ -114,10 +114,12 @@ def test_enfants_sous_deux_intertitres():
 
 
 def test_tableau_comparatif_toutes_marques():
+    """Tableau masqué au lot F (categories.AFFICHER_TABLEAU) : la fonction reste testée sur son rendu."""
     d = _gen()
     h, m = _main(d, 'trottinettes/index.html')
-    table = re.search(r'<table class="art-table cat__table">.*?</table>', m, re.S).group(0)
-    assert '<div class="art-table-wrap">' in m
+    table = categories.tableau(TROT)
+    assert 'Prix relevés le' not in table and 'Prix relevés entre' not in table       # aucune date dans la légende (lot F)
+    table = re.search(r'<table class="art-table cat__table">.*?</table>', table, re.S).group(0)
     lignes = re.findall(r'<tr>\s*<th scope="row">', table)
     assert len(lignes) == len(TROT)                       # trottinettes adultes seulement
     for p in TROT:
@@ -132,10 +134,14 @@ def test_tableau_comparatif_toutes_marques():
     assert 'href="/scooters-electriques"' in m.split('</nav>', 2)[2]      # encart scooters, hors filtres
 
 
-def test_tableau_seulement_sur_le_catalogue():
+def test_tableau_masque_et_aucune_date_affichee():
+    """Lot F : tableau comparatif non généré (option désactivée), aucune date de relevé, aucun surtitre ni flèche."""
+    assert categories.AFFICHER_TABLEAU is False
     d = _gen()
     for chemin in ATTENDU:
-        assert ('cat__table' in _main(d, chemin)[1]) == (chemin == 'trottinettes/index.html'), chemin
+        m = _main(d, chemin)[1]
+        assert 'cat__table' not in m and 'Prix relevé' not in m, chemin
+        assert 'class="eyebrow"' not in m and '→' not in m, chemin
 
 
 def test_pas_de_lien_partenaire_sur_les_categories():
@@ -161,6 +167,36 @@ def test_page_isinwheel():
     assert 'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>', m).group(0) or \
         'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>.*?</a>', m, re.S).group(0)
     assert marques()['isinwheel']['awinmid']
+    assert 'cat__essentiel' not in m and 'Livraison gratuite' not in m.split('id="modeles"', 1)[0]     # plus de puces (lot F)
+    assert 'id="faq-t"' in m
+
+
+def test_filtres_de_la_page_isinwheel():
+    """Filtres dans la page (lot F) : barre masquée sans JS, boutons aria-pressed, chaque groupe et chaque carte portent
+    leur clé de filtre ; sans JS tous les modèles restent visibles, groupés par catégorie."""
+    d = _gen()
+    h, m = _main(d, 'marques/isinwheel.html')
+    barre = re.search(r'<div class="cat__tri"[^>]*>.*?</div>', m, re.S).group(0)
+    ouverture = barre.split('>', 1)[0]
+    assert 'data-filtres' in ouverture and 'aria-controls="modeles"' in ouverture and ' hidden' in ouverture
+    assert 'role="group"' in ouverture and 'aria-label=' in ouverture
+    boutons = re.findall(r'<button class="cat__tri-btn" type="button" data-filtre="([^"]+)" aria-pressed="(true|false)">([^<]+)</button>', barre)
+    assert [(k, lib) for k, _, lib in boutons] == [('tous', 'Tous'), ('urbaine', 'Trottinettes urbaines'),
+                                                   ('tout-terrain', 'Trottinettes tout-terrain'), ('velo', 'Vélos électriques'),
+                                                   ('enfants', 'Enfants')]
+    assert [p for _, p, _ in boutons] == ['true'] + ['false'] * (len(boutons) - 1)
+    modeles = m.split('id="modeles"', 1)[1]
+    cle = {'velo': 'velo', 'trottinette-enfant': 'enfants', 'moto-enfant': 'enfants', 'scooter': 'scooter'}
+    isin = [p for p in P if p['marque'] == 'isinwheel']
+    for p in isin:
+        k = p['usage'] if p['categorie'] == 'trottinette' else cle[p['categorie']]
+        assert re.search(r'<article class="carte" data-filtre="%s"><a class="carte__lien" href="%s"' % (k, re.escape(url_fiche(p))), modeles), p['slug']
+    assert modeles.count('<article class="carte" data-filtre=') == len(isin)
+    groupes = re.findall(r'<section class="cat__bloc" aria-labelledby="g-[^"]+" data-filtre="([^"]+)">', modeles)
+    assert set(groupes) == {k for k, _, _ in boutons if k != 'tous'}
+    assert ' hidden' not in modeles.split('<section class="art__faq', 1)[0]            # tout est visible sans JS
+    js = aide.lire(aide.SITE + 'js/main.js')
+    assert '[data-filtres]' in js and 'aria-pressed' in js
 
 
 def test_voir_aussi():

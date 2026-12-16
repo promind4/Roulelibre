@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""En-tête commun (lien d'évitement, bandeau « Le prix du moment » calculé depuis le relevé augment.eco, logo, menu à
-sous-menus), construit depuis le catalogue,
+"""En-tête commun (lien d'évitement, bandeau « Le prix du moment » calculé depuis le relevé augment.eco, logo, menu : Catalogue et Augment
+à sous-menus, isinwheel, guides et vidéos en liens directs), construit depuis le catalogue,
 et pied de page commun (pied()).
     python tools/entete.py     -> réécrit l'en-tête, le pied de page et les versions CSS/JS des pages écrites à la main (PAGES_MAIN),
                                   régénère tools/partials/header.html, le pied de tools/partials/footer.html et les versions de head.html
@@ -47,8 +47,11 @@ def _menus():
                                     ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
         ('augment', 'Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
-        ('isinwheel', 'isinwheel', [('Présentation', '/marques/isinwheel'), ('Tous les modèles isinwheel', '/marques/isinwheel#modeles')]),
     ]
+
+
+# Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
+LIENS = (('isinwheel', 'isinwheel', '/marques/isinwheel'), ('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos'))
 
 
 def prix_du_moment(releve=None):
@@ -73,11 +76,11 @@ def bandeau(releve=None):
     p = prix_du_moment(releve)
     if p is None:
         return ('<a class="notice__promo" href="/trottinettes"><span class="notice__tag">Le catalogue</span>'
-                '<span>Trottinettes, vélos et scooters électriques comparés</span><span class="notice__arr" aria-hidden="true">→</span></a>')
+                '<span>Trottinettes, vélos et scooters électriques comparés</span></a>')
     mensualite, mois, acompte = p
     return ('<a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span>'
             '<span><b>Agaru Ultra</b> en abonnement dès %s/mois<span class="notice__txt-long"> · %d&nbsp;mois, acompte de %s</span></span>'
-            '<span class="notice__arr" aria-hidden="true">→</span></a>' % (eur(mensualite), mois, eur(acompte)))
+            '</a>' % (eur(mensualite), mois, eur(acompte)))
 
 
 def entete(chemin=None):
@@ -88,7 +91,7 @@ def entete(chemin=None):
         sous = ''.join('<li><a href="%s"%s>%s</a></li>' % (u, cur if u == ici else '', html.escape(l)) for l, u in liens)
         items.append('\n        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-%s" data-sub%s>%s</button>'
                      '<ul class="nav__sub" id="sm-%s">%s</ul></li>' % (cle, cur if actif == cle else '', lib, cle, sous))
-    for cle, lib, u in (('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos')):
+    for cle, lib, u in LIENS:
         items.append('\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib))
     return '''<a class="skip" href="#contenu">Aller au contenu</a>
 <!-- BANDEAU : « Le prix du moment », calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
@@ -108,9 +111,7 @@ def entete(chemin=None):
     <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
       <ul class="nav__list">%s
       </ul>
-      <a class="btn btn--primary nav__cta" href="/trottinettes">Voir le catalogue <span class="arr" aria-hidden="true">→</span></a>
     </nav>
-    <a class="btn btn--primary btn--sm header__cta" href="/trottinettes">Voir le catalogue <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>''' % (bandeau(), ''.join(items))
 
@@ -163,7 +164,7 @@ def pied():
       <h4>Sources</h4>
       <ul>
         <li>Fiches des fabricants</li>
-        <li>Prix datés des marchands</li>
+        <li>Prix relevés chez les marchands</li>
         <li>service-public.fr</li>
       </ul>
     </div>

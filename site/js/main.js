@@ -289,3 +289,21 @@ document.querySelectorAll('img[data-animation-src]').forEach(function (img) {
   card.addEventListener('focusin', play);
   card.addEventListener('focusout', function () { setTimeout(stop, 0); });
 });
+
+// Filtres de la page de marque (/marques/isinwheel) : un bouton pressé à la fois (aria-pressed) ; « Tous » montre tous les
+// groupes. Sans JS, la barre reste masquée (hidden) et tous les modèles restent visibles, groupés par catégorie.
+document.querySelectorAll('[data-filtres]').forEach(function (barre) {
+  var zone = document.getElementById(barre.getAttribute('aria-controls'));
+  if (!zone) return;
+  var boutons = barre.querySelectorAll('[data-filtre]');
+  barre.hidden = false;
+  barre.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filtre]');
+    if (!b) return;
+    var f = b.getAttribute('data-filtre');
+    boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    zone.querySelectorAll(':scope > [data-filtre]').forEach(function (g) {
+      g.hidden = f !== 'tous' && g.getAttribute('data-filtre') !== f;
+    });
+  });
+});

@@ -32,12 +32,12 @@ def test_accueil_et_isinwheel():
     assert 'louer' not in ACCUEIL and 'acheter' not in ACCUEIL and 'reassurance' not in ACCUEIL
     for t in [ACCUEIL['chapo']] + [x for qa in ACCUEIL['faq'] for x in qa]:
         _brut(t)
-    # page isinwheel : chapo d'une phrase, 3 ou 4 puces, 2 questions au plus, plus d'affirmation « bridées à 25 km/h »
-    assert ISINWHEEL['chapo'].count('. ') == 0 and 3 <= len(ISINWHEEL['puces']) <= 4 and len(ISINWHEEL['faq']) <= 2
+    # page isinwheel : chapo d'une phrase, plus de puces (lot F), 2 questions au plus, plus d'affirmation « bridées à 25 km/h »
+    assert ISINWHEEL['chapo'].count('. ') == 0 and 'puces' not in ISINWHEEL and len(ISINWHEEL['faq']) <= 2
     assert not ISINWHEEL['texte']
-    for t in [ISINWHEEL['chapo']] + ISINWHEEL['puces'] + [x for qa in ISINWHEEL['faq'] for x in qa]:
+    for t in [ISINWHEEL['chapo']] + [x for qa in ISINWHEEL['faq'] for x in qa]:
         _brut(t)
-    assert 'voies privées' in ' '.join(ISINWHEEL['puces'])
+    assert 'voies privées' in ' '.join(r for _, r in ISINWHEEL['faq'])          # info voie privée gardée dans la FAQ
     assert 'bridé' not in repr(ISINWHEEL).lower()
 
 

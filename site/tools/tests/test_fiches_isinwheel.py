@@ -43,7 +43,7 @@ def test_prix_du_flux_et_lien_partenaire(pages):
         assert prix.replace('&nbsp;', ' ') in f['titre'], slug
         assert 'rel="sponsored noopener"' in h and 'data-marque="isinwheel"' in h, slug
         assert 'href="/trottinettes"' in f['cta_b'][0], slug
-        assert 'Prix vérifiés le' in h
+        assert 'Prix vérifiés le' not in h and 'Prix relevé' not in _main(h)     # date du relevé non affichée (lot F)
 
 
 def test_aucun_prix_barre(pages):

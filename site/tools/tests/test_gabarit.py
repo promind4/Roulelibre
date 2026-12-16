@@ -19,6 +19,10 @@ def _norm(t):
     # tests/test_entete.py (même pied de page sur toutes les pages)
     t = entete.PIED.sub('<!--PIED-->', t)
     t = t.replace(' title="Lien partenaire"', '')  # infobulle retirée au lot D (consigne de l'éditeur)
+    # lot F : plus de flèche sur les boutons et liens, plus de date de relevé affichée (« Prix vérifiés le », sources)
+    t = re.sub(r'[ ]*(?:<span class="arr" aria-hidden="true">|<span aria-hidden="true">)→</span>', '', t)
+    t = re.sub(r'<span>Prix vérifiés le [^<]*</span>', '', t)
+    t = re.sub(r' \(prix relevés le [0-9/]+\)', '', t)
     return re.sub(r'(main\.js|style\.css|article\.css)\?v=[0-9a-z]+', r'\1?v=X', t)
 
 
@@ -41,15 +45,13 @@ def _sans_ajouts(t):
 def test_fiches_augment_inchangees():
     """Référence figée (tests/reference/fiches/) : hors encadré de décision et cartes alternatives, ajoutés
     volontairement au lot 3, le gabarit régénère les 4 fiches Augment à l'identique. Le reste de la fiche reste protégé.
-    La date « Prix vérifiés le » est forcée par p['date_prix'] à celle de la référence, pour que le test
-    ne dépende pas du dernier relevé ; la lecture de date_releve() reste couverte par test_date_prix."""
+    La date « Prix vérifiés le » de la référence n'est plus affichée depuis le lot F (neutralisée par _norm) ;
+    la lecture de date_releve() reste couverte par test_date_prix."""
     with tempfile.TemporaryDirectory() as d:
         d = d.replace(chr(92), '/') + '/'
         for p in (pages_produits.ULTRA, pages_produits.S360, pages_produits.SMART, pages_produits.CIRCULAR):
             ref = aide.lire(REF_FICHES + p['fichier'])
-            j, m, a = re.search(r'Prix vérifiés le (\d+) (\S+) (\d{4})', ref).groups()
-            q = dict(p, date_prix=datetime.date(int(a), MOIS.index(m) + 1, int(j)))
-            pages_produits.page(q, dossier=d)
+            pages_produits.page(p, dossier=d)
             neuf = aide.lire(d + p['fichier'])
             assert DECISION.search(neuf) and ALTS.search(neuf), p['fichier']
             assert _norm(_sans_ajouts(neuf)) == _norm(_sans_ajouts(ref)), p['fichier']
@@ -115,7 +117,7 @@ def test_page_parametree():
     with tempfile.TemporaryDirectory() as d:
         pages_produits.page(p, dossier=d.replace(chr(92), '/') + '/')
         h = open(d + '/fiche-test.html', encoding='utf-8').read()
-    assert 'Prix vérifiés le 16 décembre 2026' in h
+    assert 'Prix vérifiés le' not in h and '16 décembre 2026' not in h.split('<main', 1)[1]     # date non affichée (lot F)
     assert 'lien partenaire' not in h.lower().replace('title="lien partenaire"', '') and 'financé' not in h
     assert 'le prix affiché sur isinwheel.fr au moment de la commande fait foi' in h
     assert '<img src="https://cdn.example/x.jpg?v=1&amp;w=800" width="1000" height="1000"' in h

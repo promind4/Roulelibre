@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Nouvel accueil généraliste (index.html), généré par accueil.py depuis le catalogue et l'ancienne page d'accueil (page Augment)."""
-import re, json, tempfile
+import os, re, json, tempfile
 import aide
 from catalogue import charger, url_fiche, marques
 from liens import absolutise
@@ -64,6 +64,7 @@ def test_meme_heros_que_l_ancien_accueil_sans_script_d_essai():
 
 
 def test_bande_de_categories_avec_nombre_de_modeles_calcule():
+    """Encarts illustrés (lot F) : une image par catégorie, nom, nombre de modèles calculé en police normale ; ni flèche ni mono."""
     _, m = _page()
     bande = re.search(r'<section class="section cats".*?</section>', m, re.S).group(0)
     attendu = [('/trottinettes', lambda p: p['categorie'] == 'trottinette'),
@@ -75,6 +76,12 @@ def test_bande_de_categories_avec_nombre_de_modeles_calcule():
         n = len([p for p in P if f(p)])
         carte = re.search(r'<a class="cats__carte" href="%s">.*?</a>' % u, bande, re.S).group(0)
         assert '%d modèle%s' % (n, 's' if n > 1 else '') in carte, u
+        assert carte.count('<img ') == 1 and '<span class="cats__img' in carte and 'class="cats__nom"' in carte, u
+    assert '→' not in bande and 'cats__voir' not in bande
+    for src in re.findall(r'<img src="([^"]+)"', bande):
+        assert src.startswith(('/img/', 'https://')), src
+        if src.startswith('/img/'):
+            assert os.path.exists(aide.SITE + src[1:]), src
 
 
 def test_selection_courte_une_categorie_au_moins_dans_l_ordre_du_catalogue():
@@ -98,18 +105,37 @@ def test_selection_regle():
 
 
 def test_liens_vers_les_rubriques():
-    _, m = _page()
-    for u in ('/trottinettes', '/velos-electriques', '/enfants', '/scooters-electriques', '/location-trottinette-electrique',
-              '/marques/isinwheel'):
+    h, m = _page()
+    for u in ('/trottinettes', '/velos-electriques', '/enfants', '/scooters-electriques'):
         assert 'href="%s"' % u in m, u
+    # pages des marques : section « Les marques » retirée au lot F, elles restent atteignables par le menu et le pied de page
+    for u in ('/location-trottinette-electrique', '/marques/isinwheel'):
+        assert 'href="%s"' % u in h.split('<main', 1)[0] and 'href="%s"' % u in h.split('</main>', 1)[1], u
 
 
-def test_nombre_de_modeles_par_marque_calcule():
+def test_plus_de_section_marques():
     _, m = _page()
-    for mq, chemin in (('augment', '/location-trottinette-electrique'), ('isinwheel', '/marques/isinwheel')):
-        n = len([p for p in P if p['marque'] == mq])
-        carte = re.search(r'<a class="marque" href="%s">.*?</a>' % chemin, m, re.S).group(0)
-        assert '%d modèle%s' % (n, 's' if n > 1 else '') in carte, mq
+    assert 'id="marques"' not in m and 'class="marque"' not in m and 'Les marques du comparatif' not in m
+
+
+def test_section_videos_reprise_de_la_page_augment():
+    """Carrousel de la page Augment (toutes les vidéos : data-videos vide), titre sobre, videos.js chargé avec sa version."""
+    h, m = _page()
+    bloc = re.search(r'<section class="section section--ink videos" id="videos".*?</section>', m, re.S).group(0)
+    assert re.search(r'<ul class="videos__track"[^>]* data-videos data-carousel-track', bloc)
+    assert 'data-carousel-prev' in bloc and 'data-carousel-next' in bloc
+    assert '<h2 id="videos-title">%s</h2>' % accueil.TITRE_VIDEOS in bloc and 'eyebrow' not in bloc
+    v = re.search(r'js/videos\.js\?v=([0-9a-z]+)', _source()).group(1)
+    assert h.count('<script src="/js/videos.js?v=%s" defer></script>' % v) == 1
+
+
+def test_style_sobre_sans_fleche_ni_surtitre_ni_point_final():
+    h, m = _page()
+    assert '→' not in m and 'class="arr"' not in m and 'class="eyebrow"' not in m
+    for t in re.findall(r'<h[12][^>]*>(.*?)</h[12]>', m, re.S):
+        assert not re.sub(r'<[^>]+>', '', t).strip().endswith('.'), t
+    desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+    assert 'daté' not in desc and 'daté' not in m.split('id="selection"', 1)[1].split('</section>', 1)[0]
 
 
 def test_bloc_conseils_repris_sans_louer_ou_acheter():

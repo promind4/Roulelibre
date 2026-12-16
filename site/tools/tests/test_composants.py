@@ -55,7 +55,7 @@ def test_encadre_achat_seul_isinwheel():
     h = K.encadre_decision(TOUS['isinwheel-s9'])
     o = C.offre(TOUS['isinwheel-s9'])
     assert C.eur(o['achat']) in h and 'badge-mode' not in h
-    assert 'Prix relevé le' in h and 'sur isinwheel.fr' in h
+    assert 'Prix relevé' not in h and 'decision__date' not in h            # date du relevé non affichée (lot F)
     assert 'notice-reg' in h and '30&nbsp;km/h' in h and 'voie publique' in h
     assert 'rel="sponsored noopener"' in h and 'data-marque="isinwheel"' in h
     for libelle in ('Vitesse maximale', 'Autonomie annoncée', 'Poids'):
@@ -85,11 +85,19 @@ def test_carte_produit_augment():
     assert 'href="/trottinettes/agaru-ultra"' in h and 'awin1' not in h and 'sponsored' not in h
     assert 'badge-mode' not in h and 'carte__nom">' + TOUS['agaru-ultra']['nom'] in h
     assert C.eur(o['achat']) in h and ('ou dès %s/mois en location' % C.eur(o['mensuel_min'])) in h
-    assert 'Prix relevé le' in h and '<p' not in h
+    assert 'Prix relevé' not in h and 'carte__date' not in h and '<p' not in h      # date non affichée (lot F)
+    assert '→' not in h and 'class="arr"' not in h
     assert 'src="/img/agaru-profil-deplie-800.webp"' in h and 'loading="lazy"' in h
     assert 'alt="%s"' % TOUS['agaru-ultra']['nom'] in h and 'width="' in h and 'height="' in h
     assert 'referrerpolicy' not in h
     assert '<span class="carte__voir">Voir la fiche</span>' in h
+
+
+def test_carte_photo_d_ambiance_en_plein_cadre():
+    """Photo d'ambiance locale (Circular 210 Super) : cadre « photo » ; détourages et images du flux : cadre produit."""
+    assert K.est_photo(TOUS['circular-210-super']) and 'carte__img carte__img--photo' in K.carte_produit(TOUS['circular-210-super'])
+    for slug in ('agaru-ultra', 'e-scooter-360', 'isinwheel-gt2'):
+        assert not K.est_photo(TOUS[slug]) and 'carte__img--photo' not in K.carte_produit(TOUS[slug]), slug
 
 
 def test_carte_produit_vers_la_fiche():

@@ -11,7 +11,7 @@ body = '''<main id="contenu">
   <div class="wrap legal">
     <header class="legal__head">
       <span class="eyebrow">Qui sommes-nous</span>
-      <h1 id="titre-page">Notre méthode, nos sources.</h1>
+      <h1 id="titre-page">Notre méthode, nos sources</h1>
       <p class="lead">Roulelibre présente des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France. Voici qui l’édite, d’où viennent les chiffres et comment le site est financé.</p>
     </header>
     <div class="legal__grid">
@@ -31,14 +31,14 @@ body = '''<main id="contenu">
 
         <section aria-labelledby="site">
           <h2 id="site">Ce que fait le site</h2>
-          <p>Pour chaque modèle, une fiche réunit les caractéristiques annoncées par le fabricant et le prix relevé chez le marchand, avec sa date. La commande se fait toujours chez le marchand, où se trouve le détail de l’offre. Pour Augment, qui propose aussi la location, un simulateur reprend sa grille de mensualités.</p>
+          <p>Pour chaque modèle, une fiche réunit les caractéristiques annoncées par le fabricant et le prix relevé chez le marchand. La commande se fait toujours chez le marchand, où se trouve le détail de l’offre. Pour Augment, qui propose aussi la location, un simulateur reprend sa grille de mensualités.</p>
         </section>
 
         <section aria-labelledby="methode">
           <h2 id="methode">Notre méthode</h2>
           <ul>
             <li><strong>Les caractéristiques</strong> viennent des fiches des fabricants, de leurs manuels et de leurs centres d’aide.</li>
-            <li><strong>Les prix</strong> sont relevés chez chaque marchand, édition France, et datés. Ils changent&nbsp;: en cas d’écart, le prix affiché par le marchand au moment de la commande fait foi.</li>
+            <li><strong>Les prix</strong> sont relevés chez chaque marchand, édition France. Ils changent&nbsp;: en cas d’écart, le prix affiché par le marchand au moment de la commande fait foi.</li>
             <li><strong>Les conditions</strong> (essai, garantie, réparation, location) sont celles annoncées par le marchand, et attribuées comme telles.</li>
             <li><strong>Les règles de circulation et d’assurance</strong> renvoient aux sources officielles (Code de la route, service-public.fr).</li>
             <li><strong>Aucun essai n’est revendiqué.</strong> Nous n’avons pas testé nous-mêmes chaque modèle&nbsp;: nos avis s’appuient sur les sources ci-dessus, citées. Si une page repose un jour sur un essai personnel, elle le dira clairement.</li>

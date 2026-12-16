@@ -9,7 +9,7 @@ SMART = AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-smart%2F')
 S360 = AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Faugment-360%2F')
 
 def lien_partenaire(url, texte):
-    return '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener">%s <span class="arr" aria-hidden="true">→</span></a>' % (url, texte)
+    return '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener">%s</a>' % (url, texte)
 
 ARTICLES = [
 # ---------------------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ dict(
 <p>Une trottinette achetée compte aussi, bien sûr. Mais la location a quelques atouts pratiques&nbsp;: une facture mensuelle facile à présenter, un montant connu à l’avance qui se compare directement au forfait, et pour l’Agaru Ultra, les réparations comprises. Votre trajet ne s’arrête pas au premier pneu crevé. Pour peser le pour et le contre, notre article <a href="louer-ou-acheter-trottinette-electrique.html">louer ou acheter sa trottinette électrique</a> fait le calcul sur 12, 24 et 36&nbsp;mois.</p>
 ''',
  cta=dict(titre='Combien coûterait votre location, forfait déduit&nbsp;?', texte='Le simulateur reprend la grille réelle d’Augment&nbsp;: choisissez la durée et l’acompte, puis comparez la mensualité avec le forfait proposé par votre employeur.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('La trottinette électrique est-elle éligible au forfait mobilités durables ?', 'Oui. La trottinette électrique personnelle fait partie des modes acceptés, tout comme la location d’une trottinette, quelle que soit la durée.'),
   ('Quel est le montant du forfait mobilités durables ?', 'Dans le privé, jusqu’à 600 € par an sans impôt ni cotisations, et jusqu’à 900 € en cumul avec la prise en charge d’un abonnement de transport. Dans la fonction publique, de 100 € à 300 € par an selon le nombre de jours de trajet en mode doux.'),
@@ -97,7 +97,7 @@ dict(
  categorie='Location',
  titre_seo='Louer ou acheter une trottinette électrique : que choisir ?',
  description='Location longue durée, achat comptant ou paiement en plusieurs fois : le vrai coût d’une trottinette électrique sur 12, 24 et 36 mois, chiffres à l’appui.',
- h1='Louer ou acheter sa trottinette électrique&nbsp;: le match, chiffres à l’appui.',
+ h1='Louer ou acheter sa trottinette électrique&nbsp;: le match, chiffres à l’appui',
  chapo='Payer 549&nbsp;€ d’un coup, ou quelques dizaines d’euros par mois avec les réparations comprises&nbsp;? La réponse dépend surtout de combien de temps vous comptez la garder. On a fait les calculs avec les vrais tarifs d’Augment.',
  image=('anim-louer-acheter', 'Illustration animée : une balance hésite entre une trottinette électrique et des pièces en euros, pendant qu’une personne roule au soleil'),
  anim=True,
@@ -162,7 +162,7 @@ dict(
 <p>Si votre entreprise propose le forfait mobilités durables, une partie de vos frais de trottinette (achat ou location) peut être prise en charge, sans impôt ni cotisations jusqu’à un certain plafond. Ce n’est pas automatique&nbsp;: l’employeur décide s’il le propose et à quel montant. Renseignez-vous auprès de votre service RH, et lisez notre <a href="forfait-mobilites-durables-trottinette-electrique.html">guide du forfait mobilités durables</a>.</p>
 ''',
  cta=dict(titre='Faites le calcul avec votre budget', texte='Le simulateur utilise les tarifs relevés le 15 novembre 2026&nbsp;: comparez durée, acompte et options, puis vérifiez les conditions au moment de commander.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Est-ce moins cher de louer ou d’acheter une trottinette électrique ?', 'Sur 12 mois avec l’acompte maximal, le coût d’une Agaru Ultra en location (554,40 €) est quasi identique au prix d’achat (549 €), réparations comprises. Sur 24 ou 36 mois, la location revient plus cher que l’achat comptant.'),
   ('Peut-on acheter la trottinette à la fin de la location ?', 'Oui. Augment propose une option d’achat à la fin de l’abonnement, ou à tout moment en payant le solde restant.'),
@@ -177,7 +177,7 @@ dict(
  categorie='Règles et assurance',
  titre_seo='Trottinette électrique : assurance obligatoire et règles 2026',
  description='Assurance, âge minimum, casque, trottoir, amendes : tout ce qu’il faut savoir pour rouler en trottinette électrique en règle en 2026, expliqué simplement.',
- h1='Trottinette électrique&nbsp;: les règles pour rouler tranquille en 2026.',
+ h1='Trottinette électrique&nbsp;: les règles pour rouler tranquille en 2026',
  chapo='Assurance, âge, casque, trottoir, écouteurs… Les règles ont pas mal bougé ces dernières années. Voici l’essentiel, sans jargon, pour rouler l’esprit léger et éviter les mauvaises surprises.',
  image=('anim-assurance', 'Illustration animée : un bouclier protecteur validé par une coche, un panneau de vitesse et une personne casquée en trottinette électrique'),
  anim=True,
@@ -224,7 +224,7 @@ dict(
 <p>En ville, il n’est pas obligatoire. Hors agglomération, il l’est. Notre avis&nbsp;: portez-le tout le temps. À 25&nbsp;km/h, une chute sur la tête n’a rien d’anodin. Augment propose d’ailleurs un casque Alpina Soho à 39&nbsp;€ lors de la commande.</p>
 ''',
  cta=dict(titre='Une trottinette déjà équipée pour la ville', texte='Feux, clignotants, double freinage, étanchéité IPX5&nbsp;: comparez les deux Agaru et le scooter 360 critère par critère.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif</a>', lien_partenaire(ULTRA, 'Voir l’Agaru sur augment.eco')]),
  faq=[
   ('L’assurance est-elle obligatoire pour une trottinette électrique ?', 'Oui. Une trottinette électrique doit être couverte par une assurance responsabilité civile. Rouler sans assurance expose à une amende pouvant atteindre 3 750 €.'),
   ('À partir de quel âge peut-on conduire une trottinette électrique ?', 'À partir de 14 ans, depuis le décret n° 2023-848 du 31 août 2023. Avant, l’âge minimum était de 12 ans.'),
@@ -278,7 +278,7 @@ dict(
 <p>La trottinette n’a pas vocation à tout remplacer. Elle brille sur les 2 à 10&nbsp;km du quotidien, et en complément du train ou du tram pour le premier et le dernier kilomètre. C’est souvent là qu’on lâche la voiture pour de bon.</p>
 ''',
  cta=dict(titre='Une trottinette pensée pour durer', texte='Réparations comprises en location, batterie fixe protégée dans le plateau, étanchéité IPX5&nbsp;: découvrez l’Agaru et simulez votre location.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Une trottinette électrique pollue-t-elle moins qu’une voiture ?', 'Oui, si elle est gardée longtemps. Une trottinette personnelle bien entretenue a un bilan proche des transports en commun, alors que l’usage d’une voiture thermique est estimé à près de 200 g d’équivalent CO₂ par kilomètre.'),
   ('Qu’est-ce qui pollue le plus dans une trottinette électrique ?', 'Sa fabrication, en particulier la batterie et le cadre en aluminium. La recharge ne représente qu’une petite part des émissions.'),
@@ -296,7 +296,7 @@ dict(
  categorie='Scooter 45 km/h',
  titre_seo='Scooter électrique pliable 45 km/h : permis et assurance',
  description='Permis AM, carte grise, assurance, casque, rangement en appartement : le guide simple du scooter électrique pliable 45 km/h, avec l’E-scooter 360.',
- h1='Scooter électrique pliable 45&nbsp;km/h&nbsp;: le guide simple.',
+ h1='Scooter électrique pliable 45&nbsp;km/h&nbsp;: le guide simple',
  chapo='Plus rapide qu’une trottinette, plus compact qu’un scooter classique&nbsp;: le scooter pliable à 45&nbsp;km/h a tout pour plaire en ville. Mais ce n’est plus un simple engin de déplacement&nbsp;: permis, carte grise et équipement entrent en jeu. On vous explique.',
  image=('anim-scooter-45', 'Illustration animée : un compteur de vitesse monte jusqu’à 45 km/h pendant qu’une personne file sur un scooter électrique'),
  anim=True,
@@ -335,7 +335,7 @@ dict(
 <p>L’E-scooter 360 coûte 1&nbsp;990&nbsp;€ à l’achat, ou se loue dès 25,90&nbsp;€/mois sur 36&nbsp;mois avec 1&nbsp;490&nbsp;€ d’acompte (de 64,90 à 159,90&nbsp;€/mois avec l’acompte minimal de 290&nbsp;€, selon la durée). Contrairement aux Agaru, il n’inclut pas le service de réparation tout compris&nbsp;: il est couvert par une garantie constructeur de 2&nbsp;ans, 5&nbsp;ans sur le cadre. On compare les formules dans <a href="louer-ou-acheter-trottinette-electrique.html">louer ou acheter&nbsp;: le match</a>.</p>
 ''',
  cta=dict(titre='Le 360 en détail', texte='Autonomie, poids, dimensions plié, grille de location complète&nbsp;: tout est dans la fiche et le simulateur.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=360">Simuler le 360 <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(S360, 'Voir le 360 sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html?model=360">Simuler le 360</a>', lien_partenaire(S360, 'Voir le 360 sur augment.eco')]),
  faq=[
   ('Quel permis pour un scooter électrique 45 km/h ?', 'Le permis AM (ex-BSR) ou le permis B. Les personnes nées avant le 1er janvier 1988 en sont dispensées pour un cyclomoteur.'),
   ('Un scooter électrique pliable doit-il être immatriculé ?', 'Oui. Un scooter électrique qui roule jusqu’à 45 km/h est un cyclomoteur (catégorie L1e) : il doit avoir une carte grise, une plaque et une assurance.'),
@@ -398,7 +398,7 @@ dict(
 </ol>
 ''',
  cta=dict(titre='Roulez sans la peur du vol', texte='Découvrez comment fonctionne la couverture vol à 2,95 €/mois et le remplacement rapide en cas de pépin sur l’Agaru Ultra.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#assurance">Comparer les garanties <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html#assurance">Comparer les garanties</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Que faire immédiatement après le vol de sa trottinette électrique ?', 'Verrouillez le moteur à distance depuis l’application mobile, remplissez une pré-plainte en ligne avec le numéro de série, puis déclarez le vol à votre assurance ou loueur sous 2 jours ouvrés.'),
   ('Une assurance trottinette électrique couvre-t-elle toujours le vol ?', 'Non. L’assurance responsabilité civile obligatoire ne couvre que les dégâts causés aux tiers. Pour être indemnisé du véhicule, il faut souscrire une garantie vol spécifique ou une option tranquillité auprès de votre loueur.'),
@@ -464,7 +464,7 @@ dict(
 </ul>
 ''',
  cta=dict(titre='Des trottinettes conçues pour tous les temps', texte='Découvrez les pneus 10 pouces gonflables et l’étanchéité IPX5 de la gamme Agaru dans notre comparatif complet.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#securite">Voir les critères de sécurité <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Fiche technique sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html#securite">Voir les critères de sécurité</a>', lien_partenaire(ULTRA, 'Fiche technique sur augment.eco')]),
  faq=[
   ('Peut-on rouler sous une grosse pluie en trottinette électrique ?', 'Oui, si la trottinette est certifiée au moins IPX5 comme l’Augment Agaru. Elle résiste aux fortes projections d’eau, mais il ne faut jamais plonger le plateau dans des flaques profondes.'),
   ('Pourquoi la trottinette glisse-t-elle sur les bandes blanches quand il pleut ?', 'La peinture routière et la résine des passages piétons perdent toute rugosité une fois mouillées. Il faut impérativement ralentir avant et traverser ces marquages en ligne droite sans freiner.'),
@@ -537,7 +537,7 @@ dict(
 <p>Avec ses <strong>36 kg</strong>, l’E-scooter 360 ne se porte pas dans des escaliers étroits au quotidien. En revanche, son pliage ultra-compact (sa roue arrière pivote sous la selle) lui permet de rentrer dans les ascenseurs parisiens les plus exigus. Et surtout : <strong>sa batterie de 5,2 kg est amovible</strong>. Vous pouvez laisser le châssis dans un local à vélos ou dans le coffre d’une voiture et ne monter que la batterie chez vous pour la recharger en quelques heures sur une prise secteur ordinaire.</p>
 ''',
  cta=dict(titre='Simulez votre véhicule idéal', texte='Comparez en direct les mensualités de location de l’Agaru Ultra et de l’E-scooter 360 selon votre durée d’engagement.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../configurateur.html">Accéder au simulateur <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif complet</a>', '<a class="btn btn--ink" href="../configurateur.html">Accéder au simulateur</a>']),
  faq=[
   ('Peut-on rouler sur les pistes cyclables avec un scooter électrique 45 km/h ?', 'Non. Tout véhicule homologué dans la catégorie cyclomoteur L1e (capable d’atteindre 45 km/h) a l’obligation de circuler sur la chaussée et n’a pas le droit d’emprunter les pistes ou bandes cyclables.'),
   ('Quel est le principal avantage de l’E-scooter 360 par rapport à un scooter classique ?', 'Son châssis pliable breveté et sa batterie amovible : vous pouvez le ranger directement dans votre appartement ou au bureau sans avoir besoin d’un garage fermé ni d’une borne de recharge dans la rue.'),
@@ -610,7 +610,7 @@ dict(
 <p>C’est l’un des atouts centraux de la formule d’abonnement Augment : la batterie fait partie des <strong>composants couverts par le service de réparation</strong>. Si la capacité de votre Agaru Ultra chute de façon anormale ou tombe en panne, le remplacement du bloc ou de la trottinette est entièrement pris en charge sans surcoût.</p>
 ''',
  cta=dict(titre='Ne craignez plus la panne de batterie', texte='Avec le service tout compris d’Augment, l’usure de la batterie et les réparations sont incluses pendant toute la durée de votre location.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#service">Découvrir le service Augment <span class="arr" aria-hidden="true">→</span></a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html#service">Découvrir le service Augment</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Combien de temps faut-il pour charger une trottinette électrique ?', 'Comptez environ 5 heures pour une charge complète de l’Agaru Smart (499 Wh) et environ 7 h 30 pour l’Agaru Ultra (768 Wh). Une recharge de 20 à 80 % prend un peu plus de la moitié de ce temps.'),
   ('Peut-on laisser sa trottinette électrique branchée toute la nuit ?', 'Oui, les chargeurs modernes et le boîtier de gestion électronique (BMS) coupent automatiquement le courant une fois la charge complète atteinte. Il reste néanmoins conseillé de débrancher dès que le voyant passe au vert pour éviter les micros-cycles d’entretien.'),
@@ -686,7 +686,7 @@ dict(
 </ul>
 ''',
  cta=dict(titre='Quel modèle correspond à votre budget&nbsp;?', texte='Simulez votre achat ou votre location et calculez vos économies mensuelles sur l’Agaru Ultra dans notre outil interactif.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../comparateur.html#gamme">Comparer les 14 critères <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru</a>', '<a class="btn btn--ink" href="../comparateur.html#gamme">Comparer les 14 critères</a>']),
  faq=[
   ('L’Agaru Ultra est-elle plus rapide que l’Agaru Smart ?', 'Non. Les deux modèles sont légalement bridés à 25 km/h conformément au Code de la route pour les engins de déplacement personnel motorisés. En revanche, l’Ultra maintient sa vitesse maximale plus facilement dans les montées lorsque la batterie faiblit.'),
   ('Peut-on louer l’Agaru Smart ?', 'Non, sur le marché français, Augment ne propose la formule d’abonnement avec réparations incluses que sur l’Agaru Ultra et l’E-scooter 360. L’Agaru Smart est réservée à l’achat comptant ou au paiement échelonné.'),
@@ -725,7 +725,7 @@ dict(
 <p>Sur les trains concernés, SNCF Connect interdit la recharge des batteries d’engins motorisés à bord. Rechargez avant le départ et consultez la politique du transporteur pour les conditions spécifiques, notamment internationales.</p>
 ''',
  cta=dict(titre='Facilitez vos trajets du quotidien', texte='Découvrez comment la trottinette électrique pliable remplace avantageusement la voiture en complément des transports en commun.',
-          boutons=['<a class="btn btn--primary" href="forfait-mobilites-durables-trottinette-electrique.html">Voir le forfait mobilités durables <span class="arr" aria-hidden="true">→</span></a>', '<a class="btn btn--ink" href="../comparateur.html">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="forfait-mobilites-durables-trottinette-electrique.html">Voir le forfait mobilités durables</a>', '<a class="btn btn--ink" href="../comparateur.html">Voir le comparatif complet</a>']),
  faq=[
   ('Une trottinette pliée est-elle acceptée en TGV INOUI ?', 'SNCF Connect indique un gabarit maximal de 90 × 130 × 50 cm et recommande une housse. Des restrictions supplémentaires sont annoncées à compter du 13 décembre 2026 : vérifiez les règles avant le voyage.'),
   ('Peut-on emporter un E-scooter 360 dans le train ?', 'Ne présumez pas qu’un véhicule à assise sera accepté. SNCF Connect annonce une restriction pour les trottinettes à assise à compter du 13 décembre 2026 : vérifiez auprès du transporteur.'),
@@ -817,8 +817,8 @@ dict(
 <p>Si vous êtes bricoleur et que vous roulez peu, l’achat comptant reste plus économique. Nous détaillons les chiffres dans <a href="/conseils/louer-ou-acheter-trottinette-electrique">louer ou acheter une trottinette électrique</a>. Transparence&nbsp;: nous touchons une commission si vous commandez via nos liens, ce qui ne nous empêche pas de citer les critiques.</p>
 ''',
  cta=dict(titre='Vous hésitez encore&nbsp;?', texte='Comparez les trois modèles, puis simulez le coût réel de la location ou de l’achat avant de vous décider.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif <span class="arr" aria-hidden="true">→</span></a>',
-                   '<a class="btn btn--ink" href="../configurateur.html">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif</a>',
+                   '<a class="btn btn--ink" href="../configurateur.html">Simuler ma location</a>']),
  faq=[
   ('Augment est-il une entreprise fiable ?', 'Augment existe depuis 2015, opère dans 11 pays et compte plus de 80 salariés selon son site. Sur Trustpilot, 80 % des près de 5 300 avis donnent 4 ou 5 étoiles, et 13 % une seule étoile.'),
   ('Comment contacter le service client Augment ?', 'Par le centre d’aide (help.augment.eco) et par le chat du site augment.eco. Gardez une trace écrite de vos échanges et notez vos numéros de dossier.'),
@@ -903,8 +903,8 @@ dict(
 <aside class="tip"><p class="tip__t">Pensez à votre employeur</p><p>Une trottinette louée peut être prise en charge en partie par le <a href="/conseils/forfait-mobilites-durables-trottinette-electrique">forfait mobilités durables</a>, jusqu’à 600&nbsp;€ par an sans impôt ni cotisations. De quoi alléger nettement la mensualité.</p></aside>
 ''',
  cta=dict(titre='Calculez votre mensualité', texte='Choisissez le modèle, la durée et l’acompte : le simulateur affiche la mensualité et le coût total, au prix d’augment.eco.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
-                   '<a class="btn btn--ink" href="louer-ou-acheter-trottinette-electrique.html">Louer ou acheter&nbsp;? <span class="arr" aria-hidden="true">→</span></a>']),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html">Simuler ma location</a>',
+                   '<a class="btn btn--ink" href="louer-ou-acheter-trottinette-electrique.html">Louer ou acheter&nbsp;?</a>']),
  faq=[
   ('Quelle est la différence entre LOA et abonnement ?', 'La LOA est une location assortie d’une option d’achat, encadrée comme un crédit à la consommation. L’abonnement Augment est une location longue durée avec un service de réparation compris et une option d’achat proposée par Augment en fin de contrat.'),
   ('Le paiement en plusieurs fois est-il un crédit ?', 'Oui. Chez Augment, il passe par un crédit PayPal sur 24 mois au TAEG fixe de 15,99 %. Sur l’Agaru Ultra, le crédit coûte 89,19 € au total.'),

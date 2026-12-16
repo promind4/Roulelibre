@@ -10,7 +10,7 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92),
 R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, date_releve, lien_partenaire, eur, url_fiche
+from catalogue import charger, lien_partenaire, eur, url_fiche
 from composants import encadre_decision, cartes_alternatives, niveaux_ariane, url_page
 from versions import remplacer_versions
 from entete import remplacer as remplacer_entete, remplacer_pied
@@ -127,7 +127,7 @@ ULTRA = dict(
            fin_t=eur(f['total']), mini=eur(mini), maxi=eur(maxi), grille=grille_html(g, 'Agaru Ultra'), smart=eur(R['agaru-smart']['achat'])),
     cta_t='Prête à rouler en Agaru Ultra&nbsp;?',
     cta_x='Simulez votre mensualité, puis finalisez votre commande sur le site d’Augment.',
-    cta_b=['<a class="btn btn--primary" href="/configurateur?model=ultra">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
+    cta_b=['<a class="btn btn--primary" href="/configurateur?model=ultra">Simuler ma location</a>',
            lien_partenaire(CAT['agaru-ultra'], 'Voir l’Agaru Ultra sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie réelle de l’Agaru Ultra ?', 'Augment annonce jusqu’à 70 km. Au quotidien, comptez 50 à 60 km selon votre poids, le relief, le mode de vitesse et la température : le froid peut retirer 20 à 30 % d’autonomie.'),
@@ -138,7 +138,7 @@ ULTRA = dict(
         ('Faut-il une assurance pour rouler en Agaru Ultra ?', 'Oui. Comme toute trottinette électrique, elle doit être couverte par une assurance responsabilité civile. La couverture vol d’Augment ne remplace pas cette assurance.'),
     ],
     sources=[
-        ('https://augment.eco/fr-fr/agaru-ultra/', 'Fiche Agaru Ultra et tunnel de commande, augment.eco (prix relevés le %s)' % '15/11/2026'),
+        ('https://augment.eco/fr-fr/agaru-ultra/', 'Fiche Agaru Ultra et tunnel de commande, augment.eco'),
         ('https://www.trustpilot.com/review/augment.eco', 'Avis clients Augment, Trustpilot'),
         ('https://www.service-public.fr/particuliers/vosdroits/F308', 'Engins de déplacement personnel motorisés, service-public.fr'),
     ],
@@ -244,7 +244,7 @@ S360 = dict(
            fin_t=eur(f3['total']), mini=eur(mini3), maxi=eur(maxi3), grille=grille_html(g3, 'E-scooter 360'), batt=eur(batt)),
     cta_t='Envie de rouler en E-scooter 360&nbsp;?',
     cta_x='Simulez votre mensualité, puis finalisez votre commande sur le site d’Augment.',
-    cta_b=['<a class="btn btn--primary" href="/configurateur?model=360">Simuler ma location <span class="arr" aria-hidden="true">→</span></a>',
+    cta_b=['<a class="btn btn--primary" href="/configurateur?model=360">Simuler ma location</a>',
            lien_partenaire(CAT['e-scooter-360'], 'Voir le 360 sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie de l’E-scooter 360 ?', 'Augment annonce 53 km avec une batterie de 1 080 Wh, et jusqu’à 106 km avec une seconde batterie en option. La vitesse, le poids, le relief et le froid réduisent ce chiffre au quotidien.'),
@@ -255,7 +255,7 @@ S360 = dict(
         ('Peut-on retirer la batterie du 360 ?', 'Oui. La batterie de 1 080 Wh pèse 5,2 kg et se retire pour être rechargée à la maison ou au bureau. Le logement sous la selle accepte une seconde batterie.'),
     ],
     sources=[
-        ('https://augment.eco/fr-fr/augment-360/', 'Fiche E-scooter 360 et tunnel de commande, augment.eco (prix relevés le 15/11/2026)'),
+        ('https://augment.eco/fr-fr/augment-360/', 'Fiche E-scooter 360 et tunnel de commande, augment.eco'),
         ('https://www.trustpilot.com/review/augment.eco', 'Avis clients Augment, Trustpilot'),
         ('https://www.service-public.gouv.fr/particuliers/vosdroits/F1113', 'Documents pour circuler avec un deux-roues de 50 cm³ ou moins, service-public.gouv.fr'),
     ],
@@ -347,7 +347,7 @@ SMART = dict(
 ''' % dict(achat=eur(sm['achat']), fin_m=eur(fs['mensualite']), fin_n=fs['mois'], taeg=('%.2f' % (fs['taeg'] * 100)).replace('.', ',') + '&nbsp;%', fin_t=eur(fs['total'])),
     cta_t='L’Agaru Smart vous convient&nbsp;?',
     cta_x='Vérifiez le prix avec vos options, puis commandez sur le site d’Augment.',
-    cta_b=['<a class="btn btn--primary" href="/configurateur?model=smart">Voir le prix détaillé <span class="arr" aria-hidden="true">→</span></a>',
+    cta_b=['<a class="btn btn--primary" href="/configurateur?model=smart">Voir le prix détaillé</a>',
            lien_partenaire(CAT['agaru-smart'], 'Voir l’Agaru Smart sur augment.eco')],
     faq=[
         ('Quelle est l’autonomie réelle de l’Agaru Smart ?', 'Augment annonce jusqu’à 50 km. Au quotidien, comptez 30 à 40 km selon votre poids, le relief, le mode de vitesse et la température.'),
@@ -357,7 +357,7 @@ SMART = dict(
         ('L’Agaru Smart est-elle étanche ?', 'Elle est certifiée IPX5 : elle résiste à la pluie et aux projections d’eau, mais ne doit pas être immergée.'),
     ],
     sources=[
-        ('https://augment.eco/fr-fr/agaru-smart/', 'Fiche Agaru Smart et tunnel de commande, augment.eco (prix relevés le 15/11/2026)'),
+        ('https://augment.eco/fr-fr/agaru-smart/', 'Fiche Agaru Smart et tunnel de commande, augment.eco'),
         ('https://www.trustpilot.com/review/augment.eco', 'Avis clients Augment, Trustpilot'),
         ('https://www.service-public.fr/particuliers/vosdroits/F308', 'Engins de déplacement personnel motorisés, service-public.fr'),
     ],
@@ -451,7 +451,7 @@ CIRCULAR = dict(
            vol=('La couverture contre le vol s’ajoute pour %s par mois. ' % eur(vol_c)) if vol_c else ''),
     cta_t='La Circular 210 Super vous tente&nbsp;?',
     cta_x='Vérifiez l’offre et sa disponibilité sur le site d’Augment, puis choisissez votre durée.',
-    cta_b=['<a class="btn btn--primary" href="/comparateur">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>',
+    cta_b=['<a class="btn btn--primary" href="/comparateur">Comparer les modèles</a>',
            lien_partenaire(CAT['circular-210-super'], 'Voir la Circular 210 Super sur augment.eco')],
     faq=[
         ('Qu’est-ce que la Circular 210 Super ?', 'Une trottinette électrique reconditionnée proposée par Augment uniquement en abonnement : 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible, réparations comprises.'),
@@ -461,7 +461,7 @@ CIRCULAR = dict(
         ('Circular 210 Super ou Agaru Ultra ?', 'La Circular est moins chère et plus légère (14,5 kg contre 20,7 kg). L’Agaru Ultra roule deux à trois fois plus loin, freine avec un disque et peut aussi s’acheter.'),
     ],
     sources=[
-        ('https://augment.eco/fr-fr/circular-210-super/', 'Fiche Circular 210 Super, augment.eco (caractéristiques), et tunnel de commande (prix relevés le 07/12/2026)'),
+        ('https://augment.eco/fr-fr/circular-210-super/', 'Fiche Circular 210 Super, augment.eco (caractéristiques), et tunnel de commande'),
         ('https://www.service-public.gouv.fr/particuliers/vosdroits/F308', 'Engins de déplacement personnel motorisés, service-public.gouv.fr'),
     ],
 )
@@ -488,10 +488,7 @@ def page(p, dossier=S):
     toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', p['corps'])
     faq = ''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>'
                   % (q.replace(' ?', '&nbsp;?'), a) for q, a in p['faq'])
-    mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-    d = p.get('date_prix') or date_releve()
-    marchand = p.get('marchand', 'augment.eco')
-    maj = '%d %s %d' % (d.day, mois[d.month - 1], d.year)
+    marchand = p.get('marchand', 'augment.eco')          # date des prix : JSON-LD (set_domain) seulement, plus affichée (lot F)
     if 'hero_distant' in p:
         url, w, h, alt = p['hero_distant']
         hero_img = '<img src="%s" width="%d" height="%d" alt="%s" fetchpriority="high" referrerpolicy="no-referrer">' % (esc(url), w, h, esc(alt))
@@ -506,9 +503,9 @@ def page(p, dossier=S):
       <p class="eyebrow">%(eyebrow)s</p>
       <h1>%(h1)s</h1>
       <p class="lead art__chapo">%(chapo)s</p>
-      <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span><span>Prix vérifiés le %(maj)s</span></p>
+      <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span></p>
     </header>
-    <div class="wrap art__decision-wrap"><a class="art__vers-fiche" href="%(fiche)s">Voir la fiche produit, le prix et les caractéristiques <span aria-hidden="true">→</span></a>%(decision)s</div>
+    <div class="wrap art__decision-wrap"><a class="art__vers-fiche" href="%(fiche)s">Voir la fiche produit, le prix et les caractéristiques</a>%(decision)s</div>
     <figure class="wrap art__hero art__hero--produit%(hero_cls)s">
       %(hero_img)s
     </figure>
@@ -528,7 +525,7 @@ def page(p, dossier=S):
       </div>
     </div>
   </article>
-</main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

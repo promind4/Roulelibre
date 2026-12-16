@@ -49,8 +49,7 @@ def reponse_debridage(nom, v, origine=None):
 
 
 def source_officielle(p, nom):
-    return (p['url_marchand'], 'Fiche officielle %s, isinwheel.fr (caractéristiques vérifiées le %s, prix relevé le %s)'
-            % (nom, VERIFIE, date_prix(p).strftime('%d/%m/%Y')))
+    return (p['url_marchand'], 'Fiche officielle %s, isinwheel.fr (caractéristiques vérifiées le %s)' % (nom, VERIFIE))
 
 
 CASQUE = ('Le casque est obligatoire hors agglomération sur les routes limitées à 80&nbsp;km/h, ainsi qu’à Paris et dans plusieurs départements. '
@@ -58,7 +57,7 @@ CASQUE = ('Le casque est obligatoire hors agglomération sur les routes limitée
 SIEGE = ('Avec le siège en option, la GT2 relève a priori du cyclomobile léger&nbsp;: un engin à siège de 30&nbsp;kg au plus à vide, sans selle arrière '
          'ni porte-bagages. Selon service-public.gouv.fr, les règles restent les mêmes&nbsp;: 25&nbsp;km/h, 14&nbsp;ans, assurance responsabilité civile. Signalez l’ajout du siège à votre assureur.')
 SOURCE_EDPM = (EDPM, 'Engins de déplacement personnel motorisés, service-public.gouv.fr')
-BOUTON_COMPARER = '<a class="btn btn--primary" href="/trottinettes">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>'
+BOUTON_COMPARER = '<a class="btn btn--primary" href="/trottinettes">Comparer les modèles</a>'
 
 SMART = TOUS['agaru-smart']
 ULTRA = TOUS['agaru-ultra']
