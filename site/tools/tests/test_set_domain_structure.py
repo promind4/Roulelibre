@@ -10,20 +10,20 @@ SITE_URL = 'https://www.roulelibre.fr'
 P = charger()
 NOUVELLES = {
     'trottinettes/index.html': '/trottinettes',
-    'trottinettes/a-louer.html': '/trottinettes/a-louer',
-    'trottinettes/a-acheter.html': '/trottinettes/a-acheter',
     'trottinettes/urbaines.html': '/trottinettes/urbaines',
     'trottinettes/tout-terrain.html': '/trottinettes/tout-terrain',
+    'velos-electriques/index.html': '/velos-electriques',
+    'enfants/index.html': '/enfants',
     'scooters-electriques/index.html': '/scooters-electriques',
     'marques/isinwheel.html': '/marques/isinwheel',
     'location-trottinette-electrique.html': '/location-trottinette-electrique',
 }
 FILS = {
     'trottinettes/index.html': ['Accueil', 'Trottinettes'],
-    'trottinettes/a-louer.html': ['Accueil', 'Trottinettes', 'À louer'],
-    'trottinettes/a-acheter.html': ['Accueil', 'Trottinettes', 'À acheter'],
     'trottinettes/urbaines.html': ['Accueil', 'Trottinettes', 'Urbaines'],
     'trottinettes/tout-terrain.html': ['Accueil', 'Trottinettes', 'Tout-terrain'],
+    'velos-electriques/index.html': ['Accueil', 'Vélos électriques'],
+    'enfants/index.html': ['Accueil', 'Enfants'],
     'scooters-electriques/index.html': ['Accueil', 'Scooters électriques'],
     'marques/isinwheel.html': ['Accueil', 'isinwheel'],
 }
@@ -61,7 +61,10 @@ def test_categories_itemlist_faq_et_fil():
         assert [e['url'] for e in il['itemListElement']] == [SITE_URL + url_fiche(p) for p in P if filtre(p)], chemin
         assert [e['position'] for e in il['itemListElement']] == list(range(1, len(il['itemListElement']) + 1))
         assert all('item' not in e for e in il['itemListElement']), chemin       # le Product est porté par la fiche
-        assert _noeud(g, 'FAQPage')['mainEntity'], chemin
+        if categories.textes(chemin)['faq']:
+            assert _noeud(g, 'FAQPage')['mainEntity'], chemin
+        else:
+            assert 'FAQPage' not in [x['@type'] for x in g], chemin
         bc = _noeud(g, 'BreadcrumbList')['itemListElement']
         assert [i['name'] for i in bc] == FILS[chemin], chemin
         assert [i['position'] for i in bc] == list(range(1, len(bc) + 1))
@@ -71,7 +74,7 @@ def test_categories_itemlist_faq_et_fil():
 
 def test_fil_ariane_des_avis():
     _run()
-    for p in P:
+    for p in [x for x in P if x['page']]:
         bc = _noeud(_ld(p['page']), 'BreadcrumbList')['itemListElement']
         premier = 'Scooters électriques' if p['categorie'] == 'scooter' else 'Trottinettes'
         assert [i['name'] for i in bc] == ['Accueil', premier, p['nom']], p['slug']
@@ -89,8 +92,27 @@ def test_sitemap_nouvelles_pages_et_priorites():
         assert SITE_URL + path in prio, path
     assert prio[SITE_URL + '/'] == '1.0' and prio[SITE_URL + '/trottinettes'] == '0.9'
     assert prio[SITE_URL + '/marques/isinwheel'] == '0.7' and prio[SITE_URL + '/location-trottinette-electrique'] == '0.8'
-    for path in ('/trottinettes/a-louer', '/trottinettes/a-acheter', '/trottinettes/urbaines', '/trottinettes/tout-terrain', '/scooters-electriques'):
+    assert SITE_URL + '/trottinettes/a-louer' not in prio and SITE_URL + '/trottinettes/a-acheter' not in prio
+    for path in ('/trottinettes/urbaines', '/trottinettes/tout-terrain', '/velos-electriques', '/enfants', '/scooters-electriques'):
         assert prio[SITE_URL + path] == '0.8', path
+
+
+def test_sitemap_compte_les_pages_indexables_reelles():
+    """Le sitemap liste exactement les pages HTML indexables du site (hors tools/ et pages en noindex), par leur canonical."""
+    import glob
+    _run()
+    sm = aide.lire(aide.SITE + 'sitemap.xml')
+    urls = re.findall(r'<loc>([^<]+)</loc>', sm)
+    attendues = []
+    for f in glob.glob(aide.SITE + '**/*.html', recursive=True):
+        rel = f.replace(chr(92), '/')[len(aide.SITE):]
+        if rel.startswith('tools/'):
+            continue
+        h = aide.lire(f)
+        if 'noindex' in h:
+            continue
+        attendues.append(re.search(r'<link rel="canonical" href="([^"]+)">', h).group(1))
+    assert len(urls) == len(attendues) and sorted(urls) == sorted(attendues)
 
 
 def test_llms_structure_du_site():

@@ -1,0 +1,65 @@
+{
+ "slug": "isinwheel-d1-plus",
+ "nom": "isinwheel D1 PLUS",
+ "marque": "isinwheel",
+ "ordre": 28,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/D1_e0d2bc46-dce5-44e4-afcb-a6224d9b712e.jpg?v=1786002711",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 15 Ah, 65 km d’autonomie annoncée, 150 kg de charge maximale.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 20,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse d’origine indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 65,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 200 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-d1-l",
+  "isinwheel-d2"
+ ],
+ "points_forts": [
+  "Suspension à bras oscillants, à l’avant et à l’arrière",
+  "Freins à disque avant et arrière et frein électronique sur les deux roues",
+  "Moteur protégé IP55"
+ ]
+}

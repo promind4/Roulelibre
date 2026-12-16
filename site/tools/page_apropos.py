@@ -64,7 +64,7 @@ body = '''<main id="contenu">
 
         <section aria-labelledby="financement">
           <h2 id="financement">Comment le site est financé</h2>
-          <p>Les boutons vers augment.eco sont des liens partenaires (programme d’affiliation AWIN). Si vous commandez après avoir cliqué, Augment nous verse une commission. Cela ne change rien au prix que vous payez, et cela ne modifie ni nos chiffres ni nos comparaisons.</p>
+          <p>Les boutons vers les sites des marchands (augment.eco, isinwheel.fr) sont des liens partenaires (programme d’affiliation AWIN). Si vous commandez après avoir cliqué, le marchand nous verse une commission. Cela ne change rien au prix que vous payez, et cela ne modifie ni nos chiffres ni nos comparaisons.</p>
         </section>
 
         <section aria-labelledby="corrections">

@@ -139,7 +139,6 @@ for a in ARTICLES:
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
           <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
-          <p class="art__cta-note">Les boutons vers augment.eco sont des liens partenaires&nbsp;: <a href="../a-propos.html#financement">comment le site est financé</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
         <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>Prix relevés sur augment.eco (France). <a href="../a-propos.html#methode">Notre méthode</a>.</p></section>
@@ -163,7 +162,7 @@ for a in ARTICLES:
 # ---------- page d'accueil de la rubrique ----------
 url = SITE + '/conseils'
 title = 'Conseils trottinette et scooter électrique : guides pratiques'
-desc = 'Louer ou acheter, assurance et règles, écologie, scooter 45 km/h : nos guides pratiques pour bien choisir et rouler sereinement en trottinette électrique.'
+desc = 'Assurance et règles, batterie, pluie, train, écologie, scooter 45 km/h : nos guides pratiques pour bien choisir et rouler sereinement en trottinette électrique.'
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'CollectionPage', 'name': title, 'url': url, 'description': desc, 'inLanguage': 'fr-FR', 'publisher': ORG,
      'hasPart': [{'@type': 'Article', 'headline': txt(a['h1']), 'url': '%s/conseils/%s' % (SITE, a['slug'])} for a in ARTICLES]},
@@ -174,7 +173,7 @@ main = '''<main id="contenu">
     <nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true">/</span><span>Conseils</span></nav>
     <p class="eyebrow">Conseils</p>
     <h1>Bien choisir, bien rouler.</h1>
-    <p class="lead art__chapo">Des guides simples pour décider entre location et achat, rouler en règle et tirer le meilleur de votre trottinette ou de votre scooter électrique.</p>
+    <p class="lead art__chapo">Des guides simples pour bien choisir, rouler en règle et tirer le meilleur de votre trottinette ou de votre scooter électrique.</p>
   </section>
   <section class="wrap art__list" aria-label="Articles"><ul class="acards acards--big">%s</ul></section>
 </main>''' % ''.join(carte(a) for a in ARTICLES)

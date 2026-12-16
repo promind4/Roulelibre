@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""En-tête commun (lien d'évitement, bandeau « Le prix du moment », logo, menu à sous-menus), construit depuis le catalogue,
+"""En-tête commun (lien d'évitement, bandeau « Le prix du moment » calculé depuis le relevé augment.eco, logo, menu à
+sous-menus), construit depuis le catalogue,
 et pied de page commun (pied()).
     python tools/entete.py     -> réécrit l'en-tête, le pied de page et les versions CSS/JS des pages écrites à la main (PAGES_MAIN),
                                   régénère tools/partials/header.html, le pied de tools/partials/footer.html et les versions de head.html
@@ -9,7 +10,7 @@ import io, os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, url_fiche
+from catalogue import charger, DOSSIERS, releve_augment, eur
 from versions import remplacer_versions
 from composants import url_page
 
@@ -27,11 +28,11 @@ def rubrique(chemin):
         return 'conseils'
     if nom == 'videos.html':
         return 'videos'
-    if chemin.startswith(('trottinettes/', 'scooters-electriques/')):
+    if chemin.startswith(tuple(d + '/' for d in set(DOSSIERS.values()))):
         for p in charger():
             if chemin.endswith('/' + p['slug'] + '.html'):
                 return p['marque']
-        return 'trottinettes'
+        return 'catalogue'
     if chemin == 'marques/isinwheel.html' or nom.startswith('isinwheel-'):
         return 'isinwheel'
     if nom in AUGMENT or nom.startswith('agaru-'):
@@ -40,14 +41,43 @@ def rubrique(chemin):
 
 
 def _menus():
-    mod_isin = [(p['nom'].replace('isinwheel ', ''), url_fiche(p)) for p in charger() if p['marque'] == 'isinwheel']
     return [
-        ('trottinettes', 'Trottinettes', [('Tout le catalogue', '/trottinettes'), ('À louer', '/trottinettes/a-louer'), ('À acheter', '/trottinettes/a-acheter'),
-                                          ('Urbaines', '/trottinettes/urbaines'), ('Tout-terrain', '/trottinettes/tout-terrain'), ('Scooters électriques', '/scooters-electriques')]),
+        ('catalogue', 'Catalogue', [('Toutes les trottinettes', '/trottinettes'), ('Trottinettes urbaines', '/trottinettes/urbaines'),
+                                    ('Trottinettes tout-terrain', '/trottinettes/tout-terrain'), ('Vélos électriques', '/velos-electriques'),
+                                    ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
         ('augment', 'Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
-        ('isinwheel', 'isinwheel', [('Présentation', '/marques/isinwheel')] + mod_isin),
+        ('isinwheel', 'isinwheel', [('Présentation', '/marques/isinwheel'), ('Tous les modèles isinwheel', '/marques/isinwheel#modeles')]),
     ]
+
+
+def prix_du_moment(releve=None):
+    """Mensualité minimale de l'Agaru Ultra dans la grille du relevé augment.eco, avec sa durée et son acompte :
+    (mensualité, mois, acompte) en centimes, ou None si la grille manque ou si plusieurs couples durée/acompte donnent
+    ce minimum (les conditions affichées seraient ambiguës)."""
+    try:
+        grille = (releve if releve is not None else releve_augment())['agaru-ultra']['grille']
+        cases = [(v, int(mois), int(acompte)) for mois, d in grille.items() for acompte, v in d.items()]
+    except (KeyError, TypeError, ValueError, AttributeError, OSError):
+        return None
+    if not cases:
+        return None
+    mini = min(c[0] for c in cases)
+    au_mini = [c for c in cases if c[0] == mini]
+    return au_mini[0] if len(au_mini) == 1 else None
+
+
+def bandeau(releve=None):
+    """Lien du bandeau : mensualité minimale de l'Agaru Ultra et ses conditions, ou lien vers le catalogue si le calcul
+    n'est pas fiable (prix_du_moment() renvoie None)."""
+    p = prix_du_moment(releve)
+    if p is None:
+        return ('<a class="notice__promo" href="/trottinettes"><span class="notice__tag">Le catalogue</span>'
+                '<span>Trottinettes, vélos et scooters électriques comparés</span><span class="notice__arr" aria-hidden="true">→</span></a>')
+    mensualite, mois, acompte = p
+    return ('<a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span>'
+            '<span><b>Agaru Ultra</b> en abonnement dès %s/mois<span class="notice__txt-long"> · %d&nbsp;mois, acompte de %s</span></span>'
+            '<span class="notice__arr" aria-hidden="true">→</span></a>' % (eur(mensualite), mois, eur(acompte)))
 
 
 def entete(chemin=None):
@@ -61,12 +91,10 @@ def entete(chemin=None):
     for cle, lib, u in (('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos')):
         items.append('\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib))
     return '''<a class="skip" href="#contenu">Aller au contenu</a>
-<!-- BANDEAU OFFRES : promotions et nouveautés Augment. Sans promotion en cours, il met en avant
-     un prix relevé (à mettre à jour avec la date de relevé). Source prévue : promotions AWIN
-     d'Augment et veille des prix d'augment.eco. Texte tenu dans tools/entete.py. -->
+<!-- BANDEAU : « Le prix du moment », calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
 <div class="notice" data-promo>
   <div class="wrap">
-    <a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span><span><b>Agaru Ultra</b> en abonnement dès 12,95&nbsp;€/mois<span class="notice__txt-long"> · 12&nbsp;mois, acompte de 399&nbsp;€</span></span><span class="notice__arr" aria-hidden="true">→</span></a>
+    %s
     <span class="notice__fr"><i aria-hidden="true"></i>Édition France</span>
   </div>
 </div>
@@ -84,11 +112,12 @@ def entete(chemin=None):
     </nav>
     <a class="btn btn--primary btn--sm header__cta" href="/trottinettes">Voir le catalogue <span class="arr" aria-hidden="true">→</span></a>
   </div>
-</header>''' % ''.join(items)
+</header>''' % (bandeau(), ''.join(items))
 
 
 def pied():
-    """Pied de page commun (texte de présentation revu au lot D)."""
+    """Pied de page commun : présentation multi-marques, liens par catégorie, page Augment, et la seule mention du
+    caractère commercial des liens du site (lien vers « Qui sommes-nous », section financement)."""
     return '''<footer class="footer">
   <div class="wrap footer__top">
     <div>
@@ -96,19 +125,28 @@ def pied():
         <img class="brand__mark" src="/img/logo-mark.svg" width="44" height="44" alt="">
         <span class="brand__txt"><b>Roule<span>libre</span></b><small>Mobilité électrique</small></span>
       </a>
-      <p class="footer__about">Site éditorial consacré aux trottinettes et scooters électriques Augment vendus en France : comparatif, simulateur de location et conseils.</p>
+      <p class="footer__about">Site éditorial qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France.</p>
+    </div>
+    <div>
+      <h4>Catalogue</h4>
+      <ul>
+        <li><a href="/trottinettes">Toutes les trottinettes</a></li>
+        <li><a href="/trottinettes/urbaines">Trottinettes urbaines</a></li>
+        <li><a href="/trottinettes/tout-terrain">Trottinettes tout-terrain</a></li>
+        <li><a href="/velos-electriques">Vélos électriques</a></li>
+        <li><a href="/enfants">Enfants</a></li>
+        <li><a href="/scooters-electriques">Scooters électriques</a></li>
+      </ul>
     </div>
     <div>
       <h4>Le site</h4>
       <ul>
-        <li><a href="/trottinettes">Catalogue</a></li>
         <li><a href="/location-trottinette-electrique">Location Augment</a></li>
-        <li><a href="/configurateur">Simuler sa location</a></li>
-        <li><a href="/location-trottinette-electrique#service">Service tout couvert</a></li>
         <li><a href="/comparateur">Comparatif Augment</a></li>
-        <li><a href="/videos">Nos vidéos</a></li>
+        <li><a href="/marques/isinwheel">isinwheel</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
+        <li><a href="/videos">Nos vidéos</a></li>
       </ul>
     </div>
     <div>
@@ -124,13 +162,15 @@ def pied():
     <div>
       <h4>Sources</h4>
       <ul>
-        <li>augment.eco (version FR)</li>
-        <li>help.augment.eco/fr</li>
+        <li>Fiches des fabricants</li>
+        <li>Prix datés des marchands</li>
+        <li>service-public.fr</li>
       </ul>
     </div>
   </div>
   <div class="wrap footer__legal">
-    <p>© 2026 Roulelibre. Augment, Agaru et 360 sont des marques de leur propriétaire respectif.</p>
+    <p>Certains liens sont commerciaux&nbsp;: nous pouvons percevoir une commission, sans effet sur votre prix. <a href="/a-propos#financement">En savoir plus</a>.</p>
+    <p>© 2026 Roulelibre. Augment, Agaru, 360 et isinwheel sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>'''
 

@@ -1,0 +1,83 @@
+{
+ "slug": "isinwheel-gt2-pro",
+ "nom": "isinwheel GT2 Pro",
+ "marque": "isinwheel",
+ "ordre": 25,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/ChatGPT_Image_2026_7_14_15_51_57.png?v=1784015614",
+ "image_l": 1254,
+ "image_h": 1254,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 15,6 Ah, 60 km d’autonomie annoncée, pneus tubeless de 11 pouces, 27,1 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 60,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 15,6 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 27.1,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 200 W (puissance maximale)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain tubeless, 11 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt2",
+  "isinwheel-gt4s"
+ ],
+ "points_forts": [
+  "Pneus tout-terrain tubeless de 11 pouces",
+  "Suspension à bras oscillants, à l’avant et à l’arrière",
+  "Freins à disque avant et arrière avec E-ABS"
+ ]
+}

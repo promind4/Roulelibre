@@ -1,0 +1,70 @@
+{
+ "slug": "isinwheel-landturbo-dual",
+ "nom": "isinwheel Landturbo DUAL",
+ "marque": "isinwheel",
+ "ordre": 32,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/APP_1634f748-f70c-4498-8c34-e571d643d8e1.jpg?v=1792485119",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain à deux moteurs de 1 200 W, 60 km d’autonomie annoncée, pneus de 10 pouces, 32 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 55,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 60,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 32,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "2 × 1 200 W (2 400 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, 10 × 2,75 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-landturbo-pro",
+  "isinwheel-gt4"
+ ],
+ "points_forts": [
+  "Deux moteurs de 1 200 W",
+  "Suspension à bras oscillants, à l’avant et à l’arrière",
+  "Freins à disque à l’avant et à l’arrière"
+ ]
+}

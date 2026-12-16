@@ -1,20 +1,24 @@
 # -*- coding: utf-8 -*-
 import re, tempfile
-from catalogue import charger, chemin_fiche, url_avis
+from catalogue import charger, chemin_fiche, url_avis, url_fiche, offre
 import fiches_produits
 
 P = charger()
+PAR_SLUG = {p['slug']: p for p in P}
+_CACHE = {}
 
 
 def _gen():
-    d = tempfile.mkdtemp().replace(chr(92), '/') + '/'
-    for p in P:
-        fiches_produits.fiche(p, dossier=d)
-    return d
+    if 'd' not in _CACHE:
+        d = tempfile.mkdtemp().replace(chr(92), '/') + '/'
+        for p in P:
+            fiches_produits.fiche(p, dossier=d)
+        _CACHE['d'] = d
+    return _CACHE['d']
 
 
 def _main(d, p):
-    """Contenu de <main> seulement : l'en-tête du site contient lui aussi des liens (menu, bouton partenaire jusqu'au lot D)."""
+    """Contenu de <main> seulement : l'en-tête du site contient lui aussi des liens (menu)."""
     h = open(d + chemin_fiche(p), encoding='utf-8').read()
     return h, h.split('<main id="contenu">', 1)[1].split('</main>', 1)[0]
 
@@ -24,20 +28,70 @@ def test_une_fiche_par_modele_publie():
     for p in P:
         h, m = _main(d, p)
         assert h.count('<h1') == 1 and p['nom'] in m
-        assert 'class="badge-mode' in m
         assert m.count('rel="sponsored noopener"') == 1          # un seul bouton marchand dans la fiche
-        assert 'href="%s"' % url_avis(p) in m                   # lien vers l'avis
-        assert 'Prix relevé le' in m
-        assert m.count('class="carte"') == 2
+        assert ('Prix relevé le' in m.split('art__alts')[0]) == (offre(p) is not None), p['slug']
+        alts = [a for a in p['alternatives'] if a in PAR_SLUG]
+        assert m.count('class="carte"') == len(alts), p['slug']
+        for a in alts:
+            assert 'href="%s"' % url_fiche(PAR_SLUG[a]) in m
         assert 'AggregateRating' not in h
         assert not re.search(r'(href|src)="(?!/|https?:|#|mailto:)', h), 'lien relatif'
 
 
-def test_alerte_debridage_seulement_si_debridable():
+def test_sections_seulement_si_les_donnees_existent():
     d = _gen()
     for p in P:
         h, m = _main(d, p)
-        assert ('class="notice-reg"' in m) == ('vitesse_debridee' in p['specs'])
+        assert ('id="pourqui-t"' in m) == bool(p.get('pour_qui')), p['slug']
+        assert ('id="faq-t"' in m) == bool(p.get('faq')), p['slug']
+        assert ('Lire notre avis détaillé' in m) == bool(p.get('page')), p['slug']
+        if p.get('page'):
+            assert 'href="%s"' % url_avis(p) in m
+        assert 'id="tech-t"' in m
+
+
+def test_badge_location_seulement_sur_les_fiches_augment():
+    d = _gen()
+    for p in P:
+        h, m = _main(d, p)
+        assert ('class="badge-mode' in m.split('art__alts')[0]) == (p['marque'] == 'augment' and 'location' in p['modes']), p['slug']
+        assert '>Achat</span>' not in m
+
+
+def test_prix_absent():
+    d = _gen()
+    sans = [p for p in P if offre(p) is None]
+    assert sans
+    for p in sans:
+        h, m = _main(d, p)
+        haut = m.split('art__alts')[0]
+        assert 'Voir le prix sur isinwheel.fr' in haut and 'Prix relevé le' not in haut
+        assert 'Prix relevé le' not in re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+
+
+def test_alerte_debridage_seulement_si_bridee_et_debridable():
+    d = _gen()
+    for p in P:
+        h, m = _main(d, p)
+        v = p['specs'].get('vitesse_max', {}).get('valeur', 0)
+        assert ('class="notice-reg"' in m) == ('vitesse_debridee' in p['specs'] and v <= 25), p['slug']
+
+
+def test_voie_privee_au_dela_de_25():
+    d = _gen()
+    for p in P:
+        h, m = _main(d, p)
+        v = p['specs'].get('vitesse_max', {}).get('valeur', 0)
+        attendu = v > 25 and p['categorie'] in ('trottinette', 'velo')
+        haut = m.split('id="tech-t"')[0]
+        assert haut.count('Usage sur voie privée en France') == (1 if attendu else 0), p['slug']
+
+
+def test_age_minimal_des_enfants():
+    d = _gen()
+    for p in P:
+        if 'age_min' in p['specs']:
+            assert 'Âge minimal' in _main(d, p)[1].split('id="tech-t"')[0], p['slug']
 
 
 def test_location_renvoie_au_simulateur():
@@ -52,3 +106,11 @@ def test_titre_distinct_de_l_avis():
     for p in P:
         t = re.search(r'<title>(.*?)</title>', open(d + chemin_fiche(p), encoding='utf-8').read()).group(1)
         assert 'avis' not in t.lower() and p['nom'] in t
+
+
+def test_adresses_par_categorie():
+    d = _gen()
+    for slug, dossier in (('isinwheel-m60', 'velos-electriques'), ('isinwheel-mini', 'enfants'), ('isinwheel-a12', 'enfants'),
+                          ('isinwheel-gt4', 'trottinettes'), ('e-scooter-360', 'scooters-electriques')):
+        assert chemin_fiche(PAR_SLUG[slug]) == '%s/%s.html' % (dossier, slug)
+        assert open(d + chemin_fiche(PAR_SLUG[slug]), encoding='utf-8').read()

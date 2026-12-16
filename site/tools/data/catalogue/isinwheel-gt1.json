@@ -1,0 +1,77 @@
+{
+ "slug": "isinwheel-gt1",
+ "nom": "isinwheel GT1",
+ "marque": "isinwheel",
+ "ordre": 23,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/0.1.jpg?v=1728375614",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 800 W, batterie 480 Wh, 45 km d’autonomie annoncée, pneus de 10 pouces, 23,7 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 45,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": 480,
+   "unite": "Wh",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 23.7,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "800 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, gonflables, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt2",
+  "isinwheel-s-nova-pro"
+ ],
+ "points_forts": [
+  "Pneus tout-terrain gonflables de 10 pouces",
+  "Double suspension à ressorts, à l’avant et à l’arrière",
+  "Freins à disque avant et arrière et frein électronique"
+ ]
+}

@@ -7,10 +7,43 @@ import composants as K
 TOUS = {p['slug']: p for p in C.charger(publies_seulement=False)}
 
 
-def test_badge_html():
-    assert K.badge_mode(TOUS['agaru-smart']) == '<span class="badge-mode badge-mode--buy">Achat</span>'
+def test_badge_html_location_augment_seulement():
+    """Plus de pastille « Achat » : la pastille de location ne concerne que les modèles Augment qui se louent."""
+    assert K.badge_mode(TOUS['agaru-smart']) == ''
+    assert K.badge_mode(TOUS['isinwheel-s9']) == ''
     assert K.badge_mode(TOUS['circular-210-super']) == '<span class="badge-mode badge-mode--rent">Location</span>'
     assert K.badge_mode(TOUS['agaru-ultra']) == '<span class="badge-mode badge-mode--rent">Location ou achat</span>'
+    assert K.badge_mode(dict(TOUS['isinwheel-s9'], modes=['achat', 'location'])) == ''
+
+
+def test_prix_absent_du_flux():
+    p = TOUS['isinwheel-k6']
+    assert C.offre(p) is None and C.date_prix(p) is None
+    assert K.prix_html(p, None) == '<p class="decision__prix"><span class="price price--absent">Voir le prix sur isinwheel.fr</span></p>'
+    h = K.carte_produit(p)
+    assert 'Voir le prix sur isinwheel.fr' in h and 'Prix relevé le' not in h and '€' not in h
+
+
+def test_ligne_voie_privee_au_dela_de_25():
+    gt4 = K.specs_fiche(TOUS['isinwheel-gt4'])
+    assert gt4.count('Usage sur voie privée en France') == 1
+    assert gt4.index('Vitesse maximale') < gt4.index('Usage sur voie privée en France') < gt4.index('Autonomie')
+    for slug in ('isinwheel-s9', 'agaru-ultra', 'isinwheel-mini', 'isinwheel-a14', 'e-scooter-360'):
+        assert 'voie privée' not in K.specs_fiche(TOUS[slug]), slug        # bridée à 25, enfant ou scooter homologué
+    velo = dict(TOUS['isinwheel-m60'], specs=dict(TOUS['isinwheel-m60']['specs'], vitesse_max={'valeur': 45, 'unite': 'km/h'}))
+    assert 'Usage sur voie privée en France' in K.specs_fiche(velo)
+
+
+def test_alerte_debridage_seulement_pour_les_bridees():
+    assert 'notice-reg' in K.alerte_vitesse(TOUS['isinwheel-s9']) and '30&nbsp;km/h' in K.alerte_vitesse(TOUS['isinwheel-s9'])
+    for slug in ('isinwheel-gt4', 'agaru-ultra', 'isinwheel-mini'):
+        assert K.alerte_vitesse(TOUS[slug]) == '', slug
+
+
+def test_age_minimal_des_enfants():
+    h = K.specs_fiche(TOUS['isinwheel-mini'])
+    assert '<dt>Âge minimal</dt><dd>3&nbsp;ans</dd>' in h
+    assert 'Âge minimal' not in K.specs_fiche(TOUS['isinwheel-s9'])
 
 
 def test_valeur_spec():
@@ -21,7 +54,7 @@ def test_valeur_spec():
 def test_encadre_achat_seul_isinwheel():
     h = K.encadre_decision(TOUS['isinwheel-s9'])
     o = C.offre(TOUS['isinwheel-s9'])
-    assert C.eur(o['achat']) in h and 'badge-mode--buy' in h
+    assert C.eur(o['achat']) in h and 'badge-mode' not in h
     assert 'Prix relevé le' in h and 'sur isinwheel.fr' in h
     assert 'notice-reg' in h and '30&nbsp;km/h' in h and 'voie publique' in h
     assert 'rel="sponsored noopener"' in h and 'data-marque="isinwheel"' in h
@@ -50,7 +83,7 @@ def test_carte_produit_augment():
     o = C.offre(TOUS['agaru-ultra'])
     assert h.startswith('<article class="carte">') and h.endswith('</article>')
     assert 'href="/trottinettes/agaru-ultra"' in h and 'awin1' not in h and 'sponsored' not in h
-    assert 'badge-mode--rent' in h and 'carte__nom">' + TOUS['agaru-ultra']['nom'] in h
+    assert 'badge-mode' not in h and 'carte__nom">' + TOUS['agaru-ultra']['nom'] in h
     assert C.eur(o['achat']) in h and ('ou dès %s/mois en location' % C.eur(o['mensuel_min'])) in h
     assert 'Prix relevé le' in h and '<p' not in h
     assert 'src="/img/agaru-profil-deplie-800.webp"' in h and 'loading="lazy"' in h
@@ -73,7 +106,7 @@ def test_carte_produit_isinwheel():
     h = K.carte_produit(p)
     assert 'href="/trottinettes/isinwheel-gt2"' in h and 'awin1' not in h
     assert 'src="%s"' % p['image'].replace('&', '&amp;') in h
-    assert 'referrerpolicy="no-referrer"' in h and 'badge-mode--buy' in h
+    assert 'referrerpolicy="no-referrer"' in h and 'badge-mode' not in h
     assert 'width="%d" height="%d"' % (p['image_l'], p['image_h']) in h
 
 
@@ -109,7 +142,7 @@ def test_fil_ariane_liens_selon_pages_existantes(tmp_path):
     p = {x['slug']: x for x in charger()}['isinwheel-s9']
     h = fil_ariane(p, str(tmp_path).replace(chr(92), '/') + '/')
     assert h.startswith('<nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a>')
-    assert '<span>Trottinettes</span>' in h and '<span>À acheter</span>' in h   # pages absentes : texte simple
+    assert '<span>Trottinettes</span>' in h and '<span>Urbaines</span>' in h   # pages absentes : texte simple
     (tmp_path / 'trottinettes').mkdir()
     (tmp_path / 'trottinettes' / 'index.html').write_text('x')
     h = fil_ariane(p, str(tmp_path).replace(chr(92), '/') + '/')
@@ -121,10 +154,12 @@ def test_fil_ariane_niveaux():
     from composants import niveaux_ariane
     from catalogue import charger
     P = {x['slug']: x for x in charger()}
-    assert [n for n, _ in niveaux_ariane(P['circular-210-super'])] == ['Trottinettes', 'À louer']
-    assert [n for n, _ in niveaux_ariane(P['agaru-ultra'])] == ['Trottinettes', 'À louer']   # location possible : à louer d'abord
-    assert [n for n, _ in niveaux_ariane(P['isinwheel-gt2'])] == ['Trottinettes', 'À acheter']
-    assert [n for n, _ in niveaux_ariane(P['e-scooter-360'])] == ['Scooters électriques']
+    assert niveaux_ariane(P['circular-210-super']) == [('Trottinettes', 'trottinettes/index.html'), ('Urbaines', 'trottinettes/urbaines.html')]
+    assert [n for n, _ in niveaux_ariane(P['isinwheel-gt2'])] == ['Trottinettes', 'Tout-terrain']
+    assert niveaux_ariane(P['e-scooter-360']) == [('Scooters électriques', 'scooters-electriques/index.html')]
+    assert niveaux_ariane(P['isinwheel-m60']) == [('Vélos électriques', 'velos-electriques/index.html')]
+    assert niveaux_ariane(P['isinwheel-mini']) == [('Enfants', 'enfants/index.html')]
+    assert niveaux_ariane(P['isinwheel-a12']) == [('Enfants', 'enfants/index.html')]
 
 
 def test_specs_fiche_seulement_sourcees():

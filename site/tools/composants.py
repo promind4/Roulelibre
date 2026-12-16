@@ -12,9 +12,17 @@ SPECS_CLES = (('vitesse_max', 'Vitesse maximale'), ('autonomie', 'Autonomie anno
 
 LIBELLES = {'vitesse_max': 'Vitesse maximale', 'autonomie': 'Autonomie annoncée', 'poids': 'Poids', 'charge_max': 'Charge maximale',
             'garantie': 'Garantie', 'batterie': 'Batterie', 'moteur': 'Moteur', 'roues': 'Roues', 'pneus': 'Pneus', 'freins': 'Freins',
-            'suspensions': 'Suspensions', 'etancheite': 'Étanchéité', 'vitesse_debridee': 'Vitesse une fois débridée (interdit sur la voie publique)'}
-SPECS_FICHE = ('vitesse_max', 'autonomie', 'poids', 'charge_max', 'garantie')
-ORDRE_TECH = ('vitesse_max', 'autonomie', 'batterie', 'moteur', 'poids', 'charge_max', 'roues', 'pneus', 'freins', 'suspensions', 'etancheite', 'garantie', 'vitesse_debridee')
+            'suspensions': 'Suspensions', 'etancheite': 'Étanchéité', 'vitesse_debridee': 'Vitesse une fois débridée (interdit sur la voie publique)',
+            'age_min': 'Âge minimal'}
+SPECS_FICHE = ('vitesse_max', 'autonomie', 'poids', 'charge_max', 'age_min', 'garantie')
+ORDRE_TECH = ('vitesse_max', 'autonomie', 'batterie', 'moteur', 'poids', 'charge_max', 'age_min', 'roues', 'pneus', 'freins', 'suspensions', 'etancheite', 'garantie', 'vitesse_debridee')
+VOIE_PRIVEE = 'Usage sur voie privée en France'
+CATEGORIES_VOIE_PRIVEE = ('trottinette', 'velo')     # pas le scooter 45 km/h homologué, pas les véhicules pour enfant (âge minimal affiché)
+NIVEAUX = {'scooter': [('Scooters électriques', 'scooters-electriques/index.html')],
+           'velo': [('Vélos électriques', 'velos-electriques/index.html')],
+           'trottinette-enfant': [('Enfants', 'enfants/index.html')],
+           'moto-enfant': [('Enfants', 'enfants/index.html')]}
+USAGES = {'urbaine': ('Urbaines', 'trottinettes/urbaines.html'), 'tout-terrain': ('Tout-terrain', 'trottinettes/tout-terrain.html')}
 
 
 def valeur_spec(s):
@@ -42,11 +50,11 @@ def url_page(chemin):
 
 
 def niveaux_ariane(p):
-    """[(libellé, chemin de la page de catégorie)] entre l'accueil et la fiche."""
-    if p['categorie'] == 'scooter':
-        return [('Scooters électriques', 'scooters-electriques/index.html')]
-    mode = ('À louer', 'trottinettes/a-louer.html') if 'location' in p['modes'] else ('À acheter', 'trottinettes/a-acheter.html')
-    return [('Trottinettes', 'trottinettes/index.html'), mode]
+    """[(libellé, chemin de la page de catégorie)] entre l'accueil et la fiche : Trottinettes › Urbaines (ou Tout-terrain),
+    Vélos électriques, Enfants, Scooters électriques."""
+    if p['categorie'] in NIVEAUX:
+        return list(NIVEAUX[p['categorie']])
+    return [('Trottinettes', 'trottinettes/index.html'), USAGES[p['usage']]]
 
 
 def fil_ariane(p, dossier=S):
@@ -58,10 +66,29 @@ def fil_ariane(p, dossier=S):
     return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % '<span aria-hidden="true">/</span>'.join(morceaux)
 
 
+def voie_privee(p):
+    """Vrai pour une trottinette ou un vélo annoncé au-delà de 25 km/h : une ligne factuelle sous la vitesse, rien de plus."""
+    v = p.get('specs', {}).get('vitesse_max', {}).get('valeur')
+    return p.get('categorie') in CATEGORIES_VOIE_PRIVEE and isinstance(v, (int, float)) and v > 25
+
+
+def _spec(p, k):
+    note = '<dd class="spec__voie">%s</dd>' % VOIE_PRIVEE if k == 'vitesse_max' and voie_privee(p) else ''
+    return '<div><dt>%s</dt><dd>%s</dd>%s</div>' % (LIBELLES[k], valeur_spec(p['specs'][k]), note)
+
+
 def specs_fiche(p):
     specs = p.get('specs', {})
-    return '<dl class="fiche__specs">%s</dl>' % ''.join(
-        '<div><dt>%s</dt><dd>%s</dd></div>' % (LIBELLES[k], valeur_spec(specs[k])) for k in SPECS_FICHE if k in specs)
+    return '<dl class="fiche__specs">%s</dl>' % ''.join(_spec(p, k) for k in SPECS_FICHE if k in specs)
+
+
+def alerte_vitesse(p):
+    """Alerte de débridage, seulement pour un modèle bridé à 25 km/h qui annonce une vitesse débridée."""
+    specs = p.get('specs', {})
+    if 'vitesse_debridee' not in specs or voie_privee(p):
+        return ''
+    return ('<p class="notice-reg">%sDébridable jusqu’à %s&nbsp;: au-delà de 25&nbsp;km/h, interdit sur la voie publique.</p>'
+            % (ALERTE, valeur_spec(specs['vitesse_debridee'])))
 
 
 def fiche_technique(p):
@@ -80,14 +107,18 @@ def domaine(p, mq=None):
 
 
 def badge_mode(p):
+    """Pastille « Location » / « Location ou achat » : modèles Augment qui se louent seulement (plus de pastille « Achat »)."""
+    if p['marque'] != 'augment' or 'location' not in p['modes']:
+        return ''
     libelle, code = badge(p)
     return '<span class="badge-mode badge-mode--%s">%s</span>' % (code, libelle)
 
 
 def prix_html(p, o):
-    """Prix du moment : achat, location seule, ou achat + location. Jamais de prix barré."""
+    """Prix du moment : achat, location seule, ou achat + location. Jamais de prix barré.
+    Sans offre (modèle absent du flux) : « Voir le prix sur <marchand> », aucun montant."""
     if not o:
-        raise ValueError('pas d’offre pour %s (absent du relevé ou du flux)' % p['slug'])
+        return '<p class="decision__prix"><span class="price price--absent">Voir le prix sur %s</span></p>' % domaine(p)
     if o['achat'] and o['mensuel_min'] and 'location' in p['modes']:
         return ('<p class="decision__prix"><span class="price">%s</span> <span class="decision__ou">ou dès %s/mois en location</span></p>'
                 % (eur(o['achat']), eur(o['mensuel_min'])))
@@ -96,19 +127,21 @@ def prix_html(p, o):
     return '<p class="decision__prix"><span class="price"><span class="price__from">dès&nbsp;</span>%s<small>/mois</small></span></p>' % eur(o['mensuel_min'])
 
 
+def ligne_date(p, gabarit):
+    """Ligne « Prix relevé le … » ; '' quand aucun prix n'est connu."""
+    d = date_prix(p)
+    return gabarit % (date_fr(d), domaine(p)) if d else ''
+
+
 def encadre_decision(p, texte_bouton=None):
     o = offre(p)
     specs = p.get('specs', {})
-    dl = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (lib, valeur_spec(specs[k])) for k, lib in SPECS_CLES if k in specs)
-    alerte = ''
-    if 'vitesse_debridee' in specs:
-        alerte = ('<p class="notice-reg">%sDébridable jusqu’à %s&nbsp;: au-delà de 25&nbsp;km/h, interdit sur la voie publique.</p>'
-                  % (ALERTE, valeur_spec(specs['vitesse_debridee'])))
+    dl = ''.join(_spec(p, k) for k, _ in SPECS_CLES if k in specs)
     bouton = lien_partenaire(p, texte_bouton or 'Voir l’offre sur %s' % domaine(p))
-    return ('<aside class="decision" aria-label="L’essentiel">'
-            '<div class="decision__haut">%s<p class="decision__date">Prix relevé le %s sur %s</p></div>'
+    haut = badge_mode(p) + ligne_date(p, '<p class="decision__date">Prix relevé le %s sur %s</p>')
+    return ('<aside class="decision" aria-label="L’essentiel">%s'
             '%s<dl class="decision__specs">%s</dl>%s<div class="decision__cta">%s</div></aside>') % (
-        badge_mode(p), date_fr(date_prix(p)), domaine(p), prix_html(p, o), dl, alerte, bouton)
+        '<div class="decision__haut">%s</div>' % haut if haut else '', prix_html(p, o), dl, alerte_vitesse(p), bouton)
 
 
 def image_carte(p):
@@ -136,16 +169,20 @@ def carte_produit(p):
     ref = ' referrerpolicy="no-referrer"' if src.startswith('http') else ''
     url = url_fiche(p)
     nom = html.escape(p['nom'])
+    d = date_prix(p)
     return ('<article class="carte"><a class="carte__lien" href="%s">'
             '<span class="carte__img"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"%s></span>'
-            '<span class="carte__corps">%s<span class="carte__nom">%s</span>%s'
-            '<span class="carte__date">Prix relevé le %s</span>'
+            '<span class="carte__corps"><span class="carte__nom">%s</span>%s%s'
             '<span class="carte__voir">Voir la fiche</span></span></a></article>') % (
-        url, html.escape(src, quote=True), w, h, nom, ref, badge_mode(p), nom,
+        url, html.escape(src, quote=True), w, h, nom, ref, nom,
         prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'),
-        date_fr(date_prix(p)))
+        '<span class="carte__date">Prix relevé le %s</span>' % date_fr(d) if d else '')
 
 
 def cartes_alternatives(slugs, tous):
+    """Cartes « À comparer aussi » : seulement les modèles publiés (une fiche existe) ; '' s'il n'y en a aucun."""
+    publies = [tous[s] for s in slugs if s in tous and tous[s].get('publie', True)]
+    if not publies:
+        return ''
     return ('<section class="art__alts" aria-labelledby="alts-t"><h2 id="alts-t">À comparer aussi</h2>'
-            '<div class="cartes">%s</div></section>') % ''.join(carte_produit(tous[s]) for s in slugs)
+            '<div class="cartes">%s</div></section>') % ''.join(carte_produit(p) for p in publies)

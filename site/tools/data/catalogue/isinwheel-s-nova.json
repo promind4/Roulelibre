@@ -1,0 +1,77 @@
+{
+ "slug": "isinwheel-s-nova",
+ "nom": "isinwheel S-Nova",
+ "marque": "isinwheel",
+ "ordre": 20,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/c4272c1704c2b05158b4b156a53f5141.jpg?v=1791448723",
+ "image_l": 1920,
+ "image_h": 1920,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique urbaine, moteur 600 W, 30 km d’autonomie annoncée, pneus gonflables de 8,5 pouces, 22,7 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 20,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 30,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "36 V, 7,8 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 22.7,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "600 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Gonflables, 8,5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "urbaine",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-s9max",
+  "isinwheel-h7pro"
+ ],
+ "points_forts": [
+  "Pneus gonflables de 8,5 pouces",
+  "Suspension avant en C et ressort arrière",
+  "Frein à disque arrière et régulateur de vitesse"
+ ]
+}

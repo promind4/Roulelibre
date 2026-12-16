@@ -1,0 +1,70 @@
+{
+ "slug": "isinwheel-gt1-dual",
+ "nom": "isinwheel GT1 DUAL",
+ "marque": "isinwheel",
+ "ordre": 24,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/d_2.jpg?v=1776150811",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain à deux moteurs de 800 W, batterie 624 Wh, 55 km d’autonomie annoncée, pneus de 10 pouces.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 50,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 55,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": 624,
+   "unite": "Wh",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "2 × 800 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt4",
+  "isinwheel-landturbo-dual"
+ ],
+ "points_forts": [
+  "Deux moteurs de 800 W, un par roue",
+  "Suspension à double bras oscillant, à l’avant et à l’arrière",
+  "Batterie 48 V 13 Ah protégée IPX6"
+ ]
+}

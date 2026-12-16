@@ -1,0 +1,76 @@
+{
+ "slug": "isinwheel-gt4s",
+ "nom": "isinwheel GT4S",
+ "marque": "isinwheel",
+ "ordre": 27,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1bu.png?v=1796622926",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 20 Ah, 80 km d’autonomie annoncée, pneus tubeless de 12 pouces, 29 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 50,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 80,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 20 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 29,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 200 W (en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain tubeless, 12 × 2,75 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt4",
+  "isinwheel-gt2-pro"
+ ],
+ "points_forts": [
+  "Pneus tout-terrain tubeless de 12 × 2,75 pouces",
+  "Freins à disque hydrauliques à l’avant et à l’arrière",
+  "Suspension à double bras oscillant à amortissement réglable"
+ ]
+}

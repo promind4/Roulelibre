@@ -14,7 +14,8 @@ sys.path.insert(0, S + 'tools')
 from faq_accueil import FAQ
 
 from catalogue import charger, chemin_fiche, date_prix, image_produit, marques, offre, releve_augment, url_fiche
-from composants import url_page, niveaux_ariane
+from composants import url_page, niveaux_ariane, voie_privee
+from accueil import selection as selection_accueil
 from entete import BLOC as BLOC_ENTETE, PIED
 import categories as CAT
 
@@ -97,19 +98,55 @@ def prix_llms(R):
                   % (eur_fr(x['achat']), durees(x['grille']), eur_fr(a0), eur_fr(a1), eur_fr(m0), eur_fr(m1)))
     return '\n'.join(lignes)
 
-def prix_llms_autres(R):
-    """Bloc de fin de llms.txt pour les modèles des autres marques (flux AWIN) ; '' s'il n'y en a aucun de publié avec une offre."""
-    lignes = []
+def domaine_marchand(p):
+    return re.sub(r'^www\.', '', urllib.parse.urlparse(MARQUES[p['marque']]['vendeur']['url']).netloc)
+
+
+def prix_modele_llms(p, R):
+    """Prix d'un modèle pour llms.txt : achat et/ou location dès …, avec la date et le marchand ; sans offre connue,
+    renvoi vers le site du marchand. Montants lus dans le relevé ou le flux (catalogue.offre), jamais écrits ici."""
+    o = offre(p, R)
+    if not o or not (o['achat'] or o['mensuel_min']):
+        return 'prix sur %s' % domaine_marchand(p)
+    morceaux = []
+    if o['achat']:
+        morceaux.append('%s € à l\'achat' % eur_fr(o['achat']))
+    if o['mensuel_min'] and 'location' in p['modes']:
+        morceaux.append('location dès %s €/mois' % eur_fr(o['mensuel_min']))
+    return '%s (prix relevé le %s sur %s)' % (' ou '.join(morceaux), date_prix(p, R).strftime('%d/%m/%Y'), domaine_marchand(p))
+
+
+def vitesse_llms(p):
+    v = p.get('specs', {}).get('vitesse_max')
+    if not v:
+        return ''
+    txt = ('%g %s' % (v['valeur'], v['unite'])).replace('.', ',') if not isinstance(v['valeur'], str) else v['valeur']
+    return ' ; %s au maximum%s' % (txt, ', usage sur voie privée en France' if voie_privee(p) else '')
+
+
+# Sections « modèles » de llms.txt : (titre, catégories du catalogue)
+SECTIONS_LLMS = [('Trottinettes électriques', ('trottinette',)), ('Vélos électriques', ('velo',)),
+                 ('Enfants : trottinettes et motos électriques', ('trottinette-enfant', 'moto-enfant')),
+                 ('Scooters électriques', ('scooter',))]
+
+
+def modeles_llms(R):
+    """Une section par type de véhicule (sections vides omises) : chaque modèle publié, son prix daté et sa vitesse."""
+    blocs = []
+    for titre, cats in SECTIONS_LLMS:
+        lignes = ['- [%s](%s%s) : %s%s.' % (p['nom'], SITE, url_fiche(p), prix_modele_llms(p, R), vitesse_llms(p))
+                  for p in CATALOGUE if p['categorie'] in cats]
+        if lignes:
+            blocs.append('## %s\n\n%s\n' % (titre, '\n'.join(lignes)))
+    return '\n'.join(blocs)
+
+
+def noms_marques_llms():
+    noms = []
     for p in CATALOGUE:
-        if p['source_prix']['type'] != 'awin-flux':
-            continue
-        o = offre(p, R)
-        if not o or not o['achat']:
-            continue
-        domaine = re.sub(r'^www\.', '', urllib.parse.urlparse(MARQUES[p['marque']]['vendeur']['url']).netloc)
-        lignes.append('- [%s](%s%s) : %s € à l\'achat (prix relevé le %s sur %s, lien partenaire AWIN).'
-                      % (p['nom'], SITE, url_fiche(p), eur_fr(o['achat']), date_prix(p, R).strftime('%d/%m/%Y'), domaine))
-    return '\n## Autres marques (France, achat seul)\n\n' + '\n'.join(lignes) + '\n' if lignes else ''
+        if MARQUES[p['marque']]['nom'] not in noms:
+            noms.append(MARQUES[p['marque']]['nom'])
+    return ', '.join(noms)
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Cours d’Albret', 'addressLocality': 'Bordeaux', 'postalCode': '33000', 'addressCountry': 'FR'},
@@ -191,11 +228,12 @@ PRIORITES = {'/': '1.0', '/trottinettes': '0.9', '/marques/isinwheel': '0.7'}   
 LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'location-trottinette-electrique.html': 'Augment : location et achat', 'comparateur.html': 'Comparatif Augment', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
 for p in CATALOGUE:
-    PAGES.setdefault(p['page'], (url_page(p['page']), 'article'))
-    LABELS.setdefault(p['page'], p['nom'])
+    if p['page']:                      # avis détaillé : seulement pour certains modèles
+        PAGES.setdefault(p['page'], (url_page(p['page']), 'article'))
+        LABELS.setdefault(p['page'], p['nom'])
     PAGES[chemin_fiche(p)] = (url_fiche(p), 'product')
 FICHES = {chemin_fiche(p): p for p in CATALOGUE}
-AVIS = {p['page']: p for p in CATALOGUE}
+AVIS = {p['page']: p for p in CATALOGUE if p['page']}
 
 def umami_tag():
     """Balise Umami (auto-hébergé sur le VPS) : écrite seulement si tools/data/umami.json contient un website_id."""
@@ -290,7 +328,7 @@ for f, (path, kind) in PAGES.items():
     graph = [ORG, WEBSITE, {'@type': 'AboutPage' if f == 'a-propos.html' else 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc,
                             'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'}, 'dateModified': maj}]
     if f == 'index.html':
-        graph.append(itemlist_fiches('Trottinettes et scooters électriques comparés', CATALOGUE))
+        graph.append(itemlist_fiches('Nos sélections', selection_accueil(CATALOGUE)))    # seulement les cartes affichées
         ajouter_faq(graph, html)
     if f == 'location-trottinette-electrique.html':
         graph.append(itemlist_fiches('Véhicules électriques Augment vendus en France', AUGMENT_PUBLIES))
@@ -372,42 +410,43 @@ io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
 # Structure du site dans llms.txt : seulement les pages de categories.py qui sont générées
 LLMS_CATEGORIES = [
     ('trottinettes/index.html', '- [Catalogue des trottinettes](%s) : toutes les trottinettes électriques comparées, tableau comparatif toutes marques'),
-    ('trottinettes/a-louer.html', '- [Trottinettes à louer](%s) : les modèles proposés en abonnement'),
-    ('trottinettes/a-acheter.html', '- [Trottinettes à acheter](%s) : les modèles vendus à l\'achat'),
     ('trottinettes/urbaines.html', '- [Trottinettes urbaines](%s) : les modèles pour la ville'),
     ('trottinettes/tout-terrain.html', '- [Trottinettes tout-terrain](%s) : les modèles tout-terrain'),
+    ('velos-electriques/index.html', '- [Vélos électriques](%s) : les vélos électriques du catalogue'),
+    ('enfants/index.html', '- [Enfants](%s) : trottinettes et motos électriques pour enfant'),
     ('scooters-electriques/index.html', '- [Scooters électriques](%s) : scooters pliables 45 km/h (cyclomoteurs)'),
 ]
 
 
 def structure_llms():
-    lignes = ['- [Accueil](%s/) : comparer et choisir une trottinette ou un scooter électrique, toutes marques' % SITE]
+    lignes = ['- [Accueil](%s/) : comparer et choisir une trottinette, un vélo ou un scooter électrique, toutes marques' % SITE]
     lignes += [l % (SITE + url_page(c)) for c, l in LLMS_CATEGORIES if c in CATEGORIES_PAGES]
     lignes.append('- [Location Augment](%s/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ' % SITE)
     if 'marques/isinwheel.html' in CATEGORIES_PAGES:
-        lignes.append('- [isinwheel](%s/marques/isinwheel) : la marque, ses trottinettes et nos avis' % SITE)
+        lignes.append('- [isinwheel](%s/marques/isinwheel) : la marque et tous ses modèles' % SITE)
     lignes.append('- [Comparatif Augment](%s/comparateur) : les modèles Augment critère par critère, guides pratiques, FAQ technique' % SITE)
     lignes.append('- Fiches produits : %s' % ', '.join(SITE + url_fiche(p) for p in CATALOGUE))
     lignes.append('- [Simulateur de location Augment](%s/configurateur) : prix mensuel selon la durée, l\'acompte et les options' % SITE)
-    lignes.append('- [Guides et conseils](%s/conseils) : réglementation, assurance, louer ou acheter, batterie, train, pluie' % SITE)
+    lignes.append('- [Guides et conseils](%s/conseils) : réglementation, assurance, batterie, train, pluie, scooter 45 km/h' % SITE)
     lignes.append('- [Vidéos](%s/videos) : tests et avis vidéo' % SITE)
     return '\n'.join(lignes)
 
 
 io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
-> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
+> Site éditorial français qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France (%s) : caractéristiques annoncées par les fabricants, prix datés relevés chez les marchands. Aucun véhicule n'est vendu sur le site : la commande se fait chez le marchand, dont le prix au moment de la commande fait foi. Certains liens sont commerciaux : %s/a-propos#financement
 
 ## Structure du site
 
 %s
 
-## Prix (France, relevés sur augment.eco)
+%s
+## Location Augment (relevés sur augment.eco)
 
 %s
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, structure_llms(), prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
+''' % (NAME, noms_marques_llms(), SITE, structure_llms(), modeles_llms(RELEVE), prix_llms(RELEVE)))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')

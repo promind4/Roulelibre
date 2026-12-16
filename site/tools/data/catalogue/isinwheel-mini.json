@@ -1,0 +1,86 @@
+{
+ "slug": "isinwheel-mini",
+ "nom": "isinwheel Mini",
+ "marque": "isinwheel",
+ "ordre": 64,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/00_fa9ab49d-9dce-45eb-b0e9-41dd5559a0f1.jpg?v=1764214355",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique à trois roues pour enfant à partir de 3 ans, moteur 100 W, 10 km/h au maximum, 4,67 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 10,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 15,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "14,8 V, 4,5 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 4.67,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 50,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "100 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 3,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-minispider",
+  "isinwheel-k6"
+ ],
+ "points_forts": [
+  "Trois roues",
+  "Deux vitesses : 6 et 10 km/h",
+  "Frein à pied arrière et frein à main sur télécommande"
+ ]
+}

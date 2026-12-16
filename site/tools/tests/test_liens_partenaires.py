@@ -15,4 +15,4 @@ def test_bouton_partenaire_des_fiches_porte_marque_et_produit():
     for page, (produit, chemin) in ATTENDU.items():
         h = aide.lire(aide.SITE + page)
         assert ('href="https://www.awin1.com/cread.php?awinmid=131358&amp;awinaffid=3099440&amp;ued=https%%3A%%2F%%2Faugment.eco%%2Ffr-fr%%2F%s%%2F&amp;platform=pl" '
-                'target="_blank" rel="sponsored noopener" title="Lien partenaire" data-marque="augment" data-produit="%s"') % (chemin, produit) in h, page
+                'target="_blank" rel="sponsored noopener" data-marque="augment" data-produit="%s"') % (chemin, produit) in h, page

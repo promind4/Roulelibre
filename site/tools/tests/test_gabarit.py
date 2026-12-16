@@ -18,6 +18,7 @@ def _norm(t):
     # Pied de page : depuis le lot C il vient de entete.pied() (liens catalogue et location Augment), protégé par
     # tests/test_entete.py (même pied de page sur toutes les pages)
     t = entete.PIED.sub('<!--PIED-->', t)
+    t = t.replace(' title="Lien partenaire"', '')  # infobulle retirée au lot D (consigne de l'éditeur)
     return re.sub(r'(main\.js|style\.css|article\.css)\?v=[0-9a-z]+', r'\1?v=X', t)
 
 
@@ -26,12 +27,15 @@ ALTS = re.compile(r'[ ]*<section class="art__alts".*?</section>\n')
 
 
 FIL = re.compile(r'<nav class="art__crumbs" aria-label="Fil d’Ariane">.*?</nav>')
+# Note « Le bouton vers … est un lien partenaire » sous les boutons : retirée au lot D (une seule mention, dans le pied de page)
+NOTE = re.compile(r'[ ]*<p class="art__cta-note">.*?</p>\n')
 
 
 def _sans_ajouts(t):
     """Retire l'encadré de décision et les cartes alternatives (ajoutés au lot 3) et neutralise le fil d'Ariane
-    (Accueil / Trottinettes ou Scooters électriques / modèle depuis le lot C, protégé par test_fil_ariane_des_avis)."""
-    return FIL.sub('<!--FIL-->', ALTS.sub('', DECISION.sub('', t)))
+    (Accueil / Trottinettes ou Scooters électriques / modèle depuis le lot C, protégé par test_fil_ariane_des_avis).
+    La note « lien partenaire » sous les boutons, retirée au lot D, est ignorée dans la référence."""
+    return NOTE.sub('', FIL.sub('<!--FIL-->', ALTS.sub('', DECISION.sub('', t))))
 
 
 def test_fiches_augment_inchangees():
@@ -98,9 +102,9 @@ def test_date_prix():
 
 
 def test_date_prix_sans_offre():
+    """Modèle absent du flux : pas de date (la ligne « Prix relevé le » est omise). Offre présente mais non datée : erreur."""
     fake = {'source_prix': {'type': 'awin-flux'}, 'marque': 'x', 'slug': 'm'}
-    with pytest.raises(ValueError, match='date des prix indéterminée'):
-        catalogue.date_prix(fake, flux_marque={'offres': {}})
+    assert catalogue.date_prix(fake, flux_marque={'offres': {}}) is None
     with pytest.raises(ValueError):
         catalogue.date_prix(fake, flux_marque={'offres': {'m': [{'prix': 1, 'url_affiliee': 'u', 'vu_le': None}]}})
 
@@ -112,7 +116,7 @@ def test_page_parametree():
         pages_produits.page(p, dossier=d.replace(chr(92), '/') + '/')
         h = open(d + '/fiche-test.html', encoding='utf-8').read()
     assert 'Prix vérifiés le 16 décembre 2026' in h
-    assert 'Le bouton vers isinwheel.fr est un lien partenaire' in h
+    assert 'lien partenaire' not in h.lower().replace('title="lien partenaire"', '') and 'financé' not in h
     assert 'le prix affiché sur isinwheel.fr au moment de la commande fait foi' in h
     assert '<img src="https://cdn.example/x.jpg?v=1&amp;w=800" width="1000" height="1000"' in h
     assert 'srcset' not in h.split('art__hero', 1)[1].split('</figure>', 1)[0]

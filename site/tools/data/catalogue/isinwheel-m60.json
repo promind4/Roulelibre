@@ -1,0 +1,69 @@
+{
+ "slug": "isinwheel-m60",
+ "nom": "isinwheel M60",
+ "marque": "isinwheel",
+ "ordre": 97,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1093F3E6-BD09-4ad0-9BB3-15EFE423AA41.png?v=1748413242",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique tout-terrain à gros pneus, moteur 250 W, batterie amovible 48 V 13 Ah, roues de 26 × 4 pouces, 34,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "batterie": {
+   "valeur": "48 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 34.5,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (750 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, 26 × 4 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-eb8",
+  "isinwheel-eb3"
+ ],
+ "points_forts": [
+  "Pneus de 26 × 4 pouces",
+  "Fourche à suspension hydraulique et selle amortissante",
+  "Batterie amovible 48 V 13 Ah"
+ ]
+}

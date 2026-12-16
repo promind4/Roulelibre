@@ -1,0 +1,62 @@
+{
+ "slug": "isinwheel-u2",
+ "nom": "isinwheel U2",
+ "marque": "isinwheel",
+ "ordre": 93,
+ "publie": false,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1111113683.jpg?v=1762156824",
+ "image_l": 1500,
+ "image_h": 1500,
+ "url_marchand": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à cadre bas, moteur 350 W, batterie amovible 36 V 13 Ah, roues de 26 pouces.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "36 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "350 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Gonflables, 26 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u2-velo-electrique-femme",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-ucitys",
+  "isinwheel-eb3"
+ ],
+ "points_forts": [
+  "Cadre à enjambement bas",
+  "Batterie amovible",
+  "Transmission Shimano à 7 vitesses"
+ ]
+}

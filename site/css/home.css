@@ -506,12 +506,19 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 @media (max-width: 1439px) { .hero--accueil h1 { font-size: clamp(34px, 4.6vw, 60px); max-width: 13ch; } }
 @media (max-width: 760px) { .hero--accueil h1 { font-size: clamp(30px, 8.4vw, 46px); max-width: 12ch; } }
 
-/* Réassurance : la bande de chiffres porte ici un titre court et une phrase */
-.facts__h { font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.15; letter-spacing: -.015em; }
-.facts--texte .facts__t { max-width: 34ch; }
-@media (max-width: 640px) { .facts--texte .facts__list { grid-template-columns: minmax(0, 1fr); }
-  .facts--texte .facts__item { padding: 20px 0; border-left: 0; }
-  .facts--texte .facts__item + .facts__item { border-top: 1px solid var(--line); } }
+/* Bande des catégories (cartes-liens, nombre de modèles calculé) */
+.cats { padding-block: clamp(28px, 4vw, 48px); }
+.cats__titre { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; margin: 0 0 clamp(14px, 1.6vw, 20px); }
+.cats__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.cats__carte { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 10px; text-decoration: none; color: inherit;
+  background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: clamp(16px, 1.8vw, 22px);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.cats__carte:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(18,20,18,.35); }
+.cats__nom { grid-column: 1; font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.1; letter-spacing: -.015em; }
+.cats__n { grid-column: 1; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.cats__voir { grid-column: 2; grid-row: 1 / span 2; font-weight: 600; font-size: 20px; }
+.cats__carte:hover .cats__voir { color: var(--accent); }
+@media (max-width: 900px) { .cats__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Nos sélections */
 @media (max-width: 640px) {
@@ -522,15 +529,8 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 }
 .selection__plus { margin: clamp(24px, 3vw, 36px) 0 0; display: flex; justify-content: center; }
 
-/* Louer ou acheter */
-.portes__grille, .marques__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
-.porte { display: flex; flex-direction: column; gap: 12px; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 34px); }
-.porte__tag { color: #a33710; margin: 0; }
-.porte h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; letter-spacing: -.025em; }
-.porte p { margin: 0; color: var(--ink-2); max-width: 52ch; line-height: 1.6; }
-.porte__liens { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
-
 /* Les marques */
+.marques__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
 .marque { display: flex; flex-direction: column; gap: 8px; height: 100%; text-decoration: none; color: inherit; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: clamp(22px, 2.6vw, 34px); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
 .marque:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(18,20,18,.35); }
 .marque__nom { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; letter-spacing: -.025em; }
@@ -538,4 +538,4 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 .marque__n { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .marque__voir { margin-top: auto; padding-top: 10px; font-weight: 600; }
 .marque:hover .marque__voir { color: var(--accent); }
-@media (max-width: 760px) { .portes__grille, .marques__grille { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .marques__grille { grid-template-columns: minmax(0, 1fr); } }

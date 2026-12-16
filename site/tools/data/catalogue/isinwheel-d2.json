@@ -1,0 +1,76 @@
+{
+ "slug": "isinwheel-d2",
+ "nom": "isinwheel D2",
+ "marque": "isinwheel",
+ "ordre": 30,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/D2_ab01654c-f1ed-4777-93f4-9c22f4e060bf.jpg?v=1785925981",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 000 W, batterie 48 V 15,6 Ah, 55 km d’autonomie annoncée, pneus de 10 pouces, 27,2 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 55,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 15,6 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 27.2,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 000 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-d1-plus",
+  "isinwheel-s-nova-pro"
+ ],
+ "points_forts": [
+  "Suspension à l’avant et à l’arrière",
+  "Freins à disque à l’avant et à l’arrière",
+  "Livrée montée à 85 %"
+ ]
+}

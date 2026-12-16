@@ -28,7 +28,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); burger.focus(); }
     });
-    var desktop = window.matchMedia('(min-width: 1281px)');
+    var desktop = window.matchMedia('(min-width: 1200px)');
     var onChange = function (e) { if (e.matches) setOpen(false); };
     if (desktop.addEventListener) desktop.addEventListener('change', onChange);
     else if (desktop.addListener) desktop.addListener(onChange);

@@ -1,0 +1,65 @@
+{
+ "slug": "isinwheel-d1-l",
+ "nom": "isinwheel D1-L",
+ "marque": "isinwheel",
+ "ordre": 29,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/d1-l.291.jpg?v=1787708027",
+ "image_l": 2560,
+ "image_h": 2560,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 10 Ah, 50 km d’autonomie annoncée, 150 kg de charge maximale.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse d’origine indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 50,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 10 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 200 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-d1-plus",
+  "isinwheel-gt1"
+ ],
+ "points_forts": [
+  "Suspension à bras oscillant, à l’avant et à l’arrière",
+  "Freins à disque avant et arrière et frein électronique sur les deux roues",
+  "Charge en 6 à 7 h"
+ ]
+}

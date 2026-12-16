@@ -1,0 +1,75 @@
+{
+ "slug": "isinwheel-u4",
+ "nom": "isinwheel U4",
+ "marque": "isinwheel",
+ "ordre": 95,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_4cfcb74b-b667-49bc-8832-9ac7044dbfca.jpg?v=1752220296",
+ "image_l": 1500,
+ "image_h": 1500,
+ "url_marchand": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliable, moteur 250 W, batterie amovible de 375 Wh, roues de 16 pouces, 26,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": 375,
+   "unite": "Wh",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 26.5,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (500 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Gonflables, 16 × 2,15 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
+   "verifie_le": "2026-12-16",
+   "note": "batterie : 1 an"
+  }
+ },
+ "alternatives": [
+  "isinwheel-eb1s",
+  "isinwheel-ucitys"
+ ],
+ "points_forts": [
+  "Cadre pliable et batterie amovible",
+  "Suspension et freins à disque",
+  "Selle réglable de 74 à 92 cm du sol"
+ ]
+}

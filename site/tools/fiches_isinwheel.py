@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Textes des fiches isinwheel (S9, S9MAX, GT2), au gabarit page() de pages_produits.py.
 Faits : fiches officielles isinwheel.fr vérifiées le 16/12/2026 (plan du lot 2, « Faits vérifiés »), rien d'autre.
-Prix : flux AWIN via catalogue.offre() ; aucun montant écrit à la main, jamais le prix barré du marchand.
+Prix : catalogue.offre() (flux AWIN, jamais mentionné dans les pages) ; aucun montant écrit à la main, jamais le prix barré du marchand.
 Vitesse : S9 et S9MAX bridées à 25 km/h avec un mode débridé annoncé par isinwheel, signalé sans jamais expliquer
 comment l'activer ; GT2 : mode à 45 km/h absent de la fiche officielle mais décrit par l'essai NeozOne (08/12/2025),
 signalé de la même façon (décision de l'éditeur : mention honnête du débridage).
@@ -49,7 +49,7 @@ def reponse_debridage(nom, v, origine=None):
 
 
 def source_officielle(p, nom):
-    return (p['url_marchand'], 'Fiche officielle %s, isinwheel.fr (caractéristiques vérifiées le %s, prix du flux partenaire relevé le %s)'
+    return (p['url_marchand'], 'Fiche officielle %s, isinwheel.fr (caractéristiques vérifiées le %s, prix relevé le %s)'
             % (nom, VERIFIE, date_prix(p).strftime('%d/%m/%Y')))
 
 
@@ -145,7 +145,7 @@ S9 = dict(
  <li><strong>Achat</strong>&nbsp;: %(achat)s chez isinwheel, livraison gratuite en France.</li>
  <li><strong>Location</strong>&nbsp;: non proposée. %(ultra_loc)s</li>
 </ul>
-<p>Ce prix vient du flux de notre partenaire et peut changer d’un jour à l’autre. Le prix affiché sur isinwheel.fr au moment de la commande fait foi.</p>
+<p>Ce prix peut changer d’un jour à l’autre&nbsp;: celui affiché sur isinwheel.fr au moment de la commande fait foi.</p>
 
 <h2 id="reglementation">Ce que dit la loi pour la S9</h2>
 <p>À la livraison, la S9 est une trottinette électrique au sens du code de la route (un EDPM)&nbsp;: 25&nbsp;km/h maximum, 14&nbsp;ans minimum, assurance responsabilité civile obligatoire. %(casque)s Le mode débridé à 30&nbsp;km/h la fait sortir de ce cadre&nbsp;: elle n’est alors plus autorisée sur la voie publique. Tout est détaillé dans notre guide <a href="%(regles)s">règles et assurance de la trottinette électrique</a>.</p>
@@ -242,7 +242,7 @@ S9MAX = dict(
  <li><strong>Achat</strong>&nbsp;: %(achat)s chez isinwheel, livraison gratuite en France en 2 à 3&nbsp;jours.</li>
  <li><strong>Location</strong>&nbsp;: non proposée. %(ultra_loc)s</li>
 </ul>
-<p>Ce prix vient du flux de notre partenaire et peut changer d’un jour à l’autre. Le prix affiché sur isinwheel.fr au moment de la commande fait foi.</p>
+<p>Ce prix peut changer d’un jour à l’autre&nbsp;: celui affiché sur isinwheel.fr au moment de la commande fait foi.</p>
 
 <h2 id="reglementation">Ce que dit la loi pour la S9MAX</h2>
 <p>À la livraison, la S9MAX est une trottinette électrique au sens du code de la route (un EDPM)&nbsp;: 25&nbsp;km/h maximum, 14&nbsp;ans minimum, assurance responsabilité civile obligatoire. %(casque)s Le mode débridé à 35&nbsp;km/h la fait sortir de ce cadre&nbsp;: elle n’est alors plus autorisée sur la voie publique. Tout est détaillé dans notre guide <a href="%(regles)s">règles et assurance de la trottinette électrique</a>.</p>
@@ -343,7 +343,7 @@ GT2 = dict(
  <li><strong>Siège</strong>&nbsp;: vendu à part, en option.</li>
  <li><strong>Location</strong>&nbsp;: non proposée. %(ultra_loc)s</li>
 </ul>
-<p>Ce prix vient du flux de notre partenaire et peut changer d’un jour à l’autre. Le prix affiché sur isinwheel.fr au moment de la commande fait foi.</p>
+<p>Ce prix peut changer d’un jour à l’autre&nbsp;: celui affiché sur isinwheel.fr au moment de la commande fait foi.</p>
 
 <h2 id="reglementation">Ce que dit la loi pour la GT2</h2>
 <p>Sans siège, la GT2 est une trottinette électrique au sens du code de la route (un EDPM)&nbsp;: 25&nbsp;km/h maximum, 14&nbsp;ans minimum, assurance responsabilité civile obligatoire. %(casque)s Le mode débridé à 45&nbsp;km/h décrit par NeozOne la fait sortir de ce cadre&nbsp;: elle n’est alors plus autorisée sur la voie publique.</p>

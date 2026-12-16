@@ -1,0 +1,86 @@
+{
+ "slug": "isinwheel-s7",
+ "nom": "isinwheel S7",
+ "marque": "isinwheel",
+ "ordre": 60,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/9_10bb7de1-e48b-44cf-a289-970566b7a5b1.jpg?v=1774322000",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 250 W, 19 km/h au maximum, 16 km d’autonomie annoncée, 6,9 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 19,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 16,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "25,2 V, 5,2 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 6.9,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 80,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Pleins, 7 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 6,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-k6",
+  "isinwheel-mini"
+ ],
+ "points_forts": [
+  "Guidon réglable sur trois hauteurs, de 87,6 à 99,6 cm",
+  "Pneus pleins de 7 pouces",
+  "Frein électronique au pouce et frein à pied arrière"
+ ]
+}

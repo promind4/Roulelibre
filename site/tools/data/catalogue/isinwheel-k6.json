@@ -1,0 +1,74 @@
+{
+ "slug": "isinwheel-k6",
+ "nom": "isinwheel K6",
+ "marque": "isinwheel",
+ "ordre": 62,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K6_1800x1800_54d44fa1-cb52-4cf8-9221-ac9e2b9013d1.webp?v=1794385022",
+ "image_l": 1000,
+ "image_h": 1000,
+ "url_marchand": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 150 W, trois vitesses jusqu’à 16 km/h, suspension avant et arrière, 7,1 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 16,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "21,6 V, 2,6 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 7.1,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 70,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "150 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Pleins, 6,5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 6,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-s7",
+  "isinwheel-mini"
+ ],
+ "points_forts": [
+  "Suspension à l’avant et à l’arrière",
+  "Guidon réglable sur trois hauteurs : 88, 94,5 et 102 cm",
+  "Trois vitesses : 5, 10 et 16 km/h"
+ ]
+}

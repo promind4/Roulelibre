@@ -8,9 +8,16 @@ RELEVE = {
 }
 
 
-def test_charger_les_7_modeles_publies_dans_l_ordre():
-    assert [p['slug'] for p in C.charger()] == ['agaru-smart', 'agaru-ultra', 'circular-210-super', 'e-scooter-360',
-                                                'isinwheel-s9', 'isinwheel-s9max', 'isinwheel-gt2']
+NON_PUBLIES = {'isinwheel-s4', 'isinwheel-k4pro', 'isinwheel-u2', 'isinwheel-u3'}   # vitesse contradictoire, ruptures chez le marchand
+
+
+def test_charger_les_modeles_publies_dans_l_ordre():
+    slugs = [p['slug'] for p in C.charger()]
+    assert slugs[:7] == ['agaru-smart', 'agaru-ultra', 'circular-210-super', 'e-scooter-360',
+                         'isinwheel-s9', 'isinwheel-s9max', 'isinwheel-gt2']
+    tous = [p['slug'] for p in C.charger(publies_seulement=False)]
+    assert slugs == [s for s in tous if s not in NON_PUBLIES]
+    assert [p['ordre'] for p in C.charger()] == sorted(p['ordre'] for p in C.charger())
 
 
 def test_charger_ignore_les_modeles_non_publies(tmp_path):
@@ -48,7 +55,7 @@ def test_lien_partenaire_augment_identique_a_l_existant_avec_marque_et_produit()
     assert C.lien_partenaire(ultra, 'Voir l’Agaru Ultra sur augment.eco', mq={'augment': {'awinmid': 131358}}) == (
         '<a class="btn btn--ink" href="https://www.awin1.com/cread.php?awinmid=131358&amp;awinaffid=3099440&amp;'
         'ued=https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-ultra%2F&amp;platform=pl" target="_blank" rel="sponsored noopener" '
-        'title="Lien partenaire" data-marque="augment" data-produit="agaru-ultra">Voir l’Agaru Ultra sur augment.eco '
+        'data-marque="augment" data-produit="agaru-ultra">Voir l’Agaru Ultra sur augment.eco '
         '<span class="arr" aria-hidden="true">→</span></a>')
 
 
@@ -67,7 +74,33 @@ def test_chemin_et_url_fiche():
     assert url_fiche(P['e-scooter-360']) == '/scooters-electriques/e-scooter-360'
 
 
+def test_chemin_fiche_par_categorie():
+    from catalogue import url_fiche
+    assert url_fiche({'categorie': 'velo', 'slug': 'isinwheel-m60'}) == '/velos-electriques/isinwheel-m60'
+    assert url_fiche({'categorie': 'trottinette-enfant', 'slug': 'isinwheel-mini'}) == '/enfants/isinwheel-mini'
+    assert url_fiche({'categorie': 'moto-enfant', 'slug': 'isinwheel-a12'}) == '/enfants/isinwheel-a12'
+    assert url_fiche({'categorie': 'trottinette', 'slug': 'isinwheel-gt4'}) == '/trottinettes/isinwheel-gt4'
+
+
 def test_url_avis():
     from catalogue import url_avis, charger
     P = {p['slug']: p for p in charger()}
     assert url_avis(P['agaru-ultra']) == '/agaru-ultra'
+    assert url_avis(P['isinwheel-mini']) is None            # pas d'avis détaillé pour ce modèle
+
+
+def test_lien_profond_sans_double_encodage():
+    """Les adresses marchandes déjà encodées (%C2%AE pour ®) sont encodées une seule fois dans le paramètre ued :
+    AWIN le décode une fois et retrouve exactement la page du marchand."""
+    import urllib.parse
+    vus = 0
+    for p in C.charger(publies_seulement=False):
+        assert '%25' not in p['url_marchand'] and p['url_marchand'].isascii(), p['slug']
+        lien = C.url_affiliee(p['marque'], p['url_marchand']).replace('&amp;', '&')
+        ued = urllib.parse.parse_qs(urllib.parse.urlparse(lien).query)['ued']
+        assert ued == [p['url_marchand']], p['slug']
+        if '%C2%AE' in p['url_marchand']:
+            vus += 1
+            assert '%25C2%25AE' in lien and '%2525' not in lien
+            assert 'href="%s"' % C.url_affiliee(p['marque'], p['url_marchand']) in C.lien_partenaire(p, 'Voir')
+    assert vus >= 1

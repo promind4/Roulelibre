@@ -1,0 +1,75 @@
+{
+ "slug": "isinwheel-eb3",
+ "nom": "isinwheel EB3",
+ "marque": "isinwheel",
+ "ordre": 91,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/EB3-BL_9a099bd3-7aff-4f12-9725-9edbe4d22e16_1800x1800_1.webp?v=1778564389",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique tout-terrain, moteur 250 W, batterie amovible 36 V 10,4 Ah, roues de 26 pouces, 21,9 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "36 V, 10,4 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 21.9,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (500 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "26 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
+   "verifie_le": "2026-12-16",
+   "note": "batterie : 1 an"
+  }
+ },
+ "alternatives": [
+  "isinwheel-m60",
+  "isinwheel-ucitys"
+ ],
+ "points_forts": [
+  "Batterie amovible",
+  "Fourche à suspension hydraulique",
+  "Charge en 3 à 4 h"
+ ]
+}

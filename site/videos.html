@@ -20,7 +20,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/style.css?v=20261216b">
+<link rel="stylesheet" href="css/style.css?v=20261216c">
 
 <!-- SEO:START -->
 <link rel="canonical" href="https://www.roulelibre.fr/videos">
@@ -40,9 +40,7 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<!-- BANDEAU OFFRES : promotions et nouveautés Augment. Sans promotion en cours, il met en avant
-     un prix relevé (à mettre à jour avec la date de relevé). Source prévue : promotions AWIN
-     d'Augment et veille des prix d'augment.eco. Texte tenu dans tools/entete.py. -->
+<!-- BANDEAU : « Le prix du moment », calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
 <div class="notice" data-promo>
   <div class="wrap">
     <a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span><span><b>Agaru Ultra</b> en abonnement dès 12,95&nbsp;€/mois<span class="notice__txt-long"> · 12&nbsp;mois, acompte de 399&nbsp;€</span></span><span class="notice__arr" aria-hidden="true">→</span></a>
@@ -58,9 +56,9 @@
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav" data-burger><span></span></button>
     <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
       <ul class="nav__list">
-        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-trottinettes" data-sub>Trottinettes</button><ul class="nav__sub" id="sm-trottinettes"><li><a href="/trottinettes">Tout le catalogue</a></li><li><a href="/trottinettes/a-louer">À louer</a></li><li><a href="/trottinettes/a-acheter">À acheter</a></li><li><a href="/trottinettes/urbaines">Urbaines</a></li><li><a href="/trottinettes/tout-terrain">Tout-terrain</a></li><li><a href="/scooters-electriques">Scooters électriques</a></li></ul></li>
+        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-catalogue" data-sub>Catalogue</button><ul class="nav__sub" id="sm-catalogue"><li><a href="/trottinettes">Toutes les trottinettes</a></li><li><a href="/trottinettes/urbaines">Trottinettes urbaines</a></li><li><a href="/trottinettes/tout-terrain">Trottinettes tout-terrain</a></li><li><a href="/velos-electriques">Vélos électriques</a></li><li><a href="/enfants">Enfants</a></li><li><a href="/scooters-electriques">Scooters électriques</a></li></ul></li>
         <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-augment" data-sub>Augment</button><ul class="nav__sub" id="sm-augment"><li><a href="/location-trottinette-electrique">Présentation et location</a></li><li><a href="/location-trottinette-electrique#gamme">Les modèles</a></li><li><a href="/configurateur">Simuler sa location</a></li><li><a href="/location-trottinette-electrique#service">Service tout couvert</a></li><li><a href="/comparateur">Comparatif Augment</a></li></ul></li>
-        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-isinwheel" data-sub>isinwheel</button><ul class="nav__sub" id="sm-isinwheel"><li><a href="/marques/isinwheel">Présentation</a></li><li><a href="/trottinettes/isinwheel-s9">S9</a></li><li><a href="/trottinettes/isinwheel-s9max">S9MAX</a></li><li><a href="/trottinettes/isinwheel-gt2">GT2</a></li></ul></li>
+        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-isinwheel" data-sub>isinwheel</button><ul class="nav__sub" id="sm-isinwheel"><li><a href="/marques/isinwheel">Présentation</a></li><li><a href="/marques/isinwheel#modeles">Tous les modèles isinwheel</a></li></ul></li>
         <li class="nav__item"><a href="/conseils">Guides &amp; conseils</a></li>
         <li class="nav__item"><a href="/videos" aria-current="page">Vidéos</a></li>
       </ul>
@@ -125,19 +123,28 @@
         <img class="brand__mark" src="/img/logo-mark.svg" width="44" height="44" alt="">
         <span class="brand__txt"><b>Roule<span>libre</span></b><small>Mobilité électrique</small></span>
       </a>
-      <p class="footer__about">Site éditorial consacré aux trottinettes et scooters électriques Augment vendus en France : comparatif, simulateur de location et conseils.</p>
+      <p class="footer__about">Site éditorial qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France.</p>
+    </div>
+    <div>
+      <h4>Catalogue</h4>
+      <ul>
+        <li><a href="/trottinettes">Toutes les trottinettes</a></li>
+        <li><a href="/trottinettes/urbaines">Trottinettes urbaines</a></li>
+        <li><a href="/trottinettes/tout-terrain">Trottinettes tout-terrain</a></li>
+        <li><a href="/velos-electriques">Vélos électriques</a></li>
+        <li><a href="/enfants">Enfants</a></li>
+        <li><a href="/scooters-electriques">Scooters électriques</a></li>
+      </ul>
     </div>
     <div>
       <h4>Le site</h4>
       <ul>
-        <li><a href="/trottinettes">Catalogue</a></li>
         <li><a href="/location-trottinette-electrique">Location Augment</a></li>
-        <li><a href="/configurateur">Simuler sa location</a></li>
-        <li><a href="/location-trottinette-electrique#service">Service tout couvert</a></li>
         <li><a href="/comparateur">Comparatif Augment</a></li>
-        <li><a href="/videos">Nos vidéos</a></li>
+        <li><a href="/marques/isinwheel">isinwheel</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
+        <li><a href="/videos">Nos vidéos</a></li>
       </ul>
     </div>
     <div>
@@ -153,13 +160,15 @@
     <div>
       <h4>Sources</h4>
       <ul>
-        <li>augment.eco (version FR)</li>
-        <li>help.augment.eco/fr</li>
+        <li>Fiches des fabricants</li>
+        <li>Prix datés des marchands</li>
+        <li>service-public.fr</li>
       </ul>
     </div>
   </div>
   <div class="wrap footer__legal">
-    <p>© 2026 Roulelibre. Augment, Agaru et 360 sont des marques de leur propriétaire respectif.</p>
+    <p>Certains liens sont commerciaux&nbsp;: nous pouvons percevoir une commission, sans effet sur votre prix. <a href="/a-propos#financement">En savoir plus</a>.</p>
+    <p>© 2026 Roulelibre. Augment, Agaru, 360 et isinwheel sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>
 
@@ -179,7 +188,7 @@
   <button class="cookie__more" type="button" data-cookie-customize aria-expanded="false">Personnaliser mes choix</button>
 </div>
 
-<script src="js/main.js?v=20261216b" defer></script>
+<script src="js/main.js?v=20261216c" defer></script>
 <script src="js/videos.js?v=20261207a" defer></script>
 </body>
 </html>

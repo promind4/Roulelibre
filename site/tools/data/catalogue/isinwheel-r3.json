@@ -1,0 +1,64 @@
+{
+ "slug": "isinwheel-r3",
+ "nom": "isinwheel R3",
+ "marque": "isinwheel",
+ "ordre": 33,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/5_f0bedc83-3e1e-4eed-b4cd-0e98a471ec92.jpg?v=1693213784",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 800 W, batterie 48 V 15 Ah, 40 km d’autonomie annoncée, 200 kg de charge maximale.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 45,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 40,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 200,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "800 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt1",
+  "isinwheel-d2"
+ ],
+ "points_forts": [
+  "200 kg de charge maximale annoncée",
+  "Batterie 48 V 15 Ah",
+  "Charge en 5 à 7 h"
+ ]
+}

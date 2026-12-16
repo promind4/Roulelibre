@@ -1,0 +1,76 @@
+{
+ "slug": "isinwheel-h7pro",
+ "nom": "isinwheel H7Pro",
+ "marque": "isinwheel",
+ "ordre": 21,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_793669fc-6eb0-47bc-bd40-fc20b6caa840.jpg?v=1757578766",
+ "image_l": 2000,
+ "image_h": 2000,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique avec siège, moteur 1 200 W, 70 km d’autonomie annoncée, pneus de 16 pouces, 47,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 70,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 18,2 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 47.5,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 200 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Larges, gonflables tubeless, 16 × 4 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "urbaine",
+ "siege": true,
+ "alternatives": [
+  "isinwheel-s-nova",
+  "isinwheel-s9max"
+ ],
+ "points_forts": [
+  "Selle rembourrée et panier central de rangement",
+  "Suspensions hydrauliques et freins à disque hydrauliques, à l’avant et à l’arrière",
+  "Charge en 4 à 5 h grâce à deux ports de charge"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "isinwheel-s-nova-pro",
+ "nom": "isinwheel S-Nova Pro",
+ "marque": "isinwheel",
+ "ordre": 22,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_01ae3358-1c70-423f-863b-5048e22284cc.jpg?v=1762420923",
+ "image_l": 1920,
+ "image_h": 1920,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 000 W, batterie 48 V 13 Ah, 60 km d’autonomie annoncée, pneus de 10 pouces, 27,4 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "autonomie": {
+   "valeur": 60,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "48 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 27.4,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 000 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Gonflables, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-gt1",
+  "isinwheel-d2"
+ ],
+ "points_forts": [
+  "Freins à disque à l’avant et à l’arrière",
+  "Suspension à l’avant et à l’arrière",
+  "Batterie protégée IPX6 et application isinwheel Club"
+ ]
+}

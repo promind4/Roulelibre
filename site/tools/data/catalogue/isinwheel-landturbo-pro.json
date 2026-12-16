@@ -1,0 +1,71 @@
+{
+ "slug": "isinwheel-landturbo-pro",
+ "nom": "isinwheel Landturbo Pro",
+ "marque": "isinwheel",
+ "ordre": 31,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/8_3.png?v=1774942247",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain, moteur 1 250 W en crête, batterie 48 V 15,6 Ah, pneus gonflables de 10 pouces, 27,25 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16",
+   "note": "vitesse par défaut indiquée dans le tableau de la fiche"
+  },
+  "batterie": {
+   "valeur": "48 V, 15,6 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 27.25,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "1 250 W (en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, gonflables, 10 × 2,75 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "usage": "tout-terrain",
+ "siege": false,
+ "alternatives": [
+  "isinwheel-landturbo-dual",
+  "isinwheel-gt2-pro"
+ ],
+ "points_forts": [
+  "Cadre en aluminium 6061",
+  "Suspension à double bras oscillant, à l’avant et à l’arrière",
+  "Écran couleur et clignotants intégrés"
+ ]
+}

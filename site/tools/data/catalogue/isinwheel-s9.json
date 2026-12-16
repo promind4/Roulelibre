@@ -9,7 +9,7 @@
  "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "vitesse_debridee": {"valeur": 30, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "autonomie": {"valeur": 25, "unite": "km", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
- "batterie": {"valeur": 216, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16", "note": "calculé : 36 V × 6 Ah"},
+ "batterie": {"valeur": "36 V, 6 Ah", "unite": "", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "poids": {"valeur": 11.3, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "garantie": {"valeur": 24, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},
  "moteur": {"valeur": "350 W (500 W en crête)", "unite": "", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-s9", "verifie_le": "2026-12-16"},

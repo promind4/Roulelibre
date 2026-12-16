@@ -1,25 +1,70 @@
 # Roulelibre
 
-> Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
+> Site éditorial français qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France (Augment, isinwheel) : caractéristiques annoncées par les fabricants, prix datés relevés chez les marchands. Aucun véhicule n'est vendu sur le site : la commande se fait chez le marchand, dont le prix au moment de la commande fait foi. Certains liens sont commerciaux : https://www.roulelibre.fr/a-propos#financement
 
 ## Structure du site
 
-- [Accueil](https://www.roulelibre.fr/) : comparer et choisir une trottinette ou un scooter électrique, toutes marques
+- [Accueil](https://www.roulelibre.fr/) : comparer et choisir une trottinette, un vélo ou un scooter électrique, toutes marques
 - [Catalogue des trottinettes](https://www.roulelibre.fr/trottinettes) : toutes les trottinettes électriques comparées, tableau comparatif toutes marques
-- [Trottinettes à louer](https://www.roulelibre.fr/trottinettes/a-louer) : les modèles proposés en abonnement
-- [Trottinettes à acheter](https://www.roulelibre.fr/trottinettes/a-acheter) : les modèles vendus à l'achat
 - [Trottinettes urbaines](https://www.roulelibre.fr/trottinettes/urbaines) : les modèles pour la ville
 - [Trottinettes tout-terrain](https://www.roulelibre.fr/trottinettes/tout-terrain) : les modèles tout-terrain
+- [Vélos électriques](https://www.roulelibre.fr/velos-electriques) : les vélos électriques du catalogue
+- [Enfants](https://www.roulelibre.fr/enfants) : trottinettes et motos électriques pour enfant
 - [Scooters électriques](https://www.roulelibre.fr/scooters-electriques) : scooters pliables 45 km/h (cyclomoteurs)
 - [Location Augment](https://www.roulelibre.fr/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ
-- [isinwheel](https://www.roulelibre.fr/marques/isinwheel) : la marque, ses trottinettes et nos avis
+- [isinwheel](https://www.roulelibre.fr/marques/isinwheel) : la marque et tous ses modèles
 - [Comparatif Augment](https://www.roulelibre.fr/comparateur) : les modèles Augment critère par critère, guides pratiques, FAQ technique
-- Fiches produits : https://www.roulelibre.fr/trottinettes/agaru-smart, https://www.roulelibre.fr/trottinettes/agaru-ultra, https://www.roulelibre.fr/trottinettes/circular-210-super, https://www.roulelibre.fr/scooters-electriques/e-scooter-360, https://www.roulelibre.fr/trottinettes/isinwheel-s9, https://www.roulelibre.fr/trottinettes/isinwheel-s9max, https://www.roulelibre.fr/trottinettes/isinwheel-gt2
+- Fiches produits : https://www.roulelibre.fr/trottinettes/agaru-smart, https://www.roulelibre.fr/trottinettes/agaru-ultra, https://www.roulelibre.fr/trottinettes/circular-210-super, https://www.roulelibre.fr/scooters-electriques/e-scooter-360, https://www.roulelibre.fr/trottinettes/isinwheel-s9, https://www.roulelibre.fr/trottinettes/isinwheel-s9max, https://www.roulelibre.fr/trottinettes/isinwheel-gt2, https://www.roulelibre.fr/trottinettes/isinwheel-s-nova, https://www.roulelibre.fr/trottinettes/isinwheel-h7pro, https://www.roulelibre.fr/trottinettes/isinwheel-s-nova-pro, https://www.roulelibre.fr/trottinettes/isinwheel-gt1, https://www.roulelibre.fr/trottinettes/isinwheel-gt1-dual, https://www.roulelibre.fr/trottinettes/isinwheel-gt2-pro, https://www.roulelibre.fr/trottinettes/isinwheel-gt4, https://www.roulelibre.fr/trottinettes/isinwheel-gt4s, https://www.roulelibre.fr/trottinettes/isinwheel-d1-plus, https://www.roulelibre.fr/trottinettes/isinwheel-d1-l, https://www.roulelibre.fr/trottinettes/isinwheel-d2, https://www.roulelibre.fr/trottinettes/isinwheel-landturbo-pro, https://www.roulelibre.fr/trottinettes/isinwheel-landturbo-dual, https://www.roulelibre.fr/trottinettes/isinwheel-r3, https://www.roulelibre.fr/enfants/isinwheel-s7, https://www.roulelibre.fr/enfants/isinwheel-k6, https://www.roulelibre.fr/enfants/isinwheel-mini, https://www.roulelibre.fr/enfants/isinwheel-minispider, https://www.roulelibre.fr/enfants/isinwheel-a12, https://www.roulelibre.fr/enfants/isinwheel-a14, https://www.roulelibre.fr/velos-electriques/isinwheel-eb1s, https://www.roulelibre.fr/velos-electriques/isinwheel-eb3, https://www.roulelibre.fr/velos-electriques/isinwheel-eb8, https://www.roulelibre.fr/velos-electriques/isinwheel-u4, https://www.roulelibre.fr/velos-electriques/isinwheel-ucitys, https://www.roulelibre.fr/velos-electriques/isinwheel-m60
 - [Simulateur de location Augment](https://www.roulelibre.fr/configurateur) : prix mensuel selon la durée, l'acompte et les options
-- [Guides et conseils](https://www.roulelibre.fr/conseils) : réglementation, assurance, louer ou acheter, batterie, train, pluie
+- [Guides et conseils](https://www.roulelibre.fr/conseils) : réglementation, assurance, batterie, train, pluie, scooter 45 km/h
 - [Vidéos](https://www.roulelibre.fr/videos) : tests et avis vidéo
 
-## Prix (France, relevés sur augment.eco)
+## Trottinettes électriques
+
+- [Agaru Smart](https://www.roulelibre.fr/trottinettes/agaru-smart) : 399 € à l'achat (prix relevé le 15/12/2026 sur augment.eco) ; 25 km/h au maximum.
+- [Agaru Ultra](https://www.roulelibre.fr/trottinettes/agaru-ultra) : 549 € à l'achat ou location dès 12,95 €/mois (prix relevé le 15/12/2026 sur augment.eco) ; 25 km/h au maximum.
+- [Circular 210 Super](https://www.roulelibre.fr/trottinettes/circular-210-super) : location dès 9,95 €/mois (prix relevé le 15/12/2026 sur augment.eco) ; 25 km/h au maximum.
+- [isinwheel S9](https://www.roulelibre.fr/trottinettes/isinwheel-s9) : 198,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel S9MAX](https://www.roulelibre.fr/trottinettes/isinwheel-s9max) : 298,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel GT2](https://www.roulelibre.fr/trottinettes/isinwheel-gt2) : 528,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel S-Nova](https://www.roulelibre.fr/trottinettes/isinwheel-s-nova) : prix sur isinwheel.fr ; 20 km/h au maximum.
+- [isinwheel H7Pro](https://www.roulelibre.fr/trottinettes/isinwheel-h7pro) : 698,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel S-Nova Pro](https://www.roulelibre.fr/trottinettes/isinwheel-s-nova-pro) : 438,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel GT1](https://www.roulelibre.fr/trottinettes/isinwheel-gt1) : 398,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel GT1 DUAL](https://www.roulelibre.fr/trottinettes/isinwheel-gt1-dual) : 548,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 50 km/h au maximum, usage sur voie privée en France.
+- [isinwheel GT2 Pro](https://www.roulelibre.fr/trottinettes/isinwheel-gt2-pro) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel GT4](https://www.roulelibre.fr/trottinettes/isinwheel-gt4) : 898,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 70 km/h au maximum, usage sur voie privée en France.
+- [isinwheel GT4S](https://www.roulelibre.fr/trottinettes/isinwheel-gt4s) : 698,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 50 km/h au maximum, usage sur voie privée en France.
+- [isinwheel D1 PLUS](https://www.roulelibre.fr/trottinettes/isinwheel-d1-plus) : prix sur isinwheel.fr ; 20 km/h au maximum.
+- [isinwheel D1-L](https://www.roulelibre.fr/trottinettes/isinwheel-d1-l) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel D2](https://www.roulelibre.fr/trottinettes/isinwheel-d2) : 519,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 45 km/h au maximum, usage sur voie privée en France.
+- [isinwheel Landturbo Pro](https://www.roulelibre.fr/trottinettes/isinwheel-landturbo-pro) : 728,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+- [isinwheel Landturbo DUAL](https://www.roulelibre.fr/trottinettes/isinwheel-landturbo-dual) : prix sur isinwheel.fr ; 55 km/h au maximum, usage sur voie privée en France.
+- [isinwheel R3](https://www.roulelibre.fr/trottinettes/isinwheel-r3) : prix sur isinwheel.fr ; 45 km/h au maximum, usage sur voie privée en France.
+
+## Vélos électriques
+
+- [isinwheel EB1S](https://www.roulelibre.fr/velos-electriques/isinwheel-eb1s) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel EB3](https://www.roulelibre.fr/velos-electriques/isinwheel-eb3) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel EB8](https://www.roulelibre.fr/velos-electriques/isinwheel-eb8) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel U4](https://www.roulelibre.fr/velos-electriques/isinwheel-u4) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel UCityS](https://www.roulelibre.fr/velos-electriques/isinwheel-ucitys) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel M60](https://www.roulelibre.fr/velos-electriques/isinwheel-m60) : 898,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 25 km/h au maximum.
+
+## Enfants : trottinettes et motos électriques
+
+- [isinwheel S7](https://www.roulelibre.fr/enfants/isinwheel-s7) : 178,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 19 km/h au maximum.
+- [isinwheel K6](https://www.roulelibre.fr/enfants/isinwheel-k6) : prix sur isinwheel.fr ; 16 km/h au maximum.
+- [isinwheel Mini](https://www.roulelibre.fr/enfants/isinwheel-mini) : 128,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr) ; 10 km/h au maximum.
+- [isinwheel MiniSpider](https://www.roulelibre.fr/enfants/isinwheel-minispider) : prix sur isinwheel.fr ; 10 km/h au maximum.
+- [isinwheel A12](https://www.roulelibre.fr/enfants/isinwheel-a12) : prix sur isinwheel.fr ; 25 km/h au maximum.
+- [isinwheel A14](https://www.roulelibre.fr/enfants/isinwheel-a14) : prix sur isinwheel.fr ; 27 km/h au maximum.
+
+## Scooters électriques
+
+- [E-scooter 360](https://www.roulelibre.fr/scooters-electriques/e-scooter-360) : 1 990 € à l'achat ou location dès 25,90 €/mois (prix relevé le 15/12/2026 sur augment.eco) ; 45 km/h au maximum.
+
+## Location Augment (relevés sur augment.eco)
 
 - Agaru Smart : 399 € à l'achat, ou 19,33 €/mois sur 24 mois (PayPal, TAEG 15,99 %). Location non proposée en France.
 - Agaru Ultra : 549 € à l'achat. Location : 12, 24 ou 36 mois, acompte de 59 à 399 €, de 12,95 à 44,95 €/mois. Réparations comprises dans l'abonnement.
@@ -28,9 +73,3 @@
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-
-## Autres marques (France, achat seul)
-
-- [isinwheel S9](https://www.roulelibre.fr/trottinettes/isinwheel-s9) : 178,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
-- [isinwheel S9MAX](https://www.roulelibre.fr/trottinettes/isinwheel-s9max) : 298,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).
-- [isinwheel GT2](https://www.roulelibre.fr/trottinettes/isinwheel-gt2) : 528,99 € à l'achat (prix relevé le 16/12/2026 sur isinwheel.fr, lien partenaire AWIN).

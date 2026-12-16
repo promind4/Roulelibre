@@ -59,11 +59,14 @@ def offre(produit, releve=None, flux_marque=None):
 
 
 def date_prix(produit, releve=None, flux_marque=None):
-    """Date des prix affichés : relevé augment.eco (tracker) ou date vu_le de l'offre la moins chère (flux AWIN)."""
+    """Date des prix affichés : relevé augment.eco (tracker) ou date vu_le de l'offre la moins chère (flux AWIN).
+    None pour un modèle absent du flux (aucun prix affiché : la ligne « Prix relevé le » est omise)."""
     if produit['source_prix']['type'] == 'tracker-augment':
         return date_releve()
     o = offre(produit, releve, flux_marque)
-    if not o or not o.get('vu_le'):
+    if o is None:
+        return None
+    if not o.get('vu_le'):
         raise ValueError('aucune offre dans le flux pour %s : date des prix indéterminée' % produit['slug'])
     return datetime.date.fromisoformat(o['vu_le'][:10])
 
@@ -89,7 +92,7 @@ def lien_partenaire(produit, texte, classe='btn btn--ink', url=None, mq=None):
     """Bouton partenaire : rel="sponsored noopener" et data-marque / data-produit pour la mesure Umami.
     url : lien affilié déjà construit (flux AWIN) ; sinon lien profond vers produit['url_marchand']."""
     href = html.escape(url, quote=True) if url else url_affiliee(produit['marque'], produit['url_marchand'], mq)
-    return ('<a class="%s" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire" data-marque="%s" data-produit="%s">'
+    return ('<a class="%s" href="%s" target="_blank" rel="sponsored noopener" data-marque="%s" data-produit="%s">'
             '%s <span class="arr" aria-hidden="true">→</span></a>') % (
         classe, href, produit['marque'], produit.get('id_mesure', produit['slug']), texte)
 
@@ -110,11 +113,12 @@ def image_produit(produit, site):
     return img if img.startswith(('http://', 'https://')) else site.rstrip('/') + '/img/' + img
 
 
-DOSSIERS = {'trottinette': 'trottinettes', 'scooter': 'scooters-electriques'}
+DOSSIERS = {'trottinette': 'trottinettes', 'scooter': 'scooters-electriques', 'velo': 'velos-electriques',
+            'trottinette-enfant': 'enfants', 'moto-enfant': 'enfants'}
 
 
 def chemin_fiche(produit):
-    """Fichier de la fiche produit, relatif à site/ : trottinettes/<slug>.html ou scooters-electriques/<slug>.html."""
+    """Fichier de la fiche produit, relatif à site/ : <dossier de la catégorie>/<slug>.html (catalogue.DOSSIERS)."""
     return '%s/%s.html' % (DOSSIERS[produit['categorie']], produit['slug'])
 
 
@@ -123,5 +127,5 @@ def url_fiche(produit):
 
 
 def url_avis(produit):
-    """Adresse de la page « avis » (page modèle historique, à la racine)."""
-    return '/' + produit['page'][:-5]
+    """Adresse de la page « avis » (page modèle historique, à la racine) ; None si le modèle n'a pas d'avis détaillé."""
+    return '/' + produit['page'][:-5] if produit.get('page') else None

@@ -1,0 +1,86 @@
+{
+ "slug": "isinwheel-minispider",
+ "nom": "isinwheel MiniSpider",
+ "marque": "isinwheel",
+ "ordre": 65,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/mini9_02459fa5-342b-4fb1-8bd3-1646e1296634.jpg?v=1753670787",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique à trois roues pour enfant à partir de 3 ans, transformable en skateboard électrique, 10 km/h au maximum, 4,67 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 10,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 15,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "14,8 V, 4,5 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 4.67,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 50,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "100 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 3,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-mini",
+  "isinwheel-s7"
+ ],
+ "points_forts": [
+  "Se transforme en skateboard électrique quand on retire le guidon",
+  "Deux vitesses, 6 et 10 km/h, réglées par télécommande",
+  "Roues lumineuses à LED"
+ ]
+}

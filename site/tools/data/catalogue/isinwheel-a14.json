@@ -1,0 +1,86 @@
+{
+ "slug": "isinwheel-a14",
+ "nom": "isinwheel A14",
+ "marque": "isinwheel",
+ "ordre": 81,
+ "publie": true,
+ "categorie": "moto-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/2-1.jpg?v=1788924858",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Moto électrique pour enfant à partir de 5 ans, moteur 500 W, trois vitesses jusqu’à 27 km/h, roues de 14 pouces, 22,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 27,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 22,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "36 V, 5,2 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 22.5,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 80,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "500 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "14 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 5,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-a12",
+  "isinwheel-k6"
+ ],
+ "points_forts": [
+  "Trois vitesses : 8, 13 et 27 km/h",
+  "Fourche télescopique à l’avant et suspension arrière à ressort",
+  "Cadre en acier"
+ ]
+}

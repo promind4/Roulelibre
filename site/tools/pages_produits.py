@@ -522,7 +522,6 @@ def page(p, dossier=S):
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
-          <p class="art__cta-note">Le bouton vers %(marchand)s est un lien partenaire&nbsp;: <a href="/a-propos#financement">comment le site est financé</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
         <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>En cas d’écart, le prix affiché sur %(marchand)s au moment de la commande fait foi. <a href="/a-propos#methode">Notre méthode</a>.</p></section>

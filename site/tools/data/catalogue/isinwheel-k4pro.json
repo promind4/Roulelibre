@@ -1,0 +1,80 @@
+{
+ "slug": "isinwheel-k4pro",
+ "nom": "isinwheel K4Pro",
+ "marque": "isinwheel",
+ "ordre": 63,
+ "publie": false,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K4pro_-111_1800x1800_44129178-fcdd-45ed-8342-5e9bc6cbb2c7.webp?v=1790747925",
+ "image_l": 1254,
+ "image_h": 1254,
+ "url_marchand": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pliable pour enfant à partir de 5 ans, moteur 150 W, 16 km/h au maximum, 9 km d’autonomie annoncée, 6,2 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 16,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 9,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "21,9 V, 2,6 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 6.2,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 70,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "150 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "6,5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  },
+  "age_min": {
+   "valeur": 5,
+   "unite": "ans",
+   "source_url": "https://www.isinwheel.fr/products/k4-pro-trottinette-electrique-pliable-pour-enfants-avec-guidon-reglable-en-hauteur",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-k6",
+  "isinwheel-s7"
+ ],
+ "points_forts": [
+  "Trois vitesses : 5, 10 et 16 km/h",
+  "Frein électronique et frein à pied arrière",
+  "Éclairage multicolore sur le guidon et le plateau"
+ ]
+}

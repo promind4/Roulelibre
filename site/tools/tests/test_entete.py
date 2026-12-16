@@ -7,12 +7,13 @@ import entete
 
 def test_menu_complet():
     h = entete.entete()
-    for lib in ('Trottinettes', 'Augment', 'isinwheel', 'Guides &amp; conseils', 'Vidéos', 'Voir le catalogue'):
+    for lib in ('Catalogue', 'Augment', 'isinwheel', 'Guides &amp; conseils', 'Vidéos', 'Voir le catalogue'):
         assert lib in h, lib
-    for url in ('/trottinettes', '/trottinettes/a-louer', '/trottinettes/a-acheter', '/trottinettes/urbaines', '/trottinettes/tout-terrain',
+    for url in ('/trottinettes', '/trottinettes/urbaines', '/trottinettes/tout-terrain', '/velos-electriques', '/enfants',
                 '/scooters-electriques', '/location-trottinette-electrique', '/configurateur', '/comparateur', '/marques/isinwheel',
-                '/trottinettes/isinwheel-s9', '/conseils', '/videos'):
+                '/marques/isinwheel#modeles', '/conseils', '/videos'):
         assert 'href="%s"' % url in h, url
+    assert 'a-louer' not in h and 'a-acheter' not in h
     assert 'awin1' not in h.split('<header', 1)[1]          # plus de lien partenaire dans le menu
     assert 'Configurer sur Augment' not in h
 
@@ -28,7 +29,11 @@ def test_sous_menus_accessibles():
 def test_rubrique_active():
     assert entete.rubrique('trottinettes/isinwheel-s9.html') == 'isinwheel'
     assert entete.rubrique('trottinettes/agaru-ultra.html') == 'augment'
-    assert entete.rubrique('trottinettes/a-louer.html') == 'trottinettes'
+    assert entete.rubrique('trottinettes/urbaines.html') == 'catalogue'
+    assert entete.rubrique('velos-electriques/index.html') == 'catalogue'
+    assert entete.rubrique('enfants/index.html') == 'catalogue'
+    assert entete.rubrique('enfants/isinwheel-mini.html') == 'isinwheel'
+    assert entete.rubrique('velos-electriques/isinwheel-m60.html') == 'isinwheel'
     assert entete.rubrique('configurateur.html') == 'augment'
     assert entete.rubrique('conseils/index.html') == 'conseils'
     assert entete.rubrique('index.html') is None
@@ -50,13 +55,37 @@ def test_bandeau_conserve():
             '<span><b>Agaru Ultra</b> en abonnement dès 12,95&nbsp;€/mois<span class="notice__txt-long"> · 12&nbsp;mois, acompte de 399&nbsp;€</span></span>') in h
 
 
-def test_modeles_isinwheel_depuis_le_catalogue():
-    from catalogue import charger, url_fiche
+def test_bandeau_calcule_depuis_le_releve():
+    """Mensualité minimale de l'Agaru Ultra et ses conditions, lues dans la grille ; lien vers le catalogue si le calcul
+    n'est pas fiable (grille absente ou minimum atteint par plusieurs couples durée/acompte)."""
+    grille = {'agaru-ultra': {'grille': {'12': {'5900': 4495, '39900': 1295}, '24': {'5900': 3295, '39900': 1495}}}}
+    assert entete.prix_du_moment(grille) == (1295, 12, 39900)
+    assert '12,95&nbsp;€/mois' in entete.bandeau(grille) and '12&nbsp;mois, acompte de 399&nbsp;€' in entete.bandeau(grille)
+    egalite = {'agaru-ultra': {'grille': {'12': {'39900': 1295}, '24': {'39900': 1295}}}}
+    for releve in ({}, {'agaru-ultra': {}}, egalite):
+        assert entete.prix_du_moment(releve) is None
+        assert 'href="/trottinettes"' in entete.bandeau(releve) and '€' not in entete.bandeau(releve)
+
+
+def test_pied_une_seule_mention_commerciale():
+    p = entete.pied()
+    assert p.count('commission') == 1 and 'href="/a-propos#financement"' in p
+    for mot in ('flux', 'affiliation', 'partenaire'):
+        assert mot not in p.lower(), mot
+    assert 'Fiches des fabricants' in p and 'augment.eco (version FR)' not in p
+    assert 'isinwheel' in re.search(r'<p class="footer__about">(.*?)</p>', p).group(1) or 'plusieurs marques' in p
+
+
+def test_sous_menus_catalogue_et_isinwheel():
     h = entete.entete()
-    sous = re.search(r'<ul class="nav__sub" id="sm-isinwheel">(.*?)</ul>', h).group(1)
-    for p in charger():
-        if p['marque'] == 'isinwheel':
-            assert '<a href="%s">%s</a>' % (url_fiche(p), p['nom'].replace('isinwheel ', '')) in sous, p['slug']
+    cat = re.search(r'<ul class="nav__sub" id="sm-catalogue">(.*?)</ul>', h).group(1)
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', cat) == [
+        ('/trottinettes', 'Toutes les trottinettes'), ('/trottinettes/urbaines', 'Trottinettes urbaines'),
+        ('/trottinettes/tout-terrain', 'Trottinettes tout-terrain'), ('/velos-electriques', 'Vélos électriques'),
+        ('/enfants', 'Enfants'), ('/scooters-electriques', 'Scooters électriques')]
+    isin = re.search(r'<ul class="nav__sub" id="sm-isinwheel">(.*?)</ul>', h).group(1)
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', isin) == [
+        ('/marques/isinwheel', 'Présentation'), ('/marques/isinwheel#modeles', 'Tous les modèles isinwheel')]
 
 
 def test_pages_ont_l_entete_commun():
@@ -73,7 +102,7 @@ def test_pages_ont_l_entete_commun():
 def test_pied_de_page_commun():
     """Pied de page : une seule source (entete.pied()) ; liens vers le catalogue et la page Augment, plus d'ancre vers l'ancien accueil."""
     p = entete.pied()
-    for url, lib in (('/trottinettes', 'Catalogue'), ('/location-trottinette-electrique', 'Location Augment'), ('/comparateur', 'Comparatif Augment')):
+    for url, lib in (('/trottinettes', 'Toutes les trottinettes'), ('/velos-electriques', 'Vélos électriques'), ('/enfants', 'Enfants'), ('/location-trottinette-electrique', 'Location Augment'), ('/comparateur', 'Comparatif Augment')):
         assert '<a href="%s">%s</a>' % (url, lib) in p, url
     assert 'La gamme' not in p and 'href="/#' not in p
     assert entete.remplacer_pied(entete.remplacer_pied('<footer class="footer">x</footer>')) == p     # idempotent

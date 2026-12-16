@@ -1,0 +1,81 @@
+{
+ "slug": "isinwheel-eb8",
+ "nom": "isinwheel EB8",
+ "marque": "isinwheel",
+ "ordre": 92,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/eb8bl_1800x1800_25e18b34-18a6-40b8-9df2-480add6c6184.webp?v=1788251029",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique tout-terrain à pneus larges, moteur 250 W, batterie amovible de 720 Wh, 145 km d’autonomie annoncée en mode assisté, 32 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 145,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16",
+   "note": "en mode assisté"
+  },
+  "batterie": {
+   "valeur": 720,
+   "unite": "Wh",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 32,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (1 000 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Tout-terrain, 20 × 4 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-m60",
+  "isinwheel-eb3"
+ ],
+ "points_forts": [
+  "Pneus larges de 20 × 4 pouces",
+  "Freins à disque hydrauliques à l’avant et à l’arrière",
+  "Transmission Shimano à 7 vitesses et capteur de couple"
+ ]
+}

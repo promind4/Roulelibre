@@ -1,0 +1,74 @@
+{
+ "slug": "isinwheel-eb1s",
+ "nom": "isinwheel EB1S",
+ "marque": "isinwheel",
+ "ordre": 90,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/EB1S-1_40376927-1211-46dc-9a23-73455d1f982a.png?v=1788424167",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliable, moteur 250 W, batterie 36 V 12 Ah, 50 km d’autonomie annoncée, 23,4 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "autonomie": {
+   "valeur": 50,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": "36 V, 12 Ah",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 23.4,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (500 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-u4",
+  "isinwheel-eb3"
+ ],
+ "points_forts": [
+  "Cadre pliable",
+  "Freins à disque mécaniques à l’avant et à l’arrière et freinage électronique",
+  "Application Voltix : navigation, éclairage, verrouillage"
+ ]
+}

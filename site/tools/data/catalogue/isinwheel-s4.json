@@ -1,0 +1,68 @@
+{
+ "slug": "isinwheel-s4",
+ "nom": "isinwheel S4",
+ "marque": "isinwheel",
+ "ordre": 61,
+ "publie": false,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s41010.png?v=1786436021",
+ "image_l": 800,
+ "image_h": 800,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant, moteur 200 W, 15 km d’autonomie annoncée, pneus pleins de 6,5 pouces, 6,9 kg.",
+ "specs": {
+  "autonomie": {
+   "valeur": 15,
+   "unite": "km",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  },
+  "poids": {
+   "valeur": 6.9,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 70,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "200 W",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Pleins, 6,5 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/isinwheel-s4-trottinette-electrique-pour-enfant",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-s7",
+  "isinwheel-k6"
+ ],
+ "points_forts": [
+  "Pneus pleins de 6,5 pouces",
+  "Frein électronique au pouce et frein à pied arrière",
+  "Connexion Bluetooth pour écouter de la musique"
+ ]
+}

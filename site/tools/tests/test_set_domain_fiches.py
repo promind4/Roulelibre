@@ -13,6 +13,9 @@ def test_product_sur_la_fiche_seulement():
     aide.run('set_domain.py')
     for p in charger():
         types_fiche = [g['@type'] for g in _ld(chemin_fiche(p))]
+        assert 'Product' in types_fiche, p['slug']
+        if not p['page']:
+            continue
         types_avis = [g['@type'] for g in _ld(p['page'])]
         assert 'Product' in types_fiche and 'Product' not in types_avis, p['slug']
         art = next(g for g in _ld(p['page']) if g['@type'] == 'Article')
@@ -24,10 +27,14 @@ def test_fil_ariane_fiche():
     aide.run('set_domain.py')
     p = {x['slug']: x for x in charger()}['isinwheel-s9']
     bc = next(g for g in _ld(chemin_fiche(p)) if g['@type'] == 'BreadcrumbList')
-    assert [i['name'] for i in bc['itemListElement']] == ['Accueil', 'Trottinettes', 'À acheter', 'isinwheel S9']
+    assert [i['name'] for i in bc['itemListElement']] == ['Accueil', 'Trottinettes', 'Urbaines', 'isinwheel S9']
     assert [i['position'] for i in bc['itemListElement']] == [1, 2, 3, 4]
     assert [i['item'] for i in bc['itemListElement']][1:3] == ['https://www.roulelibre.fr/trottinettes',
-                                                               'https://www.roulelibre.fr/trottinettes/a-acheter']
+                                                               'https://www.roulelibre.fr/trottinettes/urbaines']
+    m60 = {x['slug']: x for x in charger()}['isinwheel-m60']
+    bc = next(g for g in _ld(chemin_fiche(m60)) if g['@type'] == 'BreadcrumbList')
+    assert [i['item'] for i in bc['itemListElement']] == ['https://www.roulelibre.fr/', 'https://www.roulelibre.fr/velos-electriques',
+                                                          'https://www.roulelibre.fr/velos-electriques/isinwheel-m60']
 
 
 def test_fiches_dans_le_sitemap():

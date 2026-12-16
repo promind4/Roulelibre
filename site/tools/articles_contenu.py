@@ -9,7 +9,7 @@ SMART = AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Fagaru-smart%2F')
 S360 = AWIN.format('https%3A%2F%2Faugment.eco%2Ffr-fr%2Faugment-360%2F')
 
 def lien_partenaire(url, texte):
-    return '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener" title="Lien partenaire">%s <span class="arr" aria-hidden="true">→</span></a>' % (url, texte)
+    return '<a class="btn btn--ink" href="%s" target="_blank" rel="sponsored noopener">%s <span class="arr" aria-hidden="true">→</span></a>' % (url, texte)
 
 ARTICLES = [
 # ---------------------------------------------------------------------------------------------

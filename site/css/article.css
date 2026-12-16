@@ -177,6 +177,10 @@
 .fiche__specs div { background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; }
 .fiche__specs dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .fiche__specs dd { margin: 2px 0 0; font-weight: 600; font-size: 16px; }
+.fiche__specs dd.spec__voie, .decision__specs dd.spec__voie { font-weight: 500; font-size: 12.5px; color: var(--ink-2); }
+/* Prix inconnu : « Voir le prix sur … » à la place du montant */
+.price.price--absent, .carte__prix .price.price--absent, .cat__prix .price.price--absent, .selection .carte__prix .price.price--absent {
+  font-family: var(--f-body); font-weight: 600; font-size: 15px; letter-spacing: 0; line-height: 1.3; white-space: normal; }
 .fiche__cta .btn { width: 100%; justify-content: center; }
 .fiche__note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .fiche__bloc { margin-top: clamp(36px, 5vw, 64px); }
@@ -202,7 +206,9 @@
 .cat__head h1 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
 .cat__head .notice-reg { max-width: 62ch; }
 .cat__marque { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.cat__note { margin: 0; font-size: 13px; color: var(--muted); }
+.cat__essentiel { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 920px; }
+.cat__essentiel li { padding: 8px 14px; border-radius: var(--radius); background: var(--white); box-shadow: inset 0 0 0 1px var(--line-soft);
+  font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .cat__filtres { margin-top: clamp(20px, 2.6vw, 32px); }
 .cat__filtres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .cat__filtres a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px;
@@ -219,6 +225,7 @@
 .cat__prix { display: flex; flex-direction: column; gap: 2px; }
 .cat__prix .price { font-family: var(--f-display); font-weight: 700; font-size: 17px; }
 .cat__prix .decision__ou { font-size: 12.5px; }
+.cat__voie { display: block; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .04em; color: var(--muted); }
 .cat__encart { margin-top: clamp(32px, 4.4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
   background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: clamp(18px, 2.4vw, 28px); }
 .cat__encart > div { flex: 1 1 320px; min-width: 0; }
@@ -227,6 +234,11 @@
 .cat__texte { max-width: 720px; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
 .cat__texte p { margin: 0; }
 .cat__texte p + p { margin-top: 1em; }
+.cat__puces { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cat__texte p + .cat__puces { margin-top: 1em; }
+.cat__puces li { position: relative; padding-left: 22px; }
+.cat__puces li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.cat__puces strong { color: var(--ink); }
 .cat__texte a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .cat .art__faq { max-width: 720px; }
 .cat__voir ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 720px; }

@@ -1,0 +1,62 @@
+{
+ "slug": "isinwheel-u3",
+ "nom": "isinwheel U3",
+ "marque": "isinwheel",
+ "ordre": 94,
+ "publie": false,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/iscooterU3blackebike.jpg?v=1757571897",
+ "image_l": 1600,
+ "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliable, moteur 250 W, batterie 36 V 7,8 Ah, roues de 16 pouces.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+   "verifie_le": "2026-12-16"
+  },
+  "batterie": {
+   "valeur": 280.8,
+   "unite": "Wh",
+   "source_url": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+   "verifie_le": "2026-12-16"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+   "verifie_le": "2026-12-16"
+  },
+  "moteur": {
+   "valeur": "250 W (500 W en crête)",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+   "verifie_le": "2026-12-16"
+  },
+  "pneus": {
+   "valeur": "Gonflables, 16 × 1,75 pouces",
+   "unite": "",
+   "source_url": "https://www.isinwheel.fr/products/u3-velo-electrique-pliable",
+   "verifie_le": "2026-12-16"
+  }
+ },
+ "alternatives": [
+  "isinwheel-u4",
+  "isinwheel-eb1s"
+ ],
+ "points_forts": [
+  "Se plie en trois étapes",
+  "Fourche avant suspendue",
+  "Charge en 2 à 3 h avec le chargeur 42 V 3 A"
+ ]
+}
