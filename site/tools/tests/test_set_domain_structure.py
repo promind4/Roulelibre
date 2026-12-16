@@ -9,6 +9,7 @@ import categories
 SITE_URL = 'https://www.roulelibre.fr'
 P = charger()
 NOUVELLES = {
+    'catalogue.html': '/catalogue',
     'trottinettes/index.html': '/trottinettes',
     'trottinettes/urbaines.html': '/trottinettes/urbaines',
     'trottinettes/tout-terrain.html': '/trottinettes/tout-terrain',
@@ -19,6 +20,7 @@ NOUVELLES = {
     'location-trottinette-electrique.html': '/location-trottinette-electrique',
 }
 FILS = {
+    'catalogue.html': ['Accueil', 'Catalogue'],
     'trottinettes/index.html': ['Accueil', 'Trottinettes'],
     'trottinettes/urbaines.html': ['Accueil', 'Trottinettes', 'Urbaines'],
     'trottinettes/tout-terrain.html': ['Accueil', 'Trottinettes', 'Tout-terrain'],

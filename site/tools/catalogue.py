@@ -41,6 +41,13 @@ def flux(marque):
     return _lire(chemin) if os.path.exists(chemin) else {'offres': {}}
 
 
+def releve_marchand(marque):
+    """Relevé des fiches du site marchand (tools/data/releve_<marque>.json, fait dans un navigateur) : prix des modèles absents
+    du flux AWIN, photos, note et extraits d'avis clients. {'vu_le', 'source', 'modeles': {slug: {...}}} ; vide s'il manque."""
+    chemin = S + 'tools/data/releve_%s.json' % marque
+    return _lire(chemin) if os.path.exists(chemin) else {'modeles': {}}
+
+
 def offre(produit, releve=None, flux_marque=None):
     """Offre du moment, montants en centimes : {achat, mensuel_min, url, stock, vu_le}. None si la source n'a rien."""
     src = produit['source_prix']
@@ -52,7 +59,15 @@ def offre(produit, releve=None, flux_marque=None):
     if src['type'] == 'awin-flux':
         offres = (flux_marque if flux_marque is not None else flux(produit['marque']))['offres'].get(produit['slug'], [])
         if not offres:
-            return None
+            if flux_marque is not None:          # flux fourni par l'appelant (tests) : pas de repli sur le relevé
+                return None
+            r = releve_marchand(produit['marque'])
+            m = r['modeles'].get(produit['slug'], {})
+            if not m.get('prix'):
+                return None
+            return {'achat': m['prix'], 'mensuel_min': None, 'url': None,
+                    'stock': 'in-stock' if m.get('disponible') else 'out-of-stock', 'vu_le': r['vu_le'],
+                    'des': m.get('prix_max', m['prix']) > m['prix']}   # plusieurs versions : « dès » devant le prix
         o = min(offres, key=lambda x: x['prix'])
         return {'achat': o['prix'], 'mensuel_min': None, 'url': o['url_affiliee'], 'stock': 'in-stock', 'vu_le': o['vu_le']}
     raise ValueError('source_prix inconnue : %s' % src['type'])

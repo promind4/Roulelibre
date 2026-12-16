@@ -239,6 +239,17 @@ CATEGORIES = {
     },
 }
 
+# Page /catalogue (lot G) : tous les modèles, avec filtres ; pas d’aide au choix ni de FAQ (les pages de catégorie les portent).
+CATALOGUE = {
+    'titre': 'Catalogue : trottinettes, vélos et scooters électriques comparés',
+    'h1': 'Le catalogue',
+    # CAT : tous les modèles publiés, toutes catégories et marques
+    'chapo': 'Tous les modèles du site, toutes marques : trottinettes, scooters, vélos électriques et véhicules pour enfant.',
+    'texte': [],
+    'faq': [],
+}
+
+
 ISINWHEEL = {
     'titre': 'isinwheel : la marque et tous ses modèles électriques',
     'h1': 'isinwheel : tous les modèles',

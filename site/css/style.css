@@ -497,7 +497,8 @@ h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
 
 /* Encadré « nouveau modèle » (accueil, comparatif) */
 .nouveau-modele { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: clamp(16px, 3vw, 32px); align-items: center; margin-top: clamp(24px, 3vw, 40px); padding: clamp(16px, 2.4vw, 24px); background: var(--white, #fff); border: 1px solid var(--line-soft, #e7e4dc); border-radius: var(--radius-lg, 20px); }
-.nouveau-modele img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius, 14px); }
+.nouveau-modele img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }   /* image détourée (lot G) */
+.circular .nouveau-modele { margin-top: 0; }
 .nouveau-modele__tag { display: inline-block; margin: 0 0 6px; padding: 3px 10px; border-radius: 999px; background: var(--accent, #FF5A1F); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
 .nouveau-modele__t { margin: 0 0 6px; font-size: clamp(19px, 1.8vw, 23px); font-weight: 700; color: var(--ink, #121412); line-height: 1.2; }
 .nouveau-modele p { margin-bottom: 10px; }

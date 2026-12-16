@@ -1,4 +1,51 @@
 {
- "augment": {"nom": "Augment", "awinmid": 131358, "vendeur": {"nom": "Augment Mobility", "url": "https://augment.eco/fr-fr/"}},
- "isinwheel": {"nom": "isinwheel", "awinmid": 59757, "vendeur": {"nom": "isinwheel", "url": "https://www.isinwheel.fr/"}, "flux_awin": {"feed_id": "87805"}}
+ "augment": {
+  "nom": "Augment",
+  "awinmid": 131358,
+  "vendeur": {
+   "nom": "Augment Mobility",
+   "url": "https://augment.eco/fr-fr/"
+  }
+ },
+ "isinwheel": {
+  "nom": "isinwheel",
+  "awinmid": 59757,
+  "vendeur": {
+   "nom": "isinwheel",
+   "url": "https://www.isinwheel.fr/"
+  },
+  "flux_awin": {
+   "feed_id": "87805"
+  },
+  "service": [
+   {
+    "titre": "Livraison gratuite",
+    "texte": "en 2 à 5 jours ouvrés",
+    "source_url": "https://www.isinwheel.fr/policies/shipping-policy",
+    "citation": "Livraison gratuite et rapide. Livraison en 2 à 5 jours ouvrés (hors week-ends)",
+    "verifie_le": "2026-12-16"
+   },
+   {
+    "titre": "Retours sous 30 jours",
+    "texte": "sans justification",
+    "source_url": "https://www.isinwheel.fr/policies/refund-policy",
+    "citation": "30 jours pour retourner un produit sans justification",
+    "verifie_le": "2026-12-16"
+   },
+   {
+    "titre": "Paiement sécurisé",
+    "texte": "carte, PayPal ou Klarna",
+    "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w",
+    "citation": "Paiement Sécurisé (prise en charge PayPal / Klarna / paiement par carte de crédit)",
+    "verifie_le": "2026-12-16"
+   },
+   {
+    "titre": "Pièces d’origine",
+    "texte": "pièces détachées disponibles",
+    "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w",
+    "citation": "Pièces détachées d’origine complètes – Entretien sans souci",
+    "verifie_le": "2026-12-16"
+   }
+  ]
+ }
 }

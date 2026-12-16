@@ -6,7 +6,7 @@ import glob, re
 import aide
 import entete
 
-EXEMPTEES = ('a-propos.html', 'mentions-legales.html')
+EXEMPTEES = ('a-propos.html', 'mentions-legales.html', 'confidentialite.html')   # lot G : la confidentialité explique aussi les liens commerciaux
 INTERDITS = (r'\bflux\b(?! de circulation)', r'affiliation', r'partenaire d.affiliation', r'lien partenaire', r'comment le site est financ',
              r'liens partenaires')
 
@@ -41,7 +41,9 @@ def test_aucune_mention_du_flux_ni_de_l_affiliation_hors_pages_dediees():
 def test_pages_dediees_et_pied_expliquent_le_financement():
     a = aide.lire(aide.SITE + 'a-propos.html')
     assert 'id="financement"' in a and 'affiliation' in a
-    assert 'commission' in entete.pied() and '/a-propos#financement' in entete.pied()
+    assert '>Liens commerciaux</a>' in entete.pied() and '/a-propos#financement' in entete.pied()     # lot G
+    c = aide.lire(aide.SITE + 'confidentialite.html')
+    assert 'commission' in c and 'affiliation' in c
 
 
 def test_liens_commerciaux_toujours_sponsorises():

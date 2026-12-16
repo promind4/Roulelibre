@@ -126,8 +126,7 @@ def heros(src):
         <h1 id="hero-title">Bien choisir sa <span class="hero__mark">trottinette électrique</span></h1>
         <p class="lead">%s</p>
         <div class="hero__ctas">
-          <a class="btn btn--primary" href="/trottinettes">Voir les trottinettes</a>
-          <a class="btn btn--ghost" href="/velos-electriques">Vélos électriques</a>
+          <a class="btn btn--primary" href="/catalogue">Voir le catalogue</a>
         </div>
       </div>
     </div>
@@ -182,7 +181,7 @@ def selections(produits):
         <p>Chaque carte mène à la fiche du modèle&nbsp;: caractéristiques du fabricant et prix relevé chez le marchand.</p>
       </div>
       <div class="cat__grille">%s</div>
-      <p class="selection__plus"><a class="btn btn--ghost" href="/trottinettes">Voir tout le catalogue</a></p>
+      <p class="selection__plus"><a class="btn btn--ghost" href="/catalogue">Voir tout le catalogue</a></p>
     </div>
   </section>''' % ''.join(carte_produit(p) for p in selection(produits))
 

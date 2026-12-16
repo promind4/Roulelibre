@@ -298,10 +298,9 @@ document.querySelectorAll('[data-galerie]').forEach(function (zone) {
     var a = e.target.closest('[data-vignette]');
     if (!a) return;
     e.preventDefault();
-    var img = a.querySelector('img');
     grande.removeAttribute('srcset');
     grande.src = a.getAttribute('href');
-    grande.referrerPolicy = img.referrerPolicy;
+    grande.parentNode.className = 'fiche__img fiche__img--' + a.dataset.cadrage;
     zone.querySelectorAll('[data-vignette]').forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
   });
 });

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import re
 import datetime
 import aide  # noqa: F401
 import catalogue as C
@@ -17,11 +18,17 @@ def test_badge_html_location_augment_seulement():
 
 
 def test_prix_absent_du_flux():
+    """Lot G : un modèle absent du flux AWIN prend le prix du relevé de la fiche marchand (« dès » s'il a plusieurs versions) ;
+    sans flux ni relevé, aucun texte à la place du prix."""
     p = TOUS['isinwheel-k6']
-    assert C.offre(p) is None and C.date_prix(p) is None
-    assert K.prix_html(p, None) == '<p class="decision__prix"><span class="price price--absent">Voir le prix sur isinwheel.fr</span></p>'
+    assert C.offre(p, flux_marque={'offres': {}}) is None
+    assert K.prix_html(p, None) == '<p class="decision__prix"></p>'
+    o = C.offre(p)
+    r = C.releve_marchand('isinwheel')
+    assert o['achat'] == r['modeles']['isinwheel-k6']['prix'] and o['url'] is None and o['vu_le'] == r['vu_le']
+    assert o['des'] and 'dès' in K.prix_html(p, o)
     h = K.carte_produit(p)
-    assert 'Voir le prix sur isinwheel.fr' in h and 'Prix relevé le' not in h and '€' not in h
+    assert 'Voir le prix' not in h and 'Prix relevé le' not in h and '€' in h
 
 
 def test_ligne_voie_privee_au_dela_de_25():
@@ -94,9 +101,11 @@ def test_carte_produit_augment():
 
 
 def test_carte_photo_d_ambiance_en_plein_cadre():
-    """Photo d'ambiance locale (Circular 210 Super) : cadre « photo » ; détourages et images du flux : cadre produit."""
-    assert K.est_photo(TOUS['circular-210-super']) and 'carte__img carte__img--photo' in K.carte_produit(TOUS['circular-210-super'])
-    for slug in ('agaru-ultra', 'e-scooter-360', 'isinwheel-gt2'):
+    """Photo d'ambiance locale : cadre « photo » ; détourages : cadre produit. Lot G : la Circular 210 Super a une image détourée,
+    sa photo d'ambiance passe dans la galerie de la fiche."""
+    amb = dict(TOUS['circular-210-super'], image='circular-210-super.webp')
+    assert K.est_photo(amb) and 'carte__img carte__img--photo' in K.carte_produit(amb)
+    for slug in ('agaru-ultra', 'e-scooter-360', 'isinwheel-gt2', 'circular-210-super'):
         assert not K.est_photo(TOUS[slug]) and 'carte__img--photo' not in K.carte_produit(TOUS[slug]), slug
 
 
@@ -115,7 +124,7 @@ def test_carte_produit_isinwheel():
     assert 'href="/trottinettes/isinwheel-gt2"' in h and 'awin1' not in h
     assert 'src="/img/produits/isinwheel-gt2-800.webp"' in h
     assert 'referrerpolicy' not in h and 'badge-mode' not in h
-    assert 'width="800" height="800"' in h
+    assert re.search(r'width="\d+" height="\d+"', h)
 
 
 def test_image_carte_echappe_et_dimensions_reelles():

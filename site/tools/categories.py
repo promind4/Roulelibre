@@ -13,12 +13,14 @@ sys.path.insert(0, S + 'tools')
 from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_avis
 from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee
 from gabarit import gabarit, ecrire
-from textes_structure import CATEGORIES, ISINWHEEL
+from textes_structure import CATEGORIES, ISINWHEEL, CATALOGUE
 
 ISIN = 'marques/isinwheel.html'
+CAT = 'catalogue.html'          # /catalogue : tous les modèles, toutes marques, avec filtres (lot G, bouton de l'accueil)
 # (chemin, libellé court : pastille et fil d'Ariane, filtre)
 ENFANTS = ('trottinette-enfant', 'moto-enfant')
 PAGES = [
+    (CAT, 'Catalogue', lambda p: True),
     ('trottinettes/index.html', 'Toutes les trottinettes', lambda p: p['categorie'] == 'trottinette'),
     ('trottinettes/urbaines.html', 'Urbaines', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'urbaine'),
     ('trottinettes/tout-terrain.html', 'Tout-terrain', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'tout-terrain'),
@@ -33,6 +35,12 @@ GROUPES = {
                                 ('tout-terrain', 'Tout-terrain', lambda p: p['usage'] == 'tout-terrain')],
     'enfants/index.html': [('trottinette-enfant', 'Trottinettes électriques pour enfant', lambda p: p['categorie'] == 'trottinette-enfant'),
                            ('moto-enfant', 'Motos électriques pour enfant', lambda p: p['categorie'] == 'moto-enfant')],
+    CAT: [('urbaine', 'Trottinettes urbaines', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'urbaine'),
+          ('tout-terrain', 'Trottinettes tout-terrain', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'tout-terrain'),
+          ('scooter', 'Scooters électriques', lambda p: p['categorie'] == 'scooter'),
+          ('velo', 'Vélos électriques', lambda p: p['categorie'] == 'velo'),
+          ('trottinette-enfant', 'Trottinettes électriques pour enfant', lambda p: p['categorie'] == 'trottinette-enfant'),
+          ('moto-enfant', 'Motos électriques pour enfant', lambda p: p['categorie'] == 'moto-enfant')],
     ISIN: [('urbaine', 'Trottinettes urbaines', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'urbaine'),
            ('tout-terrain', 'Trottinettes tout-terrain', lambda p: p['categorie'] == 'trottinette' and p['usage'] == 'tout-terrain'),
            ('velo', 'Vélos électriques', lambda p: p['categorie'] == 'velo'),
@@ -42,6 +50,7 @@ GROUPES = {
 }
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {
+    CAT: [REG],
     'trottinettes/index.html': [REG],
     'velos-electriques/index.html': [],
     'enfants/index.html': [REG],
@@ -74,7 +83,7 @@ def cle(chemin):
 
 
 def textes(chemin):
-    return ISINWHEEL if chemin == ISIN else CATEGORIES[cle(chemin)]
+    return {ISIN: ISINWHEEL, CAT: CATALOGUE}.get(chemin) or CATEGORIES[cle(chemin)]
 
 
 def fil(chemin, libelle):
@@ -88,7 +97,7 @@ def fil(chemin, libelle):
 
 def filtres(chemin, generees):
     liens = ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib))
-                    for c, lib, _ in PAGES if c != ISIN and c in generees)
+                    for c, lib, _ in PAGES if c not in FILTRABLES and c in generees)
     return '<nav class="cat__filtres" aria-label="Filtrer le catalogue"><ul>%s</ul></nav>' % liens
 
 
@@ -128,7 +137,9 @@ def grille(produits):
 # Filtres de la page de marque (boutons, filtrage dans la page par main.js) : (clé, libellé, groupes de GROUPES[ISIN] montrés).
 # Sans JS, la barre reste masquée (attribut hidden) et tous les modèles restent visibles, groupés par catégorie.
 FILTRES_MARQUE = [('urbaine', 'Trottinettes urbaines', ('urbaine',)), ('tout-terrain', 'Trottinettes tout-terrain', ('tout-terrain',)),
-                  ('velo', 'Vélos électriques', ('velo',)), ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant'))]
+                  ('scooter', 'Scooters électriques', ('scooter',)), ('velo', 'Vélos électriques', ('velo',)),
+                  ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant'))]
+FILTRABLES = (CAT, ISIN)        # pages à boutons de filtre (les autres : liens vers les pages de catégorie)
 
 
 def filtre_de(groupe):
@@ -148,7 +159,7 @@ def barre_filtres(groupes):
 def cartes(chemin, produits):
     """Cartes des modèles ; groupées sous des intertitres pour /trottinettes, /enfants et la page de marque (GROUPES).
     Page de marque : chaque groupe et chaque carte portent leur clé de filtre (data-filtre), précédés de la barre de filtres."""
-    if chemin == ISIN:
+    if chemin in FILTRABLES:
         blocs, groupes = [], []
         for u, lib, f in GROUPES[chemin]:
             g = [p for p in produits if f(p)]
@@ -215,7 +226,7 @@ def titre_guide(chemin):
 
 def voir_aussi(chemin, produits):
     liens = [(url_page(g), titre_guide(g)) for g in GUIDES[chemin]]
-    if chemin == ISIN:
+    if chemin in FILTRABLES:
         liens = [(url_avis(p), 'Notre avis : %s' % esc(p['nom'])) for p in produits if p.get('page')] + liens
     if not liens:
         return ''
@@ -234,13 +245,13 @@ def entete_marque():
 def page(chemin, libelle, produits, generees, tous, dossier=S):
     t = textes(chemin)
     head, foot = gabarit(chemin, t['titre'], t['chapo'])
-    blocs = [filtres(chemin, generees) if chemin != ISIN else '']
+    blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '']
     if chemin == 'trottinettes/index.html' and AFFICHER_TABLEAU:
         blocs.append(tableau(produits))
     blocs.append(cartes(chemin, produits))
     if chemin == 'trottinettes/index.html':
         blocs.append(encart_scooters(generees))
-    blocs += [texte(chemin, generees) if chemin != ISIN and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
+    blocs += [texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
               faq(chemin), voir_aussi(chemin, produits)]
     main = '''<main id="contenu">
   <article class="cat">

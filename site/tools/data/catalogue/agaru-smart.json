@@ -1,7 +1,7 @@
 {
  "slug": "agaru-smart", "nom": "Agaru Smart", "marque": "augment", "ordre": 1, "publie": true,
  "famille": "adulte-25", "categorie": "trottinette", "modes": ["achat"], "etat": "neuf",
- "page": "agaru-smart.html", "image": "agaru-profil-deplie.webp",
+ "page": "agaru-smart.html", "image": "agaru-profil-deplie.webp", "galerie": ["agaru-profil-plie.webp", "agaru-cockpit.webp", "agaru-plateau-frein.webp", "photo-quotidien.webp"],
  "url_marchand": "https://augment.eco/fr-fr/agaru-smart/",
  "source_prix": {"type": "tracker-augment", "cle": "agaru-smart"},
  "description": "Trottinette électrique pliable, 25 km/h, 50 km d’autonomie, batterie 499 Wh, 20 kg.",

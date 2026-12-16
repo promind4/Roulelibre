@@ -1,7 +1,7 @@
 {
  "slug": "agaru-ultra", "nom": "Agaru Ultra", "marque": "augment", "ordre": 2, "publie": true,
  "famille": "adulte-25", "categorie": "trottinette", "modes": ["achat", "location"], "etat": "neuf",
- "page": "agaru-ultra.html", "image": "agaru-profil-deplie.webp",
+ "page": "agaru-ultra.html", "image": "agaru-profil-deplie.webp", "galerie": ["agaru-profil-plie.webp", "agaru-cockpit.webp", "agaru-plateau-frein.webp", "photo-quotidien.webp"],
  "url_marchand": "https://augment.eco/fr-fr/agaru-ultra/",
  "source_prix": {"type": "tracker-augment", "cle": "agaru-ultra"},
  "description": "Trottinette électrique pliable, 25 km/h, 70 km d’autonomie, batterie 768 Wh, 20,7 kg.",

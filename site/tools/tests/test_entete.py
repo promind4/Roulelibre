@@ -67,12 +67,13 @@ def test_bandeau_calcule_depuis_le_releve():
     egalite = {'agaru-ultra': {'grille': {'12': {'39900': 1295}, '24': {'39900': 1295}}}}
     for releve in ({}, {'agaru-ultra': {}}, egalite):
         assert entete.prix_du_moment(releve) is None
-        assert 'href="/trottinettes"' in entete.bandeau(releve) and '€' not in entete.bandeau(releve)
+        assert 'href="/catalogue"' in entete.bandeau(releve) and '€' not in entete.bandeau(releve)
 
 
 def test_pied_une_seule_mention_commerciale():
+    """Lot G : plus de phrase sur la commission dans le pied, un lien « Liens commerciaux » vers l'explication."""
     p = entete.pied()
-    assert p.count('commission') == 1 and 'href="/a-propos#financement"' in p
+    assert 'commission' not in p and '<a href="/a-propos#financement">Liens commerciaux</a>' in p
     for mot in ('flux', 'affiliation', 'partenaire'):
         assert mot not in p.lower(), mot
     assert 'Fiches des fabricants' in p and 'augment.eco (version FR)' not in p
@@ -83,13 +84,14 @@ def test_sous_menu_catalogue_et_lien_isinwheel():
     h = entete.entete()
     cat = re.search(r'<ul class="nav__sub" id="sm-catalogue">(.*?)</ul>', h).group(1)
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', cat) == [
-        ('/trottinettes', 'Toutes les trottinettes'), ('/trottinettes/urbaines', 'Trottinettes urbaines'),
+        ('/catalogue', 'Tout le catalogue'), ('/trottinettes', 'Toutes les trottinettes'), ('/trottinettes/urbaines', 'Trottinettes urbaines'),
         ('/trottinettes/tout-terrain', 'Trottinettes tout-terrain'), ('/velos-electriques', 'Vélos électriques'),
         ('/enfants', 'Enfants'), ('/scooters-electriques', 'Scooters électriques')]
     # lot F : plus de sous-menu isinwheel, un clic mène directement à la page de la marque
     assert 'sm-isinwheel' not in h and '#modeles' not in h
-    assert '<li class="nav__item"><a href="/marques/isinwheel">isinwheel</a></li>' in h
-    assert '<li class="nav__item"><a href="/marques/isinwheel" aria-current="page">isinwheel</a></li>' in entete.entete('marques/isinwheel.html')
+    # lot G : « Gamme Augment » et « Gamme isinwheel »
+    assert '<li class="nav__item"><a href="/marques/isinwheel">Gamme isinwheel</a></li>' in h and 'data-sub>Gamme Augment</button>' in h
+    assert '<li class="nav__item"><a href="/marques/isinwheel" aria-current="page">Gamme isinwheel</a></li>' in entete.entete('marques/isinwheel.html')
 
 
 def test_pages_ont_l_entete_commun():
@@ -106,7 +108,7 @@ def test_pages_ont_l_entete_commun():
 def test_pied_de_page_commun():
     """Pied de page : une seule source (entete.pied()) ; liens vers le catalogue et la page Augment, plus d'ancre vers l'ancien accueil."""
     p = entete.pied()
-    for url, lib in (('/trottinettes', 'Toutes les trottinettes'), ('/velos-electriques', 'Vélos électriques'), ('/enfants', 'Enfants'), ('/location-trottinette-electrique', 'Location Augment'), ('/comparateur', 'Comparatif Augment')):
+    for url, lib in (('/trottinettes', 'Toutes les trottinettes'), ('/velos-electriques', 'Vélos électriques'), ('/enfants', 'Enfants'), ('/location-trottinette-electrique', 'Gamme Augment'), ('/catalogue', 'Tout le catalogue'), ('/comparateur', 'Comparatif Augment')):
         assert '<a href="%s">%s</a>' % (url, lib) in p, url
     assert 'La gamme' not in p and 'href="/#' not in p
     assert entete.remplacer_pied(entete.remplacer_pied('<footer class="footer">x</footer>')) == p     # idempotent

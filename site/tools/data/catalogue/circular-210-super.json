@@ -1,7 +1,7 @@
 {
  "slug": "circular-210-super", "nom": "Circular 210 Super", "marque": "augment", "ordre": 3, "publie": true,
  "famille": "adulte-25", "categorie": "trottinette", "modes": ["location"], "etat": "reconditionne",
- "page": "circular-210-super.html", "image": "circular-210-super.webp",
+ "page": "circular-210-super.html", "image": "produits/circular-210-super-detoure.webp", "galerie": ["circular-210-super.webp"],
  "url_marchand": "https://augment.eco/fr-fr/circular-210-super/",
  "source_prix": {"type": "tracker-augment", "cle": "circular-210-super"},
  "description": "Trottinette électrique reconditionnée, 25 km/h, 20 à 25 km d’autonomie, 14,5 kg, batterie amovible.",

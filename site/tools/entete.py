@@ -28,6 +28,8 @@ def rubrique(chemin):
         return 'conseils'
     if nom == 'videos.html':
         return 'videos'
+    if chemin == 'catalogue.html':
+        return 'catalogue'
     if chemin.startswith(tuple(d + '/' for d in set(DOSSIERS.values()))):
         for p in charger():
             if chemin.endswith('/' + p['slug'] + '.html'):
@@ -42,16 +44,16 @@ def rubrique(chemin):
 
 def _menus():
     return [
-        ('catalogue', 'Catalogue', [('Toutes les trottinettes', '/trottinettes'), ('Trottinettes urbaines', '/trottinettes/urbaines'),
+        ('catalogue', 'Catalogue', [('Tout le catalogue', '/catalogue'), ('Toutes les trottinettes', '/trottinettes'), ('Trottinettes urbaines', '/trottinettes/urbaines'),
                                     ('Trottinettes tout-terrain', '/trottinettes/tout-terrain'), ('Vélos électriques', '/velos-electriques'),
                                     ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
-        ('augment', 'Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
+        ('augment', 'Gamme Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
     ]
 
 
 # Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
-LIENS = (('isinwheel', 'isinwheel', '/marques/isinwheel'), ('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos'))
+LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos'))
 
 
 def prix_du_moment(releve=None):
@@ -75,7 +77,7 @@ def bandeau(releve=None):
     n'est pas fiable (prix_du_moment() renvoie None)."""
     p = prix_du_moment(releve)
     if p is None:
-        return ('<a class="notice__promo" href="/trottinettes"><span class="notice__tag">Le catalogue</span>'
+        return ('<a class="notice__promo" href="/catalogue"><span class="notice__tag">Le catalogue</span>'
                 '<span>Trottinettes, vélos et scooters électriques comparés</span></a>')
     mensualite, mois, acompte = p
     return ('<a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span>'
@@ -118,7 +120,7 @@ def entete(chemin=None):
 
 def pied():
     """Pied de page commun : présentation multi-marques, liens par catégorie, page Augment, et la seule mention du
-    caractère commercial des liens du site (lien vers « Qui sommes-nous », section financement)."""
+    lien « Liens commerciaux » vers l'explication du financement (Qui sommes-nous), sans phrase dans le pied (lot G)."""
     return '''<footer class="footer">
   <div class="wrap footer__top">
     <div>
@@ -131,6 +133,7 @@ def pied():
     <div>
       <h4>Catalogue</h4>
       <ul>
+        <li><a href="/catalogue">Tout le catalogue</a></li>
         <li><a href="/trottinettes">Toutes les trottinettes</a></li>
         <li><a href="/trottinettes/urbaines">Trottinettes urbaines</a></li>
         <li><a href="/trottinettes/tout-terrain">Trottinettes tout-terrain</a></li>
@@ -142,9 +145,9 @@ def pied():
     <div>
       <h4>Le site</h4>
       <ul>
-        <li><a href="/location-trottinette-electrique">Location Augment</a></li>
+        <li><a href="/location-trottinette-electrique">Gamme Augment</a></li>
         <li><a href="/comparateur">Comparatif Augment</a></li>
-        <li><a href="/marques/isinwheel">isinwheel</a></li>
+        <li><a href="/marques/isinwheel">Gamme isinwheel</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
         <li><a href="/videos">Nos vidéos</a></li>
@@ -157,6 +160,7 @@ def pied():
         <li><a href="/mentions-legales">Mentions légales</a></li>
         <li><a href="mailto:contact@roulelibre.fr">Contact</a></li>
         <li><a href="/confidentialite">Politique de confidentialité</a></li>
+        <li><a href="/a-propos#financement">Liens commerciaux</a></li>
         <li><button class="linklike" type="button" data-cookie-open>Gestion des cookies</button></li>
       </ul>
     </div>
@@ -170,7 +174,6 @@ def pied():
     </div>
   </div>
   <div class="wrap footer__legal">
-    <p>Certains liens sont commerciaux&nbsp;: nous pouvons percevoir une commission, sans effet sur votre prix. <a href="/a-propos#financement">En savoir plus</a>.</p>
     <p>© 2026 Roulelibre. Augment, Agaru, 360 et isinwheel sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>'''

@@ -412,6 +412,7 @@ io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
 
 # Structure du site dans llms.txt : seulement les pages de categories.py qui sont générées
 LLMS_CATEGORIES = [
+    ('catalogue.html', '- [Catalogue](%s) : tous les modèles, toutes marques, filtrables par type de véhicule'),
     ('trottinettes/index.html', '- [Catalogue des trottinettes](%s) : toutes les trottinettes électriques comparées, tableau comparatif toutes marques'),
     ('trottinettes/urbaines.html', '- [Trottinettes urbaines](%s) : les modèles pour la ville'),
     ('trottinettes/tout-terrain.html', '- [Trottinettes tout-terrain](%s) : les modèles tout-terrain'),

@@ -35,7 +35,7 @@ def test_product_sur_la_fiche_seulement_si_elle_a_une_offre():
         assert art['about']['@id'] == 'https://www.roulelibre.fr' + url_fiche(p) + ('#produit' if produits else '#page'), p['slug']
         cible = [g for g in fiche if g.get('@id') == art['about']['@id']]
         assert len(cible) == 1, p['slug']       # l'about pointe vers un nœud qui existe sur la fiche
-    assert avec and sans
+    assert avec          # lot G : toutes les fiches publiées ont un prix, donc un Product
 
 
 def test_fil_ariane_fiche():

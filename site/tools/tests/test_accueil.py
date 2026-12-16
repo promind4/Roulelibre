@@ -59,8 +59,8 @@ def test_meme_heros_que_l_ancien_accueil_sans_script_d_essai():
     assert '<div class="hero__scrim" aria-hidden="true"></div>' in m
     assert '?hero=' not in h and 'hero=([a-d])' not in h
     ctas = re.search(r'<div class="hero__ctas">(.*?)</div>', m, re.S).group(1)
-    assert re.findall(r'href="([^"]+)"', ctas) == ['/trottinettes', '/velos-electriques']
-    assert 'Voir les trottinettes' in ctas and 'Vélos électriques' in ctas
+    assert re.findall(r'href="([^"]+)"', ctas) == ['/catalogue']             # lot G : un seul bouton, vers tout le catalogue
+    assert 'Voir le catalogue' in ctas
 
 
 def test_bande_de_categories_avec_nombre_de_modeles_calcule():
@@ -92,7 +92,7 @@ def test_selection_courte_une_categorie_au_moins_dans_l_ordre_du_catalogue():
     assert 0 < len(cartes) <= 8
     assert cartes == [url_fiche(p) for p in P if url_fiche(p) in cartes]            # ordre du catalogue
     assert {par_url[u]['categorie'] for u in cartes} == {p['categorie'] for p in P}  # au moins un par catégorie
-    assert 'href="/trottinettes"' in sel and 'Voir tout le catalogue' in sel
+    assert 'href="/catalogue"' in sel and 'Voir tout le catalogue' in sel
     assert accueil.selection(P) == [par_url[u] for u in cartes]
 
 

@@ -116,14 +116,15 @@ def badge_mode(p):
 
 def prix_html(p, o):
     """Prix du moment : achat, location seule, ou achat + location. Jamais de prix barré.
-    Sans offre (modèle absent du flux) : « Voir le prix sur <marchand> », aucun montant."""
+    Sans offre (absent du flux et du relevé du marchand) : paragraphe vide, la carte reste alignée (lot G)."""
     if not o:
-        return '<p class="decision__prix"><span class="price price--absent">Voir le prix sur %s</span></p>' % domaine(p)
+        return '<p class="decision__prix"></p>'
     if o['achat'] and o['mensuel_min'] and 'location' in p['modes']:
         return ('<p class="decision__prix"><span class="price">%s</span> <span class="decision__ou">ou dès %s/mois en location</span></p>'
                 % (eur(o['achat']), eur(o['mensuel_min'])))
     if o['achat']:
-        return '<p class="decision__prix"><span class="price">%s</span></p>' % eur(o['achat'])
+        des = '<span class="price__from">dès&nbsp;</span>' if o.get('des') else ''
+        return '<p class="decision__prix"><span class="price">%s%s</span></p>' % (des, eur(o['achat']))
     return '<p class="decision__prix"><span class="price"><span class="price__from">dès&nbsp;</span>%s<small>/mois</small></span></p>' % eur(o['mensuel_min'])
 
 

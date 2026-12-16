@@ -28,7 +28,8 @@ def test_une_fiche_par_modele_publie():
     for p in P:
         h, m = _main(d, p)
         assert h.count('<h1') == 1 and p['nom'] in m
-        assert m.count('rel="sponsored noopener"') == 1          # un seul bouton marchand dans la fiche
+        # un bouton marchand, plus « Lire tous les avis » quand la fiche a des avis clients (lot G)
+        assert m.count('rel="sponsored noopener"') == 1 + ('id="avis"' in m), p['slug']
         assert 'Prix relevé' not in m and 'fiche__date' not in m          # date du relevé non affichée (lot F)
         desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
         assert 'relevé le' not in desc.lower() and not re.search(r'\d{1,2} \w+ 20\d\d', desc), p['slug']   # ni date dans la meta (lot F)
@@ -63,14 +64,12 @@ def test_badge_location_seulement_sur_les_fiches_augment():
 
 
 def test_prix_absent():
+    """Lot G : plus de « Voir le prix sur … » ; chaque fiche publiée a un prix (flux AWIN, relevé augment.eco ou relevé du marchand)."""
     d = _gen()
-    sans = [p for p in P if offre(p) is None]
-    assert sans
-    for p in sans:
+    for p in P:
+        assert offre(p) is not None, p['slug']
         h, m = _main(d, p)
-        haut = m.split('art__alts')[0]
-        assert 'Voir le prix sur isinwheel.fr' in haut and 'Prix relevé le' not in haut
-        assert 'Prix relevé le' not in re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+        assert 'Voir le prix' not in m and 'Prix relevé le' not in m
 
 
 def test_alerte_debridage_seulement_si_bridee_et_debridable():

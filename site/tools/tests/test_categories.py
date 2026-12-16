@@ -11,6 +11,7 @@ import categories
 P = charger()
 TROT = [p for p in P if p['categorie'] == 'trottinette']
 ATTENDU = {
+    'catalogue.html': P,
     'trottinettes/index.html': TROT,
     'trottinettes/urbaines.html': [p for p in TROT if p['usage'] == 'urbaine'],
     'trottinettes/tout-terrain.html': [p for p in TROT if p['usage'] == 'tout-terrain'],
@@ -19,7 +20,7 @@ ATTENDU = {
     'scooters-electriques/index.html': [p for p in P if p['categorie'] == 'scooter'],
     'marques/isinwheel.html': [p for p in P if p['marque'] == 'isinwheel'],
 }
-FILTRES = [c for c in ATTENDU if c != 'marques/isinwheel.html']
+FILTRES = [c for c in ATTENDU if c not in ('marques/isinwheel.html', 'catalogue.html')]
 _CACHE = {}
 
 
@@ -75,7 +76,7 @@ def test_titres_et_faq(monkeypatch):
     faq_from_page = aide.charger_set_domain(monkeypatch).faq_from_page
     d = _gen()
     for chemin in ATTENDU:
-        t = ISINWHEEL if chemin == 'marques/isinwheel.html' else CATEGORIES[categories.cle(chemin)]
+        t = categories.textes(chemin)
         h, m = _main(d, chemin)
         assert re.search(r'<title>(.*?)</title>', h).group(1) == t['titre'], chemin
         assert m.count('class="hfaq__item"') == len(t['faq']), chemin
@@ -125,7 +126,7 @@ def test_tableau_comparatif_toutes_marques():
     for p in TROT:
         assert 'href="%s"' % url_fiche(p) in table
     assert 'Formule' not in table and 'badge-mode' not in table
-    assert 'class="price"' in table and 'Voir le prix sur isinwheel.fr' in table
+    assert 'class="price"' in table and 'Voir le prix' not in table          # plus de « Voir le prix » (lot G)
     rapides = [p for p in TROT if p['specs']['vitesse_max']['valeur'] > 25]
     assert rapides and table.count('voie privée') == len(rapides)
     # le texte renvoie aux pages urbaines et tout-terrain

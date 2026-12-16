@@ -1,0 +1,401 @@
+{
+ "vu_le": "2026-12-16",
+ "source": "Fiches produits de isinwheel.fr (prix : données publiques /products/<fiche>.js, prix_min des variantes ; avis : widget Judge.me de la fiche, note moyenne et nombre d’avis ; extraits : avis d’acheteurs vérifiés les plus récents de 50 à 280 caractères, sans nom, écartés : texte signé d’un nom, texte réduit au nom du produit, texte au ton publicitaire)",
+ "modeles": {
+  "isinwheel-s9": {
+   "prix": 19899,
+   "prix_max": 37899,
+   "disponible": true,
+   "note": 5,
+   "nb_avis": 11,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/trottinette-electrique-s9"
+  },
+  "isinwheel-s9max": {
+   "prix": 29899,
+   "prix_max": 29899,
+   "disponible": true,
+   "note": 4.69,
+   "nb_avis": 391,
+   "avis": [
+    {
+     "texte": "Colis reçu dans les temps. trottinette de bonne qualité. Silencieuse et pas trop lourde. Par contre il n'y a pas de quoi charger le téléphone comme indiqué au guidon...."
+    },
+    {
+     "texte": "Cette trottinette me convient parfaitement pour mes trajets qui ne dépassent pas 15 km/jour. Elle est fiable, légère à transporter. très maniable. Un bon rapport qualité/prix."
+    },
+    {
+     "texte": "Trotinette reçu en 4 jours ouvrables. C'est ma première trotinette Electrique je regrette pas mon choix vraiment top. Simple d'utilisation et fiable en espérant qu'elle tienne dans le temps."
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w"
+  },
+  "isinwheel-gt2": {
+   "prix": 52899,
+   "prix_max": 52899,
+   "disponible": true,
+   "note": 4.88,
+   "nb_avis": 756,
+   "avis": [
+    {
+     "texte": "Bon produit, solide, amélioré, suffisant pour mes 100 kg!"
+    },
+    {
+     "texte": "Pas encore beaucoup utilisé mais très bonne impression dé le départ robuste efficace et confortable"
+    },
+    {
+     "texte": "Livraison rapide, très content de mon achat malheureusement je retire une étoile car à l'ouverture du colis, j'ai eu l'écran abîmé et l'arrière de la trottinette au niveau du garde boue aussi 😏 bon rien de bien méchant tout fonctionne correctement mais voilà c'est dommage"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w"
+  },
+  "isinwheel-s-nova": {
+   "prix": 31900,
+   "prix_max": 31900,
+   "disponible": true,
+   "note": null,
+   "nb_avis": 0,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel-s-nova-trottinette-electrique-600-w"
+  },
+  "isinwheel-h7pro": {
+   "prix": 69899,
+   "prix_max": 79899,
+   "disponible": true,
+   "note": 4.89,
+   "nb_avis": 95,
+   "avis": [
+    {
+     "texte": "Service commercial au top.tres agréable a conduire.et très agréable a L oeil Je conseille vivement"
+    },
+    {
+     "texte": "Suivie du délai de livraison avec fedex très réactif merci"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege"
+  },
+  "isinwheel-s-nova-pro": {
+   "prix": 43899,
+   "prix_max": 89899,
+   "disponible": true,
+   "note": 4.9,
+   "nb_avis": 327,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel-s-nova-pro-trottinette-electrique-urbaine-1000w"
+  },
+  "isinwheel-gt1": {
+   "prix": 39899,
+   "prix_max": 78999,
+   "disponible": true,
+   "note": 4.89,
+   "nb_avis": 470,
+   "avis": [
+    {
+     "texte": "Cette GT1 est la plus complète en qualité, tenue de route et à un prix très abordable... Je la recommande !"
+    },
+    {
+     "texte": "Nickel rapide et produit fidèle à la description 👌👍"
+    },
+    {
+     "texte": "Très satisfaite de cette expérience : article de qualité, rapidité de livraison et communication réactive et agréable ! Je conseille +++"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents"
+  },
+  "isinwheel-gt1-dual": {
+   "prix": 54899,
+   "prix_max": 59899,
+   "disponible": true,
+   "note": 4.89,
+   "nb_avis": 206,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w"
+  },
+  "isinwheel-gt2-pro": {
+   "prix": 63899,
+   "prix_max": 63899,
+   "disponible": true,
+   "note": 4.92,
+   "nb_avis": 235,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w"
+  },
+  "isinwheel-gt4": {
+   "prix": 69899,
+   "prix_max": 93899,
+   "disponible": true,
+   "note": 4.94,
+   "nb_avis": 136,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/gt4-trottinette-electrique-tout-terrain-a-double-moteur-2400w"
+  },
+  "isinwheel-gt4s": {
+   "prix": 59899,
+   "prix_max": 73899,
+   "disponible": true,
+   "note": 4.94,
+   "nb_avis": 136,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt4-trottinette-electrique-tout-terrain-1200w"
+  },
+  "isinwheel-d1-plus": {
+   "prix": 49899,
+   "prix_max": 58899,
+   "disponible": true,
+   "note": 4.91,
+   "nb_avis": 191,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w"
+  },
+  "isinwheel-d1-l": {
+   "prix": 69900,
+   "prix_max": 69900,
+   "disponible": true,
+   "note": null,
+   "nb_avis": 0,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel-d1-l-trottinette-electrique-tout-terrain-1200w"
+  },
+  "isinwheel-d2": {
+   "prix": 51999,
+   "prix_max": 66900,
+   "disponible": true,
+   "note": 4.38,
+   "nb_avis": 8,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w"
+  },
+  "isinwheel-landturbo-pro": {
+   "prix": 43899,
+   "prix_max": 138899,
+   "disponible": true,
+   "note": 4.66,
+   "nb_avis": 35,
+   "avis": [
+    {
+     "texte": "La trottinette est très performante et conforme à nos besoins. L'expérience client avec Isinwheel a été excellente. Nous avons été informés à chaque étape. Je recommande la marque et ce produit."
+    },
+    {
+     "texte": "Satisfait, je n'ai que 2 semaines d'utilisation mais pour l'instant bon produit."
+    },
+    {
+     "texte": "J’ai offert le Landturbo Pro à mon fils pour son anniversaire le mois dernier. C’est sa deuxième trottinette et franchement, rien à voir avec l’ancienne. Plus simple à utiliser, plus puissante, il en est ravi !"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w"
+  },
+  "isinwheel-landturbo-dual": {
+   "prix": 69898,
+   "prix_max": 69898,
+   "disponible": true,
+   "note": null,
+   "nb_avis": 0,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/landturbo-dual-trottinette-electrique-tout-terrain-2400w"
+  },
+  "isinwheel-r3": {
+   "prix": 69999,
+   "prix_max": 71999,
+   "disponible": true,
+   "note": 4.87,
+   "nb_avis": 30,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w"
+  },
+  "isinwheel-s7": {
+   "prix": 12899,
+   "prix_max": 35899,
+   "disponible": true,
+   "note": null,
+   "nb_avis": 0,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-s7-glow-trotinette-electrique-pour-enfants-reglable"
+  },
+  "isinwheel-k6": {
+   "prix": 16899,
+   "prix_max": 19899,
+   "disponible": true,
+   "note": null,
+   "nb_avis": 0,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension"
+  },
+  "isinwheel-mini": {
+   "prix": 12899,
+   "prix_max": 23998,
+   "disponible": true,
+   "note": 4.71,
+   "nb_avis": 190,
+   "avis": [
+    {
+     "texte": "Très satisfaite de cet achat car excellent rapport qualité prix. Je le recommande vivement"
+    },
+    {
+     "texte": "Produit incroyable , très fiable , très fonctionnel je recommande"
+    },
+    {
+     "texte": "L'expédition est rapide et l'emballage soigné. Notre fille de 4 ans a tout de suite été conquise par cette trottinette. Je recommande absolument cette trottinette, bien plus abordable que d'autres, pour les apprentis motards !!"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/mini-scooter-electrique-a-3-roues-isinwheel-pour-enfants"
+  },
+  "isinwheel-minispider": {
+   "prix": 9800,
+   "prix_max": 17900,
+   "disponible": true,
+   "note": 4.71,
+   "nb_avis": 190,
+   "avis": [
+    {
+     "texte": "Très satisfaite de cet achat car excellent rapport qualité prix. Je le recommande vivement"
+    },
+    {
+     "texte": "Produit incroyable , très fiable , très fonctionnel je recommande"
+    },
+    {
+     "texte": "L'expédition est rapide et l'emballage soigné. Notre fille de 4 ans a tout de suite été conquise par cette trottinette. Je recommande absolument cette trottinette, bien plus abordable que d'autres, pour les apprentis motards !!"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst"
+  },
+  "isinwheel-a12": {
+   "prix": 25899,
+   "prix_max": 39899,
+   "disponible": true,
+   "note": 4.88,
+   "nb_avis": 33,
+   "avis": [
+    {
+     "texte": "Mon fils de 6 ans a adoré, il va aussi vite que moi avec la trotinnette electrique ! 25km/h et lautonomie est correcte je recommande fortement ! Mon fils de 8 ans a demande une moto aussi."
+    },
+    {
+     "texte": "Facile à monter, bien lire la notice et c'est parti, roule pas très vite , mais suffisant ."
+    },
+    {
+     "texte": "Facile à utiliser, bon service, tout simplement génial ! 😊👍"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-a12-moto-electrique-pour-enfants"
+  },
+  "isinwheel-a14": {
+   "prix": 39899,
+   "prix_max": 39899,
+   "disponible": true,
+   "note": 4.88,
+   "nb_avis": 33,
+   "avis": [
+    {
+     "texte": "Mon fils de 6 ans a adoré, il va aussi vite que moi avec la trotinnette electrique ! 25km/h et lautonomie est correcte je recommande fortement ! Mon fils de 8 ans a demande une moto aussi."
+    },
+    {
+     "texte": "Facile à monter, bien lire la notice et c'est parti, roule pas très vite , mais suffisant ."
+    },
+    {
+     "texte": "Facile à utiliser, bon service, tout simplement génial ! 😊👍"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/a14-moto-electrique-pour-enfants"
+  },
+  "isinwheel-eb1s": {
+   "prix": 39899,
+   "prix_max": 39899,
+   "disponible": true,
+   "note": 4.88,
+   "nb_avis": 56,
+   "avis": [
+    {
+     "texte": "Un très beau vélo électrique recommandable qui convient également aux personnes plus lourdes, il faut juste s'habituer au petit vélo mais agile, sinon il a déjà parcouru quelques kilomètres en vacances et j'en suis satisfait jusqu'à présent"
+    },
+    {
+     "texte": "Petite taille des vélos Fonctionne très bien Batterie ok !"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1"
+  },
+  "isinwheel-eb3": {
+   "prix": 65899,
+   "prix_max": 129899,
+   "disponible": true,
+   "note": 4.79,
+   "nb_avis": 201,
+   "avis": [
+    {
+     "texte": "Très beau, léger, conforme à mes attentes. Très bon rapport qualité prix. Conseille fortement"
+    },
+    {
+     "texte": "C'est mon premier vélo à assistance électrique et j'en suis ravie, il répond bien à mes attentes. Montage facile."
+    },
+    {
+     "texte": "Correct pour le prix. Livraisons impeccables (délais, protections, trousse à outils, même une pompe à vélo)."
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/eb3-velo-electrique"
+  },
+  "isinwheel-eb8": {
+   "prix": 124899,
+   "prix_max": 239898,
+   "disponible": true,
+   "note": 4.8,
+   "nb_avis": 64,
+   "avis": [],
+   "url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere"
+  },
+  "isinwheel-u4": {
+   "prix": 55899,
+   "prix_max": 102899,
+   "disponible": true,
+   "note": 4.94,
+   "nb_avis": 33,
+   "avis": [
+    {
+     "texte": "Ne mesurant que 1,58 ,je me sens très à l'aise sur ce vélo,chose que je n'avais pas pû avoir avec d'anciens vélos."
+    },
+    {
+     "texte": "Montage facile. Utilisation au top. Batterie performante aussi bien en puissance que durée. Produit à recommander."
+    },
+    {
+     "texte": "Bonne tennu de batterie, pratique pour une soute de camping car"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant"
+  },
+  "isinwheel-ucitys": {
+   "prix": 69899,
+   "prix_max": 140899,
+   "disponible": true,
+   "note": 4.71,
+   "nb_avis": 49,
+   "avis": [
+    {
+     "texte": "Ravi de cet achat. Emballage top. Facile à monter."
+    },
+    {
+     "texte": "Bon vélo pour le prix ; juste un montage pas toujours facile"
+    },
+    {
+     "texte": "Livraison rapide. Très bien emballé. Facilité de montage. A priori de bonne qualité. A voir dans quelques temps après plusieurs kilomètres."
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-ucity-velo-electrique-de-ville"
+  },
+  "isinwheel-m60": {
+   "prix": 69899,
+   "prix_max": 239898,
+   "disponible": true,
+   "note": 4.71,
+   "nb_avis": 35,
+   "avis": [
+    {
+     "texte": "Fat bike de très bonne facture. Très bon rapport qualité/prix"
+    },
+    {
+     "texte": "Enchanté de mon vélo électrique (M60), première essai samedi dernier, que du bonheur. Un peu de pressentiment vu son poids, mais en fait pas du tout !Ravie de mon achat, délai de livraison un peu long...."
+    },
+    {
+     "texte": "J’adore ce vélo, facilement monté et rapidement exploité tant sur routes que dans le bois… je l’adore"
+    }
+   ],
+   "url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w"
+  }
+ }
+}
