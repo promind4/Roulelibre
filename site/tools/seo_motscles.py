@@ -20,7 +20,7 @@ def meta(f, title, desc):
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc, s, count=1)
     io.open(p, 'w', encoding='utf-8', newline='').write(s)
 
-meta('index.html', 'Location trottinette électrique longue durée : Augment Agaru',
+meta('location-trottinette-electrique.html', 'Location trottinette électrique longue durée : Augment Agaru',
      'Abonnement trottinette électrique ou scooter pliable Augment : Agaru Ultra dès 12,95 €/mois, réparations comprises, livrée chez vous. Location, achat ou LOA : comparez.')
 meta('comparateur.html', 'Comparatif trottinette électrique Augment : Agaru et 360',
      'Agaru Smart, Agaru Ultra ou E-scooter 360 : avis, autonomie (50 à 106 km), vitesse, poids, prix à l’achat et en location. Le comparatif complet critère par critère.')
@@ -29,7 +29,7 @@ meta('configurateur.html', 'Prix location trottinette électrique : simulateur A
 meta('videos.html', 'Agaru Ultra et Augment 360 : tests et avis en vidéo',
      'Test de l’Agaru Ultra et de l’Augment 360 en vidéo : essais de médias et de chaînes spécialisées, avis, autonomie et prise en main du scooter électrique pliable.')
 
-edit('index.html', [
+edit('location-trottinette-electrique.html', [
     ('<h2 id="location-title">Louer plutôt qu’acheter&nbsp;: le cœur du modèle Augment.</h2>',
      '<h2 id="location-title">Location longue durée&nbsp;: louer sa trottinette électrique plutôt que l’acheter.</h2>'),
     ('<h2 id="avis-title">Ils roulent en Augment.</h2>', '<h2 id="avis-title">Avis Augment&nbsp;: ils roulent en Agaru et en 360.</h2>'),
@@ -62,7 +62,7 @@ extra = [
 if not any(q.startswith('Faut-il une assurance') for q, _ in FAQ):
     FAQ += extra
     io.open(S + 'tools/faq_accueil.py', 'w', encoding='utf-8').write('FAQ = ' + repr(FAQ) + '\n')
-    p = S + 'index.html'
+    p = S + 'location-trottinette-electrique.html'
     s = io.open(p, encoding='utf-8').read()
     add = ''.join('        <details class="hfaq__item">\n          <summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary>\n          <p class="hfaq__a">%s</p>\n        </details>\n'
                   % (q.replace(' ?', '&nbsp;?'), a) for q, a in extra)

@@ -469,6 +469,10 @@ main .verdict[id] { scroll-margin-top: calc(var(--hdr) + 24px); }
   .credit__table td:last-child { white-space: normal; }
 }
 
+/* Périmètre du comparatif (modèles Augment) : une ligne en haut de page, renvoi vers le catalogue toutes marques */
+.cmp-perimetre { margin: 0 auto; padding-top: 20px; font-size: 14px; color: var(--muted); }
+.cmp-perimetre a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Guides : photo plein cadre */
 .guide__img--photo { padding: 0 !important; background: var(--ink); overflow: hidden; border-radius: var(--radius); }
 .guide__img--photo img { object-fit: cover !important; padding: 0 !important; width: 100%; height: 100%; }

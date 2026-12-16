@@ -3,15 +3,14 @@
     python tools/fiches_produits.py      (après pages_produits.py, avant build_articles.py et set_domain.py)
 L'essentiel d'abord (prix daté, 5 caractéristiques, bouton marchand) ; le détail se lit dans l'avis ou chez le marchand.
 Toutes les données viennent du catalogue et des relevés : rien n'est écrit ici."""
-import io, os, re, sys, html
+import os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
 from catalogue import charger, chemin_fiche, url_avis, offre, date_prix, lien_partenaire, marques
 from composants import (badge_mode, prix_html, date_fr, domaine, cartes_alternatives, image_carte, typo, fil_ariane,
                         specs_fiche, fiche_technique, valeur_spec, ALERTE)
-from liens import absolutise
-from versions import remplacer_versions
+from gabarit import gabarit, ecrire
 
 TYPES = {'trottinette': 'Trottinette électrique', 'scooter': 'Scooter électrique pliable'}
 ACCORDS = {'trottinette': ('Idéale', 'adaptée'), 'scooter': ('Idéal', 'adapté')}  # « Pour qui ? » : la trottinette, le scooter
@@ -20,16 +19,6 @@ TOUS = {p['slug']: p for p in charger(publies_seulement=False)}
 
 def esc(s):
     return html.escape(s, quote=True)
-
-
-def gabarit():
-    src = io.open(S + 'mentions-legales.html', encoding='utf-8').read()
-    head, rest = src.split('<main id="contenu">', 1)
-    foot = rest.split('</main>', 1)[1]
-    head = head.replace('css/legal.css', 'css/article.css').replace(' aria-current="page"', '')
-    head = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', remplacer_versions(head), flags=re.S)
-    head = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', head, count=1)
-    return absolutise(head, '/'), absolutise(foot, '/')
 
 
 def titre_et_description(p, o):
@@ -56,11 +45,9 @@ def image_principale(p):
 
 
 def fiche(p, dossier=S):
-    head, foot = gabarit()
     o = offre(p)
     titre, desc = titre_et_description(p, o)
-    head = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % esc(titre), head, count=1, flags=re.S)
-    head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % esc(desc), head, count=1)
+    head, foot = gabarit(chemin_fiche(p), titre, desc)
     mq = marques()[p['marque']]
     simulateur = ('<p class="fiche__simu"><a href="/configurateur">Simuler sa location selon la durée et l’acompte</a></p>'
                   if p['marque'] == 'augment' and 'location' in p['modes'] else '')
@@ -112,10 +99,7 @@ def fiche(p, dossier=S):
         oui=''.join('<li>%s</li>' % typo(t) for t in p['pour_qui']),
         non=''.join('<li>%s</li>' % typo(t) for t in p['moins_adapte']), tech=fiche_technique(p), avis=url_avis(p),
         alts=cartes_alternatives(p['alternatives'], TOUS), faq=faq)
-    chemin = dossier + chemin_fiche(p)
-    os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    io.open(chemin, 'w', encoding='utf-8', newline='').write(head + absolutise(main, '/') + foot)
-    print(chemin_fiche(p), 'ok')
+    ecrire(dossier, chemin_fiche(p), head, main, foot)
 
 
 if __name__ == '__main__':

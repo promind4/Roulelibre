@@ -4,6 +4,7 @@ import datetime, re, tempfile
 import pytest
 import aide
 import catalogue
+import entete
 import pages_produits
 
 REF_FICHES = aide.REF + 'fiches/'
@@ -11,16 +12,26 @@ MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août
 
 
 def _norm(t):
-    return re.sub(r'(main\.js|style\.css|article\.css)\?v=[0-9a-z]+', r'\1?v=X', t.replace(chr(13) + chr(10), chr(10)))
+    """Versions ?v= neutralisées. L'en-tête (bandeau, logo, menu) aussi : depuis le lot C il vient de tools/entete.py
+    et il est protégé par tests/test_entete.py (contenu du menu, rubrique active, même en-tête sur toutes les pages)."""
+    t = entete.BLOC.sub('<!--EN-TETE-->', t.replace(chr(13) + chr(10), chr(10)))
+    # Pied de page : depuis le lot C il vient de entete.pied() (liens catalogue et location Augment), protégé par
+    # tests/test_entete.py (même pied de page sur toutes les pages)
+    t = entete.PIED.sub('<!--PIED-->', t)
+    return re.sub(r'(main\.js|style\.css|article\.css)\?v=[0-9a-z]+', r'\1?v=X', t)
 
 
 DECISION = re.compile(r'[ ]*<div class="wrap art__decision-wrap">.*?</aside></div>\n')
 ALTS = re.compile(r'[ ]*<section class="art__alts".*?</section>\n')
 
 
+FIL = re.compile(r'<nav class="art__crumbs" aria-label="Fil d’Ariane">.*?</nav>')
+
+
 def _sans_ajouts(t):
-    """Retire l'encadré de décision et les cartes alternatives (ajoutés au lot 3)."""
-    return ALTS.sub('', DECISION.sub('', t))
+    """Retire l'encadré de décision et les cartes alternatives (ajoutés au lot 3) et neutralise le fil d'Ariane
+    (Accueil / Trottinettes ou Scooters électriques / modèle depuis le lot C, protégé par test_fil_ariane_des_avis)."""
+    return FIL.sub('<!--FIL-->', ALTS.sub('', DECISION.sub('', t)))
 
 
 def test_fiches_augment_inchangees():
@@ -37,7 +48,7 @@ def test_fiches_augment_inchangees():
             pages_produits.page(q, dossier=d)
             neuf = aide.lire(d + p['fichier'])
             assert DECISION.search(neuf) and ALTS.search(neuf), p['fichier']
-            assert _norm(_sans_ajouts(neuf)) == _norm(ref), p['fichier']
+            assert _norm(_sans_ajouts(neuf)) == _norm(_sans_ajouts(ref)), p['fichier']
 
 
 def _fiches():

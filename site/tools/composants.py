@@ -35,6 +35,12 @@ def typo(t):
     return t
 
 
+def url_page(chemin):
+    """Adresse publique d'une page (chemin relatif à site/) : 'trottinettes/index.html' -> '/trottinettes', 'index.html' -> '/'."""
+    c = '/' + chemin[:-5] if chemin.endswith('.html') else '/' + chemin
+    return '/' if c == '/index' else (c[:-6] if c.endswith('/index') else c)
+
+
 def niveaux_ariane(p):
     """[(libellé, chemin de la page de catégorie)] entre l'accueil et la fiche."""
     if p['categorie'] == 'scooter':
@@ -47,8 +53,7 @@ def fil_ariane(p, dossier=S):
     """Fil d'Ariane de la fiche : un niveau n'est un lien que si sa page existe déjà (catégories créées au lot C)."""
     morceaux = ['<a href="/">Accueil</a>']
     for lib, chemin in niveaux_ariane(p):
-        url = '/' + chemin[:-5].replace('/index', '')
-        morceaux.append('<a href="%s">%s</a>' % (url, lib) if os.path.exists(dossier + chemin) else '<span>%s</span>' % lib)
+        morceaux.append('<a href="%s">%s</a>' % (url_page(chemin), lib) if os.path.exists(dossier + chemin) else '<span>%s</span>' % lib)
     morceaux.append('<span aria-current="page">%s</span>' % html.escape(p['nom']))
     return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % '<span aria-hidden="true">/</span>'.join(morceaux)
 

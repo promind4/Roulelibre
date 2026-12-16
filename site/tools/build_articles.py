@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\',
 sys.path.insert(0, ROOT + 'tools')
 from articles_contenu import ARTICLES
 from versions import remplacer_versions
+from entete import remplacer as remplacer_entete, remplacer_pied
 from liens import absolutise
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.roulelibre.fr').rstrip('/')
@@ -20,12 +21,10 @@ def date_fr(iso):
 src = io.open(ROOT + 'a-propos.html', encoding='utf-8').read()
 src = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', src, flags=re.S)
 head, rest = src.split('<main id="contenu">', 1)
-foot = rest.split('</main>', 1)[1]
+foot = remplacer_pied(remplacer_versions(rest.split('</main>', 1)[1]))
 head = head.replace('css/legal.css', 'css/article.css')
 head = remplacer_versions(head)
-head = head.replace(' aria-current="page"', '')
-head = re.sub(r'(<nav class="nav".*?</nav>)', lambda m: re.sub(r'<small>\s*\d+\s*</small>', '', m.group(1)), head, flags=re.S)
-head = head.replace('<a href="/conseils">', '<a href="/conseils" aria-current="page">')
+head = remplacer_entete(head, 'conseils/index.html')   # en-tête commun, rubrique « Guides & conseils » allumée
 
 head, foot = absolutise(head, '/'), absolutise(foot, '/')
 BY = {a['slug']: a for a in ARTICLES}
@@ -139,7 +138,7 @@ for a in ARTICLES:
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
-          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
+          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
           <p class="art__cta-note">Les boutons vers augment.eco sont des liens partenaires&nbsp;: <a href="../a-propos.html#financement">comment le site est financé</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>

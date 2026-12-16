@@ -1,86 +1,118 @@
 {
  "a-propos.html": {
-  "empreinte": "099617b41ecc6021997c4d811edd85ec9e421260",
-  "maj": "2026-12-15"
+  "contenu": "f8624e0bf49b1407b3768df2f418deb46c2aeaab",
+  "maj": "2026-12-16"
  },
  "agaru-smart.html": {
-  "empreinte": "49572d4920e5689ee1d7e7c234938c4522d002bc",
+  "contenu": "c58d33012b791c59596680732c76e8e17253e7ca",
   "maj": "2026-12-16"
  },
  "agaru-ultra.html": {
-  "empreinte": "cdb04c2433782096f35f8f71f4d91ea1487c4494",
+  "contenu": "4e90cea69aa7912b11477810c5cf25e81ca252b5",
   "maj": "2026-12-16"
  },
  "circular-210-super.html": {
-  "empreinte": "04ca26ee160b29a2d6ab4d2ad3f8bf74c99a1d7b",
+  "contenu": "28f4d6e8bab13839b7e5a4463c0bbf751d788d68",
   "maj": "2026-12-16"
  },
  "comparateur.html": {
-  "empreinte": "b8b2caeb6f38767b038ececf1db9d00ea50c73dc",
-  "maj": "2026-12-15"
+  "contenu": "f49431ac91092ce5be3983e335f097ddb29f88e7",
+  "maj": "2026-12-16"
  },
  "confidentialite.html": {
-  "empreinte": "37b126bf91c415f96929814bb768a8efd4c638b1",
-  "maj": "2026-12-15"
+  "contenu": "855c66057d04d3252c097a3589b1daa1822c24f6",
+  "maj": "2026-12-16"
  },
  "configurateur.html": {
-  "empreinte": "3594e11292a3c9e2f38915ef0f07741b8234a918",
-  "maj": "2026-12-15"
+  "contenu": "ccadc856ce27c3e2564b34abb219ab89ab0b58ab",
+  "maj": "2026-12-16"
  },
  "e-scooter-360.html": {
-  "empreinte": "6f721eb3cb5c5add5cc7d41b0a0f8c6225c1766c",
+  "contenu": "689d4733246cf8dcbe746b65a50459681c9b2b7f",
   "maj": "2026-12-16"
  },
  "index.html": {
-  "empreinte": "171546c9bdfdc624cdc04b163f71852f83ed6dd7",
-  "maj": "2026-12-15"
+  "contenu": "2ffa8001278b41c5553a3b00ef85323acc74e578",
+  "maj": "2026-12-16"
  },
  "isinwheel-gt2.html": {
-  "empreinte": "ca26ec722a3cc56c42ae8751aad1aedd671082d5",
+  "contenu": "eb16e07ccb019b56387fba99c7e2a08cd988cca6",
   "maj": "2026-12-16"
  },
  "isinwheel-s9.html": {
-  "empreinte": "cab0806135e44cafa9d3ef94763cce6a4748a4c2",
+  "contenu": "a2a32d3b65f5e4c17494a03f279e4d1c7774f92c",
   "maj": "2026-12-16"
  },
  "isinwheel-s9max.html": {
-  "empreinte": "a2895ee521e75f2f254823d750f3911479b975b1",
+  "contenu": "022bc586505ab6194cdae5866a8c62a84a278a45",
+  "maj": "2026-12-16"
+ },
+ "location-trottinette-electrique.html": {
+  "contenu": "05021d931d626cc733ebf02a28eee519ac19c7a9",
+  "maj": "2026-12-16"
+ },
+ "marques/isinwheel.html": {
+  "contenu": "9fd489a4a237e2d33a73a5dedf729fca1c64a1a3",
   "maj": "2026-12-16"
  },
  "mentions-legales.html": {
-  "empreinte": "2332106ef7c7b995cf46c46f50b6862563a48173",
-  "maj": "2026-12-15"
+  "contenu": "5c9043dc99081caa16aadfa2de8ec8f33cb627c6",
+  "maj": "2026-12-16"
  },
  "scooters-electriques/e-scooter-360.html": {
-  "empreinte": "4f3f5ab6b732308cdfcc57a93445e7ea994ed8ec",
+  "contenu": "9d160649e6768e81c1f3dc6e6556622fb2e1e334",
+  "maj": "2026-12-16"
+ },
+ "scooters-electriques/index.html": {
+  "contenu": "590b120efa06a8966b6dbad8492399a3a046c9af",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/a-acheter.html": {
+  "contenu": "f2838b064bc4550eed5bb16dc915dd20d931a5e7",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/a-louer.html": {
+  "contenu": "f322a45cce0aa3732c2afc829b98d710f8ebb87a",
   "maj": "2026-12-16"
  },
  "trottinettes/agaru-smart.html": {
-  "empreinte": "09afdffa45d3515e6fcba1d682843ad5a2722d04",
+  "contenu": "6d4b1af924fea077c7b3e5566074bc0da971e04c",
   "maj": "2026-12-16"
  },
  "trottinettes/agaru-ultra.html": {
-  "empreinte": "214af0ce7920d6e9ae83f75a0dc50749e864e367",
+  "contenu": "e4480246e724a45469c42fe27512869e1360f345",
   "maj": "2026-12-16"
  },
  "trottinettes/circular-210-super.html": {
-  "empreinte": "77c50afcd876895525f70c23c6b4c5b90d2329b0",
+  "contenu": "bda04904b017b6a69ac1210764d0c6eefc56d666",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/index.html": {
+  "contenu": "f38df5f3deba5f09806c6ff1140df6514a086eac",
   "maj": "2026-12-16"
  },
  "trottinettes/isinwheel-gt2.html": {
-  "empreinte": "20bd28f5396750cf95d151b202c368cef63233e4",
+  "contenu": "5f28e796b3536ba882972a1b78e9a67ad117a0db",
   "maj": "2026-12-16"
  },
  "trottinettes/isinwheel-s9.html": {
-  "empreinte": "1bdbf8979963ad1ba0694b219b2d3a5d1dc8c46c",
+  "contenu": "4567e1113deab94635c5a80109a5e687d2fbdbdf",
   "maj": "2026-12-16"
  },
  "trottinettes/isinwheel-s9max.html": {
-  "empreinte": "14c85284d72e7982af579238f8b521fc5da88f7b",
+  "contenu": "f516ee023f035c3ee4c1de0dae14aca42a576b8a",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/tout-terrain.html": {
+  "contenu": "352a34e2b226e84652d4de640804fee102ea0798",
+  "maj": "2026-12-16"
+ },
+ "trottinettes/urbaines.html": {
+  "contenu": "6c91e624caa3d9801390bb32915875d0d65c5f34",
   "maj": "2026-12-16"
  },
  "videos.html": {
-  "empreinte": "5499cf95f2ff18593805932aa03c050050e56ca9",
-  "maj": "2026-12-15"
+  "contenu": "538c878c5414fd32c3a48114fca2b2ec80aa17ad",
+  "maj": "2026-12-16"
  }
 }

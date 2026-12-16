@@ -11,8 +11,9 @@ R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
 from catalogue import charger, date_releve, lien_partenaire, eur, url_fiche
-from composants import encadre_decision, cartes_alternatives
+from composants import encadre_decision, cartes_alternatives, niveaux_ariane, url_page
 from versions import remplacer_versions
+from entete import remplacer as remplacer_entete, remplacer_pied
 CAT = {p['slug']: p for p in charger()}
 TOUS = {p['slug']: p for p in charger(publies_seulement=False)}
 
@@ -467,11 +468,18 @@ CIRCULAR = dict(
 
 
 # ---------------------------------------------------------------------------------------------------- gabarit
+def fil_avis(p):
+    """Fil d'Ariane de l'avis : Accueil / Trottinettes (ou Scooters électriques) / modèle (BreadcrumbList : set_domain.crumbs_avis)."""
+    lib, chemin = niveaux_ariane(p)[0]
+    return ('<nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span>'
+            '<a href="%s">%s</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>' % (url_page(chemin), lib, H.escape(p['nom'])))
+
+
 def page(p, dossier=S):
     src = io.open(S + 'mentions-legales.html', encoding='utf-8').read()
     head, rest = src.split('<main id="contenu">', 1)
-    foot = rest.split('</main>', 1)[1]
-    head = head.replace('css/legal.css', 'css/article.css').replace(' aria-current="page"', '')
+    foot = remplacer_pied(remplacer_versions(rest.split('</main>', 1)[1]))
+    head = remplacer_entete(head.replace('css/legal.css', 'css/article.css'), p['fichier'])
     head = remplacer_versions(head)
     head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % p['titre'], head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(p['description']), head, count=1)
@@ -494,7 +502,7 @@ def page(p, dossier=S):
     main = '''<main id="contenu">
   <article class="art art--produit">
     <header class="wrap art__head">
-      <nav class="art__crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/comparateur">Comparatif</a><span aria-hidden="true">/</span><span>%(nom)s</span></nav>
+      %(fil)s
       <p class="eyebrow">%(eyebrow)s</p>
       <h1>%(h1)s</h1>
       <p class="lead art__chapo">%(chapo)s</p>
@@ -521,7 +529,7 @@ def page(p, dossier=S):
       </div>
     </div>
   </article>
-</main>''' % dict(p, fiche=url_fiche(TOUS[p['slug']]), maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), maj=maj, hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

@@ -34,13 +34,45 @@
     else if (desktop.addListener) desktop.addListener(onChange);
   }
 
+  /* ---------- Sous-menus : ouverture au clic (souris, clavier, tactile), un seul ouvert à la fois ----------
+     Bureau : panneau sous le bouton ; mobile : accordéon dans le panneau du burger (voir style.css). */
+  if (nav) {
+    var subs = Array.prototype.slice.call(nav.querySelectorAll('[data-sub]'));
+    var closeSubs = function (except) {
+      subs.forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+    };
+    subs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        closeSubs(b);
+        b.setAttribute('aria-expanded', String(open));
+      });
+    });
+    if (subs.length) {
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var ouvert = subs.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0];
+        if (!ouvert) return;
+        e.stopImmediatePropagation();          // Échap ferme d'abord le sous-menu, pas le panneau du burger
+        closeSubs();
+        ouvert.focus();
+      }, true);                                 // phase de capture : passe avant la fermeture du burger
+      document.addEventListener('click', function (e) { if (!nav.contains(e.target) || e.target.closest('a')) closeSubs(); });
+      nav.addEventListener('focusout', function (e) {
+        if (desktop && desktop.matches && e.relatedTarget && !nav.contains(e.relatedTarget)) closeSubs();
+      });
+    }
+  }
+
   /* ---------- Menu : rubrique allumée selon la section visible ----------
-     Pour les liens qui pointent vers une ancre de la page courante (accueil : La gamme,
-     Service tout couvert). Avant la première section, la première rubrique reste allumée. */
+     Pour les liens qui pointent vers une ancre de la page courante (page Augment : La gamme,
+     Service tout couvert). Avant la première section, la première rubrique reste allumée.
+     Les liens des sous-menus sont exclus : la page y est déjà signalée (aria-current posé par tools/entete.py). */
   if (nav) {
     var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/index$/, '/') || '/'; };
     var spy = [];
     nav.querySelectorAll('a[href*="#"]:not(.btn)').forEach(function (a) {
+      if (a.closest('.nav__sub')) return;
       var parts = a.getAttribute('href').split('#');
       var target = parts[1] && document.getElementById(parts[1]);
       var same = !parts[0] || norm(new URL(parts[0], location.href).pathname) === norm(location.pathname);

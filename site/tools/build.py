@@ -3,7 +3,8 @@
     python site/tools/build.py               générateurs puis tests
     python site/tools/build.py --prix        relève d'abord les prix (augment.eco, flux AWIN) et met à jour l'historique
     python site/tools/build.py --verifier    lance aussi le serveur local et verifier_liens.py
-Ordre imposé : prix -> pages_produits -> fiches_produits -> build_articles -> set_domain -> tests (-> liens)."""
+Ordre imposé : prix -> entete -> pages_produits -> categories -> fiches_produits -> accueil -> build_articles -> set_domain -> tests (-> liens).
+Les catégories passent avant les fiches : le fil d'Ariane d'une fiche ne lie une catégorie que si sa page existe."""
 import os, sys, time, socket, subprocess
 
 T = os.path.dirname(os.path.abspath(__file__))
@@ -57,7 +58,7 @@ def main():
     if '--prix' in sys.argv:
         for s in ('tracker_prix.py', 'flux_awin.py', 'historique_prix.py'):
             etape(os.path.join(T, s))
-    for s in ('pages_produits.py', 'fiches_produits.py', 'build_articles.py', 'set_domain.py'):
+    for s in ('entete.py', 'pages_produits.py', 'categories.py', 'fiches_produits.py', 'accueil.py', 'build_articles.py', 'set_domain.py'):
         etape(os.path.join(T, s))
     etape('-m', 'pytest', '-q', os.path.join(T, 'tests'))
     if '--verifier' in sys.argv:

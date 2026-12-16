@@ -19,8 +19,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/css/style.css?v=20261216a">
-<link rel="stylesheet" href="/css/article.css?v=20261217b">
+<link rel="stylesheet" href="/css/style.css?v=20261216b">
+<link rel="stylesheet" href="/css/article.css?v=20261217c">
 
 
 <!-- SEO:START -->
@@ -41,7 +41,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <!-- BANDEAU OFFRES : promotions et nouveautés Augment. Sans promotion en cours, il met en avant
      un prix relevé (à mettre à jour avec la date de relevé). Source prévue : promotions AWIN
-     d'Augment et veille des prix d'augment.eco. -->
+     d'Augment et veille des prix d'augment.eco. Texte tenu dans tools/entete.py. -->
 <div class="notice" data-promo>
   <div class="wrap">
     <a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span><span><b>Agaru Ultra</b> en abonnement dès 12,95&nbsp;€/mois<span class="notice__txt-long"> · 12&nbsp;mois, acompte de 399&nbsp;€</span></span><span class="notice__arr" aria-hidden="true">→</span></a>
@@ -56,15 +56,16 @@
     </a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav" data-burger><span></span></button>
     <nav class="nav" id="nav" data-nav aria-label="Navigation principale">
-      <a href="/#gamme">La gamme</a>
-      <a href="/configurateur">Simuler sa location</a>
-      <a href="/#service">Service tout couvert</a>
-      <a href="/comparateur">Comparatif</a>
-      <a href="/conseils" aria-current="page">Guides &amp; conseils</a>
-      <a href="/videos">Nos vidéos</a>
-      <a class="btn btn--primary nav__cta" href="https://www.awin1.com/awclick.php?mid=131358&amp;id=3099440" target="_blank" rel="sponsored noopener" title="Lien partenaire">Configurer sur Augment.eco <span class="arr" aria-hidden="true">→</span></a>
+      <ul class="nav__list">
+        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-trottinettes" data-sub>Trottinettes</button><ul class="nav__sub" id="sm-trottinettes"><li><a href="/trottinettes">Tout le catalogue</a></li><li><a href="/trottinettes/a-louer">À louer</a></li><li><a href="/trottinettes/a-acheter">À acheter</a></li><li><a href="/trottinettes/urbaines">Urbaines</a></li><li><a href="/trottinettes/tout-terrain">Tout-terrain</a></li><li><a href="/scooters-electriques">Scooters électriques</a></li></ul></li>
+        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-augment" data-sub>Augment</button><ul class="nav__sub" id="sm-augment"><li><a href="/location-trottinette-electrique">Présentation et location</a></li><li><a href="/location-trottinette-electrique#gamme">Les modèles</a></li><li><a href="/configurateur">Simuler sa location</a></li><li><a href="/location-trottinette-electrique#service">Service tout couvert</a></li><li><a href="/comparateur">Comparatif Augment</a></li></ul></li>
+        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-isinwheel" data-sub>isinwheel</button><ul class="nav__sub" id="sm-isinwheel"><li><a href="/marques/isinwheel">Présentation</a></li><li><a href="/trottinettes/isinwheel-s9">S9</a></li><li><a href="/trottinettes/isinwheel-s9max">S9MAX</a></li><li><a href="/trottinettes/isinwheel-gt2">GT2</a></li></ul></li>
+        <li class="nav__item"><a href="/conseils" aria-current="page">Guides &amp; conseils</a></li>
+        <li class="nav__item"><a href="/videos">Vidéos</a></li>
+      </ul>
+      <a class="btn btn--primary nav__cta" href="/trottinettes">Voir le catalogue <span class="arr" aria-hidden="true">→</span></a>
     </nav>
-    <a class="btn btn--primary btn--sm header__cta" href="https://www.awin1.com/awclick.php?mid=131358&amp;id=3099440" target="_blank" rel="sponsored noopener" title="Lien partenaire">Configurer sur Augment.eco <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--primary btn--sm header__cta" href="/trottinettes">Voir le catalogue <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -97,7 +98,7 @@
           <p class="art__cta-t">Facilitez vos trajets du quotidien</p>
           <p>Découvrez comment la trottinette électrique pliable remplace avantageusement la voiture en complément des transports en commun.</p>
           <div class="art__cta-btns"><a class="btn btn--primary" href="/conseils/forfait-mobilites-durables-trottinette-electrique">Voir le forfait mobilités durables <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--secondary" href="/comparateur">Voir le comparatif complet <span class="arr" aria-hidden="true">→</span></a></div>
-          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
+          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif des trois modèles</a>, les fiches <a href="/agaru-ultra">Agaru Ultra</a>, <a href="/agaru-smart">Agaru Smart</a>, <a href="/circular-210-super">Circular 210 Super</a> et <a href="/e-scooter-360">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
           <p class="art__cta-note">Les boutons vers augment.eco sont des liens partenaires&nbsp;: <a href="/a-propos#financement">comment le site est financé</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2><details class="hfaq__item"><summary><span class="hfaq__q">Une trottinette pliée est-elle acceptée en TGV INOUI&nbsp;?</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">SNCF Connect indique un gabarit maximal de 90 × 130 × 50 cm et recommande une housse. Des restrictions supplémentaires sont annoncées à compter du 13 décembre 2026 : vérifiez les règles avant le voyage.</p></details><details class="hfaq__item"><summary><span class="hfaq__q">Peut-on emporter un E-scooter 360 dans le train&nbsp;?</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">Ne présumez pas qu’un véhicule à assise sera accepté. SNCF Connect annonce une restriction pour les trottinettes à assise à compter du 13 décembre 2026 : vérifiez auprès du transporteur.</p></details><details class="hfaq__item"><summary><span class="hfaq__q">Peut-on recharger la batterie à bord&nbsp;?</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">SNCF Connect interdit la recharge des batteries d’engins motorisés à bord des trains concernés.</p></details></section>
@@ -120,10 +121,11 @@
     <div>
       <h4>Le site</h4>
       <ul>
-        <li><a href="/#gamme">La gamme</a></li>
+        <li><a href="/trottinettes">Catalogue</a></li>
+        <li><a href="/location-trottinette-electrique">Location Augment</a></li>
         <li><a href="/configurateur">Simuler sa location</a></li>
-        <li><a href="/#service">Service tout couvert</a></li>
-        <li><a href="/comparateur">Comparatif détaillé</a></li>
+        <li><a href="/location-trottinette-electrique#service">Service tout couvert</a></li>
+        <li><a href="/comparateur">Comparatif Augment</a></li>
         <li><a href="/videos">Nos vidéos</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
@@ -168,6 +170,6 @@
   <button class="cookie__more" type="button" data-cookie-customize aria-expanded="false">Personnaliser mes choix</button>
 </div>
 
-<script src="/js/main.js?v=20261216a" defer></script>
+<script src="/js/main.js?v=20261216b" defer></script>
 </body>
 </html>

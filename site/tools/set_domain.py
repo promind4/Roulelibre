@@ -14,7 +14,9 @@ sys.path.insert(0, S + 'tools')
 from faq_accueil import FAQ
 
 from catalogue import charger, chemin_fiche, date_prix, image_produit, marques, offre, releve_augment, url_fiche
-import composants
+from composants import url_page, niveaux_ariane
+from entete import BLOC as BLOC_ENTETE, PIED
+import categories as CAT
 
 CATALOGUE = charger()
 MARQUES = marques()
@@ -58,7 +60,13 @@ def product(p):
 
 PRODUCTS = [product(p) for p in CATALOGUE]
 PAGES_PRODUITS = {chemin_fiche(p): p['nom'] for p in CATALOGUE}  # le Product est porté par la fiche, pas par l'avis
-PRODUITS_ACCUEIL = [product(p) for p in CATALOGUE if p['marque'] == 'augment']  # jusqu'au lot 4 (accueil et comparatif multi-marques)
+AUGMENT_PUBLIES = [p for p in CATALOGUE if p['marque'] == 'augment']   # page Augment et comparatif Augment (ItemList vers les fiches)
+
+
+def itemlist_fiches(nom, produits):
+    """ItemList de modèles publiés : chaque élément pointe vers la fiche (le Product est porté par la fiche)."""
+    return {'@type': 'ItemList', 'name': nom, 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': p['nom'], 'url': SITE + url_fiche(p)} for i, p in enumerate(produits)]}
 
 
 def durees(g):
@@ -122,11 +130,24 @@ def crumbs_multi(niveaux):
 def crumbs_fiche(p):
     """Fil de la fiche ; les niveaux dont la page n'existe pas encore (catégories, lot C) sont omis et les positions renumérotées."""
     niv = [('Accueil', '/')]
-    for lib, chemin in composants.niveaux_ariane(p):
+    for lib, chemin in niveaux_ariane(p):
         if os.path.exists(S + chemin):
-            niv.append((lib, '/' + chemin[:-5].replace('/index', '')))
+            niv.append((lib, url_page(chemin)))
     niv.append((p['nom'], url_fiche(p)))
     return crumbs_multi(niv)
+
+
+def crumbs_avis(p):
+    """Fil de l'avis : Accueil › Trottinettes (ou Scooters électriques) › modèle, comme le fil visible."""
+    lib, chemin = niveaux_ariane(p)[0]
+    return crumbs_multi([('Accueil', '/'), (lib, url_page(chemin)), (p['nom'], url_page(p['page']))])
+
+
+def crumbs_categorie(chemin, libelle):
+    """Fil des pages de categories.py, comme le fil visible (categories.fil)."""
+    if chemin.startswith('trottinettes/') and chemin != 'trottinettes/index.html':
+        return crumbs_multi([('Accueil', '/'), ('Trottinettes', '/trottinettes'), (libelle, url_page(chemin))])
+    return crumbs_multi([('Accueil', '/'), ({'trottinettes/index.html': 'Trottinettes'}.get(chemin, libelle), url_page(chemin))])
 
 
 def faq_from_page(html):
@@ -141,8 +162,16 @@ def faq_from_page(html):
 def faqpage(pairs):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}
 
+
+def ajouter_faq(graph, html):
+    """Ajoute au graphe la FAQPage des questions lues dans la page, s'il y en a."""
+    pairs = faq_from_page(html)
+    if pairs:
+        graph.append(faqpage(pairs))
+
 PAGES = {
     'index.html': ('/', 'website'),
+    'location-trottinette-electrique.html': ('/location-trottinette-electrique', 'website'),
     'comparateur.html': ('/comparateur', 'article'),
     'configurateur.html': ('/configurateur', 'website'),
     'videos.html': ('/videos', 'website'),
@@ -154,10 +183,15 @@ PAGES = {
     'agaru-smart.html': ('/agaru-smart', 'article'),
     'circular-210-super.html': ('/circular-210-super', 'article'),
 }
-LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'comparateur.html': 'Comparatif', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
+# Catalogue, catégories et page de marque (categories.py) : seulement celles qui sont générées (une catégorie vide ne l'est pas)
+CATEGORIES_PAGES = {c: (lib, filtre) for c, lib, filtre in CAT.PAGES if os.path.exists(S + c)}
+for _c in CATEGORIES_PAGES:
+    PAGES[_c] = (url_page(_c), 'website')
+PRIORITES = {'/': '1.0', '/trottinettes': '0.9', '/marques/isinwheel': '0.7'}   # les autres pages : 0.8
+LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'location-trottinette-electrique.html': 'Augment : location et achat', 'comparateur.html': 'Comparatif Augment', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
 for p in CATALOGUE:
-    PAGES.setdefault(p['page'], ('/' + p['page'][:-5], 'article'))
+    PAGES.setdefault(p['page'], (url_page(p['page']), 'article'))
     LABELS.setdefault(p['page'], p['nom'])
     PAGES[chemin_fiche(p)] = (url_fiche(p), 'product')
 FICHES = {chemin_fiche(p): p for p in CATALOGUE}
@@ -189,12 +223,31 @@ try:
 except (OSError, ValueError):
     DA = {}
 
+
+def empreinte(html):
+    """Empreinte du contenu propre de la page : sans l'en-tête commun (lien d'évitement, bandeau, menu), le pied de page
+    commun, le bloc SEO ni les versions ?v= des CSS/JS. Un changement de menu ou de pied de page ne change donc pas les dates."""
+    html = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', html, flags=re.S)
+    html = PIED.sub('', BLOC_ENTETE.sub('', html, count=1), count=1)
+    return hashlib.sha1(re.sub(r'\?v=\w+', '', html).encode('utf-8')).hexdigest()
+
+
 def date_page(key, html):
-    h = hashlib.sha1(re.sub(r'\?v=\w+', '', html).encode('utf-8')).hexdigest()
+    """Date de modification : celle du jour si le contenu a changé depuis le dernier passage. Une entrée enregistrée avec
+    l'ancienne empreinte (HTML entier, clé 'empreinte') garde sa date : seule l'empreinte passe au contenu (clé 'contenu')."""
+    h = empreinte(html)
     e = DP.get(key)
-    if e is None or e['empreinte'] != h:
-        DP[key] = e = {'maj': TODAY, 'empreinte': h}
+    if e is not None and 'contenu' not in e:          # ancienne empreinte : date conservée
+        e.pop('empreinte', None)
+        e['contenu'] = h
+    if e is None or e['contenu'] != h:
+        e = DP[key] = dict({k: v for k, v in (e or {}).items() if k == 'publie'}, maj=TODAY, contenu=h)
     return e['maj']
+
+
+def date_publication(key):
+    """Date de première publication, seulement si elle est enregistrée (clé 'publie' de dates_pages.json) : jamais inventée."""
+    return DP.get(key, {}).get('publie')
 
 def images_de(html):
     """Images de contenu de la page (dans <main>, avec un texte alternatif), dans leur plus grande taille, en URL absolue.
@@ -237,33 +290,40 @@ for f, (path, kind) in PAGES.items():
     graph = [ORG, WEBSITE, {'@type': 'AboutPage' if f == 'a-propos.html' else 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc,
                             'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'}, 'dateModified': maj}]
     if f == 'index.html':
-        graph.append({'@type': 'ItemList', 'name': 'Véhicules électriques Augment vendus en France',
-                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUITS_ACCUEIL)]})
+        graph.append(itemlist_fiches('Trottinettes et scooters électriques comparés', CATALOGUE))
+        ajouter_faq(graph, html)
+    if f == 'location-trottinette-electrique.html':
+        graph.append(itemlist_fiches('Véhicules électriques Augment vendus en France', AUGMENT_PUBLIES))
         graph.append(faqpage(FAQ))
     if f == 'comparateur.html':
-        graph.append({'@type': 'ItemList', 'name': 'Comparatif Agaru Smart, Agaru Ultra, E-scooter 360, Circular 210 Super',
-                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUITS_ACCUEIL)]})
-        pairs = faq_from_page(html)
-        if pairs:
-            graph.append(faqpage(pairs))
+        graph.append(itemlist_fiches('Comparatif Augment', AUGMENT_PUBLIES))
+        ajouter_faq(graph, html)
+    if f in CATEGORIES_PAGES:
+        graph.append(itemlist_fiches(CAT.textes(f)['h1'], [x for x in CATALOGUE if CATEGORIES_PAGES[f][1](x)]))
+        ajouter_faq(graph, html)
     if f in AVIS:
         p_avis = AVIS[f]
-        graph.append({'@type': 'Article', '@id': url + '#article', 'headline': title, 'description': desc, 'dateModified': maj, 'inLanguage': 'fr-FR',
-                      'author': {'@id': SITE + '/#editeur'}, 'publisher': {'@id': SITE + '/#editeur'},
-                      'about': {'@id': SITE + url_fiche(p_avis) + '#produit'}, 'image': image_produit(p_avis, SITE)})
-        pairs = faq_from_page(html)
-        if pairs:
-            graph.append(faqpage(pairs))
+        article = {'@type': 'Article', '@id': url + '#article', 'headline': title, 'description': desc, 'dateModified': maj, 'inLanguage': 'fr-FR',
+                   'author': {'@id': SITE + '/#editeur'}, 'publisher': {'@id': SITE + '/#editeur'},
+                   'about': {'@id': SITE + url_fiche(p_avis) + '#produit'}, 'image': image_produit(p_avis, SITE)}
+        if date_publication(f):
+            article['datePublished'] = date_publication(f)
+        graph.append(article)
+        ajouter_faq(graph, html)
     if f in PAGES_PRODUITS:
         pr = dict(next(x for x in PRODUCTS if x['name'] == PAGES_PRODUITS[f]))
         pr['@id'] = url + '#produit'
         pr['url'] = url
         graph.append(pr)
-        pairs = faq_from_page(html)
-        if pairs:
-            graph.append(faqpage(pairs))
+        ajouter_faq(graph, html)
     if f in FICHES:
         graph.append(crumbs_fiche(FICHES[f]))
+    elif f in AVIS:
+        graph.append(crumbs_avis(AVIS[f]))
+    elif f in CATEGORIES_PAGES:
+        graph.append(crumbs_categorie(f, CATEGORIES_PAGES[f][0]))
+    elif f == 'configurateur.html':      # comme le fil visible : Accueil / Location Augment / Simuler sa location
+        graph.append(crumbs_multi([('Accueil', '/'), ('Location Augment', '/location-trottinette-electrique'), (LABELS[f], path)]))
     elif f in LABELS:
         graph.append(crumbs(LABELS[f], path))
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -284,7 +344,7 @@ for f, (path, kind) in PAGES.items():
     html = html.replace('</head>', block + '\n</head>', 1)
     io.open(p, 'w', encoding='utf-8', newline='').write(html)
     if 'noindex' not in html:
-        sitemap.append((url, '1.0' if path == '/' else '0.8', maj, images_de(html)))
+        sitemap.append((url, PRIORITES.get(path, '0.8'), maj, images_de(html)))
 
 # Articles de la rubrique Conseils (générés par build_articles.py)
 import glob
@@ -309,18 +369,38 @@ io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
     '# Robot d’entraînement seul (Common Crawl) : non nécessaire.\nUser-agent: CCBot\nDisallow: /\n\n'
     'Sitemap: %s/sitemap.xml\n' % SITE)
 
-FICHES_LLMS = ', '.join(SITE + url_fiche(p) for s_ in ('agaru-ultra', 'agaru-smart', 'e-scooter-360', 'circular-210-super') for p in CATALOGUE if p['slug'] == s_)
+# Structure du site dans llms.txt : seulement les pages de categories.py qui sont générées
+LLMS_CATEGORIES = [
+    ('trottinettes/index.html', '- [Catalogue des trottinettes](%s) : toutes les trottinettes électriques comparées, tableau comparatif toutes marques'),
+    ('trottinettes/a-louer.html', '- [Trottinettes à louer](%s) : les modèles proposés en abonnement'),
+    ('trottinettes/a-acheter.html', '- [Trottinettes à acheter](%s) : les modèles vendus à l\'achat'),
+    ('trottinettes/urbaines.html', '- [Trottinettes urbaines](%s) : les modèles pour la ville'),
+    ('trottinettes/tout-terrain.html', '- [Trottinettes tout-terrain](%s) : les modèles tout-terrain'),
+    ('scooters-electriques/index.html', '- [Scooters électriques](%s) : scooters pliables 45 km/h (cyclomoteurs)'),
+]
+
+
+def structure_llms():
+    lignes = ['- [Accueil](%s/) : comparer et choisir une trottinette ou un scooter électrique, toutes marques' % SITE]
+    lignes += [l % (SITE + url_page(c)) for c, l in LLMS_CATEGORIES if c in CATEGORIES_PAGES]
+    lignes.append('- [Location Augment](%s/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ' % SITE)
+    if 'marques/isinwheel.html' in CATEGORIES_PAGES:
+        lignes.append('- [isinwheel](%s/marques/isinwheel) : la marque, ses trottinettes et nos avis' % SITE)
+    lignes.append('- [Comparatif Augment](%s/comparateur) : les modèles Augment critère par critère, guides pratiques, FAQ technique' % SITE)
+    lignes.append('- Fiches produits : %s' % ', '.join(SITE + url_fiche(p) for p in CATALOGUE))
+    lignes.append('- [Simulateur de location Augment](%s/configurateur) : prix mensuel selon la durée, l\'acompte et les options' % SITE)
+    lignes.append('- [Guides et conseils](%s/conseils) : réglementation, assurance, louer ou acheter, batterie, train, pluie' % SITE)
+    lignes.append('- [Vidéos](%s/videos) : tests et avis vidéo' % SITE)
+    return '\n'.join(lignes)
+
+
 io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 > Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
 
-## Pages
+## Structure du site
 
-- [Accueil](%s/) : la gamme, la location expliquée, avis clients, FAQ
-- [Comparatif](%s/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
-- Fiches produits : %s
-- [Simulateur de location](%s/configurateur) : prix mensuel selon la durée, l'acompte et les options
-- [Vidéos](%s/videos) : tests et avis vidéo
+%s
 
 ## Prix (France, relevés sur augment.eco)
 
@@ -328,6 +408,6 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, SITE, SITE, FICHES_LLMS, SITE, SITE, prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
+''' % (NAME, structure_llms(), prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')

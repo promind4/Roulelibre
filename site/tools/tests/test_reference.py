@@ -7,8 +7,31 @@ import aide
 def test_jsonld_produits_identique():
     aide.run('set_domain.py')
     ref = json.load(io.open(aide.REF + 'produits_jsonld.json', encoding='utf-8'))
+    # Lot C : la référence ne porte plus que les fiches. La page Augment (ex-accueil) et le comparatif Augment portaient
+    # une ItemList de Product complets, identiques à ceux des fiches : ils pointent désormais vers les fiches (test suivant).
     for page, attendu in ref.items():
         assert aide.noeuds_produits(page) == attendu, page
+
+
+def test_un_seul_product_par_modele_les_listes_pointent_vers_les_fiches():
+    import glob
+    from catalogue import charger, url_fiche
+    aide.run('set_domain.py')
+    vus = []
+    for f in glob.glob(aide.SITE + '**/*.html', recursive=True):
+        page = f[len(aide.SITE):].replace(chr(92), '/')
+        if page.startswith('tools/') or 'application/ld+json' not in aide.lire(f):
+            continue
+        for n in aide.noeuds_produits(page):
+            if n['@type'] == 'Product':
+                vus.append(n['name'])
+            else:
+                assert all('item' not in it and it['url'].startswith('https://www.roulelibre.fr/') for it in n['itemListElement']), f
+    assert sorted(vus) == sorted(p['nom'] for p in charger())
+    augment = ['https://www.roulelibre.fr' + url_fiche(p) for p in charger() if p['marque'] == 'augment']
+    for page in ('location-trottinette-electrique.html', 'comparateur.html'):
+        (liste,) = aide.noeuds_produits(page)
+        assert liste['@type'] == 'ItemList' and [it['url'] for it in liste['itemListElement']] == augment, page
 
 
 def test_prix_llms_identiques():

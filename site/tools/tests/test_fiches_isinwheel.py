@@ -42,7 +42,7 @@ def test_prix_du_flux_et_lien_partenaire(pages):
         assert prix in _main(h), slug
         assert prix.replace('&nbsp;', ' ') in f['titre'], slug
         assert 'rel="sponsored noopener"' in h and 'data-marque="isinwheel"' in h, slug
-        assert 'href="/comparateur"' in f['cta_b'][0], slug
+        assert 'href="/trottinettes"' in f['cta_b'][0], slug
         assert 'Prix vérifiés le' in h
 
 
@@ -71,7 +71,7 @@ def test_regles_de_redaction(pages):
 def test_liens_internes(pages):
     for slug, (f, h) in pages.items():
         m = _main(h)
-        for lien in ('/comparateur', AUGMENT[slug], '/conseils/trottinette-electrique-assurance-reglementation'):
+        for lien in ('/trottinettes', AUGMENT[slug], '/conseils/trottinette-electrique-assurance-reglementation'):
             assert 'href="%s"' % lien in m, (slug, lien)
         autres = [s for s in SLUGS.values() if s != slug]
         assert any('href="/%s"' % s in m for s in autres), slug

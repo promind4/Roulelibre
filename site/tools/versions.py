@@ -1,11 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Version d'article.css, source unique pour les générateurs de pages (pages_produits.py, build_articles.py).
-La version de style.css reste tenue dans partials/head.html. À incrémenter ici quand article.css change."""
+"""Versions des feuilles et scripts communs (?v=), source unique pour tout le site.
+Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produits, build_articles) et entete.py
+(pages écrites à la main et partials/head.html). À incrémenter ici quand style.css, main.js, article.css ou home.css changent."""
 import re
 
-ARTICLE_CSS = '20261217b'
+STYLE_CSS = '20261216b'
+MAIN_JS = '20261216b'
+ARTICLE_CSS = '20261217c'
+HOME_CSS = '20261217b'          # home.css : accueil et page Augment
 
 
 def remplacer_versions(html):
-    """Impose la version d'article.css dans le HTML d'un en-tête."""
-    return re.sub(r'css/article\.css\?v=[0-9a-z]+', 'css/article.css?v=' + ARTICLE_CSS, html)
+    """Impose les versions de style.css, article.css, home.css et main.js dans un morceau de HTML."""
+    html = re.sub(r'css/style\.css\?v=[0-9a-z]+', 'css/style.css?v=' + STYLE_CSS, html)
+    html = re.sub(r'css/article\.css\?v=[0-9a-z]+', 'css/article.css?v=' + ARTICLE_CSS, html)
+    html = re.sub(r'css/home\.css\?v=[0-9a-z]+', 'css/home.css?v=' + HOME_CSS, html)
+    return re.sub(r'js/main\.js\?v=[0-9a-z]+', 'js/main.js?v=' + MAIN_JS, html)

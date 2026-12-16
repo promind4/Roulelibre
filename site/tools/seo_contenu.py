@@ -5,7 +5,7 @@ import io, re
 S = 'D:/AUGMENT ECO/site/'
 
 META = {
-    'index.html': ('Location trottinette électrique Augment : Agaru et E-scooter 360',
+    'location-trottinette-electrique.html': ('Location trottinette électrique Augment : Agaru et E-scooter 360',
                    'Louer ou acheter une trottinette électrique Augment : Agaru Smart, Agaru Ultra (70 km) ou scooter pliable E-scooter 360. Abonnement dès 12,95 €/mois, réparations comprises.'),
     'comparateur.html': ('Agaru Smart, Agaru Ultra ou E-scooter 360 : le comparatif',
                          'Comparatif Augment : autonomie, vitesse, poids, batterie, prix à l’achat et en location des Agaru Smart, Agaru Ultra et E-scooter 360, critère par critère.'),
@@ -65,7 +65,7 @@ def faq_html():
             '    </div>\n'
             '  </section>\n\n')
 
-p = S + 'index.html'
+p = S + 'location-trottinette-electrique.html'
 s = io.open(p, encoding='utf-8').read()
 if 'id="faq"' not in s:
     a = '  <!-- ============================== SOUSCRIRE ============================== -->'

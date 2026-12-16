@@ -2,12 +2,21 @@
 
 > Site éditorial français consacré aux véhicules électriques Augment vendus en France : trottinettes Agaru Smart et Agaru Ultra, trottinette reconditionnée Circular 210 Super, scooter pliable E-scooter 360. Location (abonnement) et achat, prix relevés sur augment.eco. Liens partenaires vers augment.eco (programme d'affiliation AWIN).
 
-## Pages
+## Structure du site
 
-- [Accueil](https://www.roulelibre.fr/) : la gamme, la location expliquée, avis clients, FAQ
-- [Comparatif](https://www.roulelibre.fr/comparateur) : les modèles critère par critère, guides pratiques, FAQ technique
-- Fiches produits : https://www.roulelibre.fr/trottinettes/agaru-ultra, https://www.roulelibre.fr/trottinettes/agaru-smart, https://www.roulelibre.fr/scooters-electriques/e-scooter-360, https://www.roulelibre.fr/trottinettes/circular-210-super
-- [Simulateur de location](https://www.roulelibre.fr/configurateur) : prix mensuel selon la durée, l'acompte et les options
+- [Accueil](https://www.roulelibre.fr/) : comparer et choisir une trottinette ou un scooter électrique, toutes marques
+- [Catalogue des trottinettes](https://www.roulelibre.fr/trottinettes) : toutes les trottinettes électriques comparées, tableau comparatif toutes marques
+- [Trottinettes à louer](https://www.roulelibre.fr/trottinettes/a-louer) : les modèles proposés en abonnement
+- [Trottinettes à acheter](https://www.roulelibre.fr/trottinettes/a-acheter) : les modèles vendus à l'achat
+- [Trottinettes urbaines](https://www.roulelibre.fr/trottinettes/urbaines) : les modèles pour la ville
+- [Trottinettes tout-terrain](https://www.roulelibre.fr/trottinettes/tout-terrain) : les modèles tout-terrain
+- [Scooters électriques](https://www.roulelibre.fr/scooters-electriques) : scooters pliables 45 km/h (cyclomoteurs)
+- [Location Augment](https://www.roulelibre.fr/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ
+- [isinwheel](https://www.roulelibre.fr/marques/isinwheel) : la marque, ses trottinettes et nos avis
+- [Comparatif Augment](https://www.roulelibre.fr/comparateur) : les modèles Augment critère par critère, guides pratiques, FAQ technique
+- Fiches produits : https://www.roulelibre.fr/trottinettes/agaru-smart, https://www.roulelibre.fr/trottinettes/agaru-ultra, https://www.roulelibre.fr/trottinettes/circular-210-super, https://www.roulelibre.fr/scooters-electriques/e-scooter-360, https://www.roulelibre.fr/trottinettes/isinwheel-s9, https://www.roulelibre.fr/trottinettes/isinwheel-s9max, https://www.roulelibre.fr/trottinettes/isinwheel-gt2
+- [Simulateur de location Augment](https://www.roulelibre.fr/configurateur) : prix mensuel selon la durée, l'acompte et les options
+- [Guides et conseils](https://www.roulelibre.fr/conseils) : réglementation, assurance, louer ou acheter, batterie, train, pluie
 - [Vidéos](https://www.roulelibre.fr/videos) : tests et avis vidéo
 
 ## Prix (France, relevés sur augment.eco)

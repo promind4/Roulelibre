@@ -56,7 +56,7 @@ def test_pages_et_libelles_issus_du_catalogue(monkeypatch):
     sd = aide.charger_set_domain(monkeypatch)
     for p in sd.CATALOGUE:
         assert p['page'] in sd.PAGES and p['page'] in sd.LABELS
-    assert [x['name'] for x in sd.PRODUITS_ACCUEIL] == [p['nom'] for p in sd.CATALOGUE if p['marque'] == 'augment']
+    assert [p['nom'] for p in sd.AUGMENT_PUBLIES] == [p['nom'] for p in sd.CATALOGUE if p['marque'] == 'augment']
 
 
 def test_modele_publie_a_sa_page_au_sitemap_et_un_product(monkeypatch, tmp_path):

@@ -20,13 +20,14 @@ def test_product_sur_la_fiche_seulement():
 
 
 def test_fil_ariane_fiche():
-    # Lot B : les pages de catégories n'existent pas encore, leurs niveaux sont omis.
-    # Lot C : ['Accueil', 'Trottinettes', 'À acheter', 'isinwheel S9'].
+    # Lot C : les pages de catégories existent (categories.py, lancé avant set_domain.py), le fil les traverse.
     aide.run('set_domain.py')
     p = {x['slug']: x for x in charger()}['isinwheel-s9']
     bc = next(g for g in _ld(chemin_fiche(p)) if g['@type'] == 'BreadcrumbList')
-    assert [i['name'] for i in bc['itemListElement']] == ['Accueil', 'isinwheel S9']
-    assert [i['position'] for i in bc['itemListElement']] == [1, 2]
+    assert [i['name'] for i in bc['itemListElement']] == ['Accueil', 'Trottinettes', 'À acheter', 'isinwheel S9']
+    assert [i['position'] for i in bc['itemListElement']] == [1, 2, 3, 4]
+    assert [i['item'] for i in bc['itemListElement']][1:3] == ['https://www.roulelibre.fr/trottinettes',
+                                                               'https://www.roulelibre.fr/trottinettes/a-acheter']
 
 
 def test_fiches_dans_le_sitemap():

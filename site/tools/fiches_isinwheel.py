@@ -58,7 +58,7 @@ CASQUE = ('Le casque est obligatoire hors agglomération sur les routes limitée
 SIEGE = ('Avec le siège en option, la GT2 relève a priori du cyclomobile léger&nbsp;: un engin à siège de 30&nbsp;kg au plus à vide, sans selle arrière '
          'ni porte-bagages. Selon service-public.gouv.fr, les règles restent les mêmes&nbsp;: 25&nbsp;km/h, 14&nbsp;ans, assurance responsabilité civile. Signalez l’ajout du siège à votre assureur.')
 SOURCE_EDPM = (EDPM, 'Engins de déplacement personnel motorisés, service-public.gouv.fr')
-BOUTON_COMPARER = '<a class="btn btn--primary" href="/comparateur">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>'
+BOUTON_COMPARER = '<a class="btn btn--primary" href="/trottinettes">Comparer les modèles <span class="arr" aria-hidden="true">→</span></a>'
 
 SMART = TOUS['agaru-smart']
 ULTRA = TOUS['agaru-ultra']
@@ -151,7 +151,7 @@ S9 = dict(
 <p>À la livraison, la S9 est une trottinette électrique au sens du code de la route (un EDPM)&nbsp;: 25&nbsp;km/h maximum, 14&nbsp;ans minimum, assurance responsabilité civile obligatoire. %(casque)s Le mode débridé à 30&nbsp;km/h la fait sortir de ce cadre&nbsp;: elle n’est alors plus autorisée sur la voie publique. Tout est détaillé dans notre guide <a href="%(regles)s">règles et assurance de la trottinette électrique</a>.</p>
 
 <h2 id="alternatives">S9, S9MAX ou Agaru Smart&nbsp;?</h2>
-<p>La <a href="/isinwheel-s9max">S9MAX</a> coûte %(s9max)s, pèse 16,5&nbsp;kg et annonce 40&nbsp;km d’autonomie, avec des pneus pleins et une double suspension. L’<a href="/agaru-smart">Agaru Smart</a> coûte %(smart)s, pèse %(sm_poids)s&nbsp;kg et annonce %(sm_auto)s&nbsp;km. La S9 reste la plus légère des trois. Tous les écarts sont dans notre <a href="/comparateur">comparatif</a>.</p>
+<p>La <a href="/isinwheel-s9max">S9MAX</a> coûte %(s9max)s, pèse 16,5&nbsp;kg et annonce 40&nbsp;km d’autonomie, avec des pneus pleins et une double suspension. L’<a href="/agaru-smart">Agaru Smart</a> coûte %(smart)s, pèse %(sm_poids)s&nbsp;kg et annonce %(sm_auto)s&nbsp;km. La S9 reste la plus légère des trois. Tous les écarts sont dans notre <a href="/trottinettes">comparatif</a>.</p>
 ''' % dict(achat=eur(a9), smart=eur(smart_achat), ecart_smart=ecart(a9, smart_achat), vitesse=phrase_vitesse(30), ultra_loc=ULTRA_LOC, casque=CASQUE,
            regles=REGLES, s9max=eur(a9m), sm_poids=SM['poids'], sm_auto=SM['autonomie']),
     cta_t='La S9 vous convient&nbsp;?',
@@ -248,7 +248,7 @@ S9MAX = dict(
 <p>À la livraison, la S9MAX est une trottinette électrique au sens du code de la route (un EDPM)&nbsp;: 25&nbsp;km/h maximum, 14&nbsp;ans minimum, assurance responsabilité civile obligatoire. %(casque)s Le mode débridé à 35&nbsp;km/h la fait sortir de ce cadre&nbsp;: elle n’est alors plus autorisée sur la voie publique. Tout est détaillé dans notre guide <a href="%(regles)s">règles et assurance de la trottinette électrique</a>.</p>
 
 <h2 id="alternatives">S9MAX, S9, GT2 ou Agaru Smart&nbsp;?</h2>
-<p>La <a href="/isinwheel-s9">S9</a> coûte %(s9)s et pèse 11,3&nbsp;kg, mais n’annonce que 25&nbsp;km d’autonomie. La <a href="/isinwheel-gt2">GT2</a> (%(gt2)s) vise les chemins, avec 60&nbsp;km annoncés et 22 à 22,5&nbsp;kg. L’<a href="/agaru-smart">Agaru Smart</a> (%(smart)s) annonce %(sm_auto)s&nbsp;km pour %(sm_poids)s&nbsp;kg, avec des pneus à air. Tous les écarts sont dans notre <a href="/comparateur">comparatif</a>.</p>
+<p>La <a href="/isinwheel-s9">S9</a> coûte %(s9)s et pèse 11,3&nbsp;kg, mais n’annonce que 25&nbsp;km d’autonomie. La <a href="/isinwheel-gt2">GT2</a> (%(gt2)s) vise les chemins, avec 60&nbsp;km annoncés et 22 à 22,5&nbsp;kg. L’<a href="/agaru-smart">Agaru Smart</a> (%(smart)s) annonce %(sm_auto)s&nbsp;km pour %(sm_poids)s&nbsp;kg, avec des pneus à air. Tous les écarts sont dans notre <a href="/trottinettes">comparatif</a>.</p>
 ''' % dict(achat=eur(a9m), smart=eur(smart_achat), ecart_smart=ecart(a9m, smart_achat), vitesse=phrase_vitesse(35), ultra_loc=ULTRA_LOC, casque=CASQUE,
            regles=REGLES, s9=eur(a9), gt2=eur(ag), sm_poids=SM['poids'], sm_auto=SM['autonomie']),
     cta_t='La S9MAX vous convient&nbsp;?',
@@ -350,7 +350,7 @@ GT2 = dict(
 <p>%(siege)s Tout est détaillé dans notre guide <a href="%(regles)s">règles et assurance de la trottinette électrique</a>.</p>
 
 <h2 id="alternatives">GT2, S9MAX ou Agaru Ultra&nbsp;?</h2>
-<p>La <a href="/isinwheel-s9max">S9MAX</a> coûte %(s9max)s, pèse 16,5&nbsp;kg et annonce 40&nbsp;km&nbsp;: elle est faite pour la ville. L’<a href="/agaru-ultra">Agaru Ultra</a> annonce %(ul_auto)s&nbsp;km pour %(ul_poids)s&nbsp;kg et peut se louer avec les réparations comprises. La GT2 reste la seule des trois pensée pour les chemins. Tous les écarts sont dans notre <a href="/comparateur">comparatif</a>.</p>
+<p>La <a href="/isinwheel-s9max">S9MAX</a> coûte %(s9max)s, pèse 16,5&nbsp;kg et annonce 40&nbsp;km&nbsp;: elle est faite pour la ville. L’<a href="/agaru-ultra">Agaru Ultra</a> annonce %(ul_auto)s&nbsp;km pour %(ul_poids)s&nbsp;kg et peut se louer avec les réparations comprises. La GT2 reste la seule des trois pensée pour les chemins. Tous les écarts sont dans notre <a href="/trottinettes">comparatif</a>.</p>
 ''' % dict(achat=eur(ag), vitesse=PHRASE_VITESSE_GT2, ultra=eur(ultra['achat']), ultra_loc=ULTRA_LOC, casque=CASQUE, siege=SIEGE, regles=REGLES, s9max=eur(a9m),
            s9_poids=num(p9['specs']['poids']['valeur']), s9m_poids=num(p9m['specs']['poids']['valeur']),
            ul_auto=UL['autonomie'], ul_poids=UL['poids']),
