@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Chemins et lancement des générateurs pour les tests (les générateurs écrivent dans le dossier du site)."""
-import io, os, re, sys, json, subprocess
+import io, os, re, sys, json, subprocess, types
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(os.sep, '/') + '/'
 SITE = os.path.dirname(TOOLS.rstrip('/')) + '/'
@@ -28,3 +28,13 @@ def noeuds_produits(page):
 def lignes_prix_llms():
     return [l for l in lire(SITE + 'llms.txt').splitlines()
             if l.startswith(('- Agaru Smart :', '- Agaru Ultra :', '- Circular 210 Super', '- E-scooter 360 :'))]
+
+
+def charger_set_domain(monkeypatch):
+    """Importe les fonctions de set_domain.py sans exécuter la génération (le module s'exécute à l'import)."""
+    src = lire(TOOLS + 'set_domain.py').split('\nsitemap = []')[0]
+    mod = types.ModuleType('sd_test')
+    mod.__file__ = TOOLS + 'set_domain.py'
+    monkeypatch.setattr(sys, 'argv', ['set_domain.py'])
+    exec(compile(src, 'set_domain.py', 'exec'), mod.__dict__)
+    return mod

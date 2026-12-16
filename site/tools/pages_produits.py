@@ -10,17 +10,8 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92),
 R = json.load(io.open(S + 'tools/data/releve_dernier.json', encoding='utf-8'))
 import sys
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, date_releve, lien_partenaire
+from catalogue import charger, date_releve, lien_partenaire, eur
 CAT = {p['slug']: p for p in charger()}
-
-
-def eur(cents, dec=True):
-    v = cents / 100.0
-    s = ('%.2f' % v).replace('.', ',') if dec and v != int(v) else '%d' % v
-    if len(s.split(',')[0]) > 3:
-        a, *b = s.split(',')
-        s = a[:-3] + '&nbsp;' + a[-3:] + (',' + b[0] if b else '')
-    return s + '&nbsp;€'
 
 
 def grille_html(g, nom):
@@ -461,7 +452,7 @@ CIRCULAR = dict(
 
 
 # ---------------------------------------------------------------------------------------------------- gabarit
-def page(p):
+def page(p, dossier=S):
     src = io.open(S + 'mentions-legales.html', encoding='utf-8').read()
     head, rest = src.split('<main id="contenu">', 1)
     foot = rest.split('</main>', 1)[1]
@@ -471,12 +462,19 @@ def page(p):
     head = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', head, count=1)
     head = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', head, flags=re.S)
     toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', p['corps'])
-    img, w, h, alt = p['hero']
     faq = ''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>'
                   % (q.replace(' ?', '&nbsp;?'), a) for q, a in p['faq'])
     mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
-    d = date_releve()
+    d = p.get('date_prix') or date_releve()
+    marchand = p.get('marchand', 'augment.eco')
     maj = '%d %s %d' % (d.day, mois[d.month - 1], d.year)
+    if 'hero_distant' in p:
+        url, w, h, alt = p['hero_distant']
+        hero_img = '<img src="%s" width="%d" height="%d" alt="%s" fetchpriority="high" referrerpolicy="no-referrer">' % (esc(url), w, h, esc(alt))
+    else:
+        img, w, h, alt = p['hero']
+        hero_img = ('<img src="/img/%(img)s.webp" srcset="/img/%(img)s-800.webp 800w, /img/%(img)s.webp %(w)dw" sizes="(max-width: 1100px) 100vw, 1100px" '
+                    'width="%(w)d" height="%(h)d" alt="%(alt)s" fetchpriority="high">' % dict(img=img, w=w, h=h, alt=esc(alt)))
     main = '''<main id="contenu">
   <article class="art art--produit">
     <header class="wrap art__head">
@@ -487,7 +485,7 @@ def page(p):
       <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span><span>Prix vérifiés le %(maj)s</span></p>
     </header>
     <figure class="wrap art__hero art__hero--produit">
-      <img src="/img/%(img)s.webp" srcset="/img/%(img)s-800.webp 800w, /img/%(img)s.webp %(w)dw" sizes="(max-width: 1100px) 100vw, 1100px" width="%(w)d" height="%(h)d" alt="%(alt)s" fetchpriority="high">
+      %(hero_img)s
     </figure>
     <div class="wrap art__layout">
       <aside class="art__toc" aria-label="Sommaire"><p class="label">Au sommaire</p>%(toc)s</aside>
@@ -498,20 +496,23 @@ def page(p):
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
-          <p class="art__cta-note">Le bouton vers augment.eco est un lien partenaire&nbsp;: <a href="/a-propos#financement">comment le site est financé</a>.</p>
+          <p class="art__cta-note">Le bouton vers %(marchand)s est un lien partenaire&nbsp;: <a href="/a-propos#financement">comment le site est financé</a>.</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
-        <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>En cas d’écart, le prix affiché sur augment.eco au moment de la commande fait foi. <a href="/a-propos#methode">Notre méthode</a>.</p></section>
+        <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>En cas d’écart, le prix affiché sur %(marchand)s au moment de la commande fait foi. <a href="/a-propos#methode">Notre méthode</a>.</p></section>
       </div>
     </div>
   </article>
-</main>''' % dict(p, maj=maj, img=img, w=w, h=h, alt=esc(alt), toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, maj=maj, hero_img=hero_img, marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))
-    io.open(S + p['fichier'], 'w', encoding='utf-8', newline='').write(head + main + foot)
+    io.open(dossier + p['fichier'], 'w', encoding='utf-8', newline='').write(head + main + foot)
     print(p['fichier'], 'ok')
 
 
 if __name__ == '__main__':
     for p in (ULTRA, S360, SMART, CIRCULAR):
+        page(p)
+    from fiches_isinwheel import publiees
+    for p in publiees():  # seulement les modèles isinwheel publiés dans le catalogue (aucun avant la tâche 9 du lot 2)
         page(p)

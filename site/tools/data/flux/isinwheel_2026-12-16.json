@@ -1,0 +1,342 @@
+{
+ "vu_le": "2026-12-16",
+ "offres": {
+  "isinwheel-s9max": [
+   {
+    "source": "awin:59757",
+    "variante_id": "36280307680",
+    "ean": "6938607375747",
+    "nom": "isinwheel® S9MAX Trottinette électrique 500W",
+    "prix": 29899,
+    "rrp": 44999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=36280307680&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s9max_1994cee0-76ff-4e03-9e0d-94ec5f4d67cf.png?v=1789612603",
+    "vu_le": "2026-12-16"
+   },
+   {
+    "source": "awin:59757",
+    "variante_id": "39772891467",
+    "ean": "6938607375747",
+    "nom": "isinwheel® S9MAX Trottinette électrique 500W pour adultes",
+    "prix": 29899,
+    "rrp": 44999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=39772891467&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_2de55699-9aaf-416b-8282-5c79af25999c.jpg?v=1733736269",
+    "vu_le": "2026-12-16"
+   },
+   {
+    "source": "awin:59757",
+    "variante_id": "42953421197",
+    "ean": "6938697453110",
+    "nom": "S9MAX  Trottinette électrique légère pour la ville 500W",
+    "prix": 29899,
+    "rrp": 44999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=42953421197&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s9max_1994cee0-76ff-4e03-9e0d-94ec5f4d67cf.png?v=1789612603",
+    "vu_le": "2026-12-16"
+   }
+  ],
+  "isinwheel-s9": [
+   {
+    "source": "awin:59757",
+    "variante_id": "39549006095",
+    "ean": "6938607375754",
+    "nom": "isinwheel® S9 Trottinette électrique 500W légère et pliable",
+    "prix": 17899,
+    "rrp": 39999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=39549006095&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/S9_1.png?v=1793844251",
+    "vu_le": "2026-12-16"
+   },
+   {
+    "source": "awin:59757",
+    "variante_id": "39549006097",
+    "ean": "6938607375730",
+    "nom": "isinwheel® S9/S9Pro Trottinette électrique 500W légère et pliable",
+    "prix": 17899,
+    "rrp": 39999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=39549006097&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/S9_1.png?v=1793844251",
+    "vu_le": "2026-12-16"
+   },
+   {
+    "source": "awin:59757",
+    "variante_id": "44475865138",
+    "ean": "6938697542180",
+    "nom": "isinwheel® S9 Trottinette électrique 500W légère et pliable",
+    "prix": 17899,
+    "rrp": 39999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=44475865138&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/S9-BTS-1.png?v=1785206762",
+    "vu_le": "2026-12-16"
+   }
+  ],
+  "isinwheel-gt2": [
+   {
+    "source": "awin:59757",
+    "variante_id": "36280307685",
+    "ean": "6938607375709",
+    "nom": "isinwheel® GT2/GT1 Trottinette électrique tout terrain 1200W pour adultes et adolescents",
+    "prix": 52899,
+    "rrp": 74999,
+    "url_affiliee": "https://www.awin1.com/pclick.php?p=36280307685&a=3099440&m=59757",
+    "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/GT2-12.webp?v=1749352005",
+    "vu_le": "2026-12-16"
+   }
+  ]
+ },
+ "a_classer": [
+  {
+   "ean": "6938607375778",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 43899,
+   "variante_id": "36280307682"
+  },
+  {
+   "ean": "6938607375785",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 48899,
+   "variante_id": "36280307683"
+  },
+  {
+   "ean": "6938607375815",
+   "nom": "isinwheel® Mini trottinette électrique à 3 roues pour enfants",
+   "prix": 12899,
+   "variante_id": "47129709639"
+  },
+  {
+   "ean": "6938607375792",
+   "nom": "isinwheel GT1 Trottinette électrique tout terrain 800W",
+   "prix": 39899,
+   "variante_id": "43993839812"
+  },
+  {
+   "ean": "6938607375808",
+   "nom": "isinwheel GT1 Trottinette électrique tout terrain 800W",
+   "prix": 46899,
+   "variante_id": "43993839813"
+  },
+  {
+   "ean": "6938606789088",
+   "nom": "Trottinette électrique tout terrain R3 800W",
+   "prix": 71999,
+   "variante_id": "39187933338"
+  },
+  {
+   "ean": "6938610485952",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 17899,
+   "variante_id": "44088586201"
+  },
+  {
+   "ean": "6938620510002",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 17899,
+   "variante_id": "44088586202"
+  },
+  {
+   "ean": "6938697453059",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 11899,
+   "variante_id": "44257767810"
+  },
+  {
+   "ean": "6938697453066",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 21899,
+   "variante_id": "44257767811"
+  },
+  {
+   "ean": "6938697453073",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 11899,
+   "variante_id": "44257767812"
+  },
+  {
+   "ean": "6938697453080",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 21899,
+   "variante_id": "44257767813"
+  },
+  {
+   "ean": "6938697453097",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 11899,
+   "variante_id": "44257767814"
+  },
+  {
+   "ean": "6938697453103",
+   "nom": "isinwheel S4 Trottinette Électrique pour Enfant",
+   "prix": 21899,
+   "variante_id": "44257767815"
+  },
+  {
+   "ean": "6938651609898",
+   "nom": "EB3 Vélo électrique tout-terrain pour la navette ou le hors-piste",
+   "prix": 125899,
+   "variante_id": "46317265474"
+  },
+  {
+   "ean": "6938651609904",
+   "nom": "EB3 Vélo électrique tout-terrain pour la navette ou le hors-piste",
+   "prix": 129899,
+   "variante_id": "46317265475"
+  },
+  {
+   "ean": "6938697453158",
+   "nom": "isinwheel GT1 Trottinette électrique tout terrain 800W",
+   "prix": 39899,
+   "variante_id": "43993839814"
+  },
+  {
+   "ean": "6938695502995",
+   "nom": "isinwheel GT1 Trottinette électrique tout terrain 800W",
+   "prix": 78999,
+   "variante_id": "43993839815"
+  },
+  {
+   "ean": "6938695502988",
+   "nom": "isinwheel GT1 Trottinette électrique tout terrain 800W",
+   "prix": 46899,
+   "variante_id": "43993839816"
+  },
+  {
+   "ean": "6938695330567",
+   "nom": "Fat Bike M60 Puissant : Pneus Tout-Terrain, 105km d'Autonomie & Batterie Amovible",
+   "prix": 89899,
+   "variante_id": "47050799347"
+  },
+  {
+   "ean": "6938695330574",
+   "nom": "Fat Bike M60 Puissant : Pneus Tout-Terrain, 105km d'Autonomie & Batterie Amovible",
+   "prix": 89899,
+   "variante_id": "47050799348"
+  },
+  {
+   "ean": "6938695489944",
+   "nom": "isinwheel UCityS Vélo électrique à cadre bas, batterie amovible, 88 km d’autonomie",
+   "prix": 129899,
+   "variante_id": "44355588343"
+  },
+  {
+   "ean": "6938697453035",
+   "nom": "Landturbo Pro Trottinette électrique tout-terrain 1250W",
+   "prix": 72899,
+   "variante_id": "42953421195"
+  },
+  {
+   "ean": "6938697453042",
+   "nom": "Landturbo Pro Trottinette électrique tout-terrain 1250W",
+   "prix": 138899,
+   "variante_id": "42953421196"
+  },
+  {
+   "ean": "6938697542197",
+   "nom": "Landturbo Pro Trottinette électrique tout-terrain 1250W",
+   "prix": 43899,
+   "variante_id": "44475865139"
+  },
+  {
+   "ean": "6938695490186",
+   "nom": "isinwheel MiniSpider Trottinette Électrique Enfant à 3 Roues (2-en-1)",
+   "prix": 17900,
+   "variante_id": "41924004119"
+  },
+  {
+   "ean": "6938697453202",
+   "nom": "isinwheel H7Pro Trottinette électrique 1200W avec siège",
+   "prix": 69899,
+   "variante_id": "44257767816"
+  },
+  {
+   "ean": "6938697453219",
+   "nom": "isinwheel H7Pro Trottinette électrique 1200W avec siège",
+   "prix": 70899,
+   "variante_id": "44257767817"
+  },
+  {
+   "ean": "6938697453226",
+   "nom": "isinwheel H7Pro Trottinette électrique 1200W avec siège",
+   "prix": 70899,
+   "variante_id": "44257767818"
+  },
+  {
+   "ean": "6938697453233",
+   "nom": "isinwheel H7Pro Trottinette électrique 1200W avec siège",
+   "prix": 71899,
+   "variante_id": "44257767819"
+  },
+  {
+   "ean": "6938697453004",
+   "nom": "GT4 Trottinette électrique tout-terrain à double moteur 2400W",
+   "prix": 89899,
+   "variante_id": "42953421203"
+  },
+  {
+   "ean": "6938697453011",
+   "nom": "GT4 Trottinette électrique tout-terrain à double moteur 2400W",
+   "prix": 91899,
+   "variante_id": "42953421204"
+  },
+  {
+   "ean": "6938697453028",
+   "nom": "GT4 Trottinette électrique tout-terrain à double moteur 2400W",
+   "prix": 93899,
+   "variante_id": "42953421205"
+  },
+  {
+   "ean": "6938697542142",
+   "nom": "GT4 Trottinette électrique tout-terrain à double moteur 2400W",
+   "prix": 69899,
+   "variante_id": "44475865140"
+  },
+  {
+   "ean": "6938697453196",
+   "nom": "JT52 Tapis de course 2 en 1",
+   "prix": 18999,
+   "variante_id": "45389745580"
+  },
+  {
+   "ean": "6938697453141",
+   "nom": "D2 Trottinette électrique tout-terrain 1000W",
+   "prix": 51999,
+   "variante_id": "42953421209"
+  },
+  {
+   "ean": "6938697453257",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 43899,
+   "variante_id": "43147902291"
+  },
+  {
+   "ean": "6938697453264",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 86999,
+   "variante_id": "43147902292"
+  },
+  {
+   "ean": "6938697542159",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 89899,
+   "variante_id": "44475865141"
+  },
+  {
+   "ean": "6938697542166",
+   "nom": "isinwheel® S-NOVA Pro Trottinette électrique tout-terrain 1000W",
+   "prix": 72899,
+   "variante_id": "44475865142"
+  },
+  {
+   "ean": "6938697542128",
+   "nom": "isinwheel GT1 DUAL Trottinette électrique tout-terrain à double moteur 1600W",
+   "prix": 54899,
+   "variante_id": "44963681812"
+  },
+  {
+   "ean": "6938697542135",
+   "nom": "isinwheel® GT4S Trottinette Électrique Tout-Terrain",
+   "prix": 69899,
+   "variante_id": "45313592805"
+  }
+ ]
+}

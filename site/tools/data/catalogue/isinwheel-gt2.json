@@ -1,0 +1,15 @@
+{
+ "slug": "isinwheel-gt2", "nom": "isinwheel GT2", "marque": "isinwheel", "ordre": 12, "publie": true,
+ "famille": "adulte-25", "categorie": "trottinette", "modes": ["achat"], "etat": "neuf",
+ "page": "isinwheel-gt2.html", "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/GT2-12.webp?v=1749352005", "image_l": 1600, "image_h": 1600,
+ "url_marchand": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w",
+ "source_prix": {"type": "awin-flux"},
+ "description": "Trottinette électrique tout-terrain, bridée à 25 km/h, 60 km d’autonomie annoncée, batterie amovible 720 Wh, moteur 1 200 W, 22 à 22,5 kg.",
+ "specs": {
+ "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "autonomie": {"valeur": 60, "unite": "km", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "batterie": {"valeur": 720, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"},
+ "poids": {"valeur": 22.5, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16", "note": "22 kg dans le bandeau de la page"},
+ "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/isinwheel-gt2-trottinette-electrique-tout-terrain-1200w", "verifie_le": "2026-12-16"}
+ }
+}

@@ -30,3 +30,13 @@ def test_ajouter_une_seule_ligne_par_jour(tmp_path):
     assert H.ajouter({'jour': '2026-12-15', 'prix': {}}, f) is False
     assert H.ajouter({'jour': '2026-12-16', 'prix': {}}, f) is True
     assert [l['jour'] for l in H.lire(f)] == ['2026-12-15', '2026-12-16']
+
+
+def test_ligne_porte_la_date_du_releve_augment(monkeypatch, tmp_path):
+    import datetime
+    f = str(tmp_path / 'h.jsonl')
+    monkeypatch.setattr(H, 'FICHIER', f)
+    import catalogue
+    monkeypatch.setattr(catalogue, 'date_releve', lambda dossier=None: datetime.date(2026, 12, 7))
+    H.main()
+    assert H.lire(f)[-1]['releve_augment'] == '2026-12-07'

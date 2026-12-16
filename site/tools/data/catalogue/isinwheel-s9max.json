@@ -1,0 +1,16 @@
+{
+ "slug": "isinwheel-s9max", "nom": "isinwheel S9MAX", "marque": "isinwheel", "ordre": 11, "publie": true,
+ "famille": "adulte-25", "categorie": "trottinette", "modes": ["achat"], "etat": "neuf",
+ "page": "isinwheel-s9max.html", "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/s9max_1994cee0-76ff-4e03-9e0d-94ec5f4d67cf.png?v=1789612603", "image_l": 1254, "image_h": 1254,
+ "url_marchand": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w",
+ "source_prix": {"type": "awin-flux"},
+ "description": "Trottinette électrique pliable à pneus pleins 10 pouces et double suspension, bridée à 25 km/h, 40 km d’autonomie annoncée, batterie 374 Wh, 16,5 kg.",
+ "specs": {
+ "vitesse_max": {"valeur": 25, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "vitesse_debridee": {"valeur": 35, "unite": "km/h", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "autonomie": {"valeur": 40, "unite": "km", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "batterie": {"valeur": 374, "unite": "Wh", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "poids": {"valeur": 16.5, "unite": "kg", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"},
+ "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w", "verifie_le": "2026-12-16"}
+ }
+}

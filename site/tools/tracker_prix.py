@@ -5,7 +5,7 @@
     python tools/tracker_prix.py --appliquer  # corrige aussi les prix sans ambiguïté dans les pages
 
 Sortie : tools/data/releve_AAAA-MM-JJ.json (historique), tools/data/etat_site.json (ce que le site affiche),
-tools/data/rapport.md (écarts). Code de sortie : 0 = rien à signaler, 1 = écart détecté, 2 = erreur de relevé.
+tools/data/rapport.md (écarts). Code de sortie : 0 = rien à signaler, 3 = prix différents de ceux du site, 2 = erreur de relevé.
 Une seule requête par exécution et par mode (2 au total) : lancer au plus une fois par jour."""
 import io, os, re, sys, json, glob, datetime, urllib.request
 if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
@@ -150,4 +150,4 @@ with io.open(DATA + 'rapport.md', 'w', encoding='utf-8') as r:
         if rest:
             r.write('- Autres écarts (grille, options, stock, nouveau modèle) : à traiter avec l’assistant.\n')
 print(io.open(DATA + 'rapport.md', encoding='utf-8').read())
-sys.exit(1 if ecarts else 0)
+sys.exit(3 if ecarts else 0)

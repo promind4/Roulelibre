@@ -18,8 +18,8 @@ def libelle(cmd):
 
 
 def code_acceptable(script, code):
-    """tracker_prix.py renvoie 1 quand des prix diffèrent de ceux du site : c'est un avertissement, pas une panne."""
-    return code == 0 or (os.path.basename(script) == 'tracker_prix.py' and code == 1)
+    """tracker_prix.py renvoie 3 quand des prix diffèrent de ceux du site : c'est un avertissement, pas une panne."""
+    return code == 0 or (os.path.basename(script) == 'tracker_prix.py' and code == 3)
 
 
 def etape(*cmd):

@@ -8,8 +8,9 @@ RELEVE = {
 }
 
 
-def test_charger_les_4_modeles_augment_dans_l_ordre():
-    assert [p['slug'] for p in C.charger()] == ['agaru-smart', 'agaru-ultra', 'circular-210-super', 'e-scooter-360']
+def test_charger_les_7_modeles_publies_dans_l_ordre():
+    assert [p['slug'] for p in C.charger()] == ['agaru-smart', 'agaru-ultra', 'circular-210-super', 'e-scooter-360',
+                                                'isinwheel-s9', 'isinwheel-s9max', 'isinwheel-gt2']
 
 
 def test_charger_ignore_les_modeles_non_publies(tmp_path):

@@ -172,6 +172,12 @@
     var h = decodeURIComponent(href);
     return /agaru-ultra/.test(h) ? 'agaru-ultra' : /agaru-smart/.test(h) ? 'agaru-smart' : /augment-360|360/.test(h) ? 'escooter-360' : 'autre';
   }
+  function marque(t, href) {
+    var m = t.getAttribute('data-marque');
+    if (m) return m;
+    var h = decodeURIComponent(href);
+    return /isinwheel\.fr|awinmid=59757|[?&]m=59757/.test(h) ? 'isinwheel' : /augment\.eco|awinmid=131358|mid=131358/.test(h) ? 'augment' : 'inconnue';
+  }
 
   // Clics : liens partenaires, vidéos, liens sortants, menu, liens et boutons internes, galerie, cookies
   document.addEventListener('click', function (e) {
@@ -179,7 +185,7 @@
     if (!t) return;
     if (t.tagName === 'A') {
       var href = t.getAttribute('href') || '';
-      if (/awin1\.com|augment\.eco|isinwheel\.fr/.test(href)) track('clic-partenaire', { marque: t.getAttribute('data-marque') || 'augment', produit: t.getAttribute('data-produit') || produit(href), texte: texte(t), zone: zone(t) });
+      if (/awin1\.com|augment\.eco|isinwheel\.fr/.test(href)) track('clic-partenaire', { marque: marque(t, href), produit: t.getAttribute('data-produit') || produit(href), texte: texte(t), zone: zone(t) });
       else if (/youtube\.com|youtu\.be/.test(href)) track('video-ouverte', { titre: texte(t.closest('article, li') || t), lien: href.slice(0, 80) });
       else if (/^https?:/.test(href) && href.indexOf(location.host) < 0 && href.indexOf('roulelibre.fr') < 0) track('clic-sortant', { domaine: href.split('/')[2], texte: texte(t) });
       else if (t.closest('nav')) track('clic-menu', { cible: href, texte: texte(t), zone: zone(t) });

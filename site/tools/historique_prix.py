@@ -39,13 +39,13 @@ def vraie_baisse(historique, slug, prix_du_jour, jour, fenetre=30, seuil=0.05):
 
 def main():
     sys.path.insert(0, S + 'tools')
-    from catalogue import charger, offre, releve_augment
+    from catalogue import charger, offre, releve_augment, date_releve
     jour, rel = datetime.date.today().isoformat(), releve_augment()
     prix = {}
     for p in charger(publies_seulement=False):
         o = offre(p, rel)
         prix[p['slug']] = {'achat': o['achat'] if o else None, 'mensuel_min': o['mensuel_min'] if o else None}
-    print('Historique des prix :', 'ligne ajoutée' if ajouter({'jour': jour, 'prix': prix}) else 'déjà à jour', 'pour', jour)
+    print('Historique des prix :', 'ligne ajoutée' if ajouter({'jour': jour, 'releve_augment': date_releve().isoformat(), 'prix': prix}, FICHIER) else 'déjà à jour', 'pour', jour)
 
 
 if __name__ == '__main__':

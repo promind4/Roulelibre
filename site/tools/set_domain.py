@@ -13,7 +13,7 @@ OG = SITE + '/img/og.jpg'
 sys.path.insert(0, S + 'tools')
 from faq_accueil import FAQ
 
-from catalogue import charger, marques, offre, releve_augment
+from catalogue import charger, date_prix, image_produit, marques, offre, releve_augment
 
 CATALOGUE = charger()
 MARQUES = marques()
@@ -34,11 +34,15 @@ def prix_ld(c):
 
 
 def product(p):
-    """Balisage Product d'un modèle du catalogue : prix et disponibilité viennent du relevé, jamais du code."""
+    """Balisage Product d'un modèle du catalogue : prix et disponibilité viennent du relevé ou du flux, jamais du code.
+    Sans prix connu (modèle absent du flux), le produit est décrit sans Offer."""
     o, mq = offre(p, RELEVE), MARQUES[p['marque']]
-    desc = p['description']
+    ld = {'@type': 'Product', 'name': p['nom'], 'description': p['description'], 'brand': {'@type': 'Brand', 'name': mq['nom']},
+          'image': image_produit(p, SITE)}
+    if not o or not (o['achat'] or o['mensuel_min']):
+        return ld
     if o['mensuel_min'] and 'location' in p['modes']:
-        desc += (' Uniquement en abonnement, dès %s €/mois.' if p['modes'] == ['location'] else ' Location dès %s €/mois.') % eur_fr(o['mensuel_min'])
+        ld['description'] += (' Uniquement en abonnement, dès %s €/mois.' if p['modes'] == ['location'] else ' Location dès %s €/mois.') % eur_fr(o['mensuel_min'])
     offer = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': prix_ld(o['achat'] or o['mensuel_min']), 'url': p['url_marchand'],
              'availability': DISPO.get(o['stock'], 'https://schema.org/OutOfStock'),
              'seller': {'@type': 'Organization', 'name': mq['vendeur']['nom'], 'url': mq['vendeur']['url']}}
@@ -47,17 +51,18 @@ def product(p):
     if not o['achat']:
         offer['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': prix_ld(o['mensuel_min']), 'priceCurrency': 'EUR', 'unitText': 'MONTH',
                                        'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'MON'}}
-    return {'@type': 'Product', 'name': p['nom'], 'description': desc, 'brand': {'@type': 'Brand', 'name': mq['nom']},
-            'image': SITE + '/img/' + p['image'], 'offers': offer}
+    ld['offers'] = offer
+    return ld
 
 
 PRODUCTS = [product(p) for p in CATALOGUE]
 PAGES_PRODUITS = {p['page']: p['nom'] for p in CATALOGUE}
+PRODUITS_ACCUEIL = [product(p) for p in CATALOGUE if p['marque'] == 'augment']  # jusqu'au lot 4 (accueil et comparatif multi-marques)
 
 
 def durees(g):
     d = sorted(g, key=int)
-    return ', '.join(d[:-1]) + ' ou ' + d[-1]
+    return d[0] if len(d) == 1 else ', '.join(d[:-1]) + ' ou ' + d[-1]
 
 
 def bornes(g):
@@ -82,6 +87,20 @@ def prix_llms(R):
     lignes.append('- E-scooter 360 : %s € à l\'achat. Location : %s mois, acompte de %s à %s €, de %s à %s €/mois.'
                   % (eur_fr(x['achat']), durees(x['grille']), eur_fr(a0), eur_fr(a1), eur_fr(m0), eur_fr(m1)))
     return '\n'.join(lignes)
+
+def prix_llms_autres(R):
+    """Bloc de fin de llms.txt pour les modèles des autres marques (flux AWIN) ; '' s'il n'y en a aucun de publié avec une offre."""
+    lignes = []
+    for p in CATALOGUE:
+        if p['source_prix']['type'] != 'awin-flux':
+            continue
+        o = offre(p, R)
+        if not o or not o['achat']:
+            continue
+        domaine = re.sub(r'^www\.', '', urllib.parse.urlparse(MARQUES[p['marque']]['vendeur']['url']).netloc)
+        lignes.append('- [%s](%s/%s) : %s € à l\'achat (prix relevé le %s sur %s, lien partenaire AWIN).'
+                      % (p['nom'], SITE, p['page'][:-5], eur_fr(o['achat']), date_prix(p, R).strftime('%d/%m/%Y'), domaine))
+    return '\n## Autres marques (France, achat seul)\n\n' + '\n'.join(lignes) + '\n' if lignes else ''
 
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Cours d’Albret', 'addressLocality': 'Bordeaux', 'postalCode': '33000', 'addressCountry': 'FR'},
@@ -120,6 +139,9 @@ PAGES = {
 }
 LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'comparateur.html': 'Comparatif', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
+for p in CATALOGUE:
+    PAGES.setdefault(p['page'], ('/' + p['page'][:-5], 'website'))
+    LABELS.setdefault(p['page'], p['nom'])
 
 def umami_tag():
     """Balise Umami (auto-hébergé sur le VPS) : écrite seulement si tools/data/umami.json contient un website_id."""
@@ -194,11 +216,11 @@ for f, (path, kind) in PAGES.items():
                             'inLanguage': 'fr-FR', 'isPartOf': {'@id': SITE + '/#site'}, 'dateModified': maj}]
     if f == 'index.html':
         graph.append({'@type': 'ItemList', 'name': 'Véhicules électriques Augment vendus en France',
-                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUCTS)]})
+                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUITS_ACCUEIL)]})
         graph.append(faqpage(FAQ))
     if f == 'comparateur.html':
         graph.append({'@type': 'ItemList', 'name': 'Comparatif Agaru Smart, Agaru Ultra, E-scooter 360, Circular 210 Super',
-                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUCTS)]})
+                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': pr} for i, pr in enumerate(PRODUITS_ACCUEIL)]})
         pairs = faq_from_page(html)
         if pairs:
             graph.append(faqpage(pairs))
@@ -273,6 +295,6 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 - Retour possible dans les 14 premiers jours de l'abonnement ; option d'achat à tout moment.
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
-''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, prix_llms(RELEVE)))
+''' % (NAME, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, prix_llms(RELEVE)) + prix_llms_autres(RELEVE))
 io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')

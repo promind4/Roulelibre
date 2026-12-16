@@ -58,6 +58,26 @@ def offre(produit, releve=None, flux_marque=None):
     raise ValueError('source_prix inconnue : %s' % src['type'])
 
 
+def date_prix(produit, releve=None, flux_marque=None):
+    """Date des prix affichés : relevé augment.eco (tracker) ou date vu_le de l'offre la moins chère (flux AWIN)."""
+    if produit['source_prix']['type'] == 'tracker-augment':
+        return date_releve()
+    o = offre(produit, releve, flux_marque)
+    if not o or not o.get('vu_le'):
+        raise ValueError('aucune offre dans le flux pour %s : date des prix indéterminée' % produit['slug'])
+    return datetime.date.fromisoformat(o['vu_le'][:10])
+
+
+def eur(cents, dec=True):
+    """Montant en centimes -> texte HTML français : 52899 -> '528,99&nbsp;€', 199000 -> '1&nbsp;990&nbsp;€'."""
+    v = cents / 100.0
+    s = ('%.2f' % v).replace('.', ',') if dec and v != int(v) else '%d' % v
+    if len(s.split(',')[0]) > 3:
+        a, *b = s.split(',')
+        s = a[:-3] + '&nbsp;' + a[-3:] + (',' + b[0] if b else '')
+    return s + '&nbsp;€'
+
+
 def url_affiliee(marque, url_cible, mq=None):
     """Lien profond AWIN (déjà échappé pour un attribut HTML)."""
     mid = (mq or marques())[marque]['awinmid']
@@ -82,3 +102,9 @@ def date_releve(dossier=None):
     if not jours:
         raise FileNotFoundError('aucun relevé daté dans %s' % d)
     return datetime.date.fromisoformat(jours[-1])
+
+
+def image_produit(produit, site):
+    """URL absolue de l'image principale : fichier local de site/img/ ou image distante fournie par le flux."""
+    img = produit['image']
+    return img if img.startswith(('http://', 'https://')) else site.rstrip('/') + '/img/' + img

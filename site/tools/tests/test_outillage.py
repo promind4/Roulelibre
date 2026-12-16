@@ -52,7 +52,9 @@ def test_serve_refuse_port_occupe_toutes_interfaces():
 
 def test_code_acceptable():
     import build
-    assert build.code_acceptable('tracker_prix.py', 1) is True
+    assert build.code_acceptable('tracker_prix.py', 3) is True
+    assert build.code_acceptable('tracker_prix.py', 1) is False
+    assert build.code_acceptable('flux_awin.py', 3) is False
     assert build.code_acceptable('tracker_prix.py', 2) is False
     assert build.code_acceptable('flux_awin.py', 1) is False
     assert build.code_acceptable('tracker_prix.py', 0) is True
