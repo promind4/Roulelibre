@@ -132,7 +132,7 @@ def encadre_decision(p, texte_bouton=None):
     o = offre(p)
     specs = p.get('specs', {})
     dl = ''.join(_spec(p, k) for k, _ in SPECS_CLES if k in specs)
-    bouton = lien_partenaire(p, texte_bouton or 'Voir l’offre sur %s' % domaine(p))
+    bouton = lien_partenaire(p, texte_bouton or 'Voir l’offre')
     haut = badge_mode(p)          # date du relevé : données et JSON-LD seulement, jamais affichée (lot F)
     return ('<aside class="decision" aria-label="L’essentiel">%s'
             '%s<dl class="decision__specs">%s</dl>%s<div class="decision__cta">%s</div></aside>') % (
@@ -299,3 +299,43 @@ def boutons_avec_fiche(boutons, produits):
             sortie.append('<a class="btn btn--light" href="%s">Voir la fiche</a>' % url_fiche(p))
         sortie.append(b)
     return sortie
+
+
+# ---------- Caractéristiques en pictogrammes (lot H) ----------
+# Icônes au tracé Lucide (licence ISC), intégrées en SVG : valeur en gras, libellé en gris, comme sur la fiche du marchand.
+_SVG = ('<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>')
+ICONES = {
+    'moteur': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    'batterie': '<rect width="16" height="10" x="2" y="7" rx="2"/><path d="M22 11v2"/><path d="M6 11v2"/><path d="M10 11v2"/><path d="M14 11v2"/>',
+    'vitesse_max': '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    'autonomie': '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    'poids': '<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>',
+    'charge_max': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7"/>',
+    'pneus': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v6"/><path d="M12 16v6"/><path d="M2 12h6"/><path d="M16 12h6"/>',
+    'roues': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v6"/><path d="M12 16v6"/><path d="M2 12h6"/><path d="M16 12h6"/>',
+    'freins': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M12 2a10 10 0 0 1 10 10"/>',
+    'suspensions': '<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>',
+    'etancheite': '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    'age_min': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    'garantie': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+}
+ORDRE_PICTOS = ('moteur', 'batterie', 'vitesse_max', 'autonomie', 'poids', 'charge_max', 'age_min', 'roues', 'pneus', 'freins',
+                'suspensions', 'etancheite', 'garantie')
+LIBELLES_PICTOS = dict(LIBELLES, vitesse_max='Vitesse maximale', autonomie='Autonomie annoncée')
+
+
+def pictos(p):
+    """Rangée de caractéristiques sous le bloc produit (remplace les vignettes et le tableau « Fiche technique complète ») :
+    données du catalogue seulement, dans l'ordre ORDRE_PICTOS ; ligne « voie privée » sous la vitesse au-delà de 25 km/h."""
+    specs = p.get('specs', {})
+    items = []
+    for k in ORDRE_PICTOS:
+        if k not in specs:
+            continue
+        note = '<span class="picto__note">%s</span>' % VOIE_PRIVEE if k == 'vitesse_max' and voie_privee(p) else ''
+        items.append('<li class="picto">%s<strong>%s</strong><span>%s</span>%s</li>'
+                     % (_SVG % ICONES[k], valeur_spec(specs[k]), LIBELLES_PICTOS[k], note))
+    n = len(items) if len(items) <= 6 else -(-len(items) // 2)          # 6 par ligne au plus, lignes équilibrées (7 -> 4 + 3)
+    return ('<section class="pictos" aria-label="Caractéristiques"><ul class="pictos__liste" style="--n: %d">%s</ul>'
+            '<p class="pictos__source">Caractéristiques annoncées par le fabricant.</p></section>' % (n, ''.join(items)))

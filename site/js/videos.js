@@ -33,7 +33,46 @@
     { id: 'wXfl3QA_Mfs', model: 'agaru', lang: 'Français', channel: 'Augment', official: true, short: true,
       title: 'La trottinette sans prise de tête' },
     { id: 'Jm-ktmSit1Y', model: 'agaru', lang: 'Français', channel: 'Augment', official: true, short: true,
-      title: 'Pourquoi acheter une trottinette alors que vous pouvez louer ?' }
+      title: 'Pourquoi acheter une trottinette alors que vous pouvez louer ?' },
+    // ISINWHEEL:START (généré par tools/fiches_produits.py depuis tools/data/releve_isinwheel.json, ne pas modifier à la main)
+    {"id": "dI4hiwCT6ZA", "model": "isinwheel-s9", "channel": "isinwheel", "title": "Présentation de l’isinwheel S9", "official": true},
+    {"id": "79P3nNr4dXE", "model": "isinwheel-s9", "channel": "isinwheel", "title": "Déballage de l’isinwheel S9", "official": true},
+    {"id": "sVCYwaISgKk", "model": "isinwheel-s9", "channel": "Mc Aventure", "title": "Moins de 210 € : une vraie trottinette électrique à ce prix ? Test complet de l’isinwheel S9", "lang": "Français"},
+    {"id": "8vZvD5YrMAY", "model": "isinwheel-s9max", "channel": "isinwheel", "title": "Présentation de l’isinwheel S9MAX", "official": true},
+    {"id": "l2BB4pWUoCw", "model": "isinwheel-s9max", "channel": "isinwheel", "title": "Montage et prise en main de la S9MAX", "official": true},
+    {"id": "cmhmkcK9F5w", "model": "isinwheel-gt2", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT2", "official": true},
+    {"id": "xfc88GOOW9c", "model": "isinwheel-h7pro", "channel": "isinwheel", "title": "Présentation de l’isinwheel H7 Pro", "official": true},
+    {"id": "__5Rjrz6Bbs", "model": "isinwheel-h7pro", "channel": "Mc Aventure", "title": "Peut-on encore appeler cela une draisienne ? Déballage et test complet de l’isinwheel H7 Pro", "lang": "Français"},
+    {"id": "kcGQRZHnUIs", "model": "isinwheel-h7pro", "channel": "PikaShoute", "title": "J’ai trouvé la moto électrique parfaite pour la ville ? isinwheel H7 Pro", "lang": "Français"},
+    {"id": "H_cI_LcaFVo", "model": "isinwheel-h7pro", "channel": "Tazkiller85", "title": "isinwheel H7 Pro : test et avis", "lang": "Français"},
+    {"id": "wUfDuaczta8", "model": "isinwheel-s-nova-pro", "channel": "isinwheel", "title": "Présentation de l’isinwheel S-Nova Pro", "official": true},
+    {"id": "Z8rrHgwiPqA", "model": "isinwheel-s-nova-pro", "channel": "isinwheel", "title": "Déballage de l’isinwheel S-Nova Pro", "official": true},
+    {"id": "78570EqEE3o", "model": "isinwheel-gt1", "channel": "isinwheel", "title": "Présentation de l’isinwheel GT1", "official": true},
+    {"id": "zz9XHusqmvk", "model": "isinwheel-gt1-dual", "channel": "isinwheel", "title": "Présentation de l’isinwheel GT1 Dual", "official": true},
+    {"id": "p2DgeBqkMic", "model": "isinwheel-gt1-dual", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT1 Dual", "official": true},
+    {"id": "EeOurUmQbB0", "model": "isinwheel-gt1-dual", "channel": "Nord Domotique ", "title": "Test de l’isinwheel GT1 Dual 1600 W : une trottinette tout-terrain qui surprend", "lang": "Français"},
+    {"id": "h2tGtcv4rlg", "model": "isinwheel-gt2-pro", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT2 Pro", "official": true},
+    {"id": "Wk01hbGvDE8", "model": "isinwheel-gt4", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT4", "official": true},
+    {"id": "LIKytSdRLRw", "model": "isinwheel-gt4", "channel": "Tazkiller85", "title": "isinwheel GT4 double moteur : test et avis", "lang": "Français"},
+    {"id": "slfwJUMeGJc", "model": "isinwheel-gt4", "channel": "CYBERTECH 2099", "title": "isinwheel GT4 : une vraie machine tout-terrain pour ce prix ?", "lang": "Français"},
+    {"id": "tRzfAbi4upY", "model": "isinwheel-gt4", "channel": "PikaShoute", "title": "Je ne m’attendais pas à ça… isinwheel GT4, test complet", "lang": "Français"},
+    {"id": "Qcbk7r7_zHM", "model": "isinwheel-d1-plus", "channel": "isinwheel", "title": "Présentation de l’isinwheel D1 Plus", "official": true},
+    {"id": "Kgb2LHKY6uA", "model": "isinwheel-d2", "channel": "isinwheel", "title": "Présentation de l’isinwheel D2", "official": true},
+    {"id": "eWrcxA8HoQU", "model": "isinwheel-d2", "channel": "isinwheel", "title": "Déballage de l’isinwheel D2", "official": true},
+    {"id": "xTwUaA_YyqE", "model": "isinwheel-r3", "channel": "Circooter", "title": "Présentation de la Circooter R3 (Raptor)", "official": true},
+    {"id": "BMOJFrisvqg", "model": "isinwheel-s7", "channel": "isinwheel", "title": "Présentation de l’isinwheel S7", "official": true},
+    {"id": "IHD4BuCUpLs", "model": "isinwheel-s7", "channel": "isinwheel", "title": "Déballage de l’isinwheel S7", "official": true},
+    {"id": "j8PlV-M6lYI", "model": "isinwheel-k6", "channel": "isinwheel", "title": "Présentation de l’isinwheel K6", "official": true},
+    {"id": "XwrHjWhcB-M", "model": "isinwheel-minispider", "channel": "isinwheel", "title": "Présentation de l’isinwheel Mini Spider", "official": true},
+    {"id": "Jpf-TrE7Ds0", "model": "isinwheel-minispider", "channel": "isinwheel", "title": "Déballage de l’isinwheel Mini Spider", "official": true},
+    {"id": "QcqxoWjAaxg", "model": "isinwheel-a12", "channel": "isinwheel", "title": "Déballage de l’isinwheel A12", "official": true},
+    {"id": "WlVrULmljRo", "model": "isinwheel-a14", "channel": "isinwheel", "title": "Présentation de l’isinwheel A14", "official": true},
+    {"id": "jkKTBin757Q", "model": "isinwheel-eb1s", "channel": "isinwheel", "title": "Déballage de l’isinwheel EB1S", "official": true},
+    {"id": "Eymz_OLLaGg", "model": "isinwheel-u4", "channel": "isinwheel", "title": "Déballage de l’isinwheel U4", "official": true},
+    {"id": "CjgbLFtBGww", "model": "isinwheel-ucitys", "channel": "isinwheel", "title": "Déballage de l’isinwheel U City S", "official": true},
+    {"id": "nVYl_E8-Zw0", "model": "isinwheel-m60", "channel": "isinwheel", "title": "Présentation de l’isinwheel M60", "official": true},
+    {"id": "BoGMIGO7CxA", "model": "isinwheel-m60", "channel": "isinwheel", "title": "Déballage de l’isinwheel M60", "official": true},
+    // ISINWHEEL:END
   ];
 
   function esc(s) {
@@ -103,7 +142,8 @@
     filters.addEventListener('change', function (e) {
       var f = e.target.value;
       document.querySelectorAll('[data-videos] .video').forEach(function (li) {
-        var show = f === 'all' || (f === 'official' ? li.dataset.official === '1' : li.dataset.model === f);
+        var show = f === 'all' || (f === 'official' ? li.dataset.official === '1' :
+          f === 'isinwheel' ? li.dataset.model.indexOf('isinwheel-') === 0 : li.dataset.model === f);
         li.hidden = !show;
       });
       document.querySelectorAll('[data-video-group]').forEach(function (g) {

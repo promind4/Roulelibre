@@ -10,7 +10,7 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-r3.webp", "galerie": ["produits/isinwheel-r3-g1.webp", "produits/isinwheel-r3-g2.webp", "produits/isinwheel-r3-g3.webp", "produits/isinwheel-r3-g4.webp"],
+ "image": "produits/isinwheel-r3.webp", "galerie": ["produits/isinwheel-r3-g1.webp", "produits/isinwheel-r3-g2.webp", "produits/isinwheel-r3-g3.webp", "produits/isinwheel-r3-g4.webp", "produits/isinwheel-r3-g5.webp", "produits/isinwheel-r3-g6.webp", "produits/isinwheel-r3-g7.webp", "produits/isinwheel-r3-g8.webp", "produits/isinwheel-r3-g9.webp"],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/5_f0bedc83-3e1e-4eed-b4cd-0e98a471ec92.jpg?v=1693213784",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -20,6 +20,7 @@
  },
  "description": "Trottinette électrique tout-terrain, moteur 800 W, batterie 48 V 15 Ah, 40 km d’autonomie annoncée, 200 kg de charge maximale.",
  "specs": {
+  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"},
   "vitesse_max": {
    "valeur": 45,
    "unite": "km/h",

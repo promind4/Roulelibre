@@ -4,14 +4,15 @@
     python tools/fiches_produits.py      (après pages_produits.py, avant build_articles.py et set_domain.py)
 L'essentiel d'abord (prix, 5 caractéristiques, bouton marchand) ; le détail se lit dans l'avis ou chez le marchand.
 Toutes les données viennent du catalogue et des relevés : rien n'est écrit ici."""
-import os, re, sys, html
+import io, os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
-from catalogue import charger, chemin_fiche, url_avis, offre, date_prix, lien_partenaire, marques, releve_marchand
+from catalogue import url_fiche, charger, chemin_fiche, url_avis, offre, date_prix, lien_partenaire, marques, releve_marchand
 from composants import (badge_mode, prix_html, domaine, cartes_alternatives, image_carte, est_photo, typo, fil_ariane,
-                        specs_fiche, fiche_technique, alerte_vitesse)
+                        alerte_vitesse, pictos)
 from gabarit import gabarit, ecrire
+from versions import VIDEOS_JS
 
 TYPES = {'trottinette': 'Trottinette électrique', 'scooter': 'Scooter électrique pliable', 'velo': 'Vélo électrique',
          'trottinette-enfant': 'Trottinette électrique pour enfant', 'moto-enfant': 'Moto électrique pour enfant'}
@@ -71,9 +72,10 @@ def vignette(img):
 
 
 def galerie(p):
-    """Zone image de la fiche : grande image dans un cadre carré, puis vignettes (image principale + p['galerie'], 5 au plus).
+    """Zone image de la fiche : grande image dans un cadre carré, puis vignettes défilantes (image principale + p['galerie'] :
+    toutes les photos de la fiche du marchand, lot H).
     Une vignette remplace la grande image (main.js) ; sans JS, elle ouvre l'image. Une seule image : pas de vignettes."""
-    vues = [p['image']] + [g for g in p.get('galerie', []) if g != p['image']][:4]
+    vues = [p['image']] + [g for g in p.get('galerie', []) if g != p['image']]
     mode = cadrage(p['image'])
     grande = '<figure class="fiche__img fiche__img--%s">%s</figure>' % (mode, image_principale(p))
     if len(vues) == 1:
@@ -102,21 +104,77 @@ def note_txt(n):
     return ('%.1f' % float(n)).replace('.', ',')
 
 
+MOIS_COURT = ('janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.')
+
+
+def etoiles(n):
+    """Cinq étoiles, pleines jusqu'à la note arrondie (décor : la note est écrite en clair à côté)."""
+    k = int(round(float(n)))
+    return '<span class="etoiles" aria-hidden="true">%s<span class="etoiles__off">%s</span></span>' % ('★' * k, '★' * (5 - k))
+
+
+def date_avis(d):
+    """'2026-08-23 09:35:00 UTC' -> 'août 2026'."""
+    try:
+        return '%s %s' % (MOIS_COURT[int(d[5:7]) - 1], d[:4])
+    except (ValueError, IndexError):
+        return ''
+
+
 def avis_clients(p):
-    """(lien court sous le nom, section « Avis clients ») depuis le relevé du marchand : note, nombre d'avis, 3 extraits
-    d'acheteurs vérifiés sans nom. Pas de note dans le JSON-LD (avis publiés sur un autre site)."""
-    m = releve_marchand(p['marque'])['modeles'].get(p['slug'], {})
+    """(lien court sous le nom, section « Avis clients ») depuis le relevé de la fiche du marchand (Judge.me) : note, répartition,
+    photos clients, avis d'acheteurs vérifiés écrits sur ce modèle (aucun avis partagé avec un autre modèle), auteur en prénom
+    et initiale. Pas de note dans le JSON-LD (avis publiés sur un autre site)."""
+    r = releve_marchand(p['marque'])
+    m = r['modeles'].get(p['slug'], {})
     if not m.get('nb_avis'):
         return '', ''
     note, nb = note_txt(m['note']), int(m['nb_avis'])
     court = ('<a class="fiche__etoiles" href="#avis"><span aria-hidden="true">★</span> %s/5 <span>· %d avis</span></a>' % (note, nb))
-    extraits = ''.join('<li><blockquote><p>%s</p></blockquote><p class="fiche__avis-meta">Achat vérifié</p></li>'
-                       % esc(a['texte']) for a in m.get('avis', []))
-    bloc = ('<section class="fiche__bloc" id="avis" aria-labelledby="avis-t"><h2 id="avis-t">Avis clients</h2>'
-            '<p class="fiche__avis-synth"><strong>%s/5</strong> · %d avis publiés sur %s</p>%s<p>%s</p></section>'
-            % (note, nb, domaine(p), '<ul class="fiche__avis-liste">%s</ul>' % extraits if extraits else '',
-               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost')))
+    rep = dict((int(k), int(v)) for k, v in m.get('repartition', []))
+    barres = ''.join('<li><span>%d&nbsp;★</span><span class="avis-c__barre"><i style="width:%d%%"></i></span><span>%d</span></li>'
+                     % (k, round(100 * rep.get(k, 0) / max(1, sum(rep.values()))), rep.get(k, 0)) for k in range(5, 0, -1)) if rep else ''
+    bq = r.get('boutique', {})
+    boutique = ('<p class="avis-c__boutique"><strong>%s</strong> avis vérifiés sur la boutique %s%s, selon Judge.me</p>'
+                % (format(int(bq['nb_avis']), ',').replace(',', '&nbsp;'), domaine(p),
+                   ', classée dans le top&nbsp;5&nbsp;% de ses boutiques' if bq.get('top_5') else '')) if bq.get('nb_avis') else ''
+    photos = [(ph, a['auteur']) for a in m.get('avis', []) for ph in a.get('photos', [])]
+    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul>%s</ul></div>' % ''.join(
+        '<li><a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="96" height="96" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a></li>'
+        % (esc(ph), esc(ph.replace('width=1024', 'width=240')), esc(au)) for ph, au in photos[:8])) if photos else ''
+    cartes = []
+    for a in m.get('avis', []):
+        ph = ''.join('<a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="72" height="72" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a>'
+                     % (esc(x), esc(x.replace('width=1024', 'width=240')), esc(a['auteur'])) for x in a.get('photos', [])[:3])
+        cartes.append('<li class="avis-c__item"><p class="avis-c__tete">%s<span class="sr-only">%d sur 5</span> <strong>%s</strong> · %s · Achat vérifié</p>'
+                      '%s<blockquote><p>%s</p></blockquote>%s</li>'
+                      % (etoiles(a['note']), a['note'], esc(a['auteur']), date_avis(a.get('date', '')),
+                         '<p class="avis-c__titre">%s</p>' % esc(a['titre']) if a.get('titre') else '', esc(a['texte']),
+                         '<div class="avis-c__pics">%s</div>' % ph if ph else ''))
+    bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t"><h2 id="avis-t">Avis clients</h2>'
+            '<div class="avis-c__resume"><div class="avis-c__note">%s<p><strong>%s sur 5</strong><br>%d avis sur %s</p></div>'
+            '%s%s</div>%s%s<p class="avis-c__plus">%s</p>'
+            '<p class="avis-c__source">Avis publiés par des acheteurs vérifiés sur %s, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris.</p></section>'
+            % (etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
+               boutique, galerie, '<ul class="avis-c__liste">%s</ul>' % ''.join(cartes) if cartes else '',
+               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost'), domaine(p)))
     return court, bloc
+
+
+# Fiches Augment : vidéos déjà listées dans js/videos.js sous la clé du modèle (Agaru Smart et Ultra partagent la même trottinette)
+VIDEOS_AUGMENT = {'agaru-smart': 'agaru', 'agaru-ultra': 'agaru', 'e-scooter-360': '360'}
+
+
+def videos(p):
+    """Rangée de vidéos du modèle (js/videos.js, lecteur chargé au clic), quand le relevé du marchand en a."""
+    cle = VIDEOS_AUGMENT.get(p['slug'])
+    if not cle:
+        if not releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos'):
+            return ''
+        cle = p['slug']
+    return ('<section class="fiche__bloc fiche__videos" aria-labelledby="videos-t"><h2 id="videos-t">Vidéos</h2>'
+            '<ul class="videos__grid" role="list" data-videos="%s"></ul></section>'
+            '<script src="/js/videos.js?v=%s" defer></script>' % (cle, VIDEOS_JS))
 
 
 def fiche(p, dossier=S):
@@ -158,18 +216,15 @@ def fiche(p, dossier=S):
           %(prix)s
           %(simu)s
           <ul class="fiche__forts">%(forts)s</ul>
-          %(specs)s
           %(alerte)s
           <div class="fiche__cta">%(bouton)s%(note)s</div>
           %(service)s
         </div>
       </div>
-      %(pourqui)s
+      %(pictos)s
+      %(videos)s
       %(avis_bloc)s
-      <section class="fiche__bloc" aria-labelledby="tech-t">
-        <h2 id="tech-t">Fiche technique complète</h2>
-        <details class="fiche__tech" open><summary>Toutes les caractéristiques</summary>%(tech)s</details>
-      </section>
+      %(pourqui)s
       %(avis)s
       %(alts)s
       %(faq)s
@@ -179,12 +234,44 @@ def fiche(p, dossier=S):
         fil=fil_ariane(p, dossier), img=galerie(p), type=TYPES[p['categorie']], marque=esc(mq['nom']), nom=esc(p['nom']),
         mode='<div class="fiche__mode">%s</div>' % mode if mode else '', domaine=domaine(p), note='<p class="fiche__note">Le prix affiché par le marchand au moment de la commande fait foi.</p>' if o else '',
         prix=prix_html(p, o).replace('decision__prix', 'fiche__prix'),
-        simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), specs=specs_fiche(p), alerte=alerte_vitesse(p),
-        bouton=lien_partenaire(p, 'Voir l’offre sur %s' % domaine(p)), pourqui=pourqui, etoiles=etoiles, avis_bloc=avis_bloc, service=service(p), tech=fiche_technique(p), avis=avis,
+        simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), pictos=pictos(p), videos=videos(p), alerte=alerte_vitesse(p),
+        bouton=lien_partenaire(p, 'Voir l’offre'), pourqui=pourqui, etoiles=etoiles, avis_bloc=avis_bloc, service=service(p), avis=avis,
         alts=cartes_alternatives(p['alternatives'], TOUS), faq=faq)
     ecrire(dossier, chemin_fiche(p), head, main, foot)
 
 
+def maj_videos_js(dossier=S):
+    """Vidéos des modèles du relevé marchand dans js/videos.js (bloc ISINWHEEL), une ligne par vidéo : model = slug de la fiche."""
+    import json
+    lignes = []
+    for p in charger():
+        for v in releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', []):
+            d = {'id': v['id'], 'model': p['slug'], 'channel': v['chaine'], 'title': v['titre']}
+            if v['langue']:                     # langue connue seulement (vidéos officielles non visionnées : rien d'affirmé)
+                d['lang'] = v['langue']
+            if v.get('officielle'):
+                d['official'] = True
+            if v.get('short'):
+                d['short'] = True
+            lignes.append('    ' + json.dumps(d, ensure_ascii=False) + ',')
+    groupes = [(p, releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos')) for p in charger()]
+    blocs = ''.join(('      <div class="videos__groupe" data-video-group>\n        <h2 class="videos__modele" id="v-%s">%s</h2>\n'
+                     '        <p class="videos__fiches">Voir la fiche <a href="%s">%s</a></p>\n'
+                     '        <ul class="videos__grid" role="list" data-videos="%s" aria-labelledby="v-%s"></ul>\n      </div>\n')
+                    % (p['slug'], esc(p['nom']), url_fiche(p), esc(p['nom']), p['slug'], p['slug']) for p, v in groupes if v)
+    page = dossier + 'videos.html'
+    h = io.open(page, encoding='utf-8').read()
+    a, b = h.index('<!-- ISINWHEEL-GROUPES:START'), h.index('      <!-- ISINWHEEL-GROUPES:END')
+    debut = h.index(chr(10), a) + 1
+    io.open(page, 'w', encoding='utf-8', newline='').write(h[:debut] + blocs + h[b:])
+    chemin = dossier + 'js/videos.js'
+    s = io.open(chemin, encoding='utf-8').read()
+    a, b = s.index('// ISINWHEEL:START'), s.index('    // ISINWHEEL:END')
+    debut = s.index(chr(10), a) + 1
+    io.open(chemin, 'w', encoding='utf-8', newline='').write(s[:debut] + ''.join(l + chr(10) for l in lignes) + s[b:])
+
+
 if __name__ == '__main__':
+    maj_videos_js()
     for p in charger():
         fiche(p)

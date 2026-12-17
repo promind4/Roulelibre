@@ -71,7 +71,7 @@ def test_encadre_achat_seul_isinwheel():
 
 def test_encadre_location_seule_et_mixte():
     h = K.encadre_decision(TOUS['circular-210-super'])
-    assert 'dès' in h and '/mois' in h and 'notice-reg' not in h and 'sur augment.eco' in h
+    assert 'dès' in h and '/mois' in h and 'notice-reg' not in h and '>Voir l’offre</a>' in h          # lot H : « Voir l’offre » tout court
     u = K.encadre_decision(TOUS['agaru-ultra'])
     o = C.offre(TOUS['agaru-ultra'])
     assert C.eur(o['achat']) in u and ('ou dès %s/mois en location' % C.eur(o['mensuel_min'])) in u

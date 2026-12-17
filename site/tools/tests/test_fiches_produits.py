@@ -52,7 +52,7 @@ def test_sections_seulement_si_les_donnees_existent():
         assert ('Lire notre avis détaillé' in m) == bool(p.get('page')), p['slug']
         if p.get('page'):
             assert 'href="%s"' % url_avis(p) in m
-        assert 'id="tech-t"' in m
+        assert 'class="pictos"' in m and 'id="tech-t"' not in m          # lot H : pictogrammes au lieu du tableau
 
 
 def test_badge_location_seulement_sur_les_fiches_augment():

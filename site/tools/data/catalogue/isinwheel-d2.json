@@ -10,7 +10,7 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-d2.webp", "galerie": ["produits/isinwheel-d2-g1.webp", "produits/isinwheel-d2-g2.webp", "produits/isinwheel-d2-g3.webp", "produits/isinwheel-d2-g4.webp"],
+ "image": "produits/isinwheel-d2.webp", "galerie": ["produits/isinwheel-d2-g1.webp", "produits/isinwheel-d2-g2.webp", "produits/isinwheel-d2-g3.webp", "produits/isinwheel-d2-g4.webp", "produits/isinwheel-d2-g5.webp", "produits/isinwheel-d2-g6.webp", "produits/isinwheel-d2-g7.webp", "produits/isinwheel-d2-g8.webp", "produits/isinwheel-d2-g9.webp", "produits/isinwheel-d2-g10.webp", "produits/isinwheel-d2-g11.webp", "produits/isinwheel-d2-g12.webp", "produits/isinwheel-d2-g13.webp", "produits/isinwheel-d2-g14.webp", "produits/isinwheel-d2-g15.webp", "produits/isinwheel-d2-g16.webp", "produits/isinwheel-d2-g17.webp", "produits/isinwheel-d2-g18.webp", "produits/isinwheel-d2-g19.webp", "produits/isinwheel-d2-g20.webp", "produits/isinwheel-d2-g21.webp", "produits/isinwheel-d2-g22.webp"],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/D2_ab01654c-f1ed-4777-93f4-9c22f4e060bf.jpg?v=1785925981",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -20,6 +20,7 @@
  },
  "description": "Trottinette électrique tout-terrain, moteur 1 000 W, batterie 48 V 15,6 Ah, 55 km d’autonomie annoncée, pneus de 10 pouces, 27,2 kg.",
  "specs": {
+  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 30 jours de retour gratuit, garantie totale de 12 mois sur le véhicule »"},
   "vitesse_max": {
    "valeur": 45,
    "unite": "km/h",

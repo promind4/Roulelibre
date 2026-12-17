@@ -22,23 +22,30 @@ def test_bouton_marchand_toujours_affilie():
             assert href.startswith('https://www.awin1.com/cread.php?awinmid=%s&amp;awinaffid=' % marques()[p['marque']]['awinmid']), (p['slug'], href)
 
 
-def test_galerie_cinq_images_au_plus_et_fichiers_presents():
+def test_galerie_complete_et_fichiers_presents():
+    """Lot H : image détourée puis toutes les photos de la fiche du marchand, copiées en WebP (avec vignette -400)."""
     for p in P:
         vues = [p['image']] + p.get('galerie', [])
-        assert len(vues) <= 5, p['slug']
         for v in vues:
             assert os.path.exists(aide.SITE + 'img/' + v), v
         _, m = _main(p)
         if p.get('galerie'):
             assert m.count('data-vignette') == len(vues), p['slug']
-    isin = [p for p in P if p['marque'] == 'isinwheel']
-    assert all(len(p['galerie']) == 4 for p in isin)          # image détourée + 4 photos de la fiche marchand
+    for p in P:
+        if p['marque'] == 'isinwheel':
+            assert len(p['galerie']) >= 5, p['slug']
+            assert all(os.path.exists(aide.SITE + 'img/' + g.replace('.webp', '-400.webp')) for g in p['galerie']), p['slug']
 
 
-def test_fiche_technique_ouverte_par_defaut():
+def test_caracteristiques_en_pictogrammes():
+    """Lot H : rangée de pictogrammes (SVG intégrés) sous le bloc produit, sur toutes les fiches ; plus de tableau ni de vignettes."""
+    from composants import ORDRE_PICTOS
     for p in P:
         _, m = _main(p)
-        assert '<details class="fiche__tech" open>' in m, p['slug']
+        assert 'fiche__tech' not in m and 'fiche__specs' not in m, p['slug']
+        assert m.count('class="picto"') == len([k for k in ORDRE_PICTOS if k in p['specs']]), p['slug']
+        assert m.count('<svg viewBox="0 0 24 24" width="30"') >= m.count('class="picto"')
+        assert '>Voir l’offre</a>' in m and 'Voir l’offre sur' not in m, p['slug']
 
 
 def test_encadre_du_marchand_source_et_garantie_du_modele():
@@ -57,17 +64,45 @@ def test_encadre_du_marchand_source_et_garantie_du_modele():
         assert re.search(r'Garantie %d(&nbsp;| )%s' % (g['valeur'], g['unite']), m), p['slug']     # garantie du modèle, pas de « 2 ans pour tous »
 
 
-def test_avis_clients_releves_sans_nom_ni_note_structuree():
+def test_avis_clients_releves_prenom_initiale_sans_doublon():
+    """Lot H : avis écrits sur ce modèle seulement (aucun texte commun à deux modèles), auteur en prénom + initiale, photos chargées
+    depuis Judge.me, pas de balisage de note ; R3 sans avis (textes au ton publicitaire)."""
     r = releve_marchand('isinwheel')
-    assert r['vu_le'] and r['source']
+    assert r['vu_le'] and r['source'] and r['boutique']['nb_avis'] > 0
+    textes = {}
     for p in P:
         h, m = _main(p)
-        assert 'AggregateRating' not in h and '"review"' not in h          # avis publiés sur un autre site : pas de balisage
+        assert 'AggregateRating' not in h and '"review"' not in h
         mod = r['modeles'].get(p['slug'], {})
         assert ('id="avis"' in m) == bool(mod.get('nb_avis')), p['slug']
         for a in mod.get('avis', []):
-            assert 20 <= len(a['texte']) <= 280 and set(a) == {'texte'}, p['slug']
-            assert 'Votre client' not in a['texte']
+            assert set(a) == {'auteur', 'note', 'date', 'titre', 'texte', 'photos'}, p['slug']
+            mots = a['auteur'].split()
+            assert len(mots) == 1 or mots[-1].endswith('.'), a['auteur']            # jamais le nom de famille complet
+            assert 45 <= len(a['texte']) <= 420 and 1 <= a['note'] <= 5
+            assert all(u.startswith('https://review-images.judgeme.com/') for u in a['photos'])
+            assert a['texte'] not in textes, (p['slug'], textes.get(a['texte']))
+            textes[a['texte']] = p['slug']
+            assert a['auteur'] in m and 'referrerpolicy="no-referrer"' in m if a['photos'] else a['auteur'] in m
+    assert not r['modeles']['isinwheel-r3']['nb_avis']
+    for slug in ('isinwheel-gt2', 'isinwheel-s-nova-pro', 'isinwheel-gt4s', 'isinwheel-mini', 'isinwheel-a14'):
+        assert not r['modeles'][slug]['nb_avis'], slug           # avis d'un autre modèle chez le marchand : section omise
+
+
+def test_videos_de_la_fiche_et_de_la_page_videos():
+    import re as _re
+    js = aide.lire(aide.SITE + 'js/videos.js')
+    page = aide.lire(aide.SITE + 'videos.html')
+    r = releve_marchand('isinwheel')['modeles']
+    for p in P:
+        v = r.get(p['slug'], {}).get('videos', [])
+        _, m = _main(p)
+        if p['marque'] == 'isinwheel':
+            assert ('data-videos="%s"' % p['slug'] in m) == bool(v), p['slug']
+        assert ('data-videos="%s"' % p['slug'] in page) == bool(v), p['slug']
+        for x in v:
+            assert '"id": "%s", "model": "%s"' % (x['id'], p['slug']) in js
+            assert x['officielle'] or x['langue'] == 'Français', x['id']      # tests en français seulement
 
 
 def test_prix_du_releve_pour_les_modeles_hors_flux():
@@ -84,3 +119,15 @@ def test_page_catalogue_tous_les_modeles_avec_filtres():
     assert h.count('<article class="carte"') == len(P)
     assert 'data-filtres' in h and 'data-filtre="scooter"' in h
     assert '<link rel="canonical" href="https://www.roulelibre.fr/catalogue">' in h
+
+
+def test_feuilles_de_style_equilibrees():
+    """Une accolade manquante annule silencieusement toutes les règles qui suivent (constaté au lot H)."""
+    import glob
+    for f in glob.glob(aide.SITE + 'css/*.css'):
+        s = re.sub(r'/\*.*?\*/', '', aide.lire(f), flags=re.S)
+        d = 0
+        for c in s:
+            d += (c == '{') - (c == '}')
+            assert d >= 0, f
+        assert d == 0, f

@@ -10,7 +10,7 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-k6.webp", "galerie": ["produits/isinwheel-k6-g1.webp", "produits/isinwheel-k6-g2.webp", "produits/isinwheel-k6-g3.webp", "produits/isinwheel-k6-g4.webp"],
+ "image": "produits/isinwheel-k6.webp", "galerie": ["produits/isinwheel-k6-g1.webp", "produits/isinwheel-k6-g2.webp", "produits/isinwheel-k6-g3.webp", "produits/isinwheel-k6-g4.webp", "produits/isinwheel-k6-g5.webp", "produits/isinwheel-k6-g6.webp", "produits/isinwheel-k6-g7.webp", "produits/isinwheel-k6-g8.webp", "produits/isinwheel-k6-g9.webp", "produits/isinwheel-k6-g10.webp", "produits/isinwheel-k6-g11.webp"],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K6_1800x1800_54d44fa1-cb52-4cf8-9221-ac9e2b9013d1.webp?v=1794385022",
  "image_marchand_l": 1000,
  "image_marchand_h": 1000,
@@ -20,6 +20,7 @@
  },
  "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 150 W, trois vitesses jusqu’à 16 km/h, suspension avant et arrière, 7,1 kg.",
  "specs": {
+  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"},
   "vitesse_max": {
    "valeur": 16,
    "unite": "km/h",

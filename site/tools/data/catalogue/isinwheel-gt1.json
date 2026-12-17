@@ -10,7 +10,7 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-gt1.webp", "galerie": ["produits/isinwheel-gt1-g1.webp", "produits/isinwheel-gt1-g2.webp", "produits/isinwheel-gt1-g3.webp", "produits/isinwheel-gt1-g4.webp"],
+ "image": "produits/isinwheel-gt1.webp", "galerie": ["produits/isinwheel-gt1-g1.webp", "produits/isinwheel-gt1-g2.webp", "produits/isinwheel-gt1-g3.webp", "produits/isinwheel-gt1-g4.webp", "produits/isinwheel-gt1-g5.webp", "produits/isinwheel-gt1-g6.webp", "produits/isinwheel-gt1-g7.webp", "produits/isinwheel-gt1-g8.webp", "produits/isinwheel-gt1-g9.webp", "produits/isinwheel-gt1-g10.webp", "produits/isinwheel-gt1-g11.webp", "produits/isinwheel-gt1-g12.webp", "produits/isinwheel-gt1-g13.webp", "produits/isinwheel-gt1-g14.webp", "produits/isinwheel-gt1-g15.webp", "produits/isinwheel-gt1-g16.webp", "produits/isinwheel-gt1-g17.webp", "produits/isinwheel-gt1-g18.webp", "produits/isinwheel-gt1-g19.webp", "produits/isinwheel-gt1-g20.webp", "produits/isinwheel-gt1-g21.webp", "produits/isinwheel-gt1-g22.webp", "produits/isinwheel-gt1-g23.webp", "produits/isinwheel-gt1-g24.webp"],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/0.1.jpg?v=1728375614",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -20,6 +20,7 @@
  },
  "description": "Trottinette électrique tout-terrain, moteur 800 W, batterie 480 Wh, 45 km d’autonomie annoncée, pneus de 10 pouces, 23,7 kg.",
  "specs": {
+  "garantie": {"valeur": 24, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents", "verifie_le": "2026-12-17", "note": "fiche du marchand : tableau des caractéristiques : « Garantie 2 an »"},
   "vitesse_max": {
    "valeur": 25,
    "unite": "km/h",

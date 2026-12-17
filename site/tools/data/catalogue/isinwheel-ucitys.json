@@ -10,7 +10,7 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-ucitys.webp", "galerie": ["produits/isinwheel-ucitys-g1.webp", "produits/isinwheel-ucitys-g2.webp", "produits/isinwheel-ucitys-g3.webp", "produits/isinwheel-ucitys-g4.webp"],
+ "image": "produits/isinwheel-ucitys.webp", "galerie": ["produits/isinwheel-ucitys-g1.webp", "produits/isinwheel-ucitys-g2.webp", "produits/isinwheel-ucitys-g3.webp", "produits/isinwheel-ucitys-g4.webp", "produits/isinwheel-ucitys-g5.webp", "produits/isinwheel-ucitys-g6.webp", "produits/isinwheel-ucitys-g7.webp", "produits/isinwheel-ucitys-g8.webp", "produits/isinwheel-ucitys-g9.webp", "produits/isinwheel-ucitys-g10.webp", "produits/isinwheel-ucitys-g11.webp", "produits/isinwheel-ucitys-g12.webp", "produits/isinwheel-ucitys-g13.webp", "produits/isinwheel-ucitys-g14.webp", "produits/isinwheel-ucitys-g15.webp", "produits/isinwheel-ucitys-g16.webp", "produits/isinwheel-ucitys-g17.webp", "produits/isinwheel-ucitys-g18.webp", "produits/isinwheel-ucitys-g19.webp", "produits/isinwheel-ucitys-g20.webp", "produits/isinwheel-ucitys-g21.webp", "produits/isinwheel-ucitys-g22.webp", "produits/isinwheel-ucitys-g23.webp", "produits/isinwheel-ucitys-g24.webp", "produits/isinwheel-ucitys-g25.webp"],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_02f690bf-cece-4846-aae5-4d1125af1667.jpg?v=1778584691",
  "image_marchand_l": 1000,
  "image_marchand_h": 1000,
@@ -20,6 +20,7 @@
  },
  "description": "Vélo électrique de ville à cadre bas, moteur 250 W, batterie amovible 36 V 13 Ah, 88 km d’autonomie annoncée en mode assisté, 28,8 kg.",
  "specs": {
+  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/isinwheel-ucity-velo-electrique-de-ville", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 30 jours de retour gratuit, garantie totale de 12 mois sur le véhicule »"},
   "vitesse_max": {
    "valeur": 25,
    "unite": "km/h",
