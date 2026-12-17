@@ -1,0 +1,58 @@
+{
+ "_source": "Créations de l'annonceur isinwheel.FR (AWIN 59757), bibliothèque « My Creative » du compte éditeur, relevé du 17/12/2026. Écartées : GT2 verticales (annoncent 45 km/h et 1000 W, contraires à la fiche : vitesse bridée à 25 km/h, 1200 W), GT2 998x743 (décor de Noël), S9Pro (autre modèle que la S9).",
+ "isinwheel-s9max": {
+  "haut": {
+   "s": 3444993,
+   "q": 470727,
+   "w": 970,
+   "h": 600,
+   "alt": "Trottinette électrique isinwheel S9 MAX en balade"
+  },
+  "cote": {
+   "s": 3732056,
+   "q": 499607,
+   "w": 160,
+   "h": 600,
+   "alt": "isinwheel S9MAX, trottinette électrique"
+  },
+  "bas": {
+   "s": 3732065,
+   "q": 499607,
+   "w": 728,
+   "h": 90,
+   "alt": "isinwheel S9MAX, trottinette électrique"
+  }
+ },
+ "isinwheel-gt2": {
+  "haut": {
+   "s": 3444994,
+   "q": 470727,
+   "w": 970,
+   "h": 600,
+   "alt": "Trottinette électrique tout-terrain isinwheel GT2"
+  },
+  "bas": {
+   "s": 3732053,
+   "q": 499606,
+   "w": 728,
+   "h": 90,
+   "alt": "isinwheel GT2, trottinette électrique"
+  }
+ },
+ "isinwheel-s9": {
+  "cote": {
+   "s": 3733735,
+   "q": 499805,
+   "w": 160,
+   "h": 600,
+   "alt": "isinwheel, trottinettes et vélos électriques"
+  },
+  "bas": {
+   "s": 3733740,
+   "q": 499805,
+   "w": 728,
+   "h": 90,
+   "alt": "isinwheel, trottinettes et vélos électriques"
+  }
+ }
+}

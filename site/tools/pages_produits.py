@@ -475,6 +475,19 @@ def fil_avis(p):
             '<a href="%s">%s</a><span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>' % (url_page(chemin), lib, H.escape(p['nom'])))
 
 
+# Bannières de l'annonceur (AWIN, « My Creative ») sur les pages « Notre avis » : grande en haut, verticale sous le sommaire,
+# horizontale avant la FAQ. Servies et comptées par AWIN (cshow.php pour l'image, cread.php pour le clic).
+BANNIERES = {k: v for k, v in json.load(io.open(S + 'tools/data/bannieres_isinwheel.json', encoding='utf-8')).items() if not k.startswith('_')}
+
+
+def banniere(b, slug, priorite=None):
+    """Code de bannière AWIN (lien cread.php, image cshow.php), lien commercial (rel="sponsored"), mesuré par Umami (data-marque)."""
+    params = 's=%d&amp;v=59757&amp;q=%d&amp;r=3099440' % (b['s'], b['q'])
+    return ('<a class="banniere__lien" href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="isinwheel" '
+            'data-produit="%s"><img src="https://www.awin1.com/cshow.php?%s" width="%d" height="%d" alt="%s"%s></a>'
+            % (params, slug, params, b['w'], b['h'], esc(b['alt']), ' fetchpriority="high"' if priorite else ' loading="lazy"'))
+
+
 def page(p, dossier=S):
     src = io.open(S + 'mentions-legales.html', encoding='utf-8').read()
     head, rest = src.split('<main id="contenu">', 1)
@@ -488,8 +501,14 @@ def page(p, dossier=S):
     toc = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', p['corps'])
     faq = ''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>'
                   % (q.replace(' ?', '&nbsp;?'), a) for q, a in p['faq'])
+    ban = BANNIERES.get(p['slug'], {})
     marchand = p.get('marchand', 'augment.eco')          # date des prix : JSON-LD (set_domain) seulement, plus affichée (lot F)
-    if 'hero_distant' in p:
+    if ban.get('haut'):
+        hero_img = banniere(ban['haut'], p['slug'], 'high')
+    elif 'hero_photo' in p:
+        img, alt = p['hero_photo']
+        hero_img = '<img src="/img/%s" width="1000" height="1000" alt="%s" fetchpriority="high">' % (esc(img), esc(alt))
+    elif 'hero_distant' in p:
         url, w, h, alt = p['hero_distant']
         hero_img = '<img src="%s" width="%d" height="%d" alt="%s" fetchpriority="high" referrerpolicy="no-referrer">' % (esc(url), w, h, esc(alt))
     else:
@@ -506,11 +525,11 @@ def page(p, dossier=S):
       <p class="art__meta"><span>Par <a href="/a-propos">la rédaction de Roulelibre</a></span><span>Relu par <a href="/a-propos#qui">l’éditeur</a></span></p>
     </header>
     <div class="wrap art__decision-wrap"><a class="art__vers-fiche" href="%(fiche)s">Voir la fiche produit, le prix et les caractéristiques</a>%(decision)s</div>
-    <figure class="wrap art__hero art__hero--produit%(hero_cls)s">
+    <figure class="wrap art__hero art__hero--produit%(hero_cls)s">%(mention_haut)s
       %(hero_img)s
     </figure>
     <div class="wrap art__layout">
-      <aside class="art__toc" aria-label="Sommaire"><p class="label">Au sommaire</p>%(toc)s</aside>
+      <aside class="art__toc" aria-label="Sommaire"><p class="label">Au sommaire</p>%(toc)s%(ban_cote)s</aside>
       <div class="art__body">
         <div class="art__brief"><p class="art__brief-t">En bref</p><ul>%(bref)s</ul></div>
 %(corps)s
@@ -520,12 +539,14 @@ def page(p, dossier=S):
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
         </section>
-        <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
+%(ban_bas)s        <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
         <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>En cas d’écart, le prix affiché sur %(marchand)s au moment de la commande fait foi. <a href="/a-propos#methode">Notre méthode</a>.</p></section>
       </div>
     </div>
   </article>
-</main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), hero_img=hero_img, hero_cls=' art__hero--distant' if 'hero_distant' in p else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+</main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), hero_img=hero_img, hero_cls=' art__hero--banniere' if ban.get('haut') else ' art__hero--photo' if 'hero_photo' in p else ' art__hero--distant' if 'hero_distant' in p else '',
+                  mention_haut='', ban_cote=('<div class="banniere banniere--v">%s<p class="banniere__mention">Publicité</p></div>' % banniere(ban['cote'], p['slug'])) if ban.get('cote') else '',
+                  ban_bas=(('        <div class="banniere banniere--h">%s<p class="banniere__mention">Publicité</p></div>' + chr(10)) % banniere(ban['bas'], p['slug'])) if ban.get('bas') else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

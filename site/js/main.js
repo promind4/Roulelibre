@@ -290,18 +290,37 @@ document.querySelectorAll('img[data-animation-src]').forEach(function (img) {
   card.addEventListener('focusout', function () { setTimeout(stop, 0); });
 });
 
-// Galerie de la fiche produit : une vignette remplace l'image principale (sans JS, la vignette ouvre l'image).
+// Galerie de la fiche produit : vignettes, flèches précédente / suivante (en boucle), compteur, balayage de la grande image.
+// Sans JS, chaque vignette ouvre l'image.
 document.querySelectorAll('[data-galerie]').forEach(function (zone) {
   var grande = zone.querySelector('.fiche__img img');
-  if (!grande) return;
-  zone.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-vignette]');
-    if (!a) return;
-    e.preventDefault();
+  var vignettes = zone.querySelectorAll('[data-vignette]');
+  var compteur = zone.querySelector('[data-compteur]');
+  if (!grande || !vignettes.length) return;
+  var i = 0;
+  function montre(n) {
+    i = (n + vignettes.length) % vignettes.length;
+    var a = vignettes[i];
     grande.removeAttribute('srcset');
     grande.src = a.getAttribute('href');
     grande.parentNode.className = 'fiche__img fiche__img--' + a.dataset.cadrage;
-    zone.querySelectorAll('[data-vignette]').forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
+    vignettes.forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
+    if (compteur) compteur.textContent = (i + 1) + ' / ' + vignettes.length;
+    var ul = a.closest('ul'), li = a.parentNode;
+    ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft, behavior: 'smooth' });
+  }
+  zone.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-vignette]');
+    if (a) { e.preventDefault(); montre([].indexOf.call(vignettes, a)); return; }
+    if (e.target.closest('[data-prec]')) montre(i - 1);
+    if (e.target.closest('[data-suiv]')) montre(i + 1);
+  });
+  var x0 = null;
+  grande.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  grande.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) montre(i + (dx < 0 ? 1 : -1));
   });
 });
 

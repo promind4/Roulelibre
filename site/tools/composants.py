@@ -197,7 +197,7 @@ def cartes_alternatives(slugs, tous):
     if not publies:
         return ''
     return ('<section class="art__alts" aria-labelledby="alts-t"><h2 id="alts-t">À comparer aussi</h2>'
-            '<div class="cartes">%s</div></section>') % ''.join(carte_produit(p) for p in publies)
+            '<div class="cartes cartes--%d">%s</div></section>') % (len(publies), ''.join(carte_produit(p) for p in publies))
 
 
 # ---------- Maillage des guides Conseils vers les fiches (tools/build_articles.py) ----------
@@ -325,17 +325,36 @@ ORDRE_PICTOS = ('moteur', 'batterie', 'vitesse_max', 'autonomie', 'poids', 'char
 LIBELLES_PICTOS = dict(LIBELLES, vitesse_max='Vitesse maximale', autonomie='Autonomie annoncée')
 
 
+# Importance pour la rangée de pictogrammes : quand il faut en retirer pour avoir des rangées pleines, on retire par la fin.
+IMPORTANCE_PICTOS = ('vitesse_max', 'autonomie', 'moteur', 'batterie', 'poids', 'garantie', 'age_min', 'charge_max', 'pneus',
+                     'freins', 'suspensions', 'etancheite', 'roues')
+NOMBRES_PICTOS = (12, 8, 6, 4)          # rangées toujours pleines : 2 colonnes sur mobile, 3, 4 ou 6 sur grand écran
+
+
+def colonnes_pictos(n):
+    """Colonnes sur grand écran pour n pictogrammes (n dans NOMBRES_PICTOS) : une seule rangée jusqu'à 6, sinon 4 ou 6 par rangée."""
+    return n if n <= 6 else (4 if n % 4 == 0 else 6)
+
+
+def choix_pictos(p):
+    """Clés affichées, dans l'ordre ORDRE_PICTOS : le plus grand nombre de NOMBRES_PICTOS disponible, en retirant les moins
+    importantes (IMPORTANCE_PICTOS). La vitesse n'est jamais retirée. Rien n'est ajouté pour remplir."""
+    dispo = [k for k in IMPORTANCE_PICTOS if k in p.get('specs', {})]
+    n = next((x for x in NOMBRES_PICTOS if x <= len(dispo)), len(dispo))
+    garde = set(dispo[:n])
+    return [k for k in ORDRE_PICTOS if k in garde]
+
+
 def pictos(p):
-    """Rangée de caractéristiques sous le bloc produit (remplace les vignettes et le tableau « Fiche technique complète ») :
-    données du catalogue seulement, dans l'ordre ORDRE_PICTOS ; ligne « voie privée » sous la vitesse au-delà de 25 km/h."""
+    """Rangée de caractéristiques sous le bloc produit, posée sur le fond du site (lot I) : données du catalogue seulement,
+    rangées pleines à toutes les largeurs (choix_pictos) ; ligne « voie privée » sous la vitesse au-delà de 25 km/h."""
     specs = p.get('specs', {})
+    cles = choix_pictos(p)
     items = []
-    for k in ORDRE_PICTOS:
-        if k not in specs:
-            continue
+    for k in cles:
         note = '<span class="picto__note">%s</span>' % VOIE_PRIVEE if k == 'vitesse_max' and voie_privee(p) else ''
         items.append('<li class="picto">%s<strong>%s</strong><span>%s</span>%s</li>'
                      % (_SVG % ICONES[k], valeur_spec(specs[k]), LIBELLES_PICTOS[k], note))
-    n = len(items) if len(items) <= 6 else -(-len(items) // 2)          # 6 par ligne au plus, lignes équilibrées (7 -> 4 + 3)
-    return ('<section class="pictos" aria-label="Caractéristiques"><ul class="pictos__liste" style="--n: %d">%s</ul>'
-            '<p class="pictos__source">Caractéristiques annoncées par le fabricant.</p></section>' % (n, ''.join(items)))
+    return ('<section class="pictos" aria-label="Caractéristiques"><ul class="pictos__liste pictos__liste--%d" style="--n: %d">%s</ul>'
+            '<p class="pictos__source">Caractéristiques annoncées par le fabricant.</p></section>'
+            % (len(items), colonnes_pictos(len(items)), ''.join(items)))

@@ -8,7 +8,7 @@ from catalogue import charger
 
 TOUS = charger(publies_seulement=False)
 ISW = [p for p in TOUS if p['marque'] == 'isinwheel']
-CATEGORIES = {'trottinette', 'trottinette-enfant', 'velo', 'moto-enfant'}
+CATEGORIES = {'trottinette', 'trottinette-enfant', 'velo', 'moto-enfant', 'scooter'}   # lot I : H7 Pro en scooter
 USAGES = {'urbaine', 'tout-terrain'}
 # Modèles sans vitesse maximale retenue : la fiche du marchand donne deux valeurs contradictoires. Jamais publiés en l'état.
 SANS_VITESSE = {'isinwheel-s4'}  # 15 km/h dans la description, 19 km/h dans le tableau de la fiche

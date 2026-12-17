@@ -42,5 +42,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/trottinettes/isinwheel-h7pro",
+      "destination": "/scooters-electriques/isinwheel-h7pro",
+      "permanent": true
+    }
   ]
 }

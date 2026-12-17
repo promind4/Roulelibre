@@ -183,7 +183,8 @@ def test_filtres_de_la_page_isinwheel():
     assert 'role="group"' in ouverture and 'aria-label=' in ouverture
     boutons = re.findall(r'<button class="cat__tri-btn" type="button" data-filtre="([^"]+)" aria-pressed="(true|false)">([^<]+)</button>', barre)
     assert [(k, lib) for k, _, lib in boutons] == [('tous', 'Tous'), ('urbaine', 'Trottinettes urbaines'),
-                                                   ('tout-terrain', 'Trottinettes tout-terrain'), ('velo', 'Vélos électriques'),
+                                                   ('tout-terrain', 'Trottinettes tout-terrain'), ('scooter', 'Scooters électriques'),
+                                                   ('velo', 'Vélos électriques'),
                                                    ('enfants', 'Enfants')]
     assert [p for _, p, _ in boutons] == ['true'] + ['false'] * (len(boutons) - 1)
     modeles = m.split('id="modeles"', 1)[1]

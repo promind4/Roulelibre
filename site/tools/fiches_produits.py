@@ -22,6 +22,11 @@ ACCORDS = {'trottinette': ('Idéale', 'adaptée'), 'trottinette-enfant': ('Idéa
 TOUS = {p['slug']: p for p in charger(publies_seulement=False)}
 
 
+def type_de(p):
+    """Type affiché : libellé propre au modèle (champ « type » du catalogue, ex. H7 Pro « Scooter électrique à selle ») ou celui de sa catégorie."""
+    return p.get('type') or TYPES[p['categorie']]
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -29,7 +34,7 @@ def esc(s):
 def titre_et_description(p, o):
     """Titre et meta description : prix relevé sans sa date (lot F : aucune date côté visiteur, Google pouvant afficher
     la description ; la date reste dans le JSON-LD et llms.txt)."""
-    titre = '%s %s : prix et caractéristiques' % (TYPES[p['categorie']], p['nom'])
+    titre = '%s %s : prix et caractéristiques' % (type_de(p), p['nom'])
     if not o or not date_prix(p):                       # aucun prix connu : la description s'en tient au modèle
         return titre, '%s : %s' % (p['nom'], p['description'])
     prix = re.sub(r'<[^>]+>', '', prix_html(p, o)).replace('&nbsp;', ' ').strip()
@@ -84,8 +89,12 @@ def galerie(p):
                    '<img src="%s" width="96" height="96" alt="" loading="lazy"></a></li>'
                    % (esc(v), cadrage(v), i + 1, len(vues), ' aria-current="true"' if i == 0 else '', esc(vignette(v)))
                    for i, v in enumerate(vues))
-    return ('<div class="fiche__media" data-galerie>%s<ul class="fiche__vignettes" aria-label="Images du produit">%s</ul></div>'
-            % (grande, vign))
+    fleche = ('<button class="fiche__fleche fiche__fleche--%s" type="button" data-%s aria-label="Image %s">'
+              '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg></button>')
+    grande = grande.replace('</figure>', '<span class="fiche__compteur" aria-hidden="true" data-compteur>1 / %d</span></figure>' % len(vues))
+    return ('<div class="fiche__media" data-galerie>%s<div class="fiche__defil">%s<ul class="fiche__vignettes" aria-label="Images du produit">%s</ul>%s</div></div>'
+            % (grande, fleche % ('prec', 'prec', 'précédente', 'm15 18-6-6 6-6'), vign, fleche % ('suiv', 'suiv', 'suivante', 'm9 18 6-6-6-6')))
 
 
 def service(p):
@@ -93,9 +102,6 @@ def service(p):
     lignes = [(s['titre'], s['texte']) for s in marques()[p['marque']].get('service', [])]
     if not lignes:
         return ''
-    g = p.get('specs', {}).get('garantie')
-    if g and isinstance(g['valeur'], (int, float)):
-        lignes.insert(2, ('Garantie %d %s' % (g['valeur'], g['unite']), 'sur le véhicule'))
     return '<ul class="fiche__service" aria-label="Conditions de %s">%s</ul>' % (
         domaine(p), ''.join('<li><strong>%s</strong> %s</li>' % (typo(t), typo(x)) for t, x in lignes))
 
@@ -139,11 +145,14 @@ def avis_clients(p):
                 % (format(int(bq['nb_avis']), ',').replace(',', '&nbsp;'), domaine(p),
                    ', classée dans le top&nbsp;5&nbsp;% de ses boutiques' if bq.get('top_5') else '')) if bq.get('nb_avis') else ''
     photos = [(ph, a['auteur']) for a in m.get('avis', []) for ph in a.get('photos', [])]
-    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul>%s</ul></div>' % ''.join(
+    photos = photos[:8] if len(photos) >= 8 else photos[:4] if len(photos) >= 4 else photos     # rangées pleines (lot I)
+    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul class="avis-c__photos--%d">%s</ul></div>' % (len(photos), ''.join(
         '<li><a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="96" height="96" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a></li>'
-        % (esc(ph), esc(ph.replace('width=1024', 'width=240')), esc(au)) for ph, au in photos[:8])) if photos else ''
+        % (esc(ph), esc(ph.replace('width=1024', 'width=240')), esc(au)) for ph, au in photos))) if photos else ''
     cartes = []
-    for a in m.get('avis', []):
+    liste = m.get('avis', [])
+    liste = liste[:len(liste) - len(liste) % 2]          # nombre pair : deux colonnes toujours pleines (lot I)
+    for a in liste:
         ph = ''.join('<a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="72" height="72" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a>'
                      % (esc(x), esc(x.replace('width=1024', 'width=240')), esc(a['auteur'])) for x in a.get('photos', [])[:3])
         cartes.append('<li class="avis-c__item"><p class="avis-c__tete">%s<span class="sr-only">%d sur 5</span> <strong>%s</strong> · %s · Achat vérifié</p>'
@@ -165,16 +174,26 @@ def avis_clients(p):
 VIDEOS_AUGMENT = {'agaru-smart': 'agaru', 'agaru-ultra': 'agaru', 'e-scooter-360': '360'}
 
 
+def nb_videos(cle):
+    """Nombre de vidéos listées dans js/videos.js pour une clé de modèle."""
+    return len(re.findall(r"""model['"]?:\s*['"]%s['"]""" % re.escape(cle), io.open(S + 'js/videos.js', encoding='utf-8').read()))
+
+
 def videos(p):
-    """Rangée de vidéos du modèle (js/videos.js, lecteur chargé au clic), quand le relevé du marchand en a."""
+    """Rangée de vidéos du modèle (js/videos.js, lecteur chargé au clic) : 4 au plus, autant de colonnes que de vidéos
+    (2 par ligne sur tablette, 1 sur mobile), jamais une vidéo seule sur une ligne incomplète (lot I)."""
     cle = VIDEOS_AUGMENT.get(p['slug'])
     if not cle:
         if not releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos'):
             return ''
         cle = p['slug']
+    n = min(4, nb_videos(cle))
+    if not n:
+        return ''
     return ('<section class="fiche__bloc fiche__videos" aria-labelledby="videos-t"><h2 id="videos-t">Vidéos</h2>'
-            '<ul class="videos__grid" role="list" data-videos="%s"></ul></section>'
-            '<script src="/js/videos.js?v=%s" defer></script>' % (cle, VIDEOS_JS))
+            '<ul class="videos__grid videos__grid--%d" role="list" data-videos="%s" data-max="%d" style="--n: %d"></ul>'
+            '<p class="fiche__videos-plus"><a href="/videos">Toutes les vidéos</a></p></section>'
+            '<script src="/js/videos.js?v=%s" defer></script>' % (n, cle, n, n, VIDEOS_JS))
 
 
 def fiche(p, dossier=S):
@@ -231,7 +250,7 @@ def fiche(p, dossier=S):
     </div>
   </article>
 </main>''' % dict(
-        fil=fil_ariane(p, dossier), img=galerie(p), type=TYPES[p['categorie']], marque=esc(mq['nom']), nom=esc(p['nom']),
+        fil=fil_ariane(p, dossier), img=galerie(p), type=type_de(p), marque=esc(mq['nom']), nom=esc(p['nom']),
         mode='<div class="fiche__mode">%s</div>' % mode if mode else '', domaine=domaine(p), note='<p class="fiche__note">Le prix affiché par le marchand au moment de la commande fait foi.</p>' if o else '',
         prix=prix_html(p, o).replace('decision__prix', 'fiche__prix'),
         simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), pictos=pictos(p), videos=videos(p), alerte=alerte_vitesse(p),

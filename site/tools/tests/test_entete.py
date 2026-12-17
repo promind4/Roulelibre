@@ -52,20 +52,20 @@ def test_remplacer_entete():
 
 
 def test_bandeau_conserve():
-    """Le bandeau « Le prix du moment » est repris tel quel (aucun prix réécrit)."""
+    """Lot I : le bandeau met en avant la Circular 210 Super, prix calculé depuis le relevé (minimum unique : 36 mois, acompte maximal)."""
     h = entete.entete()
-    assert ('<a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span>'
-            '<span><b>Agaru Ultra</b> en abonnement dès 12,95&nbsp;€/mois<span class="notice__txt-long"> · 12&nbsp;mois, acompte de 399&nbsp;€</span></span>') in h
+    assert ('<a class="notice__promo" href="/trottinettes/circular-210-super"><span class="notice__tag">Nouveau</span>'
+            '<span><b>Circular 210 Super</b> reconditionnée, en abonnement dès 9,95&nbsp;€/mois<span class="notice__txt-long"> · 36&nbsp;mois, acompte de 96&nbsp;€</span></span>') in h
 
 
 def test_bandeau_calcule_depuis_le_releve():
     """Mensualité minimale de l'Agaru Ultra et ses conditions, lues dans la grille ; lien vers le catalogue si le calcul
     n'est pas fiable (grille absente ou minimum atteint par plusieurs couples durée/acompte)."""
-    grille = {'agaru-ultra': {'grille': {'12': {'5900': 4495, '39900': 1295}, '24': {'5900': 3295, '39900': 1495}}}}
+    grille = {'circular-210-super': {'grille': {'12': {'5900': 4495, '39900': 1295}, '24': {'5900': 3295, '39900': 1495}}}}
     assert entete.prix_du_moment(grille) == (1295, 12, 39900)
     assert '12,95&nbsp;€/mois' in entete.bandeau(grille) and '12&nbsp;mois, acompte de 399&nbsp;€' in entete.bandeau(grille)
-    egalite = {'agaru-ultra': {'grille': {'12': {'39900': 1295}, '24': {'39900': 1295}}}}
-    for releve in ({}, {'agaru-ultra': {}}, egalite):
+    egalite = {'circular-210-super': {'grille': {'12': {'39900': 1295}, '24': {'39900': 1295}}}}
+    for releve in ({}, {'circular-210-super': {}}, egalite):
         assert entete.prix_du_moment(releve) is None
         assert 'href="/catalogue"' in entete.bandeau(releve) and '€' not in entete.bandeau(releve)
 

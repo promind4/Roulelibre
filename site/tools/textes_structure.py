@@ -207,21 +207,22 @@ CATEGORIES = {
     },
     # ------------------------------------------------------------------------------------------ scooters 45 km/h
     'scooters-electriques': {
-        'titre': 'Scooter électrique pliable 45 km/h : règles et choix',
-        'h1': 'Scooters électriques pliables 45 km/h',
-        'chapo': 'Plus rapide qu’une trottinette et rangé chez soi une fois plié, le scooter électrique 45 km/h est un '
-                 'cyclomoteur : permis, immatriculation et assurance entrent en jeu.',
+        'titre': 'Scooters électriques : modèles pliables 45 km/h et à selle',
+        'h1': 'Scooters électriques',
+        # lot I : la H7 Pro (scooter à selle) rejoint cette catégorie ; les règles ci-dessous visent les scooters 45 km/h
+        'chapo': 'Scooters électriques du catalogue, pliables ou à selle. Un scooter 45 km/h est un cyclomoteur : permis, '
+                 'immatriculation et assurance entrent en jeu.',
         'texte': [],
         'puces': [
             # S45 « jusqu'à 45 km/h… c'est un cyclomoteur, catégorie L1e » ; TOS FAQ « circuler sur la chaussée… pas le droit d'emprunter les pistes ou bandes cyclables »
-            'Statut : jusqu’à 45 km/h, c’est un cyclomoteur (catégorie L1e). Il roule sur la chaussée, jamais sur les pistes '
-            'ou bandes cyclables.',
+            'Statut : un scooter jusqu’à 45 km/h est un cyclomoteur (catégorie L1e). Il roule sur la chaussée, jamais sur les '
+            'pistes ou bandes cyclables.',
             # S45 « permis AM… dès 14 ans après une formation courte, ou le permis B… nées avant le 1er janvier 1988 » ; « immatriculé… plaque… assurance » ; « casque homologué et gants homologués »
             'Obligations : permis AM (dès 14 ans) ou B, sauf pour les personnes nées avant le 1er janvier 1988 ; '
             'immatriculation, assurance, casque et gants homologués.',
             # S45 « Il entre dans un ascenseur » ; « batterie… amovible » ; TOS « ne monter que la batterie chez vous »
-            'Pliage : plié, il se range chez soi ou au bureau. Mesurez votre ascenseur ; une batterie amovible se recharge sans '
-            'monter le scooter.',
+            'Pliage : un modèle pliable se range chez soi ou au bureau. Mesurez votre ascenseur ; une batterie amovible se '
+            'recharge sans monter le scooter.',
             # TOS en_bref « moins de 6 km en centre-ville, la trottinette est imbattable » / « Au-delà de 8 km… le scooter 45 km/h fait gagner un temps précieux »
             'Trajet : il fait gagner du temps au-delà de 8 km ou sur des axes limités à 50 km/h. Sur moins de 6 km en '
             'centre-ville, la trottinette reste plus pratique.',

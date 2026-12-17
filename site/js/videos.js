@@ -107,8 +107,8 @@
   var lists = document.querySelectorAll('[data-videos]');
   if (!lists.length) return;
   lists.forEach(function (ul) {
-    var m = ul.getAttribute('data-videos');
-    ul.innerHTML = VIDEOS.map(function (v, i) { return !m || v.model === m ? card(v, i) : ''; }).join('');
+    var m = ul.getAttribute('data-videos'), max = +ul.getAttribute('data-max') || Infinity, n = 0;
+    ul.innerHTML = VIDEOS.map(function (v, i) { return (!m || v.model === m) && n++ < max ? card(v, i) : ''; }).join('');
   });
 
   /* ---------- Carrousel (accueil) : flèches à la souris, glisser au doigt ---------- */

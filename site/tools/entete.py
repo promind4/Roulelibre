@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""En-tête commun (lien d'évitement, bandeau « Le prix du moment » calculé depuis le relevé augment.eco, logo, menu : Catalogue et Augment
+"""En-tête commun (lien d'évitement, bandeau « Nouveau » (modèle mis en avant, PROMO) calculé depuis le relevé augment.eco, logo, menu : Catalogue et Augment
 à sous-menus, isinwheel, guides et vidéos en liens directs), construit depuis le catalogue,
 et pied de page commun (pied()).
     python tools/entete.py     -> réécrit l'en-tête, le pied de page et les versions CSS/JS des pages écrites à la main (PAGES_MAIN),
@@ -56,12 +56,16 @@ def _menus():
 LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos'))
 
 
-def prix_du_moment(releve=None):
-    """Mensualité minimale de l'Agaru Ultra dans la grille du relevé augment.eco, avec sa durée et son acompte :
+# Modèle mis en avant dans le bandeau du haut (lot I : la Circular 210 Super, nouvelle offre d'Augment)
+PROMO = ('circular-210-super', 'Circular 210 Super', '/trottinettes/circular-210-super')
+
+
+def prix_du_moment(releve=None, cle=PROMO[0]):
+    """Mensualité minimale du modèle mis en avant dans la grille du relevé augment.eco, avec sa durée et son acompte :
     (mensualité, mois, acompte) en centimes, ou None si la grille manque ou si plusieurs couples durée/acompte donnent
     ce minimum (les conditions affichées seraient ambiguës)."""
     try:
-        grille = (releve if releve is not None else releve_augment())['agaru-ultra']['grille']
+        grille = (releve if releve is not None else releve_augment())[cle]['grille']
         cases = [(v, int(mois), int(acompte)) for mois, d in grille.items() for acompte, v in d.items()]
     except (KeyError, TypeError, ValueError, AttributeError, OSError):
         return None
@@ -73,16 +77,16 @@ def prix_du_moment(releve=None):
 
 
 def bandeau(releve=None):
-    """Lien du bandeau : mensualité minimale de l'Agaru Ultra et ses conditions, ou lien vers le catalogue si le calcul
+    """Lien du bandeau : mensualité minimale du modèle mis en avant (PROMO) et ses conditions, ou lien vers le catalogue si le calcul
     n'est pas fiable (prix_du_moment() renvoie None)."""
     p = prix_du_moment(releve)
     if p is None:
         return ('<a class="notice__promo" href="/catalogue"><span class="notice__tag">Le catalogue</span>'
                 '<span>Trottinettes, vélos et scooters électriques comparés</span></a>')
     mensualite, mois, acompte = p
-    return ('<a class="notice__promo" href="/configurateur?model=ultra"><span class="notice__tag">Le prix du moment</span>'
-            '<span><b>Agaru Ultra</b> en abonnement dès %s/mois<span class="notice__txt-long"> · %d&nbsp;mois, acompte de %s</span></span>'
-            '</a>' % (eur(mensualite), mois, eur(acompte)))
+    return ('<a class="notice__promo" href="%s"><span class="notice__tag">Nouveau</span>'
+            '<span><b>%s</b> reconditionnée, en abonnement dès %s/mois<span class="notice__txt-long"> · %d&nbsp;mois, acompte de %s</span></span>'
+            '</a>' % (PROMO[2], PROMO[1], eur(mensualite), mois, eur(acompte)))
 
 
 def entete(chemin=None):
@@ -96,7 +100,7 @@ def entete(chemin=None):
     for cle, lib, u in LIENS:
         items.append('\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib))
     return '''<a class="skip" href="#contenu">Aller au contenu</a>
-<!-- BANDEAU : « Le prix du moment », calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
+<!-- BANDEAU : modèle mis en avant (PROMO), calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
 <div class="notice" data-promo>
   <div class="wrap">
     %s

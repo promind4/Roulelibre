@@ -17,6 +17,16 @@
 .art__hero { margin-top: clamp(24px, 3vw, 40px); margin-bottom: 0; }
 .art__hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 620px; object-fit: cover; border-radius: var(--radius-lg); display: block; }
 /* Photos fournies par un marchand (flux AWIN) : cadrées sans rognage sur fond blanc */
+.art__hero--banniere img { aspect-ratio: 97 / 60; max-height: none; object-fit: cover; }   /* bannière AWIN 970x600 (lot I) */
+.art__hero--photo img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 55%; }
+.banniere { margin: 32px 0; text-align: center; }
+.banniere img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: var(--radius); }
+.banniere__mention { margin: 6px 0 0; font-size: 11.5px; color: var(--muted-2); }
+.banniere--v { margin: 28px 0 0; }
+/* Sommaire avec bannière verticale : le sommaire défile, la bannière reste visible le long du texte (lot I) */
+.art__toc:has(.banniere--v) { position: static; align-self: stretch; }
+.art__toc .banniere--v { position: sticky; top: 104px; }
+@media (max-width: 1000px) { .banniere--v { display: none; } }   /* verticale : seulement à côté du texte, sur grand écran */
 .art__hero--distant img { aspect-ratio: 16 / 9; max-height: 520px; object-fit: contain; background: var(--white); border: 1px solid var(--line-soft); padding: clamp(8px, 2vw, 24px); }
 
 .art__layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: clamp(32px, 5vw, 80px); justify-content: center; margin-top: clamp(32px, 4vw, 56px); }
@@ -187,8 +197,13 @@
 .fiche__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .fiche__img--detoure img { padding: 4%; }
 .fiche__img--photo img { object-fit: cover; }
-.fiche__vignettes { display: flex; gap: 10px; margin: 12px 0 0; padding: 0 0 6px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.fiche__vignettes li { flex: 0 0 calc((100% - 40px) / 5); scroll-snap-align: start; }   /* 5 visibles, les autres au défilement */
+.fiche__defil { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; align-items: center; margin-top: 12px; }
+.fiche__vignettes { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.fiche__vignettes::-webkit-scrollbar { display: none; }   /* pas de barre : flèches à gauche et à droite (lot I) */
+.fiche__fleche { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-soft); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; }
+.fiche__fleche:hover { border-color: var(--ink); }
+.fiche__compteur { position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(18, 20, 18, .72); color: #fff; font-size: 12.5px; }
+.fiche__vignettes li { flex: 0 0 calc((100% - 30px) / 4); scroll-snap-align: start; }   /* 4 vignettes pleines visibles, jamais coupées */
 .fiche__vignettes a { display: block; aspect-ratio: 1; background: var(--white); border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; }
 .fiche__vignettes a[aria-current="true"] { border-color: var(--ink); }
 .fiche__vignettes img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -200,14 +215,15 @@
 .fiche__service strong { display: block; color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) { .fiche__vignettes { gap: 6px; } }
 /* Caractéristiques en pictogrammes sous le bloc produit (lot H), comme sur la fiche du marchand */
-.pictos { margin: clamp(32px, 4vw, 56px) 0 0; padding: clamp(24px, 3vw, 36px) clamp(16px, 2vw, 28px); background: var(--white); border-radius: var(--radius-lg); }
-.pictos__liste { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
+.pictos { margin: clamp(36px, 4vw, 56px) 0 0; padding: clamp(8px, 1vw, 12px) 0 0; border-top: 1px solid var(--line-soft); }   /* posé sur le fond du site, sans encadré (lot I) */
+.pictos__liste { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: clamp(20px, 2.4vw, 28px) 0 0; list-style: none; }
 .picto { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .picto svg { color: var(--ink); margin-bottom: 6px; }
 .picto strong { font-family: var(--f-display); font-size: clamp(17px, 1.6vw, 21px); font-weight: 700; line-height: 1.2; color: var(--ink); }
 .picto span { font-size: 13.5px; color: var(--muted); line-height: 1.3; }
 .picto .picto__note { font-size: 12px; color: var(--muted-2); }
 .pictos__source { margin: 24px 0 0; font-size: 12.5px; color: var(--muted-2); text-align: center; }
+@media (max-width: 1000px) { .pictos__liste--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pictos__liste--8, .pictos__liste--12 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .pictos__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Avis clients (lot H) : résumé, répartition, photos des clients, avis */
 .etoiles { color: var(--accent); letter-spacing: 1px; }
@@ -224,7 +240,9 @@
 .avis-c__boutique { margin: 0; max-width: 200px; font-size: 13.5px; line-height: 1.4; color: var(--muted); text-align: center; }
 .avis-c__boutique strong { display: block; font-size: 22px; color: var(--ink); }
 .avis-c__photos h3 { margin: 24px 0 10px; font-size: 16px; }
-.avis-c__photos ul, .avis-c__pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.avis-c__photos ul { display: grid; grid-template-columns: repeat(8, 88px); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.avis-c__photos ul.avis-c__photos--4 { grid-template-columns: repeat(4, 88px); }
+.avis-c__pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .avis-c__photos img, .avis-c__pics img { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: var(--radius); }
 .avis-c__pics img { width: 72px; height: 72px; }
 .avis-c__liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 20px; padding: 0; list-style: none; }
@@ -235,11 +253,24 @@
 .avis-c__item blockquote { margin: 0 0 10px; }
 .avis-c__item blockquote p { margin: 0; font-size: 15px; line-height: 1.55; }
 .avis-c__source { margin: 12px 0 0; font-size: 12.5px; color: var(--muted-2); }
+.fiche__videos .videos__grid { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.fiche__videos .videos__grid--1 { max-width: 560px; }
 .fiche__videos .videos__grid:empty { min-height: 280px; }
+.fiche__videos-plus { margin: 16px 0 0; font-size: 14.5px; }
+.art__alts .cartes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+.art__alts .cartes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.art__alts .cartes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .fiche__videos .videos__grid--4, .fiche__videos .videos__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fiche__videos .videos__grid--3 > :last-child { display: none; } }
 @media (max-width: 760px) {
   .avis-c__resume { grid-template-columns: minmax(0, 1fr); }
   .avis-c__boutique { max-width: none; text-align: left; }
   .avis-c__liste { grid-template-columns: minmax(0, 1fr); }
+  .avis-c__photos ul, .avis-c__photos ul.avis-c__photos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .avis-c__photos img { width: 100%; height: auto; aspect-ratio: 1; }
+  .fiche__videos .videos__grid, .fiche__videos .videos__grid--3, .fiche__videos .videos__grid--4 { grid-template-columns: minmax(0, 1fr); }
+  .fiche__videos .videos__grid--3 > :last-child { display: revert; }
+  .art__alts .cartes--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .art__alts .cartes--3 > :last-child { display: none; }
 }
 .fiche__infos { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
 .fiche__infos > * { margin-top: 0; margin-bottom: 0; }

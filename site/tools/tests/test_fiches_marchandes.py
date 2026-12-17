@@ -39,11 +39,13 @@ def test_galerie_complete_et_fichiers_presents():
 
 def test_caracteristiques_en_pictogrammes():
     """Lot H : rangée de pictogrammes (SVG intégrés) sous le bloc produit, sur toutes les fiches ; plus de tableau ni de vignettes."""
-    from composants import ORDRE_PICTOS
+    from composants import choix_pictos, NOMBRES_PICTOS
     for p in P:
         _, m = _main(p)
         assert 'fiche__tech' not in m and 'fiche__specs' not in m, p['slug']
-        assert m.count('class="picto"') == len([k for k in ORDRE_PICTOS if k in p['specs']]), p['slug']
+        n = m.count('class="picto"')
+        assert n == len(choix_pictos(p)) and n in NOMBRES_PICTOS, (p['slug'], n)      # lot I : rangées toujours pleines
+        assert 'vitesse_max' in choix_pictos(p)
         assert m.count('<svg viewBox="0 0 24 24" width="30"') >= m.count('class="picto"')
         assert '>Voir l’offre</a>' in m and 'Voir l’offre sur' not in m, p['slug']
 
@@ -57,11 +59,8 @@ def test_encadre_du_marchand_source_et_garantie_du_modele():
             assert 'fiche__service' not in m, p['slug']
             continue
         assert 'class="fiche__service"' in m and 'Livraison gratuite' in m
-        g = p['specs'].get('garantie')
-        if not g:                       # garantie absente de la fiche du fabricant : aucune ligne inventée
-            assert 'Garantie' not in m.split('fiche__service', 1)[1].split('</ul>', 1)[0], p['slug']
-            continue
-        assert re.search(r'Garantie %d(&nbsp;| )%s' % (g['valeur'], g['unite']), m), p['slug']     # garantie du modèle, pas de « 2 ans pour tous »
+        boite = m.split('fiche__service', 1)[1].split('</ul>', 1)[0]
+        assert boite.count('<li>') == 4 and 'Garantie' not in boite, p['slug']   # lot I : 4 mentions fixes, 2 × 2
 
 
 def test_avis_clients_releves_prenom_initiale_sans_doublon():
@@ -83,7 +82,7 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
             assert all(u.startswith('https://review-images.judgeme.com/') for u in a['photos'])
             assert a['texte'] not in textes, (p['slug'], textes.get(a['texte']))
             textes[a['texte']] = p['slug']
-            assert a['auteur'] in m and 'referrerpolicy="no-referrer"' in m if a['photos'] else a['auteur'] in m
+        assert m.count('class="avis-c__item"') % 2 == 0, p['slug']            # lot I : nombre pair d'avis
     assert not r['modeles']['isinwheel-r3']['nb_avis']
     for slug in ('isinwheel-gt2', 'isinwheel-s-nova-pro', 'isinwheel-gt4s', 'isinwheel-mini', 'isinwheel-a14'):
         assert not r['modeles'][slug]['nb_avis'], slug           # avis d'un autre modèle chez le marchand : section omise
@@ -131,3 +130,28 @@ def test_feuilles_de_style_equilibrees():
             d += (c == '{') - (c == '}')
             assert d >= 0, f
         assert d == 0, f
+
+
+def test_bannieres_awin_des_pages_avis():
+    """Lot I : bannières de l'annonceur (AWIN) sur les pages « Notre avis » : lien cread.php et image cshow.php avec les mêmes
+    paramètres, lien commercial (rel="sponsored"), mention « Publicité » ; grande en haut seulement si elle existe."""
+    import json
+    B = {k: v for k, v in json.load(open(aide.TOOLS + 'data/bannieres_isinwheel.json', encoding='utf-8')).items() if not k.startswith('_')}
+    for slug, bans in B.items():
+        h = aide.lire(aide.SITE + slug + '.html')
+        for place, b in bans.items():
+            params = 's=%d&amp;v=59757&amp;q=%d&amp;r=3099440' % (b['s'], b['q'])
+            assert 'href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener"' % params in h, (slug, place)
+            assert 'src="https://www.awin1.com/cshow.php?%s" width="%d" height="%d"' % (params, b['w'], b['h']) in h, (slug, place)
+        assert h.count('banniere__mention">Publicité<') == len([p for p in bans if p != 'haut']), slug
+        assert ('art__hero--banniere' in h) == ('haut' in bans), slug
+
+
+def test_h7pro_en_scooter_avec_redirection():
+    import json
+    v = json.load(open(aide.SITE + 'vercel.json', encoding='utf-8'))
+    assert {'source': '/trottinettes/isinwheel-h7pro', 'destination': '/scooters-electriques/isinwheel-h7pro', 'permanent': True} in v['redirects']
+    assert os.path.exists(aide.SITE + 'scooters-electriques/isinwheel-h7pro.html')
+    assert not os.path.exists(aide.SITE + 'trottinettes/isinwheel-h7pro.html')
+    h = aide.lire(aide.SITE + 'scooters-electriques/isinwheel-h7pro.html')
+    assert 'Scooter électrique à selle' in h

@@ -90,6 +90,7 @@ S9 = dict(
     h1='isinwheel S9&nbsp;: notre avis, son prix et ses limites',
     chapo='Une petite trottinette pour les trajets courts&nbsp;: 11,3&nbsp;kg à porter, un moteur de 350&nbsp;W et une garantie de 2&nbsp;ans. Sa limite&nbsp;: une petite batterie, pour 25&nbsp;km d’autonomie annoncée.',
     hero_distant=(p9['image_marchand'], p9['image_marchand_l'], p9['image_marchand_h'], 'Trottinette électrique isinwheel S9, photo du fabricant'),
+    hero_photo=('produits/isinwheel-s9-g11.webp', 'Trottinette électrique isinwheel S9 en ville, photo du fabricant'),   # lot I : photo plein cadre (pas de bannière S9)
     bref=[
         'Trottinette électrique pliable de 11,3&nbsp;kg&nbsp;: moteur de 350&nbsp;W, batterie 36&nbsp;V 6&nbsp;Ah, 25&nbsp;km d’autonomie annoncée.',
         '%s à l’achat chez isinwheel, livraison gratuite en France. Pas de location, pas de réparations comprises.' % eur(a9),

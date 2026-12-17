@@ -73,10 +73,7 @@
  },
  "usage": "urbaine",
  "siege": false,
- "alternatives": [
-  "isinwheel-s9max",
-  "isinwheel-h7pro"
- ],
+ "alternatives": ["isinwheel-s9max", "isinwheel-s-nova-pro"],
  "points_forts": [
   "Pneus gonflables de 8,5 pouces",
   "Suspension avant en C et ressort arrière",

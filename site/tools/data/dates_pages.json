@@ -8,19 +8,19 @@
   "maj": "2026-12-17"
  },
  "agaru-smart.html": {
-  "contenu": "d34cced424187b9c163df539fed1cd0a092bbf15",
+  "contenu": "658a979445b2dc7693fb934d94e048463efab1ad",
   "maj": "2026-12-17"
  },
  "agaru-ultra.html": {
-  "contenu": "51b46054fb27fa6a511ddb1b6d6eca0548bcf2d6",
+  "contenu": "c97cf08511494fe327503544ed2a7f4fcfde1e8f",
   "maj": "2026-12-17"
  },
  "catalogue.html": {
-  "contenu": "2d4d136ee81650818dfcbc0c7f13b4180e3c953b",
+  "contenu": "e0af978b26f9782ca090e27256351cc61ace1e52",
   "maj": "2026-12-17"
  },
  "circular-210-super.html": {
-  "contenu": "8455defe24b47bb98d51a4d26fcf37c4ec7e6d75",
+  "contenu": "834fc962ed9ddebd25ba0e1e93475dd81366913b",
   "maj": "2026-12-17"
  },
  "comparateur.html": {
@@ -36,7 +36,7 @@
   "maj": "2026-12-17"
  },
  "e-scooter-360.html": {
-  "contenu": "62d28bb86d443ca2ef764bdf997a6af96b6a831d",
+  "contenu": "ef6c01d9159118bf0540c211e6e6ca095748c175",
   "maj": "2026-12-17"
  },
  "enfants/index.html": {
@@ -44,43 +44,43 @@
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-a12.html": {
-  "contenu": "6efc9dd45430d690a4565bbcd9dc088cd460f6c3",
+  "contenu": "2b9897b6190addf855a057090578c1cce2bf1976",
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-a14.html": {
-  "contenu": "007c12b3a3c2412ad4584baace13d2cbdf025e5e",
+  "contenu": "1bcbb8650995935851bccbded2aa9fe2c27652b8",
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-k6.html": {
-  "contenu": "ed2d7f2d941a4fe5039a3758896ae8363d15b129",
+  "contenu": "ef3f39e4b33ede978f283003b2603d56b4b81389",
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-mini.html": {
-  "contenu": "be2a549565427036e88fc2557f9c13c584ac8103",
+  "contenu": "479e744408a2891c040d5cc2c8d2f116379957f6",
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-minispider.html": {
-  "contenu": "b417797223721139253cabddd16e792163de0dc9",
+  "contenu": "789dcbb6ebbb4d287384358535956eb92307b744",
   "maj": "2026-12-17"
  },
  "enfants/isinwheel-s7.html": {
-  "contenu": "ee96956f8cba7db9e73fe2b350fb47c804b50e8b",
+  "contenu": "1de5405cfb17bee47bd6a7078d42855ff286ca3f",
   "maj": "2026-12-17"
  },
  "index.html": {
-  "contenu": "e346bd4b008ffd674f8ab902ea13dc2873f0bd80",
+  "contenu": "d789b3f123dd27eb39446e8678621a1cb840b47a",
   "maj": "2026-12-17"
  },
  "isinwheel-gt2.html": {
-  "contenu": "d48f216ed89bc2028d52ad90adf2b67d05f88e0a",
+  "contenu": "fb47b2783fe4d36d56bb6ac32abf6b8fd4e3bb15",
   "maj": "2026-12-17"
  },
  "isinwheel-s9.html": {
-  "contenu": "dd24a8c43199d590834b4a8e2c47991436596ab2",
+  "contenu": "e5b83792384fd7a13b4841f66c3394791a59ec81",
   "maj": "2026-12-17"
  },
  "isinwheel-s9max.html": {
-  "contenu": "c8a70dd4840acf4efdd07d67b7ba7d0f68240a5d",
+  "contenu": "09569f91adc984237d56915fc4bc63674e25949a",
   "maj": "2026-12-17"
  },
  "location-trottinette-electrique.html": {
@@ -88,7 +88,7 @@
   "maj": "2026-12-17"
  },
  "marques/isinwheel.html": {
-  "contenu": "30617b700b2ce26d43efee711ff84ae566ee9686",
+  "contenu": "3706238af7420cd3c7de6726587a4f6755b0dd19",
   "maj": "2026-12-17"
  },
  "mentions-legales.html": {
@@ -96,11 +96,15 @@
   "maj": "2026-12-17"
  },
  "scooters-electriques/e-scooter-360.html": {
-  "contenu": "d4d6369e7a3defad5878524e1e9fdaa36add7cc7",
+  "contenu": "10d6e2082f752f6a3aa004d89b71919f157be7d9",
   "maj": "2026-12-17"
  },
  "scooters-electriques/index.html": {
-  "contenu": "9e87ec104e53f9247d75a7ab42ee2d258a076f6e",
+  "contenu": "ff3ddd6d5f7262a36ea65e1b480dac1c8f95e38a",
+  "maj": "2026-12-17"
+ },
+ "scooters-electriques/isinwheel-h7pro.html": {
+  "contenu": "651fee8fb245c7c7524dca5ab3ea85003653e95c",
   "maj": "2026-12-17"
  },
  "trottinettes/a-acheter.html": {
@@ -112,87 +116,87 @@
   "maj": "2026-12-16"
  },
  "trottinettes/agaru-smart.html": {
-  "contenu": "2f9640bc56b47babbc032df8ab57ff85e82be588",
+  "contenu": "c61c948720677b33af0aa36cf7dd942a1cc3e079",
   "maj": "2026-12-17"
  },
  "trottinettes/agaru-ultra.html": {
-  "contenu": "f11379f965ec3aee1d67061149a1d2689dee5006",
+  "contenu": "e8fed14835685226dd047a7ade5e66f5adf4bed6",
   "maj": "2026-12-17"
  },
  "trottinettes/circular-210-super.html": {
-  "contenu": "32a26d0a76ec5184868ab5f6f28d2d8faf9c68f0",
+  "contenu": "38546da1b477c3ccc5ad5354184188384438182f",
   "maj": "2026-12-17"
  },
  "trottinettes/index.html": {
-  "contenu": "e7c813f5226137d8d2089a5107a2559f24531d24",
+  "contenu": "1b99f6e84ddec27cab5722007d569a050d797359",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-d1-l.html": {
-  "contenu": "279acf9935b840bf678ffbd0550bcf54451347c7",
+  "contenu": "3d96d00e70d8b0a7fba5901c4913de39efd87af3",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-d1-plus.html": {
-  "contenu": "059c8030739635b6322ba8f61e85ccf3a4acc579",
+  "contenu": "9e24339b787f4a194c0894d1ee4e695b7d4eea0f",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-d2.html": {
-  "contenu": "a372740061c62aca932edad629655c71db14aabb",
+  "contenu": "6dc9cc270171e42bd456822761de4ef6b1483bed",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt1-dual.html": {
-  "contenu": "e7e8f64b28edbaafb0903cf0ae6a389398b56779",
+  "contenu": "19f7108b31f58fb98ca4ea5eb037ab730ed0d8bd",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt1.html": {
-  "contenu": "7882bbc5041d596e8319d3b7b7dffcf72a403929",
+  "contenu": "9acbbafde5de0657293e18b4706f73f229b675c9",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt2-pro.html": {
-  "contenu": "fc7d551bfb9314bc8662c40a5c290cd9eeec6a25",
+  "contenu": "038ee2b8656a41231d799536368b5b12bbfdc68f",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt2.html": {
-  "contenu": "ec1d0a8b9843fcdbb6c3be64cfad5bc027e2eb7d",
+  "contenu": "b5ed3c3de40f0bf03497dd2040d7ac812a12a2ed",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt4.html": {
-  "contenu": "b6da46c57876c3300445f427c3e6355c3feaa81b",
+  "contenu": "cea1f42bb91704d7698e2a5d06a5335bd063008e",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-gt4s.html": {
-  "contenu": "9460a04df3f665ea625ef037b5aaaf0573d9d19d",
+  "contenu": "385fc47ff8cb3c14a92bd23b697aff788af164c0",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-h7pro.html": {
-  "contenu": "cf5c5cfbccadc6a7f384dfe502d13e38f4054c91",
+  "contenu": "aedeae4b16607bfebf26487545f690167d435438",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-landturbo-dual.html": {
-  "contenu": "80f0172361b3115cb042392152d28e219caa8204",
+  "contenu": "d3b32f498c5152a383dd1aa0aec234794f9cf7fd",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-landturbo-pro.html": {
-  "contenu": "f5fbd65161fb50bfeb6ce063dc590fd1082761d7",
+  "contenu": "674a4e13c818eaac1b59b2abfde959ee128c10cd",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-r3.html": {
-  "contenu": "c3c4682027c254419e1d6bf7187c89efb25aa5ad",
+  "contenu": "91ccf9c008594a73b21eabadefbf6189b02c1213",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-s-nova-pro.html": {
-  "contenu": "0605001dda285bc838ab0f4d29419cbe856d6085",
+  "contenu": "0c3f7542318898da046503d6d9bcbfbcd4b8dde5",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-s-nova.html": {
-  "contenu": "db6ecb43a712d991ed7f46b4e5e4d5d354e881fd",
+  "contenu": "21ef870ac17f711c220b12c5b836ebcbf4c2ec38",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-s9.html": {
-  "contenu": "dcd87dd8ead644288f0b75f34f42d884d0cfde8f",
+  "contenu": "db326ca2942e0eab20d28df36c952b35f5502151",
   "maj": "2026-12-17"
  },
  "trottinettes/isinwheel-s9max.html": {
-  "contenu": "b26d405669201ca833d19191ddaa952c73268363",
+  "contenu": "b14f1600ffe175a3b0bc4ddb8d25047287cf0761",
   "maj": "2026-12-17"
  },
  "trottinettes/tout-terrain.html": {
@@ -200,7 +204,7 @@
   "maj": "2026-12-17"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "8a7a07f7506289b434d1e4cea2997c3c974e9a93",
+  "contenu": "cd709290de950f8281e8b5873090e2051f05e666",
   "maj": "2026-12-17"
  },
  "velos-electriques/index.html": {
@@ -208,31 +212,31 @@
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-eb1s.html": {
-  "contenu": "8b218d41ae8117760d8bfb0da29d7b002673e4c7",
+  "contenu": "9bee42e40a66946e95548a403018b918cbba1a59",
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-eb3.html": {
-  "contenu": "cc9848f75ecec82d58539eb37d9405a440e2e3bc",
+  "contenu": "f3ff173da8a8f3e27903e9bbcb3c1e20b0d0f853",
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-eb8.html": {
-  "contenu": "be17f6650d55c164ed131d91015b5cdfc9aa740b",
+  "contenu": "64ee0e3209b953eb33dc02129e6c3d6e47a02b5f",
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-m60.html": {
-  "contenu": "b1a168ab1ca61e31f0c1ef71e064042e122a444b",
+  "contenu": "1fee607861446d2806df9e3ce413cf957aede690",
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-u4.html": {
-  "contenu": "4a6e0f7af1b8f8dfbdea4f7b7698a23801ed7c13",
+  "contenu": "d251b5ff3c2db72e3a5b370536bc90d7a51d9201",
   "maj": "2026-12-17"
  },
  "velos-electriques/isinwheel-ucitys.html": {
-  "contenu": "4b43d38cf3d70de18e7f528b505a308cb42ff4f5",
+  "contenu": "d0ad4c318621300044e541a0046303698b54acee",
   "maj": "2026-12-17"
  },
  "videos.html": {
-  "contenu": "97060d08fb9e207242e6046f79d0e261ea1a056c",
+  "contenu": "6f9ac1b1d2f73ef27e140fe2527e90718b130044",
   "maj": "2026-12-17"
  }
 }

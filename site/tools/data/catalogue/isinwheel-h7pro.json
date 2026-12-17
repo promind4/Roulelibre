@@ -4,7 +4,7 @@
  "marque": "isinwheel",
  "ordre": 21,
  "publie": true,
- "categorie": "trottinette",
+ "categorie": "scooter", "type": "Scooter électrique à selle",
  "modes": [
   "achat"
  ],
@@ -65,10 +65,7 @@
  },
  "usage": "urbaine",
  "siege": true,
- "alternatives": [
-  "isinwheel-s-nova",
-  "isinwheel-s9max"
- ],
+ "alternatives": ["e-scooter-360", "isinwheel-s-nova"],
  "points_forts": [
   "Selle rembourrée et panier central de rangement",
   "Suspensions hydrauliques et freins à disque hydrauliques, à l’avant et à l’arrière",
