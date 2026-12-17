@@ -10,6 +10,8 @@ SITE_URL = 'https://www.roulelibre.fr'
 P = charger()
 NOUVELLES = {
     'catalogue.html': '/catalogue',
+    'comparatif-trottinettes.html': '/comparatif-trottinettes',
+    'comparatif-velos.html': '/comparatif-velos',
     'trottinettes/index.html': '/trottinettes',
     'trottinettes/urbaines.html': '/trottinettes/urbaines',
     'trottinettes/tout-terrain.html': '/trottinettes/tout-terrain',
@@ -21,6 +23,8 @@ NOUVELLES = {
 }
 FILS = {
     'catalogue.html': ['Accueil', 'Catalogue'],
+    'comparatif-trottinettes.html': ['Accueil', 'Comparatif des trottinettes'],
+    'comparatif-velos.html': ['Accueil', 'Comparatif des vélos'],
     'trottinettes/index.html': ['Accueil', 'Trottinettes'],
     'trottinettes/urbaines.html': ['Accueil', 'Trottinettes', 'Urbaines'],
     'trottinettes/tout-terrain.html': ['Accueil', 'Trottinettes', 'Tout-terrain'],

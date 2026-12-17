@@ -24,7 +24,7 @@ def test_menu_complet():
 def test_sous_menus_accessibles():
     h = entete.entete()
     boutons = re.findall(r'<button class="nav__btn"[^>]*>', h)
-    assert len(boutons) == 2                                 # Catalogue et Augment ; isinwheel est un lien simple (lot F)
+    assert len(boutons) == 3                                 # Catalogue, Augment et Guides ; isinwheel est un lien simple (lots F et J)
     for b in boutons:
         assert 'aria-expanded="false"' in b and 'aria-controls="' in b
 

@@ -26,9 +26,10 @@ head, rest = src.split('<main id="contenu">', 1)
 foot = remplacer_pied(remplacer_versions(rest.split('</main>', 1)[1]))
 head = head.replace('css/legal.css', 'css/article.css')
 head = remplacer_versions(head)
-head = remplacer_entete(head, 'conseils/index.html')   # en-tête commun, rubrique « Guides & conseils » allumée
+head_index = remplacer_entete(head, 'conseils/index.html')   # page d'index : « Tous les guides » en page courante
+head = remplacer_entete(head, 'conseils/guide.html')      # guides : rubrique « Guides & conseils » allumée, sans page courante dans le sous-menu
 
-head, foot = absolutise(head, '/'), absolutise(foot, '/')
+head, head_index, foot = absolutise(head, '/'), absolutise(head_index, '/'), absolutise(foot, '/')
 BY = {a['slug']: a for a in ARTICLES}
 # Maillage vers les fiches (composants.py) : ajouté à la génération, hors empreinte ci-dessous (navigation, pas contenu rédactionnel).
 PUBLIES = charger()
@@ -85,8 +86,8 @@ def seo_block(url, title, desc, image, kind, ld):
             '<script type="application/ld+json">%s</script>\n%s<!-- SEO:END -->\n') % (url, kind, esc(NAME), esc(title), esc(desc), url, image,
             json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), umami_tag())
 
-def page_head(title, desc, block):
-    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, head, count=1, flags=re.S)
+def page_head(title, desc, block, base=None):
+    h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, base or head, count=1, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), h, count=1)
     return h.replace('</head>', block + '</head>', 1)
 
@@ -183,7 +184,7 @@ main = '''<main id="contenu">
   </section>
   <section class="wrap art__list" aria-label="Articles"><ul class="acards acards--big">%s</ul></section>
 </main>''' % ''.join(carte(a) for a in ARTICLES)
-html = page_head(title, desc, seo_block(url, title, desc, SITE + '/img/og.jpg', 'website', ld)) + absolutise(main, '/conseils/') + foot
+html = page_head(title, desc, seo_block(url, title, desc, SITE + '/img/og.jpg', 'website', ld), head_index) + absolutise(main, '/conseils/') + foot
 io.open(ROOT + 'conseils/index.html', 'w', encoding='utf-8', newline='').write(html)
 io.open(DATES_F, 'w', encoding='utf-8', newline='\n').write(json.dumps(D, indent=1, ensure_ascii=False, sort_keys=True))
 print('%d articles + index générés' % len(ARTICLES))

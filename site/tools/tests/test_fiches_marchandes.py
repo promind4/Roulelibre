@@ -75,7 +75,7 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
         mod = r['modeles'].get(p['slug'], {})
         assert ('id="avis"' in m) == bool(mod.get('nb_avis')), p['slug']
         for a in mod.get('avis', []):
-            assert set(a) == {'auteur', 'note', 'date', 'titre', 'texte', 'photos'}, p['slug']
+            assert set(a) == {'auteur', 'note', 'date', 'titre', 'texte', 'photos', 'verifie'}, p['slug']
             mots = a['auteur'].split()
             assert len(mots) == 1 or mots[-1].endswith('.'), a['auteur']            # jamais le nom de famille complet
             assert 45 <= len(a['texte']) <= 420 and 1 <= a['note'] <= 5
@@ -84,6 +84,7 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
             textes[a['texte']] = p['slug']
         assert m.count('class="avis-c__item"') % 2 == 0, p['slug']            # lot I : nombre pair d'avis
     assert not r['modeles']['isinwheel-r3']['nb_avis']
+    assert r['modeles']['isinwheel-d2']['avis']                # lot J : avis non vérifiés repris (D2)
     for slug in ('isinwheel-gt2', 'isinwheel-s-nova-pro', 'isinwheel-gt4s', 'isinwheel-mini', 'isinwheel-a14'):
         assert not r['modeles'][slug]['nb_avis'], slug           # avis d'un autre modèle chez le marchand : section omise
 
@@ -155,3 +156,39 @@ def test_h7pro_en_scooter_avec_redirection():
     assert not os.path.exists(aide.SITE + 'trottinettes/isinwheel-h7pro.html')
     h = aide.lire(aide.SITE + 'scooters-electriques/isinwheel-h7pro.html')
     assert 'Scooter électrique à selle' in h
+
+
+def test_comparatifs_tableaux_avec_miniatures():
+    """Lot J : un tableau par type, miniature + nom du modèle en première colonne, du moins cher au plus cher, sous-menu Guides."""
+    import re as _re
+    for page, attendus in (('comparatif-trottinettes.html', [p for p in P if p['categorie'] in ('trottinette', 'scooter')]),
+                           ('comparatif-velos.html', [p for p in P if p['categorie'] == 'velo'])):
+        h = aide.lire(aide.SITE + page)
+        lignes = _re.findall(r'<tr><th scope="row"><a class="cmp__modele" href="([^"]+)"><img src="([^"]+)"', h)
+        assert [u for u, _ in lignes] != [] and len(lignes) == len(attendus), page
+        assert all(os.path.exists(aide.SITE + i.lstrip('/')) for _, i in lignes if i.startswith('/img/')), page
+        prix = [int(x) for x in _re.findall(r'<span class="price">(?:<span class="price__from">dès&nbsp;</span>)?([\d&nbsp; ]+)', h)[:0]] or []
+        assert 'comparatif-velos' in h and 'comparatif-trottinettes' in h          # sous-menu Guides & conseils
+        assert 'Voir le prix' not in h
+
+
+def test_photos_clients_apercu_et_lien_affilie():
+    """Lot J : la photo s'ouvre dans une fenêtre d'aperçu (bouton, pas de lien vers l'image) ; le lien vers l'avis chez le marchand est affilié."""
+    import html as _h
+    vues = 0
+    for p in P:
+        h, m = _main(p)
+        if 'data-avis-photo' not in m:
+            continue
+        vues += 1
+        assert '<a href="https://review-images' not in m and 'class="avis-c__photo"' in m, p['slug']
+        lien = _h.unescape(re.search(r'data-lien-avis="([^"]+)"', m).group(1))
+        assert lien.startswith('https://www.awin1.com/cread.php?awinmid=59757&awinaffid=3099440&ued=') and '&amp;' not in lien, p['slug']
+    assert vues >= 10
+
+
+def test_video_hebergee_par_la_boutique():
+    js = aide.lire(aide.SITE + 'js/videos.js')
+    assert js.count('"mp4": "https://cdn.shopify.com/videos/') == 5 and '"id": "mp4-isinwheel-gt4"' in js
+    h = aide.lire(aide.SITE + 'trottinettes/isinwheel-gt4.html')
+    assert 'data-videos="isinwheel-gt4"' in h

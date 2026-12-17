@@ -52,7 +52,7 @@ def test_aucune_categorie_vide_aujourd_hui():
 
 def test_plus_de_pages_louer_acheter():
     import os
-    assert [c for c, _, _ in categories.PAGES] == list(ATTENDU)
+    assert [c for c, _, _ in categories.PAGES if c not in categories.COMPARATIF] == list(ATTENDU)      # lot J : les comparatifs ont leurs tests
     assert 'a-louer' not in CATEGORIES and 'a-acheter' not in CATEGORIES
     d = _gen()
     for f in ('trottinettes/a-louer.html', 'trottinettes/a-acheter.html'):

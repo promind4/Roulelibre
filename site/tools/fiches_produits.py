@@ -8,8 +8,8 @@ import io, os, re, sys, html
 
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
-from catalogue import url_fiche, charger, chemin_fiche, url_avis, offre, date_prix, lien_partenaire, marques, releve_marchand
-from composants import (badge_mode, prix_html, domaine, cartes_alternatives, image_carte, est_photo, typo, fil_ariane,
+from catalogue import url_fiche, charger, chemin_fiche, url_avis, offre, date_prix, lien_partenaire, marques, releve_marchand, url_affiliee
+from composants import (badge_mode, prix_html, domaine, cartes_alternatives, similaires, image_carte, est_photo, typo, fil_ariane,
                         alerte_vitesse, pictos)
 from gabarit import gabarit, ecrire
 from versions import VIDEOS_JS
@@ -144,27 +144,34 @@ def avis_clients(p):
     boutique = ('<p class="avis-c__boutique"><strong>%s</strong> avis vérifiés sur la boutique %s%s, selon Judge.me</p>'
                 % (format(int(bq['nb_avis']), ',').replace(',', '&nbsp;'), domaine(p),
                    ', classée dans le top&nbsp;5&nbsp;% de ses boutiques' if bq.get('top_5') else '')) if bq.get('nb_avis') else ''
-    photos = [(ph, a['auteur']) for a in m.get('avis', []) for ph in a.get('photos', [])]
+    lien_avis = html.unescape(url_affiliee(p['marque'], p['url_marchand'] + '#judgeme_product_reviews', marques()))      # esc() à l'insertion
+
+    def vignette_photo(ph, a, taille):
+        """Photo cliquable : s'ouvre dans la fenêtre d'aperçu (main.js) avec l'avis et un lien vers l'avis chez le marchand."""
+        return ('<button class="avis-c__photo" type="button" data-avis-photo data-src="%s" data-auteur="%s" data-note="%d" data-date="%s" data-texte="%s">'
+                '<img src="%s" width="%d" height="%d" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></button>'
+                % (esc(ph), esc(a['auteur']), a['note'], esc(date_avis(a.get('date', ''))), esc(a['texte']),
+                   esc(ph.replace('width=1024', 'width=240')), taille, taille, esc(a['auteur'])))
+
+    tous_avis = m.get('avis', [])
+    photos = [(ph, a) for a in tous_avis for ph in a.get('photos', [])]
     photos = photos[:8] if len(photos) >= 8 else photos[:4] if len(photos) >= 4 else photos     # rangées pleines (lot I)
-    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul class="avis-c__photos--%d">%s</ul></div>' % (len(photos), ''.join(
-        '<li><a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="96" height="96" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a></li>'
-        % (esc(ph), esc(ph.replace('width=1024', 'width=240')), esc(au)) for ph, au in photos))) if photos else ''
+    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul class="avis-c__photos--%d">%s</ul></div>'
+               % (len(photos), ''.join('<li>%s</li>' % vignette_photo(ph, a, 96) for ph, a in photos))) if photos else ''
     cartes = []
-    liste = m.get('avis', [])
-    liste = liste[:len(liste) - len(liste) % 2]          # nombre pair : deux colonnes toujours pleines (lot I)
+    liste = tous_avis[:len(tous_avis) - len(tous_avis) % 2]          # nombre pair : deux colonnes toujours pleines (lot I)
     for a in liste:
-        ph = ''.join('<a href="%s" target="_blank" rel="noopener nofollow"><img src="%s" width="72" height="72" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></a>'
-                     % (esc(x), esc(x.replace('width=1024', 'width=240')), esc(a['auteur'])) for x in a.get('photos', [])[:3])
-        cartes.append('<li class="avis-c__item"><p class="avis-c__tete">%s<span class="sr-only">%d sur 5</span> <strong>%s</strong> · %s · Achat vérifié</p>'
+        ph = ''.join(vignette_photo(x, a, 72) for x in a.get('photos', [])[:3])
+        cartes.append('<li class="avis-c__item"><p class="avis-c__tete">%s<span class="sr-only">%d sur 5</span> <strong>%s</strong> · %s%s</p>'
                       '%s<blockquote><p>%s</p></blockquote>%s</li>'
-                      % (etoiles(a['note']), a['note'], esc(a['auteur']), date_avis(a.get('date', '')),
+                      % (etoiles(a['note']), a['note'], esc(a['auteur']), date_avis(a.get('date', '')), ' · Achat vérifié' if a.get('verifie') else '',
                          '<p class="avis-c__titre">%s</p>' % esc(a['titre']) if a.get('titre') else '', esc(a['texte']),
                          '<div class="avis-c__pics">%s</div>' % ph if ph else ''))
-    bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t"><h2 id="avis-t">Avis clients</h2>'
+    bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t" data-lien-avis="%s"><h2 id="avis-t">Avis clients</h2>'
             '<div class="avis-c__resume"><div class="avis-c__note">%s<p><strong>%s sur 5</strong><br>%d avis sur %s</p></div>'
             '%s%s</div>%s%s<p class="avis-c__plus">%s</p>'
-            '<p class="avis-c__source">Avis publiés par des acheteurs vérifiés sur %s, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris.</p></section>'
-            % (etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
+            '<p class="avis-c__source">Avis publiés sur %s, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris. La mention « Achat vérifié » est celle du marchand.</p></section>'
+            % (esc(lien_avis), etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
                boutique, galerie, '<ul class="avis-c__liste">%s</ul>' % ''.join(cartes) if cartes else '',
                lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost'), domaine(p)))
     return court, bloc
@@ -216,8 +223,7 @@ def fiche(p, dossier=S):
         </div>
       </section>''' % (ACCORDS[p['categorie']][0], ''.join('<li>%s</li>' % typo(t) for t in p['pour_qui']),
                          ACCORDS[p['categorie']][1], ''.join('<li>%s</li>' % typo(t) for t in p.get('moins_adapte', [])))
-    avis = ('<p class="fiche__avis"><a class="btn btn--ghost" href="%s">Lire notre avis détaillé</a></p>'
-            % url_avis(p) if p.get('page') else '')
+    avis = ('<a class="btn btn--ghost" href="%s">Notre avis détaillé</a>' % url_avis(p) if p.get('page') else '')
     faq = ('<section class="art__faq fiche__bloc" aria-labelledby="faq-t"><h2 id="faq-t">Questions fréquentes</h2>%s</section>' % faq
            if faq else '')
     etoiles, avis_bloc = avis_clients(p)
@@ -236,7 +242,7 @@ def fiche(p, dossier=S):
           %(simu)s
           <ul class="fiche__forts">%(forts)s</ul>
           %(alerte)s
-          <div class="fiche__cta">%(bouton)s%(note)s</div>
+          <div class="fiche__cta"><div class="fiche__btns">%(bouton)s%(avis_btn)s</div>%(note)s</div>
           %(service)s
         </div>
       </div>
@@ -244,7 +250,6 @@ def fiche(p, dossier=S):
       %(videos)s
       %(avis_bloc)s
       %(pourqui)s
-      %(avis)s
       %(alts)s
       %(faq)s
     </div>
@@ -254,8 +259,8 @@ def fiche(p, dossier=S):
         mode='<div class="fiche__mode">%s</div>' % mode if mode else '', domaine=domaine(p), note='<p class="fiche__note">Le prix affiché par le marchand au moment de la commande fait foi.</p>' if o else '',
         prix=prix_html(p, o).replace('decision__prix', 'fiche__prix'),
         simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), pictos=pictos(p), videos=videos(p), alerte=alerte_vitesse(p),
-        bouton=lien_partenaire(p, 'Voir l’offre'), pourqui=pourqui, etoiles=etoiles, avis_bloc=avis_bloc, service=service(p), avis=avis,
-        alts=cartes_alternatives(p['alternatives'], TOUS), faq=faq)
+        bouton=lien_partenaire(p, 'Voir l’offre'), pourqui=pourqui, avis_btn=avis, etoiles=etoiles, avis_bloc=avis_bloc, service=service(p), avis=avis,
+        alts=cartes_alternatives(similaires(p, TOUS), TOUS), faq=faq)
     ecrire(dossier, chemin_fiche(p), head, main, foot)
 
 
@@ -264,7 +269,7 @@ def maj_videos_js(dossier=S):
     import json
     lignes = []
     for p in charger():
-        for v in releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', []):
+        for v in sorted(releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', []), key=lambda v: not v.get('mp4')):   # vidéo de la boutique d'abord
             d = {'id': v['id'], 'model': p['slug'], 'channel': v['chaine'], 'title': v['titre']}
             if v['langue']:                     # langue connue seulement (vidéos officielles non visionnées : rien d'affirmé)
                 d['lang'] = v['langue']
@@ -272,6 +277,9 @@ def maj_videos_js(dossier=S):
                 d['official'] = True
             if v.get('short'):
                 d['short'] = True
+            if v.get('mp4'):
+                d['mp4'] = v['mp4']
+                d['poster'] = '/img/' + p['galerie'][0]
             lignes.append('    ' + json.dumps(d, ensure_ascii=False) + ',')
     groupes = [(p, releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos')) for p in charger()]
     blocs = ''.join(('      <div class="videos__groupe" data-video-group>\n        <h2 class="videos__modele" id="v-%s">%s</h2>\n'

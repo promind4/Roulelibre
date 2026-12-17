@@ -251,6 +251,25 @@ CATALOGUE = {
 }
 
 
+# Pages de comparatif (lot J) : un tableau par type de véhicule, miniature du modèle en première colonne.
+COMPARATIFS = {
+    'comparatif-trottinettes': {
+        'titre': 'Comparatif des trottinettes électriques : prix et caractéristiques',
+        'h1': 'Comparatif des trottinettes électriques',
+        'chapo': 'Tous les modèles du catalogue côte à côte, du moins cher au plus cher : vitesse, autonomie, poids, charge, moteur, batterie et garantie.',
+        'texte': [],
+        'faq': [],
+    },
+    'comparatif-velos': {
+        'titre': 'Comparatif des vélos électriques : prix et caractéristiques',
+        'h1': 'Comparatif des vélos électriques',
+        'chapo': 'Tous les vélos électriques du catalogue côte à côte, du moins cher au plus cher : vitesse, autonomie, poids, charge, moteur, batterie, pneus et garantie.',
+        'texte': [],
+        'faq': [],
+    },
+}
+
+
 ISINWHEEL = {
     'titre': 'isinwheel : la marque et tous ses modèles électriques',
     'h1': 'isinwheel : tous les modèles',

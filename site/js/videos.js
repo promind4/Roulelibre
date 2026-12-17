@@ -38,6 +38,7 @@
     {"id": "dI4hiwCT6ZA", "model": "isinwheel-s9", "channel": "isinwheel", "title": "Présentation de l’isinwheel S9", "official": true},
     {"id": "79P3nNr4dXE", "model": "isinwheel-s9", "channel": "isinwheel", "title": "Déballage de l’isinwheel S9", "official": true},
     {"id": "sVCYwaISgKk", "model": "isinwheel-s9", "channel": "Mc Aventure", "title": "Moins de 210 € : une vraie trottinette électrique à ce prix ? Test complet de l’isinwheel S9", "lang": "Français"},
+    {"id": "mp4-isinwheel-s9max", "model": "isinwheel-s9max", "channel": "isinwheel", "title": "Vidéo du produit publiée par isinwheel", "official": true, "mp4": "https://cdn.shopify.com/videos/c/vp/46f5391c79e744288df638ad93d09e60/46f5391c79e744288df638ad93d09e60.HD-720p-1.6Mbps-10188271.mp4", "poster": "/img/produits/isinwheel-s9max-g1.webp"},
     {"id": "8vZvD5YrMAY", "model": "isinwheel-s9max", "channel": "isinwheel", "title": "Présentation de l’isinwheel S9MAX", "official": true},
     {"id": "l2BB4pWUoCw", "model": "isinwheel-s9max", "channel": "isinwheel", "title": "Montage et prise en main de la S9MAX", "official": true},
     {"id": "cmhmkcK9F5w", "model": "isinwheel-gt2", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT2", "official": true},
@@ -48,10 +49,13 @@
     {"id": "wUfDuaczta8", "model": "isinwheel-s-nova-pro", "channel": "isinwheel", "title": "Présentation de l’isinwheel S-Nova Pro", "official": true},
     {"id": "Z8rrHgwiPqA", "model": "isinwheel-s-nova-pro", "channel": "isinwheel", "title": "Déballage de l’isinwheel S-Nova Pro", "official": true},
     {"id": "78570EqEE3o", "model": "isinwheel-gt1", "channel": "isinwheel", "title": "Présentation de l’isinwheel GT1", "official": true},
+    {"id": "mp4-isinwheel-gt1-dual", "model": "isinwheel-gt1-dual", "channel": "isinwheel", "title": "Vidéo du produit publiée par isinwheel", "official": true, "mp4": "https://cdn.shopify.com/videos/c/vp/b9055aa692764b5d9d6589bdb0306db6/b9055aa692764b5d9d6589bdb0306db6.HD-720p-1.6Mbps-83838269.mp4", "poster": "/img/produits/isinwheel-gt1-dual-g1.webp"},
     {"id": "zz9XHusqmvk", "model": "isinwheel-gt1-dual", "channel": "isinwheel", "title": "Présentation de l’isinwheel GT1 Dual", "official": true},
     {"id": "p2DgeBqkMic", "model": "isinwheel-gt1-dual", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT1 Dual", "official": true},
     {"id": "EeOurUmQbB0", "model": "isinwheel-gt1-dual", "channel": "Nord Domotique ", "title": "Test de l’isinwheel GT1 Dual 1600 W : une trottinette tout-terrain qui surprend", "lang": "Français"},
+    {"id": "mp4-isinwheel-gt2-pro", "model": "isinwheel-gt2-pro", "channel": "isinwheel", "title": "Vidéo du produit publiée par isinwheel", "official": true, "mp4": "https://cdn.shopify.com/videos/c/vp/6c68bad895ec466e906e84b2db2f5c3a/6c68bad895ec466e906e84b2db2f5c3a.HD-720p-1.6Mbps-88105205.mp4", "poster": "/img/produits/isinwheel-gt2-pro-g1.webp"},
     {"id": "h2tGtcv4rlg", "model": "isinwheel-gt2-pro", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT2 Pro", "official": true},
+    {"id": "mp4-isinwheel-gt4", "model": "isinwheel-gt4", "channel": "isinwheel", "title": "Vidéo du produit publiée par isinwheel", "official": true, "mp4": "https://cdn.shopify.com/videos/c/vp/7ac3f1fe68f94a2f8f1e52d5c6d0ce3d/7ac3f1fe68f94a2f8f1e52d5c6d0ce3d.HD-720p-4.5Mbps-59098680.mp4", "poster": "/img/produits/isinwheel-gt4-g1.webp"},
     {"id": "Wk01hbGvDE8", "model": "isinwheel-gt4", "channel": "isinwheel", "title": "Déballage de l’isinwheel GT4", "official": true},
     {"id": "LIKytSdRLRw", "model": "isinwheel-gt4", "channel": "Tazkiller85", "title": "isinwheel GT4 double moteur : test et avis", "lang": "Français"},
     {"id": "slfwJUMeGJc", "model": "isinwheel-gt4", "channel": "CYBERTECH 2099", "title": "isinwheel GT4 : une vraie machine tout-terrain pour ce prix ?", "lang": "Français"},
@@ -67,6 +71,7 @@
     {"id": "Jpf-TrE7Ds0", "model": "isinwheel-minispider", "channel": "isinwheel", "title": "Déballage de l’isinwheel Mini Spider", "official": true},
     {"id": "QcqxoWjAaxg", "model": "isinwheel-a12", "channel": "isinwheel", "title": "Déballage de l’isinwheel A12", "official": true},
     {"id": "WlVrULmljRo", "model": "isinwheel-a14", "channel": "isinwheel", "title": "Présentation de l’isinwheel A14", "official": true},
+    {"id": "mp4-isinwheel-eb1s", "model": "isinwheel-eb1s", "channel": "isinwheel", "title": "Vidéo du produit publiée par isinwheel", "official": true, "mp4": "https://cdn.shopify.com/videos/c/vp/8ea0657ceafd419282064491035e0c5e/8ea0657ceafd419282064491035e0c5e.HD-720p-2.1Mbps-93369019.mp4", "poster": "/img/produits/isinwheel-eb1s-g1.webp"},
     {"id": "jkKTBin757Q", "model": "isinwheel-eb1s", "channel": "isinwheel", "title": "Déballage de l’isinwheel EB1S", "official": true},
     {"id": "Eymz_OLLaGg", "model": "isinwheel-u4", "channel": "isinwheel", "title": "Déballage de l’isinwheel U4", "official": true},
     {"id": "CjgbLFtBGww", "model": "isinwheel-ucitys", "channel": "isinwheel", "title": "Déballage de l’isinwheel U City S", "official": true},
@@ -90,15 +95,17 @@
     var by = v.channel + (v.official ? ' · vidéo officielle' : '') + (v.partner ? ' · partenaire d’Augment' : '');
     return '<li class="video" data-model="' + v.model + '" data-official="' + (v.official ? '1' : '0') + '">' +
       '<div class="video__frame' + (v.short ? ' video__frame--short' : '') + '">' +
-        '<button class="video__play" type="button" data-video="' + i + '" aria-label="' + esc('Lire la vidéo : ' + v.title + ', ' + v.channel) + '">' +
-          '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">' +
-          '<span class="video__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
-        '</button>' +
+        (v.mp4 ?
+          '<video class="video__mp4" controls preload="none" playsinline poster="' + esc(v.poster || '') + '" src="' + esc(v.mp4) + '" aria-label="' + esc(v.title) + '"></video>' :
+          '<button class="video__play" type="button" data-video="' + i + '" aria-label="' + esc('Lire la vidéo : ' + v.title + ', ' + v.channel) + '">' +
+            '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">' +
+            '<span class="video__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+          '</button>') +
       '</div>' +
       '<div class="video__body">' +
         '<h3 class="video__title">' + esc(v.title) + '</h3>' +
         '<p class="video__channel">' + esc(by) + '</p>' +
-        '<a class="video__yt" href="' + esc(watchUrl(v)) + '" target="_blank" rel="noopener">Voir sur YouTube <span aria-hidden="true">↗</span></a>' +
+        (v.mp4 ? '' : '<a class="video__yt" href="' + esc(watchUrl(v)) + '" target="_blank" rel="noopener">Voir sur YouTube <span aria-hidden="true">↗</span></a>') +
       '</div>' +
     '</li>';
   }

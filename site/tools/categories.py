@@ -11,9 +11,9 @@ import io, os, re, sys, html
 S = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace(chr(92), '/') + '/'
 sys.path.insert(0, S + 'tools')
 from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_avis
-from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee
+from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee, vignette_produit
 from gabarit import gabarit, ecrire
-from textes_structure import CATEGORIES, ISINWHEEL, CATALOGUE
+from textes_structure import CATEGORIES, ISINWHEEL, CATALOGUE, COMPARATIFS
 
 ISIN = 'marques/isinwheel.html'
 CAT = 'catalogue.html'          # /catalogue : tous les modèles, toutes marques, avec filtres (lot G, bouton de l'accueil)
@@ -28,7 +28,15 @@ PAGES = [
     ('enfants/index.html', 'Enfants', lambda p: p['categorie'] in ENFANTS),
     ('scooters-electriques/index.html', 'Scooters électriques', lambda p: p['categorie'] == 'scooter'),
     (ISIN, 'isinwheel', lambda p: p['marque'] == 'isinwheel'),
+    ('comparatif-trottinettes.html', 'Comparatif des trottinettes', lambda p: p['categorie'] in ('trottinette', 'scooter')),
+    ('comparatif-velos.html', 'Comparatif des vélos', lambda p: p['categorie'] == 'velo'),
 ]
+COMPARATIF = {    # page -> colonnes du tableau (clé de spec, libellé)
+    'comparatif-trottinettes.html': (('vitesse_max', 'Vitesse'), ('autonomie', 'Autonomie'), ('poids', 'Poids'), ('charge_max', 'Charge max'),
+                                     ('moteur', 'Moteur'), ('batterie', 'Batterie'), ('garantie', 'Garantie')),
+    'comparatif-velos.html': (('vitesse_max', 'Vitesse'), ('autonomie', 'Autonomie'), ('poids', 'Poids'), ('charge_max', 'Charge max'),
+                              ('moteur', 'Moteur'), ('batterie', 'Batterie'), ('pneus', 'Pneus'), ('garantie', 'Garantie')),
+}
 # Cartes groupées sous des intertitres : (identifiant, intertitre, filtre). Les autres pages : une seule grille.
 GROUPES = {
     'trottinettes/index.html': [('urbaine', 'Urbaines', lambda p: p['usage'] == 'urbaine'),
@@ -50,6 +58,7 @@ GROUPES = {
 }
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {
+    'comparatif-trottinettes.html': [], 'comparatif-velos.html': [],
     CAT: [REG],
     'trottinettes/index.html': [REG],
     'velos-electriques/index.html': [],
@@ -83,7 +92,7 @@ def cle(chemin):
 
 
 def textes(chemin):
-    return {ISIN: ISINWHEEL, CAT: CATALOGUE}.get(chemin) or CATEGORIES[cle(chemin)]
+    return {ISIN: ISINWHEEL, CAT: CATALOGUE}.get(chemin) or COMPARATIFS.get(cle(chemin)) or CATEGORIES[cle(chemin)]
 
 
 def fil(chemin, libelle):
@@ -97,7 +106,7 @@ def fil(chemin, libelle):
 
 def filtres(chemin, generees):
     liens = ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib))
-                    for c, lib, _ in PAGES if c not in FILTRABLES and c in generees)
+                    for c, lib, _ in PAGES if c not in FILTRABLES and c not in COMPARATIF and c in generees)
     return '<nav class="cat__filtres" aria-label="Filtrer le catalogue"><ul>%s</ul></nav>' % liens
 
 
@@ -242,9 +251,37 @@ def entete_marque():
     return '<div class="cat__marque">%s</div>' % (lien_partenaire(racine, 'Voir isinwheel.fr', classe='btn btn--ghost'))
 
 
+def prix_tri(p):
+    o = offre(p)
+    return (o['achat'] or (o['mensuel_min'] or 0) * 24) if o else 10 ** 9
+
+
+def comparatif(chemin, produits):
+    """Tableau comparatif d'un type de véhicule (lot J) : miniature et nom du modèle en première colonne (fixe au défilement),
+    puis le prix et les caractéristiques du catalogue ; « — » quand la donnée manque ; du moins cher au plus cher."""
+    colonnes = COMPARATIF[chemin]
+    tete = ''.join('<th scope="col">%s</th>' % t for t in ('Modèle', 'Prix') + tuple(l for _, l in colonnes))
+    lignes = []
+    for p in sorted(produits, key=prix_tri):
+        prix = prix_html(p, offre(p)).replace('<p class="decision__prix">', '<span class="cmp__prix">').replace('</p>', '</span>')
+        cases = ''.join('<td>%s</td>' % case(p, k) for k, _ in colonnes)
+        lignes.append('<tr><th scope="row"><a class="cmp__modele" href="%s"><img src="%s" width="64" height="64" alt="" loading="lazy">'
+                      '<span>%s</span></a></th><td>%s</td>%s</tr>' % (url_fiche(p), esc(vignette_produit(p)), esc(p['nom']), prix, cases))
+    return ('<section class="cat__bloc" aria-label="Comparatif"><div class="art-table-wrap cmp"><table class="art-table cmp__table">'
+            '<caption class="sr-only">Comparatif des modèles du catalogue</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+            '<p class="cmp__note">Caractéristiques annoncées par les fabricants ; « — » : donnée absente du catalogue.</p></section>'
+            % (tete, ''.join(lignes)))
+
+
 def page(chemin, libelle, produits, generees, tous, dossier=S):
     t = textes(chemin)
     head, foot = gabarit(chemin, t['titre'], t['chapo'])
+    if chemin in COMPARATIF:
+        main = '<main id="contenu">\n  <article class="cat cat--comparatif">\n    <div class="wrap">\n      %s\n' \
+               '      <header class="cat__head"><h1>%s</h1><p class="art__chapo">%s</p></header>\n      %s\n    </div>\n  </article>\n</main>' \
+               % (fil(chemin, libelle), typo(t['h1']), typo(t['chapo']), comparatif(chemin, produits))
+        ecrire(dossier, chemin, head, main, foot)
+        return
     blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '']
     if chemin == 'trottinettes/index.html' and AFFICHER_TABLEAU:
         blocs.append(tableau(produits))

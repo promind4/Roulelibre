@@ -24,7 +24,7 @@ AUGMENT = ('location-trottinette-electrique.html', 'configurateur.html', 'compar
 def rubrique(chemin):
     """Rubrique du menu allumée pour une page (chemin relatif à site/), ou None."""
     nom = os.path.basename(chemin)
-    if chemin.startswith('conseils/'):
+    if chemin.startswith('conseils/') or chemin.startswith('comparatif-'):
         return 'conseils'
     if nom == 'videos.html':
         return 'videos'
@@ -49,11 +49,13 @@ def _menus():
                                     ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
         ('augment', 'Gamme Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
+        ('conseils', 'Guides &amp; conseils', [('Tous les guides', '/conseils'), ('Comparatif des trottinettes', '/comparatif-trottinettes'),
+                                              ('Comparatif des vélos', '/comparatif-velos')]),
     ]
 
 
 # Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
-LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('conseils', 'Guides &amp; conseils', '/conseils'), ('videos', 'Vidéos', '/videos'))
+LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('videos', 'Vidéos', '/videos'))
 
 
 # Modèle mis en avant dans le bandeau du haut (lot I : la Circular 210 Super, nouvelle offre d'Augment)
@@ -153,6 +155,8 @@ def pied():
         <li><a href="/comparateur">Comparatif Augment</a></li>
         <li><a href="/marques/isinwheel">Gamme isinwheel</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
+        <li><a href="/comparatif-trottinettes">Comparatif des trottinettes</a></li>
+        <li><a href="/comparatif-velos">Comparatif des vélos</a></li>
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
         <li><a href="/videos">Nos vidéos</a></li>
       </ul>

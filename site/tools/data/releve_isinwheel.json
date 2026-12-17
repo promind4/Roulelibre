@@ -1,6 +1,6 @@
 {
  "vu_le": "2026-12-17",
- "source": "Fiches produits de isinwheel.fr. Prix : /products/<fiche>.js (prix_min des variantes). Avis : widget Judge.me de la fiche et pages suivantes (reviews_for_widget), note, répartition, nombre ; section affichée seulement si au moins 80 % des avis relevés sont écrits sur ce modèle (sinon avis partagés avec un autre modèle : section omise). Extraits : avis d’acheteurs vérifiés écrits sur ce modèle, en français, 45 à 420 caractères, sans texte repris sur un autre modèle, sans signature, traductions automatiques incompréhensibles écartées ; auteur en prénom + initiale ; photos clients sans visage reconnaissable, chargées depuis Judge.me. R3 : avis au ton publicitaire, non repris. Vidéos : chaîne officielle de la marque et tests en français seulement.",
+ "source": "Fiches produits de isinwheel.fr. Prix : /products/<fiche>.js (prix_min des variantes). Avis : widget Judge.me de la fiche et pages suivantes (reviews_for_widget), note, répartition, nombre ; section affichée seulement si au moins 80 % des avis relevés sont écrits sur ce modèle (sinon avis partagés avec un autre modèle : section omise). Extraits : avis d’acheteurs vérifiés écrits sur ce modèle, en français, 45 à 420 caractères, sans texte repris sur un autre modèle, sans signature, traductions automatiques incompréhensibles écartées ; auteur en prénom + initiale ; photos clients sans visage reconnaissable, chargées depuis Judge.me. R3 : avis au ton publicitaire, non repris. Vidéos : chaîne officielle de la marque et tests en français seulement. Lot J : avis non vérifiés repris et signalés sans la mention « Achat vérifié » (champ verifie) ; vidéos hébergées par la boutique (mp4, lues sur place, chargées au clic).",
  "modeles": {
   "isinwheel-s9": {
    "prix": 19899,
@@ -8,7 +8,26 @@
    "disponible": true,
    "note": 5,
    "nb_avis": 11,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Jerome P.",
+     "note": 5,
+     "date": "2022-07-04 02:19:32 UTC",
+     "titre": "Impressionnante machine.",
+     "texte": "L'impression de robustesse et de qualité de cette trottinette est bien réelle. Puissance et efficacité",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Sarah",
+     "note": 5,
+     "date": "2022-07-04 02:08:33 UTC",
+     "titre": "Très bonne qualité prix",
+     "texte": "Le plastique est assez solide , elle roule bien . Les roues font de la lumière en roulant , bonne stabilité et le frein freine doucement et pas d'un coup sec ce qui est bien pour pas voler au dessus .",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/trottinette-electrique-s9",
    "repartition": [
     [
@@ -75,7 +94,8 @@
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1793981687__1000009073__original.jpg?quality=80&width=1024",
       "https://review-images.judgeme.com/isinwheel-fr/1793981690__1000009074__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Lizamilcent",
@@ -85,7 +105,8 @@
      "texte": "Commande passée. À dimanche soir, trottinette reçue le mercredi matin… Livraison efficace à charge on verra bien si ça fonctionne mais y a pas de raison. Elle est grosse, elle est lourde, on voit que c’est de la qualité.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1791965260__img_0527__original.jpeg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Sylvaine",
@@ -95,7 +116,8 @@
      "texte": "Changement de vie Facile a prendre en main... Pas grande sportif, habituer à prendre la voiture. En 2 jours, je prends du plaisir à une nouvelle libereté... j'adore.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1758520206__1758520184318-37b6886c72654b018a9364dd93__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Ayma R.",
@@ -103,7 +125,8 @@
      "date": "2026-08-31",
      "titre": "Déçu par l'autonomie",
      "texte": "Belle ergonomie, je suis content des roues pleines..mais batterie trop peu puissante 14km d'autonomie seulement en roulant à 25km/h!",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Laurence M.",
@@ -111,7 +134,8 @@
      "date": "2026-11-23",
      "titre": "Satisfaite",
      "texte": "Colis reçu dans les temps. trottinette de bonne qualité. Silencieuse et pas trop lourde. Par contre il n'y a pas de quoi charger le téléphone comme indiqué au guidon....",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Laurent L.",
@@ -119,7 +143,8 @@
      "date": "2026-11-16",
      "titre": "Formidable !",
      "texte": "Cette trottinette me convient parfaitement pour mes trajets qui ne dépassent pas 15 km/jour. Elle est fiable, légère à transporter. très maniable. Un bon rapport qualité/prix.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/s9max-meilleure-trottinette-electrique-adulte-500w",
@@ -157,6 +182,15 @@
     {
      "id": "l2BB4pWUoCw",
      "titre": "Montage et prise en main de la S9MAX",
+     "langue": "",
+     "chaine": "isinwheel",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "mp4-isinwheel-s9max",
+     "mp4": "https://cdn.shopify.com/videos/c/vp/46f5391c79e744288df638ad93d09e60/46f5391c79e744288df638ad93d09e60.HD-720p-1.6Mbps-10188271.mp4",
+     "titre": "Vidéo du produit publiée par isinwheel",
      "langue": "",
      "chaine": "isinwheel",
      "officielle": true,
@@ -210,7 +244,8 @@
      "texte": "C'est une trottinette vraiment pratique. Le siège est super confortable et les gros pneus assurent sa stabilité même sur les routes cahoteuses. Le panier à l'arrière est parfait pour transporter tout ce dont vous avez besoin. C'est génial.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1758512680__1758512667507-250912-10__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Sylvie L.",
@@ -220,7 +255,8 @@
      "texte": "J'ai acheté une H7pro pour mes trajets quotidiens. Le moteur de 1200 watts est rapide, mais rouler avec la selle est facile, stable et très amusant. Hormis son poids, rien à redire.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1784022089__1784022058523-h7pro-2__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Léa G.",
@@ -230,7 +266,8 @@
      "texte": "Cela fait une semaine que je l'ai reçue et j'utilise la H7pro tous les jours. Elle est silencieuse, facile à utiliser et pratique. Le manuel indique une autonomie de 70 km, et je n'ai pas eu besoin de la recharger de la semaine. L'autonomie est vraiment incroyable.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1758513022__1758513014515-250912-04__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Daniel F.",
@@ -238,7 +275,8 @@
      "date": "2026-11-25",
      "titre": "Trotinette draisienne H 7 pro.",
      "texte": "Service commercial au top.tres agréable a conduire.et très agréable a L oeil Je conseille vivement",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "David B.",
@@ -246,7 +284,8 @@
      "date": "2026-11-22",
      "titre": "De qualité",
      "texte": "Emballage impeccable et très bien protéger. Service de livraison déplorable, une catastrophe. Trotinette qui a l'air solide et qui inspire la confiance. Tester sur une côte et elle tient les 25km/h sans problème. A voir dans le temps. Emballage impeccable et très bien protéger. Service de livraison déplorable, une catastrophe.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/isinwheel-h7protrottinette-electrique-1200-w-avec-siege",
@@ -350,7 +389,8 @@
      "texte": "Nickel rapide et produit fidèle à la description 👌👍",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1794315004__img_1339__original.jpeg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Nicolas L.",
@@ -361,7 +401,8 @@
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1747294022__1747294000310-aa-1__original.png?quality=80&width=1024",
       "https://review-images.judgeme.com/isinwheel-fr/1747294088__1747294073185-aa-2__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -369,7 +410,8 @@
      "date": "2026-11-28",
      "titre": "Remarquable GT1 !",
      "texte": "Cette GT1 est la plus complète en qualité, tenue de route et à un prix très abordable... Je la recommande !",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Katia L.",
@@ -377,7 +419,8 @@
      "date": "2026-09-02",
      "titre": "Article parfait",
      "texte": "Très satisfaite de cette expérience : article de qualité, rapidité de livraison et communication réactive et agréable ! Je conseille +++",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Gérald J.",
@@ -385,7 +428,8 @@
      "date": "2026-08-16",
      "titre": "Trotinette  GT1",
      "texte": "Trotinette correspond bien à notre attente et le délai de livraison a été respectée.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/ix5-trottinette-electrique-tout-terrain-800w-pour-adultes-et-adolescents",
@@ -428,7 +472,61 @@
    "disponible": true,
    "note": 4.89,
    "nb_avis": 207,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Guillaume B.",
+     "note": 5,
+     "date": "2026-06-30 09:38:32 UTC",
+     "titre": "Bonne puissance, conduite agréable",
+     "texte": "Je l’utilise depuis une semaine maintenant. Franchement, bonne surprise. Ça part bien, surtout en double moteur, mais ça reste fluide. Les montées passent sans souci et ça reste stable même quand on roule un peu plus vite. Sur route abîmée, ça fait le job",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1782812313__c450b489170a4aceb0516b3b58319447__original.png?quality=80&width=1024",
+      "https://review-images.judgeme.com/isinwheel-fr/1782812314__4d81dfa1511a43359cdde04c665becf0__original.png?quality=80&width=1024",
+      "https://review-images.judgeme.com/isinwheel-fr/1782812315__a47a249be25d4a01a83dfe717ed98b6b__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Ismael Maman B.",
+     "note": 5,
+     "date": "2026-02-24 01:15:32 UTC",
+     "titre": "Au top 100% satisfait",
+     "texte": "J'ai cette trottinette depuis un mois et demi, principalement pour des balades en plein air, à raison d'une journée par semaine. Sa maniabilité est excellente, que ce soit en ville ou sur les trottoirs. Les deux moteurs sont un atout indéniable dans les montées, et sa stabilité à haute vitesse est également excellente.",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1776674684__1776674635932-gt1-2__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Anthony F.",
+     "note": 5,
+     "date": "2026-02-21 02:41:18 UTC",
+     "titre": "Bonne trot",
+     "texte": "Quelle agréable surprise ! Je l'utilise principalement pour mes trajets quotidiens et, occasionnellement, pour des sorties hors route le week-end. La suspension absorbe parfaitement les irrégularités de la route, offrant une conduite souple et stable. Le système de freinage est efficace et fiable, même à haute vitesse.",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1778493181__1778493142459-fgji243fd__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Alexandra L.",
+     "note": 5,
+     "date": "2026-12-17 02:52:18 UTC",
+     "titre": "Parfait",
+     "texte": "Très bonne communication et une réactivité au problème rapide",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Justine D.",
+     "note": 5,
+     "date": "2026-12-14 08:01:09 UTC",
+     "titre": "Service client irréprochable! Bravo!",
+     "texte": "Un suivi client impressionnant avec des solutions pour résoudre les moindres soucis! Bravo Isinwheel",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/isinwheel-gt1-dual-trottinette-electrique-tout-terrain-a-double-moteur-1600w",
    "repartition": [
     [
@@ -476,6 +574,15 @@
      "chaine": "Nord Domotique ",
      "officielle": false,
      "short": false
+    },
+    {
+     "id": "mp4-isinwheel-gt1-dual",
+     "mp4": "https://cdn.shopify.com/videos/c/vp/b9055aa692764b5d9d6589bdb0306db6/b9055aa692764b5d9d6589bdb0306db6.HD-720p-1.6Mbps-83838269.mp4",
+     "titre": "Vidéo du produit publiée par isinwheel",
+     "langue": "",
+     "chaine": "isinwheel",
+     "officielle": true,
+     "short": false
     }
    ]
   },
@@ -485,7 +592,62 @@
    "disponible": true,
    "note": 4.92,
    "nb_avis": 235,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Julien D.",
+     "note": 3,
+     "date": "2026-11-24 16:00:00 UTC",
+     "titre": "Efficace",
+     "texte": "Super trottinette ! Puissante et discrète, elle se faufile partout. Un peu lourde cependant, pas très pratique à transporter dans les escaliers. Un très bon engin, je ne regrette pas mon achat.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Manon G.",
+     "note": 5,
+     "date": "2026-12-10 16:00:00 UTC",
+     "titre": "jolie trottinette",
+     "texte": "Cette trottinette répond parfaitement à mes besoins. Sa batterie tient bien la charge, elle est idéale pour se déplacer dans mon quartier.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Lina D.",
+     "note": 5,
+     "date": "2026-12-06 16:00:00 UTC",
+     "titre": "jolie trottinette",
+     "texte": "Super achat jusqu'à présent ! La livraison a eu lieu une semaine plus tôt que prévu. Bon prix pour une trottinette performant. Le service client a été très réactif et a résolu tous mes problèmes rapidement. La trottinette était bien emballé. J'ai déjà parcouru 32 km et il fonctionne parfaitement.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Marine R.",
+     "note": 5,
+     "date": "2026-12-06 16:00:00 UTC",
+     "titre": "Super achat !!!",
+     "texte": "Au départ, j'étais sceptique, mais… ce produit répond à toutes mes attentes. Je n'ai pas été déçu par sa vitesse et sa puissance, la qualité des matériaux est excellente, la fabrication est soignée, il fonctionne parfaitement et il est très facile à utiliser. Je suis convaincu que cette trottinette me servira longtemps.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Pauline G.",
+     "note": 5,
+     "date": "2026-12-04 16:00:00 UTC",
+     "titre": "Trottinette électrique vraiment excellente",
+     "texte": "Excellent produit ! Qualité de fabrication irréprochable et grande fiabilité. La conduite de cette trottinette est très agréable, avec une suspension et une maniabilité exceptionnelles. Pour ce prix, vous bénéficiez de la qualité recherchée.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Charlotte B.",
+     "note": 5,
+     "date": "2026-12-04 16:00:00 UTC",
+     "titre": "Conduite souple et qualité de fabrication robuste",
+     "texte": "Cette trottinette est rapide, robuste et absorbe bien les chocs grâce à sa suspension. Sa batterie offre une autonomie suffisante pour une utilisation quotidienne. Facile à plier et à ranger, elle est idéale pour les trajets urbains ou les déplacements sur le campus.",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/isinwheel%C2%AE-gt2-pro-trottinette-electrique-tout-terrain-puissance-maximale-de-1200-w",
    "repartition": [
     [
@@ -517,6 +679,15 @@
      "chaine": "isinwheel",
      "officielle": true,
      "short": false
+    },
+    {
+     "id": "mp4-isinwheel-gt2-pro",
+     "mp4": "https://cdn.shopify.com/videos/c/vp/6c68bad895ec466e906e84b2db2f5c3a/6c68bad895ec466e906e84b2db2f5c3a.HD-720p-1.6Mbps-88105205.mp4",
+     "titre": "Vidéo du produit publiée par isinwheel",
+     "langue": "",
+     "chaine": "isinwheel",
+     "officielle": true,
+     "short": false
     }
    ]
   },
@@ -526,7 +697,68 @@
    "disponible": true,
    "note": 4.94,
    "nb_avis": 136,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Gerald G.",
+     "note": 5,
+     "date": "2026-09-22 18:39:06 UTC",
+     "titre": "Gt4 avis",
+     "texte": "Trottinette reçu aujourd'hui. Commandé lundi 14 septembre reçu ce jour. Essai de 1 Km. Pour l'essai très prometteur. Débridage très simple. Elle est très puissante. Bon rapport qualité prix. Je recommande vivement.",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1790102346__1000020357__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Client",
+     "note": 5,
+     "date": "2026-09-17 07:50:35 UTC",
+     "titre": "Bonne surprise",
+     "texte": "Belle finitions et robuste SAV au top , réactif et compétent Livraison, comptez plutôt 5 à 7 jours Débutants dans le monde de la trotte tout terrain je suis impressionné, je recommande Isinwheel",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1789631436__1000001200__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Anaïs P.",
+     "note": 5,
+     "date": "2025-12-25 16:00:09 UTC",
+     "titre": "Parfait",
+     "texte": "Commande traitée très rapidement, avec un service client au top",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1769595794__1769595786893-gt4-3__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Julien G.",
+     "note": 5,
+     "date": "2026-09-15 01:38:17 UTC",
+     "titre": "deja fait environ 1600km avec un régal cette",
+     "texte": "déjà fait environ 1600km avec un régal cette trottinette",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Yanis",
+     "note": 5,
+     "date": "2026-08-24 04:01:22 UTC",
+     "titre": "Superbe trotinette",
+     "texte": "Encore plus impressionnante en vrai. J’aime beaucoup et je recommande vivement",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Olivier P.",
+     "note": 5,
+     "date": "2026-06-16 03:49:24 UTC",
+     "titre": "Trottinette au top",
+     "texte": "Après avoir eu un petit problème de de frais bancaires tout est rentré dans l'ordre car c'est frais m'ont été remboursés par par contre en plus en ce qui concerne la trottinette c'est une trottinette de très bonne qualité je la recommande à tous ceux qui hésitent",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/gt4-trottinette-electrique-tout-terrain-a-double-moteur-2400w",
    "repartition": [
     [
@@ -582,6 +814,15 @@
      "chaine": "PikaShoute",
      "officielle": false,
      "short": false
+    },
+    {
+     "id": "mp4-isinwheel-gt4",
+     "mp4": "https://cdn.shopify.com/videos/c/vp/7ac3f1fe68f94a2f8f1e52d5c6d0ce3d/7ac3f1fe68f94a2f8f1e52d5c6d0ce3d.HD-720p-4.5Mbps-59098680.mp4",
+     "titre": "Vidéo du produit publiée par isinwheel",
+     "langue": "",
+     "chaine": "isinwheel",
+     "officielle": true,
+     "short": false
     }
    ]
   },
@@ -602,7 +843,64 @@
    "disponible": true,
    "note": 4.91,
    "nb_avis": 191,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Mickaël",
+     "note": 5,
+     "date": "2026-10-15 11:00:00 UTC",
+     "titre": "",
+     "texte": "Produit au top trotinette hyper qualitative très bonne autonomie et très puissante et vendeur et sav au top",
+     "photos": [
+      "https://review-images.judgeme.com/isinwheel-fr/1793847036__0__sgq7-b2j__6d32d20a2ac6e100945eac834296d8e61bac9e182c9031ef63261c2ef809__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Bruno N.",
+     "note": 3,
+     "date": "2026-08-05 08:49:11 UTC",
+     "titre": "Super trottinette",
+     "texte": "Bonjour, après une dizaine de jours d'utilisation, je suis très satisfait des capacités et fonctionnalités de la trottinette. La conduite est top, et l'autonomie au rendez-vous! Le seul point à déplorer est l'application pour verrouiller la trottinette qui comporte de nombreux bugs (problème résolu en téléchargeant une ancienne version de l'appli)",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Hicham M.",
+     "note": 4,
+     "date": "2026-11-03 06:37:42 UTC",
+     "titre": "Trotinette magnifique service très rassurant mais",
+     "texte": "Trotinette magnifique service très rassurant mais le délai a été lent suite à un changement d’adresse après avoir passer du coup ça a tout chambouler mais très satisfait pour le moment",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Didier T.",
+     "note": 5,
+     "date": "2026-10-26 08:11:34 UTC",
+     "titre": "Très bon rapport qualité prix",
+     "texte": "Très bien emballée,parfait état, j’appreci sa souplesse et son freinage Merci Cdt.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Ibrahim K.",
+     "note": 4,
+     "date": "2026-10-26 08:10:39 UTC",
+     "titre": "La batterie fait défaut",
+     "texte": "Elle est bonne, mais le seule bémol pour moi c’est la batterie, elle n’a pas une longue durée",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Client",
+     "note": 5,
+     "date": "2026-10-11 18:41:15 UTC",
+     "titre": "Super trotinette et meilleurs site sur le",
+     "texte": "Super trotinette et meilleurs site sur le net",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/isinwheel-d1-trottinette-electrique-tout-terrain1200w",
    "repartition": [
     [
@@ -654,7 +952,44 @@
    "disponible": true,
    "note": 4.38,
    "nb_avis": 8,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Anne S.",
+     "note": 5,
+     "date": "2026-08-04 08:38:56 UTC",
+     "titre": "très satisfaite",
+     "texte": "Belle trotinette, bien équipée, de bonne qualité.Mon fils l'adore et correspond à 100% à ce que je souhaitais lui acheter",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Carmen",
+     "note": 3,
+     "date": "2026-08-04 08:36:19 UTC",
+     "titre": "Bon rapport qualité prix",
+     "texte": "C'est une très bonne trottinette pour le quotidien, mais je ne dirais pas qu'elle est tout-terrain. Elle a quelque défauts comme le système de pliage qui est très dur et son poids assez lourd si vous habitez au 3ème étage ou plus sans ascenseur.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Saddek H.",
+     "note": 4,
+     "date": "2026-08-04 08:34:43 UTC",
+     "titre": "",
+     "texte": "La livraison a pris 6 jours au lieu du délai annoncé, mais le service client a fait un très beau geste commercial en m'offrant un casque. La trottinette D2 est vraiment excellente : puissante, confortable et de très bonne qualité. Je suis très satisfait de mon achat et je recommande",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Thibaut L.",
+     "note": 4,
+     "date": "2026-08-01 06:16:32 UTC",
+     "titre": "bon produit",
+     "texte": "plutôt satisfait de cette trottinette, elle est robuste, puissante, facilement maniable, des réglages simple mais efficace, un bon éclairage. je recommande ce produit pour toutes personnes qui recherche stabilité fiabilité et pour toute sorte de balade tout terrain dans la limite du raisonnable.",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/d2-d2plus-trottinette-electrique-tout-terrain-1000-w",
    "repartition": [
     [
@@ -712,7 +1047,8 @@
      "texte": "J’ai offert le Landturbo Pro à mon fils pour son anniversaire le mois dernier. C’est sa deuxième trottinette et franchement, rien à voir avec l’ancienne. Plus simple à utiliser, plus puissante, il en est ravi !",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1783490143__1783490018833-lanturbo-3__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Nathalie B.",
@@ -722,7 +1058,8 @@
      "texte": "J’ai offert ce scooter à mon mari pour son anniversaire, et il en est ravi ! Il l’utilise tous les jours pour aller au travail. Très pratique et agréable à conduire le week-end, je le recommande.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1756371758__1756371739000-_20250828163622_37_335__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Hantz O.",
@@ -732,7 +1069,8 @@
      "texte": "Longue durée de vie de la batterie,Je cherchais une trottinette confortable et robuste, et celle-ci correspondait parfaitement à mes attentes !",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1783490219__1783490211220-lanturbo-1__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Sabrina P.",
@@ -740,7 +1078,8 @@
      "date": "2026-02-24",
      "titre": "2 semaine d'utilisation",
      "texte": "Satisfait, je n'ai que 2 semaines d'utilisation mais pour l'instant bon produit.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Lauriane A.",
@@ -748,7 +1087,8 @@
      "date": "2025-05-29",
      "titre": "",
      "texte": "La logistique était efficace et l'emballage impeccable. Il n'a fallu que 3 jours entre la commande et la réception du produit. Je l'utilise depuis quinze jours et la batterie, les freins et l'amortissement sont excellents. Rien à redire.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Sylvain B.",
@@ -756,7 +1096,8 @@
      "date": "2025-05-26",
      "titre": "Cette trottinette est parfaitement performante",
      "texte": "Après avoir utilisé des trottinettes d'autres marques et plus puissantes, c'est la trottinette la mieux équilibrée que j'aie jamais utilisée. L'amortissement, les freins, la stabilité, l'éclairage et l'accélération sont excellents.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-landturbo-pro-1250-w",
@@ -884,26 +1225,29 @@
     {
      "auteur": "Anissa M.",
      "note": 2,
-     "date": "2024-09-13",
+     "date": "2024-09-13 14:10:55 UTC",
      "titre": "Très mauvaise expérience !",
      "texte": "À la réception, le carton d’emballage était déjà endommagé. Heureusement que la trottinette pour enfant à l’intérieur n’était pas abîmée.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Pascal R.",
      "note": 5,
-     "date": "2025-12-03",
+     "date": "2025-12-03 15:24:28 UTC",
      "titre": "Exceptionnel",
      "texte": "Produit incroyable , très fiable , très fonctionnel je recommande",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Matthias L.",
      "note": 5,
-     "date": "2025-04-21",
+     "date": "2025-04-21 12:19:21 UTC",
      "titre": "Excellente et robuste machine !",
      "texte": "L'expédition est rapide et l'emballage soigné. Notre fille de 4 ans a tout de suite été conquise par cette trottinette. Je recommande absolument cette trottinette, bien plus abordable que d'autres, pour les apprentis motards !!",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/isinwheel-minispider-trottinette-electrique-2-en-1-pour-enfantst",
@@ -956,20 +1300,40 @@
    "nb_avis": 33,
    "avis": [
     {
-     "auteur": "Fredy R.",
-     "note": 4,
-     "date": "2024-06-07",
-     "titre": "Parfait !",
-     "texte": "Petite moto très sympa, cv je suis contente de produits mon fils aussi.",
-     "photos": []
+     "auteur": "Marita",
+     "note": 5,
+     "date": "2026-09-11 07:51:51 UTC",
+     "titre": "La moto parfaite pour les petits aventuriers",
+     "texte": "Mon fils a reçu cette moto pour ses 7 ans et il en est vraiment ravi. Franchement, je ne sais pas comment isinwheel arrive à proposer un produit comme ça à ce prix, mais je ne regrette absolument pas cet achat. Elle est super belle, très stable, et correspond bien à la description. Le montage s’est fait rapidement et sans difficulté. Vraiment top.",
+     "photos": [],
+     "verifie": false
     },
     {
-     "auteur": "Jessica",
+     "auteur": "Thierry",
      "note": 5,
-     "date": "2024-05-16",
-     "titre": "Nous sommes donc très satisfait !",
-     "texte": "Je l'ai achetée pour mon fils de 5ans et la moto est bien adaptée à sa taille . Elle est plutôt petite mais parfaite. Elle ne fait pas trop de bruit ,elle ne prend pas de place .",
-     "photos": []
+     "date": "2024-02-27 22:37:00 UTC",
+     "titre": "Très belle moto",
+     "texte": "Trop bien ressemble a une vraie moto ? mon petit fils adore merci",
+     "photos": [],
+     "verifie": true
+    },
+    {
+     "auteur": "Ishak",
+     "note": 5,
+     "date": "2024-01-10 05:27:00 UTC",
+     "titre": "Super jouet",
+     "texte": "J'ai acheté cette moto qui est super solide et pratique pour un enfant de 4 ans !!!! J'ai remarqué au montage que la structure était en métal très bon produit",
+     "photos": [],
+     "verifie": true
+    },
+    {
+     "auteur": "Mohamed A.",
+     "note": 5,
+     "date": "2024-01-05 09:04:00 UTC",
+     "titre": "Moto très jolie",
+     "texte": "Très facile à installer, conforme à la description. La taille est ok. Fonctionne très bien et l'utilisation est très facile à comprendre. Les enfants aiment beaucoup son apparence.",
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/isinwheel-a12-moto-electrique-pour-enfants",
@@ -1041,7 +1405,8 @@
      "texte": "Un très beau vélo électrique recommandable qui convient également aux personnes plus lourdes, il faut juste s'habituer au petit vélo mais agile, sinon il a déjà parcouru quelques kilomètres en vacances et j'en suis satisfait jusqu'à présent",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1722828701__1722828522628-70efc8a6-b435-41b7-8b71-a0__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Jean Pierre T.",
@@ -1049,7 +1414,8 @@
      "date": "2025-04-15",
      "titre": "Vélo au top de mes attentes",
      "texte": "Maintien la vitesse dans les côtes,les freins sont efficaces,je suis ravi de cet achat",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Stéphanie D.",
@@ -1057,7 +1423,8 @@
      "date": "2024-09-03",
      "titre": "Juste parfait",
      "texte": "On l'a choisi pour notre fils qui doit prendre le train et poursuivre en vélo jusqu'à son entreprise, impec..pour l'instant, il est parfait, on verra la durabilité.. magnifique",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Cecile F.",
@@ -1065,7 +1432,8 @@
      "date": "2025-07-13",
      "titre": "Super pratique",
      "texte": "Petite taille des vélos Fonctionne très bien Batterie ok !",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/mini-velo-electrique-u1",
@@ -1099,6 +1467,15 @@
      "chaine": "isinwheel",
      "officielle": true,
      "short": false
+    },
+    {
+     "id": "mp4-isinwheel-eb1s",
+     "mp4": "https://cdn.shopify.com/videos/c/vp/8ea0657ceafd419282064491035e0c5e/8ea0657ceafd419282064491035e0c5e.HD-720p-2.1Mbps-93369019.mp4",
+     "titre": "Vidéo du produit publiée par isinwheel",
+     "langue": "",
+     "chaine": "isinwheel",
+     "officielle": true,
+     "short": false
     }
    ]
   },
@@ -1117,7 +1494,8 @@
      "texte": "Correct pour le prix. Livraisons impeccables (délais, protections, trousse à outils, même une pompe à vélo).",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1778240038__1778240028345-image202__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Emmanuel M.",
@@ -1127,7 +1505,8 @@
      "texte": "Tout fonctionne parfaitement et est tout simplement génial ! :)",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1778241562__1778241553856-2___original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Christelle L.",
@@ -1135,7 +1514,8 @@
      "date": "2026-11-13",
      "titre": "Velo electrique",
      "texte": "Très beau, léger, conforme à mes attentes. Très bon rapport qualité prix. Conseille fortement",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Josiane L.",
@@ -1143,7 +1523,8 @@
      "date": "2026-01-31",
      "titre": "Bon vélo",
      "texte": "C'est mon premier vélo à assistance électrique et j'en suis ravie, il répond bien à mes attentes. Montage facile.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Pascal M.",
@@ -1151,7 +1532,8 @@
      "date": "2024-09-08",
      "titre": "EB3 VTT",
      "texte": "Velo EB3 utilisé sur route chemin herbe et j'ai de tres bons resultats, le seul probléme c'est qu'il faudrait des pneus un peu plus cramponnés",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/eb3-velo-electrique",
@@ -1185,7 +1567,44 @@
    "disponible": true,
    "note": 4.8,
    "nb_avis": 64,
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Alexis M.",
+     "note": 2,
+     "date": "2026-07-22 03:46:59 UTC",
+     "titre": "Vérifiez bien le colis à la livraison",
+     "texte": "Les deux vélos ont été expédiés séparément et le premier colis est arrivé en mauvais état : carton ouvert et fortement rescotché. Heureusement, le vélo n'était pas sérieusement endommagé et le montage s'est bien passé. Le vélo lui-même est agréable à conduire, mais l'état du colis et la livraison séparée expliquent ma note.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Cédric P.",
+     "note": 5,
+     "date": "2026-07-22 09:53:00 UTC",
+     "titre": "Le vélo est exactement ce dont j'avais besoin",
+     "texte": "Je cherchais un vélo avec de gros pneus de 20 × 4 pouces pour rouler sur les chemins de gravier et les terrains un peu accidentés, et l'EB8 répond très bien à mes attentes. Il offre une bonne stabilité et reste confortable sur la terre comme sur le gravier. Le montage était assez simple et les instructions étaient faciles à suivre. Très satisfait pour mes balades hors des routes goudronnées.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Caroline B.",
+     "note": 5,
+     "date": "2026-07-21 08:47:59 UTC",
+     "titre": "Vélo électrique de bonne qualité",
+     "texte": "C'est un vrai plaisir à utiliser au quotidien. Le vélo est confortable, simple à prendre en main et l'autonomie me convient très bien. Il paraît robuste et offre, selon moi, un bon rapport qualité-prix.",
+     "photos": [],
+     "verifie": false
+    },
+    {
+     "auteur": "Florian D.",
+     "note": 5,
+     "date": "2026-07-21 05:14:59 UTC",
+     "titre": "Vélo confortable",
+     "texte": "Le vélo est très confortable et agréable à conduire. Il est livré avec un manuel d'utilisation, ce qui rend la prise en main assez simple. J'aurais simplement aimé que les instructions de montage soient encore un peu plus détaillées. Sinon, j'adore ce vélo !",
+     "photos": [],
+     "verifie": false
+    }
+   ],
    "url": "https://www.isinwheel.fr/products/eb8-velo-electrique-pliable-1000-w-pneus-larges-20-et-clignotants-arriere",
    "repartition": [
     [
@@ -1226,7 +1645,8 @@
      "texte": "Poids correct pour être porté sur un porte vélo (je suis une femme de 45 ans et en enlevant la batterie, ça va). Le guidon qui se replie ainsi que les pédales facilitent bien les choses. La robustesse est manifeste. Très bas pour passer la jambe, ce qui est parfait pour moi. Il plait aux jeunes et aux vieux, aux femmes et aux hommes. Parfait ! Et pas cher !",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1739174870__1739174870344-932d13da-9d3f-4f99-a3f1-0f__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Hinrichs",
@@ -1236,7 +1656,8 @@
      "texte": "Honnêtement, impossible de mettre moins de 5 étoiles. Livraison rapide, bien emballé, facile à monter. Le vélo en lui-même est très beau, les performances du moteur sont excellentes. L'autonomie de la batterie est également au rendez-vous. J'avoue que je suis bluffé. Mon meilleur achat en ligne sans contest.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1739175216__1739175192560-c945edf8-129d-40d1-bcb4-e8__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Lucas L.",
@@ -1246,7 +1667,8 @@
      "texte": "Ce vélo est très bien emballé, le montage est facile, la qualité de finition est soignée et son fonctionnement est agréable et performant.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1739175266__1739175255998-93960a37-3976-4bc3-9e8c-fb__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Jean F.",
@@ -1254,7 +1676,8 @@
      "date": "2026-11-21",
      "titre": "Vélo très pratique pour les personnes de petite taille.",
      "texte": "Ne mesurant que 1,58 ,je me sens très à l'aise sur ce vélo,chose que je n'avais pas pû avoir avec d'anciens vélos.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -1262,7 +1685,8 @@
      "date": "2026-05-14",
      "titre": "Super Vélo électrique U4",
      "texte": "Montage facile. Utilisation au top. Batterie performante aussi bien en puissance que durée. Produit à recommander.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Christopher D.",
@@ -1270,7 +1694,8 @@
      "date": "2024-08-11",
      "titre": "bon produit",
      "texte": "La première fois que j'ai commandé un vélo dans ce magasin, la livraison a été rapide et le vélo électrique de la marque isinwheel est très puissant.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/u4-velo-electrique-pliant",
@@ -1322,7 +1747,8 @@
      "texte": "J'ai plus de 60 ans et je ne veux pas me pencher pour faire du vélo. Je veux juste me déplacer confortablement. Ce Ucity me convient parfaitement et est très stable. La couleur est magnifique. Je le recommande vivement.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1782110910__1782110905063-5e1b3c9231f148e4998d98f971__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Touria B.",
@@ -1332,7 +1758,8 @@
      "texte": "Ce vélo est exactement comme décrit et répond à mes attentes. Puissance maximale, excellente absorption des chocs et confort de conduite optimal.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1752289390__1752289385604-a__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -1340,7 +1767,8 @@
      "date": "2026-09-01",
      "titre": "Très beau vélo",
      "texte": "Colis arrivé en parfait état et délai de livraison respecté. En ce qui concerne le vélo, pour moi, il est parfait ! L’accélérateur est un vrai plus, notamment pour aider dans les grosses montées. Seuls petits soucis : la selle ne tient pas correctement et j’entends un bruit de claquement au niveau de la pédale gauche. La selle est également un peu dure. Dans l’ensemble, je suis très satisfaite de mon achat.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Frederic W.",
@@ -1348,7 +1776,8 @@
      "date": "2026-08-13",
      "titre": "",
      "texte": "Bon vélo pour le prix ; juste un montage pas toujours facile",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -1356,7 +1785,8 @@
      "date": "2026-08-10",
      "titre": "Très bon VAE pour un 1er vélo de cette catégorie",
      "texte": "Livraison rapide. Très bien emballé. Facilité de montage. A priori de bonne qualité. A voir dans quelques temps après plusieurs kilomètres.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/isinwheel-ucity-velo-electrique-de-ville",
@@ -1408,7 +1838,8 @@
      "texte": "Fat bike de très bonne facture. Très bon rapport qualité/prix",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1791413742__1000041732__original.jpg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Samynjeufa",
@@ -1419,7 +1850,8 @@
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1780145068__img_8364__original.jpeg?quality=80&width=1024",
       "https://review-images.judgeme.com/isinwheel-fr/1780145083__img_8365__original.jpeg?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Cedric D.",
@@ -1429,7 +1861,8 @@
      "texte": "Beaucoup de puissance, une excellente absorption des chocs grâce aux gros pneus et une conduite confortable.",
      "photos": [
       "https://review-images.judgeme.com/isinwheel-fr/1749290272__1749290263895-dabb8ca9-6e40-49d8-97f2-2b__original.png?quality=80&width=1024"
-     ]
+     ],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -1437,7 +1870,8 @@
      "date": "2026-08-11",
      "titre": "excellent vélo ( M60 )",
      "texte": "Enchanté de mon vélo électrique (M60), première essai samedi dernier, que du bonheur. Un peu de pressentiment vu son poids, mais en fait pas du tout !Ravie de mon achat, délai de livraison un peu long....",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Anonyme",
@@ -1445,7 +1879,8 @@
      "date": "2026-08-10",
      "titre": "Super vélo !",
      "texte": "J'ai acheté le fat bike M60 après plusieurs comparatifs. Le rapport qualité prix est imbattable. le vélo est de bonne qualité, d'une grande autonomie, il est parfait pour gravir les pentes raides, qui deviennent une formalité même à puissance modérée. C'est un vélo tout terrain avec lequel on retrouve le plaisir de rouler.",
-     "photos": []
+     "photos": [],
+     "verifie": true
     },
     {
      "auteur": "Lw Eclairage H.",
@@ -1453,7 +1888,8 @@
      "date": "2026-07-30",
      "titre": "Parfait 👍",
      "texte": "J’adore ce vélo, facilement monté et rapidement exploité tant sur routes que dans le bois… je l’adore",
-     "photos": []
+     "photos": [],
+     "verifie": true
     }
    ],
    "url": "https://www.isinwheel.fr/products/isinwheel-m60-velo-electrique-tout-terrain-a-gros-pneus-750w",

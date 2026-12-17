@@ -191,6 +191,50 @@ def carte_produit(p):
         prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'))
 
 
+def vignette_produit(p):
+    """Petite image d'un modèle (-400, sinon -800, sinon l'original) pour les tableaux et listes : chemin depuis la racine du site."""
+    img = p['image']
+    if img.startswith(('http://', 'https://')):
+        return img
+    base, ext = os.path.splitext(img)
+    return '/img/' + next((base + t + ext for t in ('-400', '-800') if os.path.exists(S + 'img/' + base + t + ext)), img)
+
+
+FAMILLES = ({'trottinette', 'scooter'}, {'velo'}, {'trottinette-enfant', 'moto-enfant'})
+
+
+def similaires(p, tous, n=4):
+    """n modèles publiés proches de p (lot J) : les alternatives écrites à la main d'abord, puis, dans la même famille
+    de véhicules, les plus proches par prix, vitesse maximale et autonomie (distance calculée, jamais saisie)."""
+    import math
+    from catalogue import offre
+
+    def prix(x):
+        o = offre(x)
+        return (o['achat'] or (o['mensuel_min'] or 0) * 24) if o else None
+
+    def val(x, k):
+        v = x.get('specs', {}).get(k, {}).get('valeur')
+        return v if isinstance(v, (int, float)) else None
+
+    base = prix(p)
+    choisis = [s for s in p.get('alternatives', []) if s in tous and tous[s].get('publie', True) and s != p['slug']][:n]
+    famille = next((f for f in FAMILLES if p['categorie'] in f), {p['categorie']})
+    reste = []
+    for s, x in tous.items():
+        if s == p['slug'] or s in choisis or not x.get('publie', True) or x['categorie'] not in famille:
+            continue
+        d = 0.0
+        px = prix(x)
+        d += abs(math.log(px / base)) if px and base else 1.0
+        for k, echelle in (('vitesse_max', 25), ('autonomie', 40)):
+            a, b = val(p, k), val(x, k)
+            d += abs(a - b) / echelle if a is not None and b is not None else 0.5
+        d += 0.3 * (p.get('usage') != x.get('usage')) + 0.2 * (p['marque'] != x['marque'])
+        reste.append((d, s))
+    return choisis + [s for _, s in sorted(reste)][:max(0, n - len(choisis))]
+
+
 def cartes_alternatives(slugs, tous):
     """Cartes « À comparer aussi » : seulement les modèles publiés (une fiche existe) ; '' s'il n'y en a aucun."""
     publies = [tous[s] for s in slugs if s in tous and tous[s].get('publie', True)]
@@ -356,5 +400,4 @@ def pictos(p):
         items.append('<li class="picto">%s<strong>%s</strong><span>%s</span>%s</li>'
                      % (_SVG % ICONES[k], valeur_spec(specs[k]), LIBELLES_PICTOS[k], note))
     return ('<section class="pictos" aria-label="Caractéristiques"><ul class="pictos__liste pictos__liste--%d" style="--n: %d">%s</ul>'
-            '<p class="pictos__source">Caractéristiques annoncées par le fabricant.</p></section>'
-            % (len(items), colonnes_pictos(len(items)), ''.join(items)))
+            '</section>' % (len(items), colonnes_pictos(len(items)), ''.join(items)))

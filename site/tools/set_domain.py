@@ -418,6 +418,8 @@ LLMS_CATEGORIES = [
     ('trottinettes/tout-terrain.html', '- [Trottinettes tout-terrain](%s) : les modèles tout-terrain'),
     ('velos-electriques/index.html', '- [Vélos électriques](%s) : les vélos électriques du catalogue'),
     ('enfants/index.html', '- [Enfants](%s) : trottinettes et motos électriques pour enfant'),
+    ('comparatif-trottinettes.html', '- [Comparatif des trottinettes](%s) : tableau des trottinettes et scooters du catalogue, prix et caractéristiques'),
+    ('comparatif-velos.html', '- [Comparatif des vélos](%s) : tableau des vélos électriques du catalogue, prix et caractéristiques'),
     ('scooters-electriques/index.html', '- [Scooters électriques](%s) : scooters pliables 45 km/h (cyclomoteurs)'),
 ]
 

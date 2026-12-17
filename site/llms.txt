@@ -11,6 +11,8 @@
 - [Trottinettes tout-terrain](https://www.roulelibre.fr/trottinettes/tout-terrain) : les modèles tout-terrain
 - [Vélos électriques](https://www.roulelibre.fr/velos-electriques) : les vélos électriques du catalogue
 - [Enfants](https://www.roulelibre.fr/enfants) : trottinettes et motos électriques pour enfant
+- [Comparatif des trottinettes](https://www.roulelibre.fr/comparatif-trottinettes) : tableau des trottinettes et scooters du catalogue, prix et caractéristiques
+- [Comparatif des vélos](https://www.roulelibre.fr/comparatif-velos) : tableau des vélos électriques du catalogue, prix et caractéristiques
 - [Scooters électriques](https://www.roulelibre.fr/scooters-electriques) : scooters pliables 45 km/h (cyclomoteurs)
 - [Location Augment](https://www.roulelibre.fr/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ
 - [isinwheel](https://www.roulelibre.fr/marques/isinwheel) : la marque et tous ses modèles

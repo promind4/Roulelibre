@@ -243,6 +243,18 @@
 .avis-c__photos ul { display: grid; grid-template-columns: repeat(8, 88px); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .avis-c__photos ul.avis-c__photos--4 { grid-template-columns: repeat(4, 88px); }
 .avis-c__pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.avis-c__photo { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; }
+.avis-c__photo:hover img { opacity: .88; }
+.apercu { width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--white); overflow: hidden; }
+.apercu::backdrop { background: rgba(18, 20, 18, .66); }
+.apercu__box { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); max-height: calc(100vh - 32px); }
+.apercu__img { width: 100%; height: 100%; max-height: calc(100vh - 32px); object-fit: contain; background: #121412; display: block; }
+.apercu__texte { padding: 28px 24px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.apercu__tete { margin: 0; font-size: 14px; color: var(--muted); }
+.apercu__avis { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.apercu__lien { margin-top: auto; justify-content: center; text-align: center; }
+.apercu__fermer { position: absolute; top: 8px; right: 10px; z-index: 1; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); font-size: 24px; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) { .apercu__box { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .apercu__img { max-height: 50vh; } }
 .avis-c__photos img, .avis-c__pics img { display: block; width: 88px; height: 88px; object-fit: cover; border-radius: var(--radius); }
 .avis-c__pics img { width: 72px; height: 72px; }
 .avis-c__liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 20px; padding: 0; list-style: none; }
@@ -291,7 +303,10 @@
 /* Prix inconnu : « Voir le prix sur … » à la place du montant */
 .price.price--absent, .carte__prix .price.price--absent, .cat__prix .price.price--absent, .selection .carte__prix .price.price--absent {
   font-family: var(--f-body); font-weight: 600; font-size: 15px; letter-spacing: 0; line-height: 1.3; white-space: normal; }
-.fiche__cta .btn { width: 100%; justify-content: center; }
+.fiche__btns { display: flex; gap: 10px; }
+.fiche__btns .btn { flex: 1 1 0; justify-content: center; text-align: center; }
+.fiche__btns .btn--ink { flex: 1.5 1 0; }
+@media (max-width: 480px) { .fiche__btns { flex-direction: column; } }
 .fiche__infos .notice-reg { margin-bottom: 16px !important; }
 .fiche__note { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .fiche__bloc { margin-top: clamp(40px, 5vw, 56px); }
@@ -370,3 +385,20 @@
   .cat .btn { white-space: normal; height: auto; min-height: var(--h); padding: 12px 22px; text-align: center; }
   .cat__encart .btn { width: 100%; justify-content: center; }
 }
+
+/* Comparatifs (lot J) : miniature + nom du modèle fixes à gauche, le reste défile */
+.cmp { margin-top: clamp(20px, 3vw, 32px); overflow-x: auto; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--line-soft); }
+.cmp__table { width: 100%; min-width: 880px; border-collapse: collapse; font-size: 14.5px; }
+.cmp__table th, .cmp__table td { padding: 12px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line-soft); white-space: nowrap; }
+.cmp__table thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); background: var(--white); }
+.cmp__table tbody tr:last-child > * { border-bottom: 0; }
+.cmp__table tbody th { position: sticky; left: 0; z-index: 1; background: var(--white); min-width: 230px; font-weight: 600; }
+.cmp__table thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.cmp__modele { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.cmp__modele:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.cmp__modele img { width: 56px; height: 56px; object-fit: contain; flex: none; border-radius: 10px; }
+.cmp__prix .price { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: 0; }
+.cmp__prix .price__from { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.cmp__table .cat__voie { display: block; font-size: 11.5px; color: var(--muted-2); }
+.cmp__note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted-2); }
+@media (max-width: 760px) { .cmp__table tbody th { min-width: 168px; } .cmp__modele img { width: 44px; height: 44px; } .cmp__table { font-size: 13.5px; } }

@@ -2,6 +2,7 @@
 import re, tempfile
 from catalogue import charger, chemin_fiche, url_avis, url_fiche, offre
 import fiches_produits
+from composants import similaires
 
 P = charger()
 PAR_SLUG = {p['slug']: p for p in P}
@@ -35,8 +36,8 @@ def test_une_fiche_par_modele_publie():
         assert 'relevé le' not in desc.lower() and not re.search(r'\d{1,2} \w+ 20\d\d', desc), p['slug']   # ni date dans la meta (lot F)
         assert ('au moment de la commande fait foi' in m.split('art__alts')[0]) == (offre(p) is not None), p['slug']
         assert '→' not in m and 'class="arr"' not in m
-        alts = [a for a in p['alternatives'] if a in PAR_SLUG]
-        assert m.count('class="carte"') == len(alts), p['slug']
+        alts = similaires(p, PAR_SLUG)                       # lot J : 4 modèles proches
+        assert len(alts) == 4 and m.count('class="carte"') == 4, p['slug']
         for a in alts:
             assert 'href="%s"' % url_fiche(PAR_SLUG[a]) in m
         assert 'AggregateRating' not in h
@@ -49,7 +50,7 @@ def test_sections_seulement_si_les_donnees_existent():
         h, m = _main(d, p)
         assert ('id="pourqui-t"' in m) == bool(p.get('pour_qui')), p['slug']
         assert ('id="faq-t"' in m) == bool(p.get('faq')), p['slug']
-        assert ('Lire notre avis détaillé' in m) == bool(p.get('page')), p['slug']
+        assert ('>Notre avis détaillé</a>' in m) == bool(p.get('page')), p['slug']          # lot J : bouton à côté de « Voir l'offre"
         if p.get('page'):
             assert 'href="%s"' % url_avis(p) in m
         assert 'class="pictos"' in m and 'id="tech-t"' not in m          # lot H : pictogrammes au lieu du tableau

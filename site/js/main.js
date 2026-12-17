@@ -324,6 +324,34 @@ document.querySelectorAll('[data-galerie]').forEach(function (zone) {
   });
 });
 
+// Photos des clients : aperçu dans une fenêtre (photo, avis, auteur) au lieu d'un nouvel onglet ; le bouton mène à l'avis chez le marchand.
+(function () {
+  var boutons = document.querySelectorAll('[data-avis-photo]');
+  if (!boutons.length) return;
+  var dlg = document.createElement('dialog');
+  dlg.className = 'apercu';
+  dlg.setAttribute('aria-label', 'Photo d’un client');
+  dlg.innerHTML = '<div class="apercu__box"><button class="apercu__fermer" type="button" data-fermer aria-label="Fermer">&times;</button>' +
+    '<img class="apercu__img" alt="" referrerpolicy="no-referrer"><div class="apercu__texte"><p class="apercu__tete"></p><p class="apercu__avis"></p>' +
+    '<a class="btn btn--ink apercu__lien" target="_blank" rel="sponsored noopener" data-marque="isinwheel">Voir l’avis sur le site du marchand</a></div></div>';
+  document.body.appendChild(dlg);
+  var img = dlg.querySelector('.apercu__img'), tete = dlg.querySelector('.apercu__tete'), avis = dlg.querySelector('.apercu__avis'), lien = dlg.querySelector('.apercu__lien');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-avis-photo]');
+    if (b) {
+      var d = b.dataset, zone = b.closest('[data-lien-avis]');
+      img.src = d.src; img.alt = 'Photo de ' + d.auteur;
+      tete.textContent = '★'.repeat(+d.note) + ' ' + d.auteur + (d.date ? ' · ' + d.date : '');
+      avis.textContent = d.texte;
+      lien.href = zone ? zone.getAttribute('data-lien-avis') : '#';
+      lien.setAttribute('data-produit', location.pathname.split('/').pop());
+      dlg.showModal();
+      return;
+    }
+    if (e.target === dlg || e.target.closest('[data-fermer]')) dlg.close();
+  });
+})();
+
 // Filtres de la page de marque (/marques/isinwheel) : un bouton pressé à la fois (aria-pressed) ; « Tous » montre tous les
 // groupes. Sans JS, la barre reste masquée (hidden) et tous les modèles restent visibles, groupés par catégorie.
 document.querySelectorAll('[data-filtres]').forEach(function (barre) {
