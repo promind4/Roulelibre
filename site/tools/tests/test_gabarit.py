@@ -35,6 +35,9 @@ FIL = re.compile(r'<nav class="art__crumbs" aria-label="Fil d’Ariane">.*?</nav
 NOTE = re.compile(r'[ ]*<p class="art__cta-note">.*?</p>\n')
 
 
+BANNIERE = re.compile(r'\s*<div class="banniere banniere--[^"]+">.*?</div>', re.S)   # lot J : bannières AWIN, ajoutées volontairement
+
+
 def _sans_ajouts(t):
     """Retire l'encadré de décision et les cartes alternatives (ajoutés au lot 3) et neutralise le fil d'Ariane
     (Accueil / Trottinettes ou Scooters électriques / modèle depuis le lot C, protégé par test_fil_ariane_des_avis).
@@ -54,7 +57,7 @@ def test_fiches_augment_inchangees():
             pages_produits.page(p, dossier=d)
             neuf = aide.lire(d + p['fichier'])
             assert DECISION.search(neuf) and ALTS.search(neuf), p['fichier']
-            assert _norm(_sans_ajouts(neuf)) == _norm(_sans_ajouts(ref)), p['fichier']
+            assert _norm(BANNIERE.sub('', _sans_ajouts(neuf))) == _norm(_sans_ajouts(ref)), p['fichier']
 
 
 def _fiches():

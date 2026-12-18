@@ -477,15 +477,16 @@ def fil_avis(p):
 
 # Bannières de l'annonceur (AWIN, « My Creative ») sur les pages « Notre avis » : grande en haut, verticale sous le sommaire,
 # horizontale avant la FAQ. Servies et comptées par AWIN (cshow.php pour l'image, cread.php pour le clic).
-BANNIERES = {k: v for k, v in json.load(io.open(S + 'tools/data/bannieres_isinwheel.json', encoding='utf-8')).items() if not k.startswith('_')}
+BANNIERES_TOUTES = json.load(io.open(S + 'tools/data/bannieres_isinwheel.json', encoding='utf-8'))
+BANNIERES = {k: v for k, v in BANNIERES_TOUTES.items() if not k.startswith('_')}
 
 
 def banniere(b, slug, priorite=None):
     """Code de bannière AWIN (lien cread.php, image cshow.php), lien commercial (rel="sponsored"), mesuré par Umami (data-marque)."""
-    params = 's=%d&amp;v=59757&amp;q=%d&amp;r=3099440' % (b['s'], b['q'])
-    return ('<a class="banniere__lien" href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="isinwheel" '
+    params = 's=%d&amp;v=%d&amp;q=%d&amp;r=%d' % (b['s'], b.get('v', 59757), b['q'], b.get('r', 3099440))
+    return ('<a class="banniere__lien" href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="%s" '
             'data-produit="%s"><img src="https://www.awin1.com/cshow.php?%s" width="%d" height="%d" alt="%s"%s></a>'
-            % (params, slug, params, b['w'], b['h'], esc(b['alt']), ' fetchpriority="high"' if priorite else ' loading="lazy"'))
+            % (params, b.get('marque', 'isinwheel'), slug, params, b['w'], b['h'], esc(b['alt']), ' fetchpriority="high"' if priorite else ' loading="lazy"'))
 
 
 def page(p, dossier=S):
@@ -546,7 +547,7 @@ def page(p, dossier=S):
   </article>
 </main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), hero_img=hero_img, hero_cls=' art__hero--banniere' if ban.get('haut') else ' art__hero--photo' if 'hero_photo' in p else ' art__hero--distant' if 'hero_distant' in p else '',
                   mention_haut='', ban_cote=('<div class="banniere banniere--v">%s<p class="banniere__mention">Publicité</p></div>' % banniere(ban['cote'], p['slug'])) if ban.get('cote') else '',
-                  ban_bas=(('        <div class="banniere banniere--h">%s<p class="banniere__mention">Publicité</p></div>' + chr(10)) % banniere(ban['bas'], p['slug'])) if ban.get('bas') else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+                  ban_bas=(('        <div class="banniere banniere--' + ('carre' if ban['bas']['w'] == ban['bas']['h'] else 'h') + '">%s<p class="banniere__mention">Publicité</p></div>' + chr(10)) % banniere(ban['bas'], p['slug'])) if ban.get('bas') else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

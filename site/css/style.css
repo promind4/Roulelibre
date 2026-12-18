@@ -438,6 +438,11 @@ h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
 .videos__filters .segmented label { color: #C9CCC5; }
 .videos__filters .segmented input:checked + label { background: var(--white); color: var(--ink); }
 .videos__filters .segmented input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.banniere-section { padding-block: clamp(24px, 4vw, 48px); }
+.banniere-duo { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.banniere-duo .banniere { margin: 0; flex: 0 1 420px; text-align: center; }
+.banniere-duo .banniere img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius); }
+.banniere__mention { margin: 6px 0 0; font-size: 11.5px; color: var(--muted-2); }
 .video__mp4 { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
 .videos__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .videos__grid .video[hidden] { display: none; }

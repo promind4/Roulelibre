@@ -27,7 +27,7 @@ MAX_SELECTION = 8
 # Images PROVISOIRES (lot F, en attendant les visuels dédiés) : photo du site ('photo', fichier de img/) ou photo de catalogue
 # d'un modèle de la catégorie ('produit', slug ; repli sur le premier modèle de la catégorie si ce slug n'y est plus).
 CATEGORIES_ACCUEIL = [('trottinettes/index.html', 'Trottinettes', ('photo', 'photo-quotidien-800.webp')),
-                      ('velos-electriques/index.html', 'Vélos électriques', ('produit', 'isinwheel-m60')),
+                      ('velos-electriques/index.html', 'Vélos électriques', ('photo', 'produits/isinwheel-eb3-g3.webp')),
                       ('enfants/index.html', 'Enfants', ('produit', 'isinwheel-a12')),
                       ('scooters-electriques/index.html', 'Scooters électriques', ('photo', 'photo-360-ville-800.webp'))]
 TYPES = (('trottinette', 'trottinettes'), ('velo', 'vélos électriques'), ('trottinette-enfant', 'véhicules pour enfant'),
@@ -133,8 +133,13 @@ def heros(src):
   </section>''' % (pic, typo(ACCUEIL['chapo']))
 
 
-def image_categorie(image, modeles):
-    """(src, largeur, hauteur, photo ?) de l'image d'un encart : photo du site, ou photo de catalogue d'un modèle."""
+def image_categorie(image, modeles, chemin=None):
+    """(src, largeur, hauteur, photo ?) de l'image d'un panneau : visuel dédié img/panneau-<catégorie>.webp s'il existe, sinon photo du
+    site ou photo de catalogue d'un modèle (provisoire)."""
+    if chemin:
+        dedie = 'panneau-%s.webp' % url_page(chemin).strip('/')
+        if os.path.exists(S + 'img/' + dedie):
+            image = ('photo', dedie)
     genre, val = image
     if genre == 'photo':
         from PIL import Image
@@ -153,7 +158,7 @@ def bande_categories(produits):
         modeles = [p for p in produits if filtres[chemin](p)]
         if not modeles:
             continue
-        src, w, h, photo = image_categorie(image, modeles)
+        src, w, h, photo = image_categorie(image, modeles, chemin)
         n = len(modeles)
         cartes.append('<a class="cats__carte" href="%s"><span class="cats__img%s"><img src="%s" width="%d" height="%d" alt="" '
                       'loading="lazy" decoding="async"%s></span><span class="cats__corps"><span class="cats__nom">%s</span>'

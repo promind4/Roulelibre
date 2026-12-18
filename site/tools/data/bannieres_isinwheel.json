@@ -1,5 +1,5 @@
 {
- "_source": "Créations de l'annonceur isinwheel.FR (AWIN 59757), bibliothèque « My Creative » du compte éditeur, relevé du 17/12/2026. Écartées : GT2 verticales (annoncent 45 km/h et 1000 W, contraires à la fiche : vitesse bridée à 25 km/h, 1200 W), GT2 998x743 (décor de Noël), S9Pro (autre modèle que la S9).",
+ "_source": "Créations de l'annonceur isinwheel.FR (AWIN 59757), bibliothèque « My Creative » du compte éditeur, relevé du 17/12/2026. Écartées : GT2 verticales (annoncent 45 km/h et 1000 W, contraires à la fiche : vitesse bridée à 25 km/h, 1200 W), GT2 998x743 (décor de Noël), S9Pro (autre modèle que la S9). Augment Eco (AWIN 131358, groupe 622043), relevé du 18/12/2026 : retenues 4974514 (540x960, « Jusqu'à 70 km sur une seule charge »), 4974405 et 4974400 (810x810, Agaru Ultra, sans prix) ; écartées 4974520 et 4974517 (affichent « à partir de 17,95 € / mois », prix faux : 12,95 € sur le site), 4974384 (non retenue). Aucune sur la page Agaru Smart (50 km, les visuels annoncent l'Agaru Ultra).",
  "isinwheel-s9max": {
   "haut": {
    "s": 3444993,
@@ -54,5 +54,51 @@
    "h": 90,
    "alt": "isinwheel, trottinettes et vélos électriques"
   }
+ },
+ "agaru-ultra": {
+  "cote": {
+   "s": 4974514,
+   "q": 622043,
+   "v": 131358,
+   "r": 3099440,
+   "marque": "augment",
+   "w": 540,
+   "h": 960,
+   "alt": "Agaru Ultra, jusqu’à 70 km sur une seule charge"
+  },
+  "bas": {
+   "s": 4974405,
+   "q": 622043,
+   "v": 131358,
+   "r": 3099440,
+   "marque": "augment",
+   "w": 810,
+   "h": 810,
+   "alt": "Agaru Ultra : roulez, on s’occupe du reste"
+  }
+ },
+ "_page_augment": {
+  "duo": [
+   {
+    "s": 4974400,
+    "q": 622043,
+    "v": 131358,
+    "r": 3099440,
+    "marque": "augment",
+    "w": 810,
+    "h": 810,
+    "alt": "Agaru Ultra, jusqu’à 70 km sur une seule charge"
+   },
+   {
+    "s": 4974405,
+    "q": 622043,
+    "v": 131358,
+    "r": 3099440,
+    "marque": "augment",
+    "w": 810,
+    "h": 810,
+    "alt": "Agaru Ultra : roulez, on s’occupe du reste"
+   }
+  ]
  }
 }

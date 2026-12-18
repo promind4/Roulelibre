@@ -134,18 +134,27 @@ def test_feuilles_de_style_equilibrees():
 
 
 def test_bannieres_awin_des_pages_avis():
-    """Lot I : bannières de l'annonceur (AWIN) sur les pages « Notre avis » : lien cread.php et image cshow.php avec les mêmes
-    paramètres, lien commercial (rel="sponsored"), mention « Publicité » ; grande en haut seulement si elle existe."""
+    """Lot I et J : bannières AWIN (isinwheel et Augment) sur les pages « Notre avis » : lien cread.php et image cshow.php avec les mêmes
+    paramètres, lien commercial (rel="sponsored"), mention « Publicité » ; grande en haut seulement si elle existe ; la page Augment
+    porte deux carrés Agaru Ultra."""
     import json
-    B = {k: v for k, v in json.load(open(aide.TOOLS + 'data/bannieres_isinwheel.json', encoding='utf-8')).items() if not k.startswith('_')}
+    T = json.load(open(aide.TOOLS + 'data/bannieres_isinwheel.json', encoding='utf-8'))
+    B = {k: v for k, v in T.items() if not k.startswith('_')}
     for slug, bans in B.items():
         h = aide.lire(aide.SITE + slug + '.html')
         for place, b in bans.items():
-            params = 's=%d&amp;v=59757&amp;q=%d&amp;r=3099440' % (b['s'], b['q'])
-            assert 'href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener"' % params in h, (slug, place)
+            params = 's=%d&amp;v=%d&amp;q=%d&amp;r=%d' % (b['s'], b.get('v', 59757), b['q'], b.get('r', 3099440))
+            assert 'href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="%s"' % (params, b.get('marque', 'isinwheel')) in h, (slug, place)
             assert 'src="https://www.awin1.com/cshow.php?%s" width="%d" height="%d"' % (params, b['w'], b['h']) in h, (slug, place)
         assert h.count('banniere__mention">Publicité<') == len([p for p in bans if p != 'haut']), slug
         assert ('art__hero--banniere' in h) == ('haut' in bans), slug
+    assert 'agaru-ultra' in B and 'agaru-smart' not in B           # Smart : 50 km, les visuels annoncent l'Agaru Ultra
+    page = aide.lire(aide.SITE + 'location-trottinette-electrique.html')
+    for b in T['_page_augment']['duo']:
+        assert 'cread.php?s=%d&amp;v=131358&amp;q=622043&amp;r=3099440' % b['s'] in page
+    assert page.count('banniere__mention">Publicité<') == 2
+    for interdit in (4974520, 4974517):                              # visuels affichant « 17,95 € / mois » (prix faux)
+        assert str(interdit) not in json.dumps({k: v for k, v in T.items() if k != '_source'}) and str(interdit) not in page
 
 
 def test_h7pro_en_scooter_avec_redirection():
