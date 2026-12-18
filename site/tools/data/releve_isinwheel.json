@@ -838,8 +838,9 @@
    "videos": []
   },
   "isinwheel-d1-plus": {
-   "prix": 49899,
+   "prix": 54899,
    "prix_max": 58899,
+   "vu_le": "2026-12-18",
    "disponible": true,
    "note": 4.91,
    "nb_avis": 191,
@@ -1137,8 +1138,9 @@
    "videos": []
   },
   "isinwheel-r3": {
-   "prix": 69999,
+   "prix": 71999,
    "prix_max": 71999,
+   "vu_le": "2026-12-18",
    "disponible": true,
    "note": null,
    "nb_avis": 0,
@@ -1157,8 +1159,9 @@
    ]
   },
   "isinwheel-s7": {
-   "prix": 12899,
-   "prix_max": 35899,
+   "prix": 15899,
+   "prix_max": 17899,
+   "vu_le": "2026-12-18",
    "disponible": true,
    "note": null,
    "nb_avis": 0,
@@ -1391,8 +1394,9 @@
    ]
   },
   "isinwheel-eb1s": {
-   "prix": 39899,
-   "prix_max": 39899,
+   "prix": 41899,
+   "prix_max": 41899,
+   "vu_le": "2026-12-18",
    "disponible": true,
    "note": 4.88,
    "nb_avis": 56,

@@ -167,7 +167,7 @@
     "vu_le": "2026-12-18"
    }
   ],
-  "isinwheel-s7": [
+  "isinwheel-s4": [
    {
     "source": "awin:59757",
     "variante_id": "44088586201",
@@ -189,9 +189,7 @@
     "url_affiliee": "https://www.awin1.com/pclick.php?p=44088586202&a=3099440&m=59757",
     "image": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1000_x_1000_38.png?v=1774322000",
     "vu_le": "2026-12-18"
-   }
-  ],
-  "isinwheel-s4": [
+   },
    {
     "source": "awin:59757",
     "variante_id": "44257767810",

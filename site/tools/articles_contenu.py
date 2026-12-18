@@ -87,7 +87,7 @@ dict(
   ('Un scooter électrique est-il éligible au forfait mobilités durables ?', 'Oui s’il est loué, puisque la location de cyclomoteurs fait partie des modes acceptés. Non s’il vous appartient : les scooters personnels ne sont pas éligibles à ce jour.'),
  ],
  sources=[('FAQ forfait mobilités durables, ministère de la Transition écologique (mise à jour du 27 mars 2026)', 'https://www.ecologie.gouv.fr/politiques-publiques/faq-forfait-mobilites-durables-fmd'),
-          ('Forfait mobilités durables : conditions d’exonération, Urssaf', 'https://www.urssaf.fr/portail/home/employeur/calculer-les-cotisations/les-elements-a-prendre-en-compte/les-frais-professionnels/les-frais-de-transport/trajet-domicilelieu-de-travail/prise-en-charge-facultative-des/forfait-mobilites-durables.html'),
+          ('Forfait mobilités durables : conditions d’exonération, Urssaf', 'https://www.urssaf.fr/accueil/employeur/beneficier-exonerations/frais-professionnels.html'),
           ('Tarifs de location : tunnel de commande augment.eco (France)', 'https://augment.eco/fr-fr/agaru-ultra/')],
  lies=['louer-ou-acheter-trottinette-electrique', 'prendre-le-train-avec-sa-trottinette-electrique', 'scooter-electrique-pliable-45-km-h'],
 ),
@@ -302,18 +302,18 @@ dict(
  anim=True,
  lecture=6,
  en_bref=[
-  'Un scooter électrique à 45&nbsp;km/h est un cyclomoteur (catégorie L1e)&nbsp;: ce n’est pas une trottinette.',
-  'Il faut le permis AM (ex-BSR) ou le permis B, une carte grise et une assurance de véhicule motorisé.',
+  'Un scooter électrique homologué à 45&nbsp;km/h relève de la catégorie des cyclomoteurs.',
+  'Il faut le permis AM (ex-BSR) ou un autre permis de conduire, une carte grise et une assurance de véhicule motorisé. Les personnes nées avant 1988 sont dispensées de permis.',
   'Casque homologué et gants homologués sont obligatoires.',
   'L’E-scooter 360 d’Augment se plie et se range chez vous&nbsp;: 1&nbsp;265 × 350 × 1&nbsp;180&nbsp;mm une fois plié.',
  ],
  corps='''
 <h2 id="pas-une-trottinette">Ce n’est pas une trottinette (et c’est important)</h2>
-<p>Dès qu’un véhicule électrique dépasse 25&nbsp;km/h et monte jusqu’à 45&nbsp;km/h, il change de famille&nbsp;: c’est un <strong>cyclomoteur</strong>, catégorie L1e. Les règles des trottinettes ne s’appliquent plus. On passe à celles des scooters 50&nbsp;cm³.</p>
-<p>La bonne nouvelle&nbsp;: à 45&nbsp;km/h, vous roulez dans le trafic, sur la chaussée, sans vous faire doubler par tout le monde. Idéal pour des trajets de 10 à 20&nbsp;km.</p>
+<p>Un scooter électrique homologué comme <strong>cyclomoteur</strong> relève des règles applicables aux scooters de 50&nbsp;cm³. Une vitesse annoncée de 45&nbsp;km/h ne vaut pas homologation. Avant d’acheter un modèle pour rouler sur la voie publique, demandez au vendeur les documents qui permettent de l’immatriculer.</p>
+<p>Un cyclomoteur homologué roule sur la chaussée. Comparez son autonomie et les itinéraires autorisés pour votre trajet habituel.</p>
 
 <h2 id="permis">Quel permis pour un scooter 45&nbsp;km/h&nbsp;?</h2>
-<p>Il faut le <strong>permis AM</strong> (l’ancien BSR), accessible dès 14&nbsp;ans après une formation courte, ou le <strong>permis B</strong> si vous conduisez déjà une voiture. Les personnes nées avant le 1<sup>er</sup>&nbsp;janvier 1988 en sont dispensées pour un cyclomoteur.</p>
+<p>Le <strong>permis AM</strong> (l’ancien BSR) est accessible dès 14&nbsp;ans après une formation. Une autre catégorie de permis de conduire, comme le permis B, convient aussi. Les personnes nées avant le 1<sup>er</sup>&nbsp;janvier 1988 sont dispensées de permis pour un cyclomoteur.</p>
 
 <h2 id="papiers">Carte grise et assurance</h2>
 <p>Comme tout scooter, un cyclomoteur électrique doit être <strong>immatriculé</strong>. La démarche se fait en ligne sur le site de l’ANTS. Une plaque se fixe à l’arrière&nbsp;: l’E-scooter 360 a un support prévu pour.</p>
@@ -337,14 +337,15 @@ dict(
  cta=dict(titre='Le 360 en détail', texte='Autonomie, poids, dimensions plié, grille de location complète&nbsp;: tout est dans la fiche et le simulateur.',
           boutons=['<a class="btn btn--primary" href="../configurateur.html?model=360">Simuler le 360</a>', lien_partenaire(S360, 'Voir le 360 sur augment.eco')]),
  faq=[
-  ('Quel permis pour un scooter électrique 45 km/h ?', 'Le permis AM (ex-BSR) ou le permis B. Les personnes nées avant le 1er janvier 1988 en sont dispensées pour un cyclomoteur.'),
-  ('Un scooter électrique pliable doit-il être immatriculé ?', 'Oui. Un scooter électrique qui roule jusqu’à 45 km/h est un cyclomoteur (catégorie L1e) : il doit avoir une carte grise, une plaque et une assurance.'),
+  ('Quel permis pour un scooter électrique 45 km/h ?', 'Pour un cyclomoteur, le permis AM (ex-BSR) ou une autre catégorie de permis de conduire. Les personnes nées avant le 1er janvier 1988 en sont dispensées.'),
+  ('Un cyclomoteur électrique pliable doit-il être immatriculé ?', 'Oui. Pour circuler sur la voie publique, un cyclomoteur homologué doit avoir un certificat d’immatriculation, une plaque et une assurance.'),
   ('Le casque et les gants sont-ils obligatoires sur un scooter électrique ?', 'Oui. Le casque homologué et les gants homologués sont obligatoires sur un cyclomoteur, donc sur un scooter électrique à 45 km/h.'),
   ('Quelles sont les dimensions de l’E-scooter 360 plié ?', '1 265 × 350 × 1 180 mm, pour un poids de 36 kg batterie comprise, selon Augment.'),
  ],
  sources=[('Caractéristiques et prix de l’E-scooter 360 : augment.eco (France)', 'https://augment.eco/fr-fr/augment-360/'),
-          ('Immatriculation d’un véhicule : ANTS', 'https://immatriculation.ants.gouv.fr/'),
-          ('Que Choisir : le speed bike, un cyclomoteur à pédales (règles L1e)', 'https://www.quechoisir.org/decryptage-velo-electrique-le-speed-bike-un-cyclomoteur-a-pedale-n89126/')],
+          ('Documents pour circuler en cyclomoteur : Service Public', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1113'),
+          ('Permis selon la catégorie de véhicule : Service Public', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F12096'),
+          ('Engins non homologués : Service Public', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F20634')],
  lies=['trottinette-ou-scooter-electrique-choisir', 'forfait-mobilites-durables-trottinette-electrique', 'trottinette-electrique-assurance-reglementation'],
 ),
 
@@ -406,7 +407,7 @@ dict(
   ('Comment retrouver une trottinette électrique volée ?', 'Vérifiez les sites de petites annonces locales (Leboncoin, Facebook Marketplace) avec la marque et le modèle, transmettez les alertes à la police et surveillez les réseaux de revente sans jamais intervenir seul.'),
  ],
  sources=[('Démarche de pré-plainte en ligne du ministère de l’Intérieur', 'https://www.pre-plainte-en-ligne.gouv.fr/'),
-          ('Centre d’aide Augment (couverture vol, conditions) : help.augment.eco/fr', 'https://help.augment.eco/fr'),
+          ('Coordonnées du service client Augment', 'https://augment.eco/fr-fr/contactez-nous/'),
           ('Guide de prévention du vol de deux-roues : FUB (Fédération française des usagers de la bicyclette)', 'https://www.fub.fr/antivols')],
  lies=['trottinette-electrique-assurance-reglementation', 'louer-ou-acheter-trottinette-electrique', 'rouler-sous-la-pluie-trottinette-electrique'],
 ),
@@ -473,7 +474,7 @@ dict(
  ],
  sources=[('Comprendre les indices de protection IP : Commission Électrotechnique Internationale (IEC 60529)', 'https://www.iec.ch/ip-ratings'),
           ('Circulation à trottinette électrique et EDPM : règles officielles, service-public.gouv.fr', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F308'),
-          ('Centre d’aide Augment (entretien, étanchéité) : help.augment.eco/fr', 'https://help.augment.eco/fr')],
+          ('Coordonnées du service client Augment', 'https://augment.eco/fr-fr/contactez-nous/')],
  lies=['batterie-trottinette-electrique-duree-de-vie', 'trottinette-electrique-volee-que-faire', 'trottinette-electrique-ecologique'],
 ),
 # ---------------------------------------------------------------------------------------------
@@ -545,7 +546,7 @@ dict(
   ('Peut-on transporter un passager sur un scooter électrique pliable ?', 'L’E-scooter 360 est un véhicule monoplace homologué pour une seule personne (charge utile maximale de 100 kg), tout comme les trottinettes électriques.'),
  ],
  sources=[('Réglementation des cyclomoteurs L1e : Service-Public.fr', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1113'),
-          ('Code de la route : circulation des engins de déplacement personnel motorisés (EDPM)', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000039270503/'),
+          ('Service Public : règles de circulation en trottinette électrique', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F308'),
           ('Fiches comparatives officielles : augment.eco/fr-fr', 'https://augment.eco/fr-fr/')],
  lies=['scooter-electrique-pliable-45-km-h', 'agaru-smart-ou-agaru-ultra-difference', 'trottinette-electrique-ecologique'],
 ),
@@ -732,7 +733,7 @@ dict(
   ('Peut-on recharger la batterie à bord ?', 'SNCF Connect interdit la recharge des batteries d’engins motorisés à bord des trains concernés.'),
  ],
  sources=[('Règles relatives aux bagages à bord des trains TGV et TER : SNCF Voyageurs', 'https://www.sncf-connect.com/bons-plans/tgv-bagages'),
-          ('Règlement général des transports d’Île-de-France Mobilités / RATP', 'https://www.ratp.fr/regles-d-usage-et-de-securite'),
+          ('RATP : emporter une trottinette sur le réseau', 'https://www.ratp.fr/services-aux-voyageurs/services-de-mobilite/le-reseau-en-trottinette'),
           ('Dimensions et pliage de l’Agaru : augment.eco/fr-fr/agaru-ultra', 'https://augment.eco/fr-fr/agaru-ultra/')],
  lies=['trottinette-electrique-volee-que-faire', 'forfait-mobilites-durables-trottinette-electrique', 'trottinette-electrique-assurance-reglementation'],
 ),
@@ -829,7 +830,7 @@ dict(
  sources=[('Avis clients Augment, Trustpilot (relevé du 15/11/2026)', 'https://fr.trustpilot.com/review/augment.eco'),
           ('Présentation de l’entreprise : augment.eco, About us', 'https://augment.eco/en/about-us'),
           ('Service et réparation inclus : fiche Agaru Ultra, augment.eco', 'https://augment.eco/fr-fr/agaru-ultra/'),
-          ('Centre d’aide Augment', 'https://help.augment.eco/fr')],
+          ('Coordonnées du service client Augment', 'https://augment.eco/fr-fr/contactez-nous/')],
  lies=['louer-ou-acheter-trottinette-electrique', 'batterie-trottinette-electrique-duree-de-vie', 'trottinette-electrique-loa-leasing-paiement-plusieurs-fois'],
 ),
 # ---------------------------------------------------------------------------------------------

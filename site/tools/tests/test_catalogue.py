@@ -46,8 +46,19 @@ def test_offre_awin_prend_la_variante_la_moins_chere():
     p = {'slug': 'isinwheel-s9', 'marque': 'isinwheel', 'source_prix': {'type': 'awin-flux'}}
     flux = {'offres': {'isinwheel-s9': [{'prix': 34899, 'url_affiliee': 'b', 'vu_le': '2026-12-15'},
                                         {'prix': 17899, 'url_affiliee': 'a', 'vu_le': '2026-12-15'}]}}
-    assert C.offre(p, flux_marque=flux) == {'achat': 17899, 'mensuel_min': None, 'url': 'a', 'stock': 'in-stock', 'vu_le': '2026-12-15'}
+    assert C.offre(p, flux_marque=flux) == {'achat': 17899, 'mensuel_min': None, 'url': 'a', 'stock': None, 'vu_le': '2026-12-15'}
     assert C.offre(p, flux_marque={'offres': {}}) is None
+
+
+def test_offre_marchand_utilise_la_date_du_modele_si_present(monkeypatch):
+    p = {'slug': 'isinwheel-s7', 'marque': 'isinwheel', 'source_prix': {'type': 'awin-flux'}}
+    monkeypatch.setattr(C, 'flux', lambda marque: {'offres': {}})
+    monkeypatch.setattr(C, 'releve_marchand', lambda marque: {
+        'vu_le': '2026-12-17',
+        'modeles': {'isinwheel-s7': {'prix': 15899, 'vu_le': '2026-12-18'}},
+    })
+    assert C.offre(p)['stock'] is None
+    assert C.date_prix(p).isoformat() == '2026-12-18'
 
 
 def test_lien_partenaire_augment_identique_a_l_existant_avec_marque_et_produit():

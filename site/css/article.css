@@ -206,6 +206,7 @@
 .fiche__vignettes::-webkit-scrollbar { display: none; }   /* pas de barre : flèches à gauche et à droite (lot I) */
 .fiche__fleche { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-soft); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; }
 .fiche__fleche:hover { border-color: var(--ink); }
+.no-js .fiche__fleche, .no-js .fiche__compteur { display: none; }
 .fiche__compteur { position: absolute; right: 12px; bottom: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(18, 20, 18, .72); color: #fff; font-size: 12.5px; }
 .fiche__vignettes li { flex: 0 0 calc((100% - 30px) / 4); scroll-snap-align: start; }   /* 4 vignettes pleines visibles, jamais coupées */
 .fiche__vignettes a { display: block; aspect-ratio: 1; background: var(--white); border: 2px solid transparent; border-radius: var(--radius); overflow: hidden; }

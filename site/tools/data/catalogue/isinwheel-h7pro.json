@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique avec siège, moteur 1 200 W, 70 km d’autonomie annoncée, pneus de 16 pouces, 47,5 kg.",
+ "conseil_choix": "La H7 Pro est un véhicule à selle de 47,5 kg. Le mode à 25 km/h annoncé ne suffit pas à autoriser son usage sur route. Nous n’avons pas pu confirmer une homologation routière de cette version. Réservez-la à un terrain privé fermé à la circulation publique.",
  "specs": {
   "vitesse_max": {
    "valeur": 25,

@@ -4,9 +4,9 @@ Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produ
 (pages écrites à la main et partials/head.html). À incrémenter ici quand style.css, main.js, article.css ou home.css changent."""
 import re
 
-STYLE_CSS = '20261223a'
-MAIN_JS = '20261224b'
-ARTICLE_CSS = '20261223a'
+STYLE_CSS = '20261224c'
+MAIN_JS = '20261224c'
+ARTICLE_CSS = '20261224c'
 VIDEOS_JS = '20261222a'        # js/videos.js : liste des vidéos (pages Vidéos, Augment, fiches)
 HOME_CSS = '20261224b'          # home.css : accueil et page Augment
 

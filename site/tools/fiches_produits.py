@@ -95,7 +95,7 @@ def galerie(p):
     fleche = ('<button class="fiche__fleche fiche__fleche--%s" type="button" data-%s aria-label="Image %s">'
               '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
               'stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg></button>')
-    grande = grande.replace('</figure>', '<span class="fiche__compteur" aria-hidden="true" data-compteur>1 / %d</span></figure>' % len(vues))
+    grande = grande.replace('</figure>', '<span class="fiche__compteur" role="status" data-compteur>1 / %d</span></figure>' % len(vues))
     return ('<div class="fiche__media" data-galerie>%s<div class="fiche__defil">%s<ul class="fiche__vignettes" aria-label="Images du produit">%s</ul>%s</div></div>'
             % (grande, fleche % ('prec', 'prec', 'précédente', 'm15 18-6-6 6-6'), vign, fleche % ('suiv', 'suiv', 'suivante', 'm9 18 6-6-6-6')))
 

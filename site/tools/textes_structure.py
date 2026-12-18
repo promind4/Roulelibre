@@ -39,8 +39,8 @@ ACCUEIL = {
          'pour vous. Vérifiez votre contrat habitation : certains couvrent déjà les engins de déplacement personnels.'),
         # REG « Depuis le décret du 31 août 2023, il faut avoir au moins 14 ans » ; S45 « permis AM… dès 14 ans… ou le permis B »
         ('À partir de quel âge peut-on rouler en trottinette électrique ?',
-         'À partir de 14 ans, depuis le décret du 31 août 2023. Pour un scooter électrique 45 km/h, il faut en plus le permis '
-         'AM, accessible dès 14 ans, ou le permis B.'),
+         'À partir de 14 ans, depuis le décret du 31 août 2023. Pour un cyclomoteur électrique à 45 km/h, le permis AM est '
+         'accessible dès 14 ans. Un autre permis de conduire convient aussi. Les personnes nées avant 1988 sont dispensées.'),
         # relevés des prix (tools/data, flux AWIN) ; fiches « Le prix affiché par le marchand au moment de la commande fait foi »
         ('Les prix affichés sont-ils à jour ?',
          'Les prix sont relevés régulièrement chez les marchands. Le prix affiché par le marchand au moment de la commande fait foi.'),
@@ -210,32 +210,32 @@ CATEGORIES = {
         'titre': 'Scooters électriques : modèles pliables 45 km/h et à selle',
         'h1': 'Scooters électriques',
         # lot I : la H7 Pro (scooter à selle) rejoint cette catégorie ; les règles ci-dessous visent les scooters 45 km/h
-        'chapo': 'Scooters électriques du catalogue, pliables ou à selle. Un scooter 45 km/h est un cyclomoteur : permis, '
-                 'immatriculation et assurance entrent en jeu.',
+        'chapo': 'Scooters électriques du catalogue, pliables ou à selle. Avant de choisir pour la voie publique, '
+                 'vérifiez que le modèle est homologué pour cet usage.',
         'texte': [],
         'puces': [
             # S45 « jusqu'à 45 km/h… c'est un cyclomoteur, catégorie L1e » ; TOS FAQ « circuler sur la chaussée… pas le droit d'emprunter les pistes ou bandes cyclables »
-            'Statut : un scooter jusqu’à 45 km/h est un cyclomoteur (catégorie L1e). Il roule sur la chaussée, jamais sur les '
-            'pistes ou bandes cyclables.',
+            'Statut : un cyclomoteur électrique homologué à 45 km/h roule sur la chaussée. La vitesse affichée ou la '
+            'présence d’une selle ne suffisent pas à établir une homologation.',
             # S45 « permis AM… dès 14 ans après une formation courte, ou le permis B… nées avant le 1er janvier 1988 » ; « immatriculé… plaque… assurance » ; « casque homologué et gants homologués »
-            'Obligations : permis AM (dès 14 ans) ou B, sauf pour les personnes nées avant le 1er janvier 1988 ; '
-            'immatriculation, assurance, casque et gants homologués.',
+            'Obligations : pour un cyclomoteur homologué, immatriculation, assurance, casque et gants homologués. '
+            'Il faut aussi le permis AM (dès 14 ans) ou un autre permis de conduire, sauf pour les personnes nées avant 1988.',
             # S45 « Il entre dans un ascenseur » ; « batterie… amovible » ; TOS « ne monter que la batterie chez vous »
             'Pliage : un modèle pliable se range chez soi ou au bureau. Mesurez votre ascenseur ; une batterie amovible se '
             'recharge sans monter le scooter.',
             # TOS en_bref « moins de 6 km en centre-ville, la trottinette est imbattable » / « Au-delà de 8 km… le scooter 45 km/h fait gagner un temps précieux »
-            'Trajet : il fait gagner du temps au-delà de 8 km ou sur des axes limités à 50 km/h. Sur moins de 6 km en '
-            'centre-ville, la trottinette reste plus pratique.',
+            'Trajet : pour un modèle à selle dont l’homologation n’est pas confirmée, réservez l’usage à un terrain '
+            'privé fermé à la circulation publique.',
         ],
         'faq': [
             # S45 FAQ « Le permis AM (ex-BSR) ou le permis B. Les personnes nées avant le 1er janvier 1988 en sont dispensées »
             ('Quel permis pour un scooter électrique 45 km/h ?',
-             'Le permis AM (ex-BSR) ou le permis B. Les personnes nées avant le 1er janvier 1988 en sont dispensées pour un '
-             'cyclomoteur.'),
+             'Pour un cyclomoteur, le permis AM (ex-BSR) ou une autre catégorie de permis de conduire. Les personnes '
+             'nées avant le 1er janvier 1988 sont dispensées.'),
             # S45 FAQ « il doit avoir une carte grise, une plaque et une assurance »
-            ('Un scooter électrique pliable doit-il être immatriculé ?',
-             'Oui. Un scooter électrique qui roule jusqu’à 45 km/h est un cyclomoteur (catégorie L1e) : il lui faut une carte '
-             'grise, une plaque et une assurance.'),
+            ('Un cyclomoteur électrique pliable doit-il être immatriculé ?',
+             'Oui. Pour circuler sur la voie publique, un cyclomoteur homologué doit avoir un certificat d’immatriculation, '
+             'une plaque et une assurance. Le pliage ne change pas cette obligation.'),
         ],
     },
 }

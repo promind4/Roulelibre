@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Tests de l'outillage de construction (sans réseau extérieur)."""
-import os, socket, subprocess, sys
+import http.client, os, socket, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, TOOLS)
@@ -48,6 +48,34 @@ def test_serve_refuse_port_occupe_loopback():
 def test_serve_refuse_port_occupe_toutes_interfaces():
     code = _serve_sur_port_occupe('')
     assert code is not None and code != 0
+
+
+def test_serve_redirige_ancienne_fiche_et_exclut_outils():
+    import build
+    port = port_libre()
+    serveur = subprocess.Popen([sys.executable, os.path.join(TOOLS, 'serve.py'), str(port)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    connexion = http.client.HTTPConnection('127.0.0.1', port, timeout=5)
+    try:
+        assert build.attendre(serveur, port)
+        connexion.request('GET', '/')
+        reponse = connexion.getresponse()
+        assert reponse.status == 200
+        reponse.read()
+        connexion.request('GET', '/trottinettes/isinwheel-h7pro?source=audit')
+        reponse = connexion.getresponse()
+        assert reponse.status == 308
+        assert reponse.getheader('Location') == '/scooters-electriques/isinwheel-h7pro?source=audit'
+        reponse.read()
+        for methode in ('GET', 'HEAD'):
+            connexion.request(methode, '/tools/build.py')
+            reponse = connexion.getresponse()
+            assert reponse.status == 404
+            reponse.read()
+    finally:
+        connexion.close()
+        serveur.terminate()
+        serveur.wait()
 
 
 def test_code_acceptable():

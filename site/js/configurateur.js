@@ -323,8 +323,9 @@
   var sim = $('[data-sim]');
   if (!sim) return;
 
+  function modeleConnu(key) { return Object.hasOwn(MODELS, key); }
   var initial = 'ultra';
-  try { var q = new URLSearchParams(window.location.search).get('model'); if (q && MODELS[q]) initial = q; } catch (e) { /* URL non lisible */ }
+  try { var q = new URLSearchParams(window.location.search).get('model'); if (modeleConnu(q)) initial = q; } catch (e) { /* URL non lisible */ }
   var state = {
     model: initial, mode: initial === 'smart' ? 'buy' : 'sub', view: 0,
     dur: 36, ac: 0, vol: true, signals: false, helmet: false, battery: false
@@ -339,7 +340,7 @@
 
   /* ---------- Modèle ---------- */
   function selectModel(key) {
-    if (!MODELS[key] || key === state.model) return;
+    if (!modeleConnu(key) || key === state.model) return;
     var wasAgaru = M().agaru;
     state.model = key;
     if (key === 'smart' && state.mode === 'sub') state.mode = 'buy';

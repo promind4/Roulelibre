@@ -39,5 +39,5 @@ def test_images_de_exclut_les_cartes_alternatives(monkeypatch):
 
 def test_images_de_exclut_les_bannieres_awin(monkeypatch):
     sd = charger_set_domain(monkeypatch)
-    page = '<main><img src="https://www.awin1.com/cshow.php?foo=bar" alt="Bannière partenaire"></main>'
+    page = '<main><img src="/img/bannieres/awin-123.jpg" alt="Bannière partenaire"></main>'
     assert sd.images_de(page) == []

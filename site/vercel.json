@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(css|js)/(.*)",
       "headers": [
         {
@@ -47,6 +57,12 @@
     {
       "source": "/trottinettes/isinwheel-h7pro",
       "destination": "/scooters-electriques/isinwheel-h7pro",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "roulelibree.vercel.app" }],
+      "destination": "https://www.roulelibre.fr/:path*",
       "permanent": true
     }
   ]

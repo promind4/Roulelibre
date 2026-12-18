@@ -2,8 +2,8 @@
 """Contrôles de mise en ligne sur les pages générées : titres et descriptions uniques, canonical = adresse publique de
 la page (cleanUrls de Vercel), noindex limité aux pages légales, sitemap = pages indexables, robots.txt, liens absolus
 dans les sous-dossiers, aucun fichier de tools/ publié ni référencé, commande de build Vercel."""
-import glob, io, json, os, re
-from urllib.parse import urljoin, urlsplit
+import glob, html, io, json, os, re
+from urllib.parse import unquote, urljoin, urlsplit
 import aide
 
 SITE_URL = 'https://www.roulelibre.fr'
@@ -85,6 +85,20 @@ def test_les_pages_indexables_sont_accessibles_depuis_accueil():
     assert vues == indexables.keys(), sorted(indexables.keys() - vues)
 
 
+def test_ancres_des_liens_internes():
+    contenus = {url_attendue(rel): h for rel, h in pages().items()}
+    ids = {url: set(re.findall(r'\sid="([^"]+)"', h)) for url, h in contenus.items()}
+    for origine, h in contenus.items():
+        for lien in re.findall(r'<a\b[^>]*\bhref="([^"]+#[^"]+|#[^"]+)"', h):
+            u = urlsplit(urljoin(origine, html.unescape(lien)))
+            if u.netloc != urlsplit(SITE_URL).netloc:
+                continue
+            chemin = u.path.removesuffix('.html').removesuffix('/index').rstrip('/') or '/'
+            dest = SITE_URL + chemin
+            if dest in ids:
+                assert unquote(u.fragment) in ids[dest], (origine, lien)
+
+
 def test_robots_pointe_vers_le_sitemap_et_n_interdit_pas_le_site():
     robots = aide.lire(aide.SITE + 'robots.txt')
     assert 'Sitemap: %s/sitemap.xml' % SITE_URL in robots.splitlines()
@@ -120,9 +134,18 @@ def test_aucun_fichier_de_tools_reference():
     assert not fautes, fautes[:10]
 
 
+def test_aucune_requete_awin_au_chargement():
+    for rel, h in pages().items():
+        assert not re.search(r'<(?:img|script|link)\b[^>]+(?:src|href)="https://[^"/]*awin1\.com/', h), rel
+        assert 'rel="preconnect" href="https://www.awin1.com"' not in h, rel
+
+
 def test_commande_de_build_vercel_publie_les_dossiers_et_retire_tools():
     racine = os.path.dirname(aide.SITE.rstrip('/'))
     conf = json.load(io.open(os.path.join(racine, 'vercel.json'), encoding='utf-8'))
+    conf_site = json.load(io.open(aide.SITE + 'vercel.json', encoding='utf-8'))
+    for cle in ('cleanUrls', 'trailingSlash', 'redirects', 'headers'):
+        assert conf[cle] == conf_site[cle], cle
     cmd = conf['buildCommand']
     assert 'cp -R site/. dist/' in cmd and conf['outputDirectory'] == 'dist'
     retires = re.search(r'rm -rf (dist/\S+(?: dist/\S+)*)$', cmd).group(1).split()

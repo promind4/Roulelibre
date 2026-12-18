@@ -315,7 +315,8 @@ def images_de(html):
         if not best or best.startswith('data:'):
             continue
         u = urllib.parse.urljoin(SITE + '/', best).split('?')[0]
-        if urllib.parse.urlsplit(u).hostname == 'www.awin1.com':
+        adresse = urllib.parse.urlsplit(u)
+        if adresse.hostname == 'www.awin1.com' or adresse.path.startswith('/img/bannieres/'):
             continue  # bannière partenaire, pas une image éditoriale
         if u not in out:
             out.append(u)
@@ -328,6 +329,7 @@ for f, (path, kind) in PAGES.items():
     if umami_tag() and ('<!--MESURE-->' in html or '<p>Mesure d’audience' in html):
         html = re.sub(r'<!--MESURE-->|<p>Mesure d’audience.*?</p>', lambda m: '<p>Mesure d’audience&nbsp;: avec votre accord, le site utilise Umami, un outil de statistiques que nous hébergeons nous-mêmes. Il ne dépose aucun cookie et mesure les pages vues et l’utilisation du site (clics, défilement, temps de lecture, choix dans le simulateur). Vous pouvez retirer votre accord à tout moment en désactivant « Statistiques » dans les réglages ci-dessus.</p>', html, count=1)
     html = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->\n?', '', html, flags=re.S)
+    html = html.replace('<link rel="preconnect" href="https://www.awin1.com">\n', '')
     html = re.sub(r'\n\s*\n+</head>', '\n</head>', html)  # résorbe les lignes vides laissées par les versions précédentes
     maj = date_page(f, html)
     title = re.sub(r'<[^>]+>', '', re.search(r'<title>(.*?)</title>', html, re.S).group(1)).replace('&nbsp;', ' ').replace('&amp;', '&')

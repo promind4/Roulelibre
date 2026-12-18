@@ -65,11 +65,13 @@ def offre(produit, releve=None, flux_marque=None):
             m = r['modeles'].get(produit['slug'], {})
             if not m.get('prix'):
                 return None
+            stock = {True: 'in-stock', False: 'out-of-stock'}.get(m.get('disponible'))
             return {'achat': m['prix'], 'mensuel_min': None, 'url': None,
-                    'stock': 'in-stock' if m.get('disponible') else 'out-of-stock', 'vu_le': r['vu_le'],
+                    'stock': stock, 'vu_le': m.get('vu_le', r['vu_le']),
                     'des': m.get('prix_max', m['prix']) > m['prix']}   # plusieurs versions : « dès » devant le prix
         o = min(offres, key=lambda x: x['prix'])
-        return {'achat': o['prix'], 'mensuel_min': None, 'url': o['url_affiliee'], 'stock': 'in-stock', 'vu_le': o['vu_le']}
+        # Le flux AWIN d'isinwheel donne des prix mais pas de disponibilité par variante.
+        return {'achat': o['prix'], 'mensuel_min': None, 'url': o['url_affiliee'], 'stock': None, 'vu_le': o['vu_le']}
     raise ValueError('source_prix inconnue : %s' % src['type'])
 
 

@@ -122,6 +122,7 @@
   var prefs = banner.querySelector('[data-cookie-prefs]');
   var more = banner.querySelector('[data-cookie-customize]');
   var opts = banner.querySelectorAll('[data-cookie-opt]');
+  var cookieTrigger = null;
 
   var MAX_AGE = 182 * 24 * 3600 * 1000; /* choix redemandé après 6 mois (recommandation CNIL) */
   var read = function () {
@@ -144,6 +145,7 @@
     banner.hidden = true;
     if (prefs) prefs.hidden = true;
     if (more) more.setAttribute('aria-expanded', 'false');
+    if (cookieTrigger) { cookieTrigger.focus(); cookieTrigger = null; }
   };
   var all = function (value) {
     var c = {};
@@ -160,14 +162,23 @@
       var open = prefs.hidden;
       prefs.hidden = !open;
       t.setAttribute('aria-expanded', String(open));
+      if (open && opts.length) opts[0].focus();
     } else if (t.hasAttribute('data-cookie-save')) {
       var c = {};
       opts.forEach(function (o) { c[o.getAttribute('data-cookie-opt')] = o.checked; });
       write(c); hide();
     }
   });
+  banner.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cookieTrigger) hide();
+  });
   document.querySelectorAll('[data-cookie-open]').forEach(function (b) {
-    b.addEventListener('click', function () { show(); var first = banner.querySelector('button'); if (first) first.focus(); });
+    b.addEventListener('click', function () {
+      cookieTrigger = b;
+      show();
+      var refuse = banner.querySelector('[data-cookie-refuse]');
+      if (refuse) refuse.focus();
+    });
   });
 
   if (!read()) show();

@@ -23,6 +23,7 @@ def date_fr(iso):
 
 src = io.open(ROOT + 'a-propos.html', encoding='utf-8').read()
 src = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->', '', src, flags=re.S)
+src = src.replace('<link rel="preconnect" href="https://www.awin1.com">\n', '')
 head, rest = src.split('<main id="contenu">', 1)
 foot = remplacer_pied(remplacer_versions(rest.split('</main>', 1)[1]))
 head = head.replace('css/legal.css', 'css/article.css')
@@ -148,7 +149,7 @@ for a in ARTICLES:
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
         %(catalogue)s
-        <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p>Prix relevés sur augment.eco (France). <a href="../a-propos.html#methode">Notre méthode</a>.</p></section>
+        <section class="art__sources" aria-labelledby="src-art"><h2 id="src-art" class="label">Sources</h2><ul>%(sources)s</ul><p><a href="../a-propos.html#methode">Notre méthode de vérification et de comparaison</a>.</p></section>
       </div>
     </div>
     <section class="wrap art__related" aria-labelledby="lies"><h2 id="lies">À lire aussi</h2><ul class="acards">%(lies)s</ul></section>

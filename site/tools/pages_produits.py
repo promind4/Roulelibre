@@ -477,17 +477,17 @@ def fil_avis(p):
 
 
 # Bannières de l'annonceur (AWIN, « My Creative ») sur les pages « Notre avis » : grande en haut, verticale sous le sommaire,
-# horizontale avant la FAQ. Servies et comptées par AWIN (cshow.php pour l'image, cread.php pour le clic).
+# horizontale avant la FAQ. Les créatifs approuvés sont servis localement ; le clic passe par AWIN.
 BANNIERES_TOUTES = json.load(io.open(S + 'tools/data/bannieres_isinwheel.json', encoding='utf-8'))
 BANNIERES = {k: v for k, v in BANNIERES_TOUTES.items() if not k.startswith('_')}
 
 
 def banniere(b, slug, priorite=None):
-    """Code de bannière AWIN (lien cread.php, image cshow.php), lien commercial (rel="sponsored"), mesuré par Umami (data-marque)."""
+    """Image locale pour éviter le suivi à l'affichage, lien affilié AWIN au clic."""
     params = 's=%d&amp;v=%d&amp;q=%d&amp;r=%d' % (b['s'], b.get('v', 59757), b['q'], b.get('r', 3099440))
     return ('<a class="banniere__lien" href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="%s" '
-            'data-produit="%s"><img src="https://www.awin1.com/cshow.php?%s" width="%d" height="%d" alt="%s"%s></a>'
-            % (params, b.get('marque', 'isinwheel'), slug, params, b['w'], b['h'], esc(b['alt']), ' fetchpriority="high"' if priorite else ' loading="lazy"'))
+            'data-produit="%s"><img src="/img/bannieres/awin-%d.jpg" width="%d" height="%d" alt="%s"%s></a>'
+            % (params, b.get('marque', 'isinwheel'), slug, b['s'], b['w'], b['h'], esc(b['alt']), ' fetchpriority="high"' if priorite else ' loading="lazy"'))
 
 
 def page(p, dossier=S):

@@ -5,8 +5,8 @@
   "publie": "2026-11-08"
  },
  "augment-avis-service-client": {
-  "empreinte": "45d5528fbf162be47b60e3e3170594acb74584f4",
-  "maj": "2026-12-16",
+  "empreinte": "6cfda3bf5181d9aa1979ebb054b8292a91686020",
+  "maj": "2026-12-18",
   "publie": "2026-11-15"
  },
  "batterie-trottinette-electrique-duree-de-vie": {
@@ -15,8 +15,8 @@
   "publie": "2026-11-08"
  },
  "forfait-mobilites-durables-trottinette-electrique": {
-  "empreinte": "3bafad650334538be7293ab3e2d00af4481031ec",
-  "maj": "2026-12-16",
+  "empreinte": "8a96f13d04025e1e8714745c985728eed2771686",
+  "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
  "louer-ou-acheter-trottinette-electrique": {
@@ -25,18 +25,18 @@
   "publie": "2026-11-08"
  },
  "prendre-le-train-avec-sa-trottinette-electrique": {
-  "empreinte": "c20a21747420d668032ee1ab0f5bf7c1308de323",
-  "maj": "2026-12-16",
+  "empreinte": "00a272890b5890a76de8fb86ee394f0f34364f25",
+  "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
  "rouler-sous-la-pluie-trottinette-electrique": {
-  "empreinte": "dbfdcbd99de335d6eb23f9ed92a17a1bf0466907",
+  "empreinte": "bcea4cfab0206de44e88d5432b44c26592169a78",
   "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
  "scooter-electrique-pliable-45-km-h": {
-  "empreinte": "27f148e69ebff5873cb9533a95111f3b79d50647",
-  "maj": "2026-12-16",
+  "empreinte": "0e5a127f68a83cded8628f7b7d5ea2dc8c55ccf5",
+  "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
  "trottinette-electrique-assurance-reglementation": {
@@ -55,13 +55,13 @@
   "publie": "2026-11-15"
  },
  "trottinette-electrique-volee-que-faire": {
-  "empreinte": "cc2b6c6762eb06051291237b0328297126376c69",
+  "empreinte": "538687983c4d67db1608fcbbc2c2b43038cf3000",
   "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
  "trottinette-ou-scooter-electrique-choisir": {
-  "empreinte": "edb4805d204f2f4c7323c20f7a86f73716c98c81",
-  "maj": "2026-12-16",
+  "empreinte": "fc15b07956acb7cfde67a5ba0ef46aa3a8282284",
+  "maj": "2026-12-18",
   "publie": "2026-11-08"
  }
 }

@@ -18,6 +18,7 @@ def _norm(t):
     # Pied de page : depuis le lot C il vient de entete.pied() (liens catalogue et location Augment), protégé par
     # tests/test_entete.py (même pied de page sur toutes les pages)
     t = entete.PIED.sub('<!--PIED-->', t)
+    t = t.replace('<link rel="preconnect" href="https://www.awin1.com">\n', '')
     t = t.replace(' title="Lien partenaire"', '')  # infobulle retirée au lot D (consigne de l'éditeur)
     # lot F : plus de flèche sur les boutons et liens, plus de date de relevé affichée (« Prix vérifiés le », sources)
     t = re.sub(r'[ ]*(?:<span class="arr" aria-hidden="true">|<span aria-hidden="true">)→</span>', '', t)
