@@ -137,7 +137,7 @@ def image_categorie(image, modeles, chemin=None):
     """(src, largeur, hauteur, photo ?) de l'image d'un panneau : visuel dédié img/panneau-<catégorie>.webp s'il existe, sinon photo du
     site ou photo de catalogue d'un modèle (provisoire)."""
     if chemin:
-        dedie = 'panneau-%s.png' % url_page(chemin).strip('/')
+        dedie = 'panneau-%s-v2.png' % url_page(chemin).strip('/')
         if os.path.exists(S + 'img/' + dedie):
             image = ('photo', dedie)
     genre, val = image
@@ -159,12 +159,11 @@ def bande_categories(produits):
         if not modeles:
             continue
         src, w, h, photo = image_categorie(image, modeles, chemin)
-        n = len(modeles)
         cartes.append('<a class="cats__carte" href="%s"><span class="cats__img%s"><img src="%s" width="%d" height="%d" alt="" '
                       'loading="lazy" decoding="async"%s></span><span class="cats__corps"><span class="cats__nom">%s</span>'
-                      '<span class="cats__n">%d modèle%s</span></span></a>'
+                      '</span></a>'
                       % (url_page(chemin), '' if photo else ' cats__img--produit', esc(src), w, h,
-                         ' referrerpolicy="no-referrer"' if src.startswith('http') else '', esc(lib), n, 's' if n > 1 else ''))
+                         ' referrerpolicy="no-referrer"' if src.startswith('http') else '', esc(lib)))
     return '''<!-- ============================== CATÉGORIES ==============================
        Images provisoires (accueil.CATEGORIES_ACCUEIL), à remplacer par les visuels dédiés. -->
   <section class="section cats" id="categories" aria-labelledby="cats-title">

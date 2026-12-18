@@ -63,8 +63,8 @@ def test_meme_heros_que_l_ancien_accueil_sans_script_d_essai():
     assert 'Voir le catalogue' in ctas
 
 
-def test_bande_de_categories_avec_nombre_de_modeles_calcule():
-    """Encarts illustrés (lot F) : une image par catégorie, nom, nombre de modèles calculé en police normale ; ni flèche ni mono."""
+def test_bande_de_categories_sans_nombre_de_modeles():
+    """Chaque catégorie a une image et un nom, sans nombre de modèles."""
     _, m = _page()
     bande = re.search(r'<section class="section cats".*?</section>', m, re.S).group(0)
     attendu = [('/trottinettes', lambda p: p['categorie'] == 'trottinette'),
@@ -73,9 +73,8 @@ def test_bande_de_categories_avec_nombre_de_modeles_calcule():
                ('/scooters-electriques', lambda p: p['categorie'] == 'scooter')]
     assert re.findall(r'<a class="cats__carte" href="([^"]+)"', bande) == [u for u, _ in attendu]
     for u, f in attendu:
-        n = len([p for p in P if f(p)])
         carte = re.search(r'<a class="cats__carte" href="%s">.*?</a>' % u, bande, re.S).group(0)
-        assert '%d modèle%s' % (n, 's' if n > 1 else '') in carte, u
+        assert 'class="cats__n"' not in carte
         assert carte.count('<img ') == 1 and '<span class="cats__img' in carte and 'class="cats__nom"' in carte, u
     assert '→' not in bande and 'cats__voir' not in bande
     for src in re.findall(r'<img src="([^"]+)"', bande):
