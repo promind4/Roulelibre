@@ -352,6 +352,28 @@ document.querySelectorAll('[data-galerie]').forEach(function (zone) {
   });
 })();
 
+// Carrousels à flèches (accueil, « Les modèles comparés ») : une page de cartes par clic, flèches masquées aux extrémités.
+document.querySelectorAll('[data-defile]').forEach(function (zone) {
+  var piste = zone.querySelector('[data-defile-piste]');
+  var prec = zone.querySelector('[data-defile-prec]'), suiv = zone.querySelector('[data-defile-suiv]');
+  if (!piste || !prec || !suiv) return;
+  function page(sens) {
+    var carte = piste.firstElementChild;
+    var pas = carte ? carte.getBoundingClientRect().width + parseFloat(getComputedStyle(piste).columnGap || 0) : piste.clientWidth;
+    var n = Math.max(1, Math.round(piste.clientWidth / pas));
+    piste.scrollBy({ left: sens * n * pas, behavior: 'smooth' });
+  }
+  function maj() {
+    prec.disabled = piste.scrollLeft <= 2;
+    suiv.disabled = piste.scrollLeft >= piste.scrollWidth - piste.clientWidth - 2;
+  }
+  prec.addEventListener('click', function () { page(-1); });
+  suiv.addEventListener('click', function () { page(1); });
+  piste.addEventListener('scroll', function () { window.requestAnimationFrame(maj); }, { passive: true });
+  window.addEventListener('resize', maj);
+  maj();
+});
+
 // Filtres de la page de marque (/marques/isinwheel) : un bouton pressé à la fois (aria-pressed) ; « Tous » montre tous les
 // groupes. Sans JS, la barre reste masquée (hidden) et tous les modèles restent visibles, groupés par catégorie.
 document.querySelectorAll('[data-filtres]').forEach(function (barre) {

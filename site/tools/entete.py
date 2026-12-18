@@ -13,6 +13,7 @@ sys.path.insert(0, S + 'tools')
 from catalogue import charger, DOSSIERS, releve_augment, eur
 from versions import remplacer_versions
 from composants import url_page
+from fichiers import ecrire_texte
 
 PAGES_MAIN = ['index.html', 'location-trottinette-electrique.html', 'comparateur.html', 'configurateur.html', 'videos.html',
               'a-propos.html', 'mentions-legales.html', 'confidentialite.html']
@@ -203,7 +204,7 @@ def _reecrire(chemin, fonction):
     s = io.open(chemin, encoding='utf-8').read()
     n = fonction(s)
     if n != s:
-        io.open(chemin, 'w', encoding='utf-8', newline='').write(n)
+        ecrire_texte(chemin, newline='', texte=n)
 
 
 if __name__ == '__main__':
@@ -213,5 +214,5 @@ if __name__ == '__main__':
             print(f, 'ok')
     _reecrire(S + 'tools/partials/head.html', remplacer_versions)
     _reecrire(S + 'tools/partials/footer.html', lambda s: remplacer_versions(remplacer_pied(s)))
-    io.open(S + 'tools/partials/header.html', 'w', encoding='utf-8', newline='').write(
+    ecrire_texte(S + 'tools/partials/header.html', newline='', texte=
         '<!-- EN-TÊTE COMMUN : généré par tools/entete.py (menu construit depuis le catalogue), ne pas modifier à la main. -->\n' + entete() + '\n')

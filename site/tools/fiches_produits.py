@@ -13,6 +13,7 @@ from composants import (badge_mode, prix_html, domaine, cartes_alternatives, sim
                         alerte_vitesse, pictos)
 from gabarit import gabarit, ecrire
 from versions import VIDEOS_JS
+from fichiers import ecrire_texte
 
 TYPES = {'trottinette': 'Trottinette électrique', 'scooter': 'Scooter électrique pliable', 'velo': 'Vélo électrique',
          'trottinette-enfant': 'Trottinette électrique pour enfant', 'moto-enfant': 'Moto électrique pour enfant'}
@@ -290,12 +291,12 @@ def maj_videos_js(dossier=S):
     h = io.open(page, encoding='utf-8').read()
     a, b = h.index('<!-- ISINWHEEL-GROUPES:START'), h.index('      <!-- ISINWHEEL-GROUPES:END')
     debut = h.index(chr(10), a) + 1
-    io.open(page, 'w', encoding='utf-8', newline='').write(h[:debut] + blocs + h[b:])
+    ecrire_texte(page, newline='', texte=h[:debut] + blocs + h[b:])
     chemin = dossier + 'js/videos.js'
     s = io.open(chemin, encoding='utf-8').read()
     a, b = s.index('// ISINWHEEL:START'), s.index('    // ISINWHEEL:END')
     debut = s.index(chr(10), a) + 1
-    io.open(chemin, 'w', encoding='utf-8', newline='').write(s[:debut] + ''.join(l + chr(10) for l in lignes) + s[b:])
+    ecrire_texte(chemin, newline='', texte=s[:debut] + ''.join(l + chr(10) for l in lignes) + s[b:])
 
 
 if __name__ == '__main__':

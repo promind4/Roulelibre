@@ -12,6 +12,7 @@ from entete import remplacer as remplacer_entete, remplacer_pied
 from liens import absolutise
 from catalogue import charger, url_fiche
 from composants import lier_modeles, modeles_du_guide, bloc_catalogue, boutons_avec_fiche
+from fichiers import ecrire_texte
 
 SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.roulelibre.fr').rstrip('/')
 NAME = sys.argv[2] if len(sys.argv) > 2 else 'Roulelibre'
@@ -165,7 +166,7 @@ for a in ARTICLES:
                  lies=''.join(carte(BY[s], small=True) for s in a['lies'] if s in BY))
     html = page_head(a['titre_seo'], a['description'], seo_block(url, a['titre_seo'], a['description'], img_url, 'article', ld)) + absolutise(main, '/conseils/') + foot
     os.makedirs(ROOT + 'conseils', exist_ok=True)
-    io.open(ROOT + 'conseils/%s.html' % a['slug'], 'w', encoding='utf-8', newline='').write(html)
+    ecrire_texte(ROOT + 'conseils/%s.html' % a['slug'], newline='', texte=html)
 
 # ---------- page d'accueil de la rubrique ----------
 url = SITE + '/conseils'
@@ -185,6 +186,6 @@ main = '''<main id="contenu">
   <section class="wrap art__list" aria-label="Articles"><ul class="acards acards--big">%s</ul></section>
 </main>''' % ''.join(carte(a) for a in ARTICLES)
 html = page_head(title, desc, seo_block(url, title, desc, SITE + '/img/og.jpg', 'website', ld), head_index) + absolutise(main, '/conseils/') + foot
-io.open(ROOT + 'conseils/index.html', 'w', encoding='utf-8', newline='').write(html)
-io.open(DATES_F, 'w', encoding='utf-8', newline='\n').write(json.dumps(D, indent=1, ensure_ascii=False, sort_keys=True))
+ecrire_texte(ROOT + 'conseils/index.html', newline='', texte=html)
+ecrire_texte(DATES_F, newline='\n', texte=json.dumps(D, indent=1, ensure_ascii=False, sort_keys=True))
 print('%d articles + index générés' % len(ARTICLES))

@@ -177,6 +177,10 @@ def bande_categories(produits):
   </section>''' % '\n        '.join(cartes)
 
 
+FLECHE = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>')
+
+
 def selections(produits):
     return '''<!-- ============================== NOS SÉLECTIONS ============================== -->
   <section class="section selection" id="selection" aria-labelledby="selection-title">
@@ -185,10 +189,14 @@ def selections(produits):
         <h2 id="selection-title">Les modèles comparés</h2>
         <p>Chaque carte mène à la fiche du modèle&nbsp;: caractéristiques du fabricant et prix relevé chez le marchand.</p>
       </div>
-      <div class="cat__grille">%s</div>
-      <p class="selection__plus"><a class="btn btn--ghost" href="/catalogue">Voir tout le catalogue</a></p>
+      <div class="defile" data-defile>
+        <button class="defile__fleche defile__fleche--prec" type="button" data-defile-prec aria-label="Modèles précédents">%s</button>
+        <div class="defile__piste" data-defile-piste>%s</div>
+        <button class="defile__fleche defile__fleche--suiv" type="button" data-defile-suiv aria-label="Modèles suivants">%s</button>
+      </div>
+      <p class="selection__plus"><a class="btn btn--primary" href="/catalogue">Voir le catalogue</a></p>
     </div>
-  </section>''' % ''.join(carte_produit(p) for p in selection(produits))
+  </section>''' % (FLECHE % 'm15 18-6-6 6-6', ''.join(carte_produit(p) for p in selection(produits)), FLECHE % 'm9 18 6-6-6-6')
 
 
 def videos(src):
@@ -237,9 +245,10 @@ def faq():
         </details>''' % (typo(q), typo(r)) for q, r in ACCUEIL['faq'])
     return '''<!-- ============================== FAQ ==============================
        Textes : textes_structure.ACCUEIL['faq']. Reprises en JSON-LD (FAQPage) par set_domain.py. -->
-  <section class="section hfaq" id="faq" aria-labelledby="faq-title">
+  <section class="section hfaq hfaq--centre" id="faq" aria-labelledby="faq-title">
     <div class="wrap hfaq__grid">
       <div class="hfaq__head">
+        <p class="hfaq__surtitre">FAQ</p>
         <h2 id="faq-title">Trottinette électrique&nbsp;: vos questions</h2>
       </div>
       <div class="hfaq__list">%s

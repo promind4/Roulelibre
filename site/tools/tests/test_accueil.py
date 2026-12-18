@@ -92,7 +92,7 @@ def test_selection_courte_une_categorie_au_moins_dans_l_ordre_du_catalogue():
     assert 0 < len(cartes) <= 8
     assert cartes == [url_fiche(p) for p in P if url_fiche(p) in cartes]            # ordre du catalogue
     assert {par_url[u]['categorie'] for u in cartes} == {p['categorie'] for p in P}  # au moins un par catégorie
-    assert 'href="/catalogue"' in sel and 'Voir tout le catalogue' in sel
+    assert 'href="/catalogue"' in sel and 'Voir le catalogue' in sel and 'data-defile' in sel          # lot K : carrousel à flèches
     assert accueil.selection(P) == [par_url[u] for u in cartes]
 
 
@@ -157,7 +157,7 @@ def test_faq_generale_lisible_par_set_domain(monkeypatch):
     sd = aide.charger_set_domain(monkeypatch)
     paires = sd.faq_from_page(h)
     assert [q for q, _ in paires] == [q for q, _ in ACCUEIL['faq']]
-    assert 'class="section hfaq"' in h
+    assert 'class="section hfaq hfaq--centre"' in h          # lot K : FAQ centrée
     assert len(ACCUEIL['faq']) <= 4
     tout = ' '.join(q + ' ' + r for q, r in ACCUEIL['faq']).lower()
     assert 'louer ou acheter' not in tout and 'financ' not in tout

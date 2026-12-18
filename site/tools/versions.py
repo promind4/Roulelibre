@@ -5,10 +5,10 @@ Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produ
 import re
 
 STYLE_CSS = '20261223a'
-MAIN_JS = '20261222a'
+MAIN_JS = '20261224a'
 ARTICLE_CSS = '20261223a'
 VIDEOS_JS = '20261222a'        # js/videos.js : liste des vidéos (pages Vidéos, Augment, fiches)
-HOME_CSS = '20261223a'          # home.css : accueil et page Augment
+HOME_CSS = '20261224b'          # home.css : accueil et page Augment
 
 
 def remplacer_versions(html):

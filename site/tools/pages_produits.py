@@ -14,6 +14,7 @@ from catalogue import charger, lien_partenaire, eur, url_fiche
 from composants import encadre_decision, cartes_alternatives, niveaux_ariane, url_page
 from versions import remplacer_versions
 from entete import remplacer as remplacer_entete, remplacer_pied
+from fichiers import ecrire_texte
 CAT = {p['slug']: p for p in charger()}
 TOUS = {p['slug']: p for p in charger(publies_seulement=False)}
 
@@ -551,7 +552,7 @@ def page(p, dossier=S):
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))
-    io.open(dossier + p['fichier'], 'w', encoding='utf-8', newline='').write(head + main + foot)
+    ecrire_texte(dossier + p['fichier'], newline='', texte=head + main + foot)
     print(p['fichier'], 'ok')
 
 

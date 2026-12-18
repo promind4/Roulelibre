@@ -447,6 +447,11 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 .hfaq__item[open] .hfaq__icon { transform: rotate(45deg); }
 .hfaq__a { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 70ch; }
 @media (max-width: 860px) { .hfaq__grid { grid-template-columns: 1fr; } .hfaq__head { position: static; } }
+/* FAQ de l'accueil (lot K) : titre au-dessus, liste et sources centrées */
+.hfaq--centre .hfaq__grid { grid-template-columns: minmax(0, 1fr); max-width: 820px; margin-inline: auto; gap: clamp(18px, 2.4vw, 28px); }
+.hfaq--centre .hfaq__head { position: static; align-items: center; text-align: center; gap: 6px; }
+.hfaq--centre .hfaq__surtitre { margin: 0; font-weight: 600; font-size: 14px; letter-spacing: .06em; color: var(--muted); }
+.hfaq--centre .hfaq__src { text-align: center; }
 .hfaq__src { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
 .hfaq__src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -505,39 +510,60 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 @media (max-width: 1439px) { .hero--accueil h1 { font-size: clamp(34px, 4.6vw, 60px); max-width: 13ch; } }
 @media (max-width: 760px) { .hero--accueil h1 { font-size: clamp(30px, 8.4vw, 46px); max-width: 12ch; } }
 
-/* Panneaux des catégories (lot J) : bande de 4 panneaux inclinés (parallélogrammes, pente de 12°), une image par catégorie,
+/* Panneaux des catégories (lots J et K) : bande de 4 panneaux inclinés (parallélogrammes, pente de 12°), une image par catégorie,
    nom et nombre de modèles en bas à gauche ; tout le panneau est un lien. Images : img/panneau-<catégorie>.webp si elles existent
-   (4:5, voir PROMPTS_CHATGPT.md), sinon images provisoires. Mobile : 2 × 2 panneaux droits. */
+   (4:5, voir PROMPTS_CHATGPT.md), sinon images provisoires. Mobile : 2 lignes de 2 panneaux inclinés (même pente).
+   Pas de zoom au survol : l'image agrandie débordait du panneau (lot K). */
 .cats { padding-block: clamp(28px, 4vw, 48px); }
 .cats__titre { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; margin: 0 0 clamp(14px, 1.6vw, 20px); }
 .cats__grille { --h: clamp(340px, 38vw, 540px); --s: calc(var(--h) * .2126); --g: 10px;
   display: flex; height: var(--h); overflow: hidden; border-radius: var(--radius-lg); }
-.cats__carte { position: relative; display: block; flex: 0 0 calc((100% + 3 * (var(--s) - var(--g))) / 4); min-width: 0;
-  color: #fff; text-decoration: none; background: var(--ink);
+.cats__carte { position: relative; display: block; overflow: hidden; flex: 0 0 calc((100% + 3 * (var(--s) - var(--g))) / 4); min-width: 0;
+  height: var(--h); color: #fff; text-decoration: none; background: var(--ink);
   clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
 .cats__carte + .cats__carte { margin-left: calc(var(--g) - var(--s)); }
 .cats__carte:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-.cats__img { position: absolute; inset: 0; display: block; background: var(--paper-2); }
-.cats__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.cats__img { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--paper-2); }
+.cats__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .3s var(--ease); }
 .cats__img--produit { background: #fff; }
 .cats__img--produit img { object-fit: contain; padding: 8% 14%; }
 .cats__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,20,18,.78) 0%, rgba(18,20,18,.35) 28%, rgba(18,20,18,0) 55%); }
-.cats__carte:hover .cats__img img { transform: scale(1.05); }
+.cats__carte:hover .cats__img img { filter: brightness(1.08); }
 .cats__corps { position: absolute; left: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 26px); right: calc(var(--s) + 12px); display: flex; flex-direction: column; gap: 2px; }
 .cats__nom { font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -.02em; }
 .cats__carte:hover .cats__nom { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .cats__n { font-size: 14px; color: rgba(255,255,255,.82); }
 @media (max-width: 900px) {
-  .cats__grille { --s: 0px; --g: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(170px, 42vw, 260px)); gap: var(--g); height: auto; border-radius: 0; overflow: visible; }
-  .cats__carte, .cats__carte + .cats__carte { flex: none; margin-left: 0; clip-path: none; border-radius: var(--radius-lg); }
-  .cats__corps { right: 12px; }
+  .cats__grille { --h: clamp(220px, 56vw, 360px); --g: 8px; flex-wrap: wrap; row-gap: var(--g); height: auto; overflow: visible; border-radius: 0; }
+  .cats__carte { flex-basis: calc((100% + var(--s) - var(--g)) / 2); }
+  .cats__carte:nth-child(odd) { margin-left: 0; }
+  .cats__carte:nth-child(1) { border-top-left-radius: var(--radius-lg); }
+  .cats__corps { left: 14px; bottom: 14px; }
+  .cats__nom { font-size: clamp(16px, 4.4vw, 21px); }
+  .cats__n { font-size: 12.5px; }
 }
 
 /* Nos sélections */
 /* Même fond que les encarts juste au-dessus : écart resserré (sinon deux paddings de section s'additionnent). */
 .cats + .selection { padding-top: clamp(24px, 3vw, 40px); }
+/* Carrousel des modèles (lot K) : 4 cartes visibles (3 sur tablette, 2 sur mobile), flèches à gauche et à droite, cartes alignées
+   (chaque carte reprend les 4 rangées de la piste par subgrid). */
+.defile { position: relative; }
+.defile__piste { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: calc((100% - 3 * 16px) / 4);
+  column-gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 2px; }
+.defile__piste::-webkit-scrollbar { display: none; }
+.defile__piste > .carte { scroll-snap-align: start; }
+.defile__fleche { position: absolute; top: 38%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line-soft); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer;
+  box-shadow: 0 8px 22px -12px rgba(18,20,18,.45); }
+.defile__fleche:hover { border-color: var(--ink); }
+.defile__fleche[disabled] { opacity: 0; pointer-events: none; }
+.defile__fleche--prec { left: -18px; }
+.defile__fleche--suiv { right: -18px; }
+@media (max-width: 1000px) { .defile__piste { grid-auto-columns: calc((100% - 2 * 16px) / 3); } }
 @media (max-width: 640px) {
-  .selection .cat__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .defile__piste { grid-auto-columns: calc((100% - 10px) / 2); column-gap: 10px; }
+  .defile__fleche--prec { left: -10px; } .defile__fleche--suiv { right: -10px; }
   .selection .carte__nom { font-size: 17px; }
   .selection .carte__prix .price { font-size: 19px; }
 }

@@ -7,6 +7,7 @@ from catalogue import S
 from liens import absolutise
 from versions import remplacer_versions
 from entete import remplacer as remplacer_entete, remplacer_pied
+from fichiers import ecrire_texte
 
 
 def gabarit(chemin=None, titre=None, description=None):
@@ -29,5 +30,5 @@ def ecrire(dossier, chemin, head, main, foot):
     """Écrit la page `chemin` (relatif à `dossier`) : <main> passé en liens absolus."""
     cible = dossier + chemin
     os.makedirs(os.path.dirname(cible), exist_ok=True)
-    io.open(cible, 'w', encoding='utf-8', newline='').write(head + absolutise(main, '/') + foot)
+    ecrire_texte(cible, newline='', texte=head + absolutise(main, '/') + foot)
     print(chemin, 'ok')

@@ -18,6 +18,7 @@ from composants import url_page, niveaux_ariane, voie_privee
 from accueil import selection as selection_accueil
 from entete import BLOC as BLOC_ENTETE, PIED
 import categories as CAT
+from fichiers import ecrire_texte
 
 CATALOGUE = charger()
 MARQUES = marques()
@@ -383,7 +384,7 @@ for f, (path, kind) in PAGES.items():
              '<script type="application/ld+json">%s</script>\n'
              '%s<!-- SEO:END -->') % (url, kind, esc(NAME), esc(title), esc(desc), url, OG, ld, umami_tag())
     html = html.replace('</head>', block + '\n</head>', 1)
-    io.open(p, 'w', encoding='utf-8', newline='').write(html)
+    ecrire_texte(p, newline='', texte=html)
     if 'noindex' not in html:
         sitemap.append((url, PRIORITES.get(path, '0.8'), maj, images_de(html)))
 
@@ -397,14 +398,14 @@ for _f in sorted(glob.glob(S + 'conseils/*.html')):
         _maj = max((v['maj'] for v in DA.values()), default=TODAY) if _slug == 'index' else DA.get(_slug, {}).get('maj', TODAY)
         sitemap.append((_m.group(1), '0.9' if _f.endswith('index.html') else '0.7', _maj, images_de(_h)))
 
-io.open(S + 'sitemap.xml', 'w', encoding='utf-8', newline='\n').write(
+ecrire_texte(S + 'sitemap.xml', newline='\n', texte=
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority>%s</url>\n' % (
         u, lm, pr, ''.join('<image:image><image:loc>%s</image:loc></image:image>' % i.replace('&', '&amp;') for i in imgs))
         for u, pr, lm, imgs in sitemap) +
     '</urlset>\n')
 
-io.open(S + 'robots.txt', 'w', encoding='utf-8', newline='\n').write(
+ecrire_texte(S + 'robots.txt', newline='\n', texte=
     '# Moteurs de recherche et moteurs de réponse IA autorisés (citation possible du site).\n'
     'User-agent: *\nAllow: /\nDisallow: /tools/\n\n'
     '# Robot d’entraînement seul (Common Crawl) : non nécessaire.\nUser-agent: CCBot\nDisallow: /\n\n'
@@ -438,7 +439,7 @@ def structure_llms():
     return '\n'.join(lignes)
 
 
-io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
+ecrire_texte(S + 'llms.txt', newline='\n', texte='''# %s
 
 > Site éditorial français qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France (%s) : caractéristiques annoncées par les fabricants, prix datés relevés chez les marchands. Aucun véhicule n'est vendu sur le site : la commande se fait chez le marchand, dont le prix au moment de la commande fait foi. Certains liens sont commerciaux : %s/a-propos#financement
 
@@ -454,5 +455,5 @@ io.open(S + 'llms.txt', 'w', encoding='utf-8', newline='\n').write('''# %s
 
 Source officielle et prix faisant foi : https://augment.eco/fr-fr/
 ''' % (NAME, noms_marques_llms(), SITE, structure_llms(), modeles_llms(RELEVE), prix_llms(RELEVE)))
-io.open(DATES_P, 'w', encoding='utf-8', newline='\n').write(json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
+ecrire_texte(DATES_P, newline='\n', texte=json.dumps(DP, indent=1, ensure_ascii=False, sort_keys=True))
 print('SEO généré pour', SITE, '—', len(sitemap), 'URL dans le sitemap')
