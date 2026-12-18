@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 20 Ah, 80 km d’autonomie annoncée, pneus tubeless de 12 pouces, 29 kg.",
+ "conseil_choix": "Sur la GT4S, ce sont surtout les pneus tubeless de 12 pouces, les freins hydrauliques et l’amortissement réglable qui méritent la comparaison. À 29 kg, vérifiez l’accès au rangement avant de privilégier ces équipements. Pour situer son gabarit, comparez-la à la GT2 Pro, annoncée à 27,1 kg avec des pneus de 11 pouces.",
  "specs": {
   "vitesse_max": {
    "valeur": 50,

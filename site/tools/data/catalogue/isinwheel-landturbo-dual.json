@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique tout-terrain à deux moteurs de 1 200 W, 60 km d’autonomie annoncée, pneus de 10 pouces, 32 kg.",
+ "conseil_choix": "La Landturbo Dual combine deux moteurs et une suspension à bras oscillants sur les deux roues. Avec ses 32 kg, le rangement et le transport méritent d’être examinés avant la puissance. La GT4S est annoncée à 29 kg et monte des pneus de 12 pouces, contre 10 pouces ici.",
  "specs": {
   "vitesse_max": {
    "valeur": 55,

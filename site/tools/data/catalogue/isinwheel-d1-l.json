@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique tout-terrain, moteur 1 200 W, batterie 48 V 10 Ah, 50 km d’autonomie annoncée, 150 kg de charge maximale.",
+ "conseil_choix": "La D1 L combine deux suspensions et des freins à disque sur les deux roues. Pour choisir entre elle et la S Nova Pro, regardez la batterie annoncée : 48 V et 10 Ah pour la D1 L, contre 48 V et 13 Ah pour la Pro. Comparez ensuite l’autonomie annoncée avec une marge pour le terrain et la charge.",
  "specs": {
   "vitesse_max": {
    "valeur": 25,

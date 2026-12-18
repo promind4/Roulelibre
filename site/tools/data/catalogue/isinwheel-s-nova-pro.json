@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique tout-terrain, moteur 1 000 W, batterie 48 V 13 Ah, 60 km d’autonomie annoncée, pneus de 10 pouces, 27,4 kg.",
+ "conseil_choix": "La S Nova Pro est annoncée avec des pneus de 10 pouces et une batterie de 48 V et 13 Ah. Elle pèse 27,4 kg, soit 4,7 kg de plus que la S Nova. Ce surcroît compte si vous prévoyez de la porter. Pour les deux modèles, prenez l’autonomie annoncée comme un repère de comparaison.",
  "specs": {
   "vitesse_max": {
    "valeur": 25,

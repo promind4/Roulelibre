@@ -23,7 +23,7 @@ from fichiers import ecrire_texte
 CATALOGUE = charger()
 MARQUES = marques()
 RELEVE = releve_augment()
-DISPO = {'in-stock': 'https://schema.org/InStock'}
+DISPO = {'in-stock': 'https://schema.org/InStock', 'out-of-stock': 'https://schema.org/OutOfStock'}
 
 
 def eur_fr(c):
@@ -48,12 +48,15 @@ def product(p):
         return ld
     if o['mensuel_min'] and 'location' in p['modes']:
         ld['description'] += (' Uniquement en abonnement, dès %s €/mois.' if p['modes'] == ['location'] else ' Location dès %s €/mois.') % eur_fr(o['mensuel_min'])
-    offer = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': prix_ld(o['achat'] or o['mensuel_min']), 'url': p['url_marchand'],
-             'availability': DISPO.get(o['stock'], 'https://schema.org/OutOfStock'),
+    offer = {'@type': 'Offer', 'priceCurrency': 'EUR', 'url': p['url_marchand'],
              'seller': {'@type': 'Organization', 'name': mq['vendeur']['nom'], 'url': mq['vendeur']['url']}}
+    if o['stock'] in DISPO:
+        offer['availability'] = DISPO[o['stock']]
     if p.get('etat') == 'reconditionne':
         offer['itemCondition'] = 'https://schema.org/RefurbishedCondition'
-    if not o['achat']:
+    if o['achat']:
+        offer['price'] = prix_ld(o['achat'])
+    else:
         offer['priceSpecification'] = {'@type': 'UnitPriceSpecification', 'price': prix_ld(o['mensuel_min']), 'priceCurrency': 'EUR', 'unitText': 'MONTH',
                                        'referenceQuantity': {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': 'MON'}}
     ld['offers'] = offer

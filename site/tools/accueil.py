@@ -72,9 +72,8 @@ def types_de(produits):
 
 def description(produits):
     types = types_de(produits)
-    autres = ', ainsi que ' + liste(['les ' + t for t in types[1:]]) if len(types) > 1 else ''
-    return ('Comparez les trottinettes électriques %s%s : prix relevés chez les marchands, caractéristiques des fabricants.'
-            % (noms_marques(produits), autres))
+    autres = ', %s' % liste(types[1:]) if len(types) > 1 else ''
+    return 'Comparez les trottinettes électriques %s%s. Prix, autonomie et conseils pour choisir.' % (noms_marques(produits), autres)
 
 
 def selection(produits, n=MAX_SELECTION):
@@ -134,10 +133,10 @@ def heros(src):
 
 
 def image_categorie(image, modeles, chemin=None):
-    """(src, largeur, hauteur, photo ?) de l'image d'un panneau : visuel dédié img/panneau-<catégorie>.webp s'il existe, sinon photo du
+    """(src, largeur, hauteur, photo ?) de l'image d'un panneau : visuel dédié img/panneau-<catégorie>-v2.webp s'il existe, sinon photo du
     site ou photo de catalogue d'un modèle (provisoire)."""
     if chemin:
-        dedie = 'panneau-%s-v2.png' % url_page(chemin).strip('/')
+        dedie = 'panneau-%s-v2.webp' % url_page(chemin).strip('/')
         if os.path.exists(S + 'img/' + dedie):
             image = ('photo', dedie)
     genre, val = image

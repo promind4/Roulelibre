@@ -3,6 +3,7 @@
 la page (cleanUrls de Vercel), noindex limité aux pages légales, sitemap = pages indexables, robots.txt, liens absolus
 dans les sous-dossiers, aucun fichier de tools/ publié ni référencé, commande de build Vercel."""
 import glob, io, json, os, re
+from urllib.parse import urljoin, urlsplit
 import aide
 
 SITE_URL = 'https://www.roulelibre.fr'
@@ -67,6 +68,21 @@ def test_sitemap_egal_aux_pages_indexables():
     urls = re.findall(r'<loc>([^<]+)</loc>', aide.lire(aide.SITE + 'sitemap.xml'))
     attendues = sorted(url_attendue(rel) for rel, h in pages().items() if not noindex(h))
     assert sorted(urls) == attendues
+
+
+def test_les_pages_indexables_sont_accessibles_depuis_accueil():
+    indexables = {url_attendue(rel): h for rel, h in pages().items() if not noindex(h)}
+    for url in indexables:
+        assert re.fullmatch(r'/(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*)?',
+                            urlsplit(url).path), url
+    frontiere = {SITE_URL + '/'}
+    vues = set(frontiere)
+    for _ in range(3):
+        liens = {urljoin(url, lien).split('#', 1)[0] for url in frontiere
+                 for lien in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', indexables[url])}
+        frontiere = (liens & indexables.keys()) - vues
+        vues.update(frontiere)
+    assert vues == indexables.keys(), sorted(indexables.keys() - vues)
 
 
 def test_robots_pointe_vers_le_sitemap_et_n_interdit_pas_le_site():

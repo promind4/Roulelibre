@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 150 W, trois vitesses jusqu’à 16 km/h, suspension avant et arrière, 7,1 kg.",
+ "conseil_choix": "La K6 offre trois modes, dont un premier à 5 km/h, et des suspensions avant et arrière. Pour choisir entre elle et la S7, faites d’abord la comparaison à la hauteur du guidon utile pour l’enfant. La K6 culmine à 102 cm et sa vitesse maximale annoncée est de 16 km/h.",
  "specs": {
   "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"},
   "vitesse_max": {

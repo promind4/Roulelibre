@@ -64,7 +64,6 @@
    "offers": {
     "@type": "Offer",
     "priceCurrency": "EUR",
-    "price": "9.95",
     "url": "https://augment.eco/fr-fr/circular-210-super/",
     "availability": "https://schema.org/InStock",
     "seller": {

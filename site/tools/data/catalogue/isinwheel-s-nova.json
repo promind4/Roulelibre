@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique urbaine, moteur 600 W, 30 km d’autonomie annoncée, pneus gonflables de 8,5 pouces, 22,7 kg.",
+ "conseil_choix": "La S Nova associe des pneus gonflables de 8,5 pouces et deux suspensions pour les trajets urbains. Si votre parcours comprend des escaliers, ses 22,7 kg peuvent peser davantage dans le choix que la suspension. Si vous hésitez avec la S Nova Pro, comparez d’abord le poids et la taille des pneus.",
  "specs": {
   "vitesse_max": {
    "valeur": 20,

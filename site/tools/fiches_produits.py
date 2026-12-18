@@ -33,13 +33,15 @@ def esc(s):
 
 
 def titre_et_description(p, o):
-    """Titre et meta description : prix relevé sans sa date (lot F : aucune date côté visiteur, Google pouvant afficher
-    la description ; la date reste dans le JSON-LD et llms.txt)."""
+    """Le résumé décrit le modèle ; le prix vient en dernier s'il tient sans évincer les caractéristiques."""
     titre = '%s %s : prix et caractéristiques' % (type_de(p), p['nom'])
-    if not o or not date_prix(p):                       # aucun prix connu : la description s'en tient au modèle
-        return titre, '%s : %s' % (p['nom'], p['description'])
-    prix = re.sub(r'<[^>]+>', '', prix_html(p, o)).replace('&nbsp;', ' ').strip()
-    return titre, '%s : %s. %s' % (p['nom'], prix, p['description'])
+    desc = '%s : %s' % (p['nom'], p['description'])
+    if o and date_prix(p):
+        prix = re.sub(r'<[^>]+>', '', prix_html(p, o)).replace('&nbsp;', ' ').strip()
+        avec_prix = '%s %s.' % (desc, prix[:1].upper() + prix[1:])
+        if len(avec_prix) <= 165:
+            desc = avec_prix
+    return titre, desc
 
 
 def image_principale(p):
@@ -215,6 +217,10 @@ def fiche(p, dossier=S):
     faq = ('<section class="art__faq fiche__bloc" aria-labelledby="faq-t"><h2 id="faq-t">Questions fréquentes</h2>%s</section>' % faq
            if faq else '')
     etoiles, avis_bloc = avis_clients(p)
+    conseil = ''
+    if p.get('conseil_choix'):
+        conseil = ('      <section class="fiche__bloc" aria-labelledby="choix-t">'
+                   '<h2 id="choix-t">À considérer avant de choisir</h2><p>%s</p></section>\n' % typo(p['conseil_choix']))
     main = '''<main id="contenu">
   <article class="fiche">
     <div class="wrap">
@@ -235,7 +241,7 @@ def fiche(p, dossier=S):
         </div>
       </div>
       %(pictos)s
-      %(videos)s
+%(conseil)s      %(videos)s
       %(avis_bloc)s
       %(pourqui)s
       %(alts)s
@@ -248,7 +254,7 @@ def fiche(p, dossier=S):
         prix=prix_html(p, o).replace('decision__prix', 'fiche__prix'),
         simu=simulateur, forts=''.join('<li>%s</li>' % typo(t) for t in p['points_forts']), pictos=pictos(p), videos=videos(p), alerte=alerte_vitesse(p),
         bouton=lien_partenaire(p, 'Voir l’offre'), pourqui=pourqui, avis_btn=avis, etoiles=etoiles, avis_bloc=avis_bloc, service=service(p), avis=avis,
-        alts=cartes_alternatives(similaires(p, TOUS), TOUS), faq=faq)
+        alts=cartes_alternatives(similaires(p, TOUS), TOUS), faq=faq, conseil=conseil)
     ecrire(dossier, chemin_fiche(p), head, main, foot)
 
 

@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 250 W, 19 km/h au maximum, 16 km d’autonomie annoncée, 6,9 kg.",
+ "conseil_choix": "La S7 permet d’ajuster le guidon entre 87,6 et 99,6 cm. Comparez ces valeurs à la hauteur qui convient à l’enfant, puis regardez les commandes : frein électronique au pouce et frein à pied arrière. La K6 est proche en poids et propose une hauteur maximale légèrement supérieure.",
  "specs": {
   "vitesse_max": {
    "valeur": 19,

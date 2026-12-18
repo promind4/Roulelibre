@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique tout-terrain, moteur 800 W, batterie 48 V 15 Ah, 40 km d’autonomie annoncée, 200 kg de charge maximale.",
+ "conseil_choix": "La R3 se distingue par une charge maximale annoncée de 200 kg. Comparez cette limite en comptant l’équipement que vous emportez, puis regardez si les 40 km annoncés laissent assez de marge pour l’aller-retour. Une recharge complète est donnée pour 5 à 7 heures.",
  "specs": {
   "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/trottinette-electrique-tout-terrain-circooter-r3-800w", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"},
   "vitesse_max": {

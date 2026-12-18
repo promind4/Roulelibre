@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Trottinette électrique à trois roues pour enfant à partir de 3 ans, moteur 100 W, 10 km/h au maximum, 4,67 kg.",
+ "conseil_choix": "La Mini pèse 4,67 kg, comme la MiniSpider. Elle s’en distingue par son format de trottinette à trois roues sans mode skateboard. Son mode à 6 km/h peut servir pour une première prise en main. Si la hauteur du guidon est le critère principal, regardez aussi les réglages des K6 et S7.",
  "specs": {
   "vitesse_max": {
    "valeur": 10,

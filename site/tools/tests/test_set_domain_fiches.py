@@ -24,6 +24,9 @@ def test_product_sur_la_fiche_seulement_si_elle_a_une_offre():
         if _a_une_offre(p):
             avec += 1
             assert len(produits) == 1 and 'offers' in produits[0], p['slug']
+            if p['modes'] == ['location']:
+                tarif = produits[0]['offers']
+                assert 'price' not in tarif and tarif['priceSpecification']['referenceQuantity']['unitCode'] == 'MON'
         else:
             sans += 1
             assert produits == [], p['slug']

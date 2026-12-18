@@ -19,6 +19,7 @@
   "type": "awin-flux"
  },
  "description": "Moto électrique pour enfant à partir de 5 ans, moteur 500 W, trois vitesses jusqu’à 27 km/h, roues de 14 pouces, 22,5 kg.",
+ "conseil_choix": "Avec une selle et des roues de 14 pouces, l’A14 correspond à un usage différent d’une petite trottinette pour enfant. Son premier mode est annoncé à 8 km/h et le dernier à 27 km/h. À 22,5 kg, il faut aussi prévoir comment la transporter jusqu’au terrain privé où elle sera utilisée.",
  "specs": {
   "vitesse_max": {
    "valeur": 27,
