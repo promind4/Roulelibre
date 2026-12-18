@@ -137,7 +137,7 @@ def image_categorie(image, modeles, chemin=None):
     """(src, largeur, hauteur, photo ?) de l'image d'un panneau : visuel dédié img/panneau-<catégorie>.webp s'il existe, sinon photo du
     site ou photo de catalogue d'un modèle (provisoire)."""
     if chemin:
-        dedie = 'panneau-%s.webp' % url_page(chemin).strip('/')
+        dedie = 'panneau-%s.png' % url_page(chemin).strip('/')
         if os.path.exists(S + 'img/' + dedie):
             image = ('photo', dedie)
     genre, val = image
