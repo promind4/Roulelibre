@@ -42,7 +42,7 @@ body = '''<main id="contenu">
             <li><strong>Les conditions</strong> (essai, garantie, réparation, location) sont celles annoncées par le marchand, et attribuées comme telles.</li>
             <li><strong>Les règles de circulation et d’assurance</strong> renvoient aux sources officielles (Code de la route, service-public.fr).</li>
             <li><strong>Aucun essai n’est revendiqué.</strong> Nous n’avons pas testé nous-mêmes chaque modèle&nbsp;: nos avis s’appuient sur les sources ci-dessus, citées. Si une page repose un jour sur un essai personnel, elle le dira clairement.</li>
-            <li><strong>Les avis de clients</strong> (Trustpilot, Google Play) sont cités tels quels, avis négatifs compris. Nous ne publions ni avis inventé ni note «&nbsp;maison&nbsp;».</li>
+            <li><strong>Les avis de clients</strong> proviennent de Trustpilot, de Google Play ou des fiches marchandes, notamment celles d’isinwheel où ils sont publiés via Judge.me. La source est précisée sur la page qui les cite. Nous ne publions ni avis inventé ni note «&nbsp;maison&nbsp;».</li>
             <li><strong>Les vidéos</strong> viennent de médias et de chaînes indépendantes&nbsp;; celles publiées par une marque ou par ses partenaires sont signalées comme telles.</li>
           </ul>
         </section>

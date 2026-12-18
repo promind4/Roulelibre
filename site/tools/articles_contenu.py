@@ -398,7 +398,7 @@ dict(
 </ol>
 ''',
  cta=dict(titre='Roulez sans la peur du vol', texte='Découvrez comment fonctionne la couverture vol à 2,95 €/mois et le remplacement rapide en cas de pépin sur l’Agaru Ultra.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#assurance">Comparer les garanties</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html#guides">Voir les guides sur l’assurance</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Que faire immédiatement après le vol de sa trottinette électrique ?', 'Verrouillez le moteur à distance depuis l’application mobile, remplissez une pré-plainte en ligne avec le numéro de série, puis déclarez le vol à votre assurance ou loueur sous 2 jours ouvrés.'),
   ('Une assurance trottinette électrique couvre-t-elle toujours le vol ?', 'Non. L’assurance responsabilité civile obligatoire ne couvre que les dégâts causés aux tiers. Pour être indemnisé du véhicule, il faut souscrire une garantie vol spécifique ou une option tranquillité auprès de votre loueur.'),
@@ -464,7 +464,7 @@ dict(
 </ul>
 ''',
  cta=dict(titre='Des trottinettes conçues pour tous les temps', texte='Découvrez les pneus 10 pouces gonflables et l’étanchéité IPX5 de la gamme Agaru dans notre comparatif complet.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#securite">Voir les critères de sécurité</a>', lien_partenaire(ULTRA, 'Fiche technique sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../comparateur.html#comparatif">Voir les critères de sécurité</a>', lien_partenaire(ULTRA, 'Fiche technique sur augment.eco')]),
  faq=[
   ('Peut-on rouler sous une grosse pluie en trottinette électrique ?', 'Oui, si la trottinette est certifiée au moins IPX5 comme l’Augment Agaru. Elle résiste aux fortes projections d’eau, mais il ne faut jamais plonger le plateau dans des flaques profondes.'),
   ('Pourquoi la trottinette glisse-t-elle sur les bandes blanches quand il pleut ?', 'La peinture routière et la résine des passages piétons perdent toute rugosité une fois mouillées. Il faut impérativement ralentir avant et traverser ces marquages en ligne droite sans freiner.'),
@@ -610,7 +610,7 @@ dict(
 <p>C’est l’un des atouts centraux de la formule d’abonnement Augment : la batterie fait partie des <strong>composants couverts par le service de réparation</strong>. Si la capacité de votre Agaru Ultra chute de façon anormale ou tombe en panne, le remplacement du bloc ou de la trottinette est entièrement pris en charge sans surcoût.</p>
 ''',
  cta=dict(titre='Ne craignez plus la panne de batterie', texte='Avec le service tout compris d’Augment, l’usure de la batterie et les réparations sont incluses pendant toute la durée de votre location.',
-          boutons=['<a class="btn btn--primary" href="../comparateur.html#service">Découvrir le service Augment</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
+          boutons=['<a class="btn btn--primary" href="../location-trottinette-electrique.html#service">Découvrir le service Augment</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
   ('Combien de temps faut-il pour charger une trottinette électrique ?', 'Comptez environ 5 heures pour une charge complète de l’Agaru Smart (499 Wh) et environ 7 h 30 pour l’Agaru Ultra (768 Wh). Une recharge de 20 à 80 % prend un peu plus de la moitié de ce temps.'),
   ('Peut-on laisser sa trottinette électrique branchée toute la nuit ?', 'Oui, les chargeurs modernes et le boîtier de gestion électronique (BMS) coupent automatiquement le courant une fois la charge complète atteinte. Il reste néanmoins conseillé de débrancher dès que le voyant passe au vert pour éviter les micros-cycles d’entretien.'),
@@ -686,7 +686,7 @@ dict(
 </ul>
 ''',
  cta=dict(titre='Quel modèle correspond à votre budget&nbsp;?', texte='Simulez votre achat ou votre location et calculez vos économies mensuelles sur l’Agaru Ultra dans notre outil interactif.',
-          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru</a>', '<a class="btn btn--ink" href="../comparateur.html#gamme">Comparer les 14 critères</a>']),
+          boutons=['<a class="btn btn--primary" href="../configurateur.html">Configurer mon Agaru</a>', '<a class="btn btn--ink" href="../comparateur.html#comparatif">Comparer les 14 critères</a>']),
  faq=[
   ('L’Agaru Ultra est-elle plus rapide que l’Agaru Smart ?', 'Non. Les deux modèles sont légalement bridés à 25 km/h conformément au Code de la route pour les engins de déplacement personnel motorisés. En revanche, l’Ultra maintient sa vitesse maximale plus facilement dans les montées lorsque la batterie faiblit.'),
   ('Peut-on louer l’Agaru Smart ?', 'Non, sur le marché français, Augment ne propose la formule d’abonnement avec réparations incluses que sur l’Agaru Ultra et l’E-scooter 360. L’Agaru Smart est réservée à l’achat comptant ou au paiement échelonné.'),

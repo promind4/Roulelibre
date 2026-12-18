@@ -35,3 +35,9 @@ def test_images_de_exclut_les_cartes_alternatives(monkeypatch):
     page = ('<main id="contenu"><figure><img src="/img/propre.webp" alt="Produit"></figure>%s</main>'
             % K.cartes_alternatives(['isinwheel-s9max', 'agaru-ultra'], tous))
     assert sd.images_de(page) == [sd.SITE + '/img/propre.webp']
+
+
+def test_images_de_exclut_les_bannieres_awin(monkeypatch):
+    sd = charger_set_domain(monkeypatch)
+    page = '<main><img src="https://www.awin1.com/cshow.php?foo=bar" alt="Bannière partenaire"></main>'
+    assert sd.images_de(page) == []

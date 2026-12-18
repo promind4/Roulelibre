@@ -76,7 +76,7 @@ def umami_tag():
         return ''
     if not c.get('website_id'):
         return ''
-    return ('<script defer src="%s/script.js" data-website-id="%s" data-domains="%s" data-do-not-track="true"></script>' % (
+    return ('<meta name="roulelibre-umami" content="%s/script.js" data-website-id="%s" data-domains="%s">' % (
         c['src'].rstrip('/'), c['website_id'], c.get('domains', 'www.roulelibre.fr'))) + chr(10)
 
 

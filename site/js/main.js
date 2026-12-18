@@ -171,13 +171,11 @@
   });
 
   if (!read()) show();
-})();
 
-/* Mesure d'audience (Umami auto-hébergé, sans cookie, anonyme) : parcours détaillé de chaque visite.
-   Chaque événement apparaît dans la fiche de la session (Umami > Sessions) et dans Événements.
-   Sans effet si Umami n'est pas chargé (local, bloqueur, « Do Not Track »). */
-(function () {
-  'use strict';
+  /* Mesure d'audience : le script et les événements nécessitent le choix Statistiques. */
+  var config = document.querySelector('meta[name="roulelibre-umami"]');
+  if (!config) return;
+  var choix = read(), script = null, pageVue = false;
   // Interrupteur propriétaire : ouvrir n'importe quelle page avec ?umami=off exclut ce navigateur des statistiques (?umami=on le réactive).
   // Umami lit lui-même la clé « umami.disabled » dans le stockage local.
   try {
@@ -185,7 +183,32 @@
     if (q) { if (q[1] === 'off') localStorage.setItem('umami.disabled', '1'); else localStorage.removeItem('umami.disabled'); }
   } catch (e) { /* stockage indisponible */ }
   function exclu() { try { return !!localStorage.getItem('umami.disabled'); } catch (e) { return false; } }
-  function ok() { return !exclu() && window.umami && typeof window.umami.track === 'function'; }
+  function autorise() {
+    return choix && choix.audience === true && Date.now() - Date.parse(choix.date) <= MAX_AGE &&
+      !exclu() && navigator.doNotTrack !== '1' && window.doNotTrack !== '1';
+  }
+  function ok() { return autorise() && window.umami && typeof window.umami.track === 'function'; }
+  function mesurer() {
+    if (!autorise()) return;
+    if (ok() && !pageVue) {
+      pageVue = true;
+      window.umami.track();
+    }
+    if (script) return;
+    script = document.createElement('script');
+    script.src = config.content;
+    script.dataset.websiteId = config.dataset.websiteId;
+    script.dataset.domains = config.dataset.domains;
+    script.dataset.doNotTrack = 'true';
+    script.dataset.autoTrack = 'false';
+    script.addEventListener('load', mesurer);
+    document.head.appendChild(script);
+  }
+  document.addEventListener('consent:change', function (e) {
+    choix = e.detail;
+    mesurer();
+  });
+  mesurer();
   function track(nom, data) {
     if (!ok()) return;
     data = data || {};
@@ -229,9 +252,7 @@
       if (d && !d.open) track('faq-ouverte', { question: texte(t) });
       return;
     }
-    if (t.hasAttribute('data-cookie-accept')) return track('cookies', { choix: 'accepter' });
-    if (t.hasAttribute('data-cookie-refuse')) return track('cookies', { choix: 'refuser' });
-    if (t.hasAttribute('data-cookie-save')) return track('cookies', { choix: 'personnaliser' });
+    if (t.closest('[data-cookie]')) return;
     if (t.hasAttribute('data-view') || t.hasAttribute('data-view-prev') || t.hasAttribute('data-view-next')) {
       var m = document.querySelector('input[name="model"]:checked');
       return track('galerie-vue', { vue: t.hasAttribute('data-view') ? texte(t) : (t.hasAttribute('data-view-prev') ? 'precedente' : 'suivante'), modele: m ? m.value : '' });
@@ -254,6 +275,7 @@
   // Défilement : 25, 50, 75 et 100 % de la page, une fois chacun
   var paliers = [25, 50, 75, 100], vus = {};
   function defil() {
+    if (!ok()) return;
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     var pct = max > 0 ? Math.round((h.scrollTop || document.body.scrollTop) / max * 100) : 100;
     paliers.forEach(function (p) { if (pct >= p && !vus[p]) { vus[p] = 1; track('defilement', { seuil: p }); } });
@@ -263,7 +285,7 @@
   // Temps de lecture réel (onglet visible) : 30 s, 1 min, 2 min, 5 min
   var actif = 0, envoyes = {};
   setInterval(function () {
-    if (document.visibilityState !== 'visible') return;
+    if (!ok() || document.visibilityState !== 'visible') return;
     actif += 5;
     [30, 60, 120, 300].forEach(function (s) { if (actif >= s && !envoyes[s]) { envoyes[s] = 1; track('temps-lecture', { secondes: s }); } });
   }, 5000);
@@ -272,7 +294,7 @@
   var fin = document.querySelector('.art__related, .art__sources, footer');
   if (fin && 'IntersectionObserver' in window && /^\/conseils\/./.test(location.pathname)) {
     var io = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { track('article-lu-fin', {}); io.disconnect(); }
+      if (ok() && en[0].isIntersecting) { track('article-lu-fin', {}); io.disconnect(); }
     });
     io.observe(fin);
   }

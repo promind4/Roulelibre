@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/trottinettes/isinwheel-h7pro",
+      "destination": "/scooters-electriques/isinwheel-h7pro",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "roulelibree.vercel.app" }],
       "destination": "https://www.roulelibre.fr/:path*",

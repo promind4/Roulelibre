@@ -130,7 +130,7 @@ def date_avis(d):
 
 def avis_clients(p):
     """(lien court sous le nom, section « Avis clients ») depuis le relevé de la fiche du marchand (Judge.me) : note, répartition,
-    photos clients, avis d'acheteurs vérifiés écrits sur ce modèle (aucun avis partagé avec un autre modèle), auteur en prénom
+    avis écrits sur ce modèle (aucun avis partagé avec un autre modèle), auteur en prénom
     et initiale. Pas de note dans le JSON-LD (avis publiés sur un autre site)."""
     r = releve_marchand(p['marque'])
     m = r['modeles'].get(p['slug'], {})
@@ -147,34 +147,21 @@ def avis_clients(p):
                    ', classée dans le top&nbsp;5&nbsp;% de ses boutiques' if bq.get('top_5') else '')) if bq.get('nb_avis') else ''
     lien_avis = html.unescape(url_affiliee(p['marque'], p['url_marchand'] + '#judgeme_product_reviews', marques()))      # esc() à l'insertion
 
-    def vignette_photo(ph, a, taille):
-        """Photo cliquable : s'ouvre dans la fenêtre d'aperçu (main.js) avec l'avis et un lien vers l'avis chez le marchand."""
-        return ('<button class="avis-c__photo" type="button" data-avis-photo data-src="%s" data-auteur="%s" data-note="%d" data-date="%s" data-texte="%s">'
-                '<img src="%s" width="%d" height="%d" alt="Photo de %s" loading="lazy" referrerpolicy="no-referrer"></button>'
-                % (esc(ph), esc(a['auteur']), a['note'], esc(date_avis(a.get('date', ''))), esc(a['texte']),
-                   esc(ph.replace('width=1024', 'width=240')), taille, taille, esc(a['auteur'])))
-
     tous_avis = m.get('avis', [])
-    photos = [(ph, a) for a in tous_avis for ph in a.get('photos', [])]
-    photos = photos[:8] if len(photos) >= 8 else photos[:4] if len(photos) >= 4 else photos     # rangées pleines (lot I)
-    galerie = ('<div class="avis-c__photos"><h3>Photos des clients</h3><ul class="avis-c__photos--%d">%s</ul></div>'
-               % (len(photos), ''.join('<li>%s</li>' % vignette_photo(ph, a, 96) for ph, a in photos))) if photos else ''
     cartes = []
     liste = tous_avis[:len(tous_avis) - len(tous_avis) % 2]          # nombre pair : deux colonnes toujours pleines (lot I)
     for a in liste:
-        ph = ''.join(vignette_photo(x, a, 72) for x in a.get('photos', [])[:3])
         cartes.append('<li class="avis-c__item"><p class="avis-c__tete">%s<span class="sr-only">%d sur 5</span> <strong>%s</strong> · %s%s</p>'
-                      '%s<blockquote><p>%s</p></blockquote>%s</li>'
+                      '%s<blockquote><p>%s</p></blockquote></li>'
                       % (etoiles(a['note']), a['note'], esc(a['auteur']), date_avis(a.get('date', '')), ' · Achat vérifié' if a.get('verifie') else '',
-                         '<p class="avis-c__titre">%s</p>' % esc(a['titre']) if a.get('titre') else '', esc(a['texte']),
-                         '<div class="avis-c__pics">%s</div>' % ph if ph else ''))
-    bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t" data-lien-avis="%s"><h2 id="avis-t">Avis clients</h2>'
+                         '<p class="avis-c__titre">%s</p>' % esc(a['titre']) if a.get('titre') else '', esc(a['texte'])))
+    bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t"><h2 id="avis-t">Avis clients</h2>'
             '<div class="avis-c__resume"><div class="avis-c__note">%s<p><strong>%s sur 5</strong><br>%d avis sur %s</p></div>'
-            '%s%s</div>%s%s<p class="avis-c__plus">%s</p>'
-            '<p class="avis-c__source">Avis publiés sur %s, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris. La mention « Achat vérifié » est celle du marchand.</p></section>'
-            % (esc(lien_avis), etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
-               boutique, galerie, '<ul class="avis-c__liste">%s</ul>' % ''.join(cartes) if cartes else '',
-               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost'), domaine(p)))
+            '%s%s</div>%s<p class="avis-c__plus">%s</p>'
+            '<p class="avis-c__source">Avis publiés sur %s via Judge.me, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris. La mention « Achat vérifié » est celle du marchand.</p></section>'
+            % (etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
+               boutique, '<ul class="avis-c__liste">%s</ul>' % ''.join(cartes) if cartes else '',
+               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost', url=lien_avis), domaine(p)))
     return court, bloc
 
 

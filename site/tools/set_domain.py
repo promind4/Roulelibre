@@ -246,7 +246,7 @@ def umami_tag():
         return ''
     if not c.get('website_id'):
         return ''
-    return ('<script defer src="%s/script.js" data-website-id="%s" data-domains="%s" data-do-not-track="true"></script>' % (
+    return ('<meta name="roulelibre-umami" content="%s/script.js" data-website-id="%s" data-domains="%s">' % (
         c['src'].rstrip('/'), c['website_id'], c.get('domains', 'www.roulelibre.fr'))) + chr(10)
 
 
@@ -312,6 +312,8 @@ def images_de(html):
         if not best or best.startswith('data:'):
             continue
         u = urllib.parse.urljoin(SITE + '/', best).split('?')[0]
+        if urllib.parse.urlsplit(u).hostname == 'www.awin1.com':
+            continue  # bannière partenaire, pas une image éditoriale
         if u not in out:
             out.append(u)
     return out
@@ -321,7 +323,7 @@ for f, (path, kind) in PAGES.items():
     p = S + f
     html = io.open(p, encoding='utf-8').read()
     if umami_tag() and ('<!--MESURE-->' in html or '<p>Mesure d’audience' in html):
-        html = re.sub(r'<!--MESURE-->|<p>Mesure d’audience.*?</p>', lambda m: '<p>Mesure d’audience&nbsp;: le site utilise Umami, un outil de statistiques que nous hébergeons nous-mêmes. Il ne dépose aucun cookie, n’identifie pas les visiteurs et ne transmet aucune donnée à des tiers&nbsp;; il mesure de façon anonyme les pages vues et l’utilisation du site (clics, défilement, temps de lecture, choix dans le simulateur).</p>', html, count=1)
+        html = re.sub(r'<!--MESURE-->|<p>Mesure d’audience.*?</p>', lambda m: '<p>Mesure d’audience&nbsp;: avec votre accord, le site utilise Umami, un outil de statistiques que nous hébergeons nous-mêmes. Il ne dépose aucun cookie et mesure les pages vues et l’utilisation du site (clics, défilement, temps de lecture, choix dans le simulateur). Vous pouvez retirer votre accord à tout moment en désactivant « Statistiques » dans les réglages ci-dessus.</p>', html, count=1)
     html = re.sub(r'\n?<!-- SEO:START -->.*?<!-- SEO:END -->\n?', '', html, flags=re.S)
     html = re.sub(r'\n\s*\n+</head>', '\n</head>', html)  # résorbe les lignes vides laissées par les versions précédentes
     maj = date_page(f, html)

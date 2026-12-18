@@ -64,8 +64,7 @@ def test_encadre_du_marchand_source_et_garantie_du_modele():
 
 
 def test_avis_clients_releves_prenom_initiale_sans_doublon():
-    """Lot H : avis écrits sur ce modèle seulement (aucun texte commun à deux modèles), auteur en prénom + initiale, photos chargées
-    depuis Judge.me, pas de balisage de note ; R3 sans avis (textes au ton publicitaire)."""
+    """Lot H : avis écrits sur ce modèle seulement (aucun texte commun à deux modèles), auteur en prénom + initiale, pas de balisage de note ; R3 sans avis (textes au ton publicitaire)."""
     r = releve_marchand('isinwheel')
     assert r['vu_le'] and r['source'] and r['boutique']['nb_avis'] > 0
     textes = {}
@@ -159,7 +158,7 @@ def test_bannieres_awin_des_pages_avis():
 
 def test_h7pro_en_scooter_avec_redirection():
     import json
-    v = json.load(open(aide.SITE + 'vercel.json', encoding='utf-8'))
+    v = json.load(open(aide.SITE + '../vercel.json', encoding='utf-8'))
     assert {'source': '/trottinettes/isinwheel-h7pro', 'destination': '/scooters-electriques/isinwheel-h7pro', 'permanent': True} in v['redirects']
     assert os.path.exists(aide.SITE + 'scooters-electriques/isinwheel-h7pro.html')
     assert not os.path.exists(aide.SITE + 'trottinettes/isinwheel-h7pro.html')
@@ -181,19 +180,14 @@ def test_comparatifs_tableaux_avec_miniatures():
         assert 'Voir le prix' not in h
 
 
-def test_photos_clients_apercu_et_lien_affilie():
-    """Lot J : la photo s'ouvre dans une fenêtre d'aperçu (bouton, pas de lien vers l'image) ; le lien vers l'avis chez le marchand est affilié."""
-    import html as _h
-    vues = 0
+def test_avis_marchands_sans_photos_et_lien_vers_la_source():
     for p in P:
         h, m = _main(p)
-        if 'data-avis-photo' not in m:
-            continue
-        vues += 1
-        assert '<a href="https://review-images' not in m and 'class="avis-c__photo"' in m, p['slug']
-        lien = _h.unescape(re.search(r'data-lien-avis="([^"]+)"', m).group(1))
-        assert lien.startswith('https://www.awin1.com/cread.php?awinmid=59757&awinaffid=3099440&ued=') and '&amp;' not in lien, p['slug']
-    assert vues >= 10
+        assert 'review-images.judgeme.com' not in h
+        assert 'data-avis-photo' not in m
+        if 'id="avis"' in m:
+            assert 'via Judge.me' in m
+            assert '%23judgeme_product_reviews' in m
 
 
 def test_video_hebergee_par_la_boutique():
