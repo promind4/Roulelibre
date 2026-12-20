@@ -6,9 +6,9 @@ import re
 
 STYLE_CSS = '20261224c'
 MAIN_JS = '20261225a'
-ARTICLE_CSS = '20261225a'
+ARTICLE_CSS = '20261226b'
 VIDEOS_JS = '20261225a'        # js/videos.js : liste des vidéos (pages Vidéos, Augment, fiches)
-HOME_CSS = '20261224b'          # home.css : accueil et page Augment
+HOME_CSS = '20261226a'          # home.css : accueil et page Augment
 
 
 def remplacer_versions(html):

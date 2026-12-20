@@ -546,7 +546,7 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 /* Nos sélections */
 /* Même fond que les encarts juste au-dessus : écart resserré (sinon deux paddings de section s'additionnent). */
 .cats + .selection { padding-top: clamp(24px, 3vw, 40px); }
-/* Carrousel des modèles (lot K) : 4 cartes visibles (3 sur tablette, 2 sur mobile), flèches à gauche et à droite, cartes alignées
+/* Carrousel des modèles (lots K et L) : 4 cartes visibles (3 sur tablette, une et demie sur mobile pour les voir en grand), flèches à gauche et à droite, cartes alignées
    (chaque carte reprend les 4 rangées de la piste par subgrid). */
 .defile { position: relative; }
 .defile__piste { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: calc((100% - 3 * 16px) / 4);
@@ -562,9 +562,10 @@ main svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap:
 .defile__fleche--suiv { right: -18px; }
 @media (max-width: 1000px) { .defile__piste { grid-auto-columns: calc((100% - 2 * 16px) / 3); } }
 @media (max-width: 640px) {
-  .defile__piste { grid-auto-columns: calc((100% - 10px) / 2); column-gap: 10px; }
+  .defile__piste { grid-auto-columns: 68%; column-gap: 12px; }
   .defile__fleche--prec { left: -10px; } .defile__fleche--suiv { right: -10px; }
   .selection .carte__nom { font-size: 17px; }
+  .defile__fleche { top: 34%; }
   .selection .carte__prix .price { font-size: 19px; }
 }
 .selection__plus { margin: clamp(24px, 3vw, 36px) 0 0; display: flex; justify-content: center; }

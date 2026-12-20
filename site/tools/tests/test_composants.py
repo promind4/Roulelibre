@@ -91,13 +91,14 @@ def test_carte_produit_augment():
     assert h.startswith('<article class="carte">') and h.endswith('</article>')
     assert 'href="/trottinettes/agaru-ultra"' in h and 'awin1' not in h and 'sponsored' not in h
     assert 'badge-mode' not in h and 'carte__nom">' + TOUS['agaru-ultra']['nom'] in h
+    assert 'carte__marque">isinwheel</span><span class="carte__nom">GT2<' in K.carte_produit(TOUS['isinwheel-gt2'])   # marque non répétée
     assert C.eur(o['achat']) in h and ('ou dès %s/mois en location' % C.eur(o['mensuel_min'])) in h
     assert 'Prix relevé' not in h and 'carte__date' not in h and '<p' not in h      # date non affichée (lot F)
     assert '→' not in h and 'class="arr"' not in h
     assert 'src="/img/agaru-profil-deplie-800.webp"' in h and 'loading="lazy"' in h
     assert 'alt="%s"' % TOUS['agaru-ultra']['nom'] in h and 'width="' in h and 'height="' in h
     assert 'referrerpolicy' not in h
-    assert '<span class="carte__voir">Voir la fiche</span>' in h
+    assert '<span class="carte__marque">Augment</span>' in h and 'carte__voir' not in h      # lot L : marque, nom, prix
 
 
 def test_carte_photo_d_ambiance_en_plein_cadre():
@@ -115,7 +116,7 @@ def test_carte_produit_vers_la_fiche():
             continue
         h = K.carte_produit(p)
         assert 'class="carte__lien" href="%s"' % C.url_fiche(p) in h, slug
-        assert '<span class="carte__voir">Voir la fiche</span>' in h, slug
+        assert '<span class="carte__marque">%s</span>' % C.marques()[p['marque']]['nom'] in h, slug
 
 
 def test_carte_produit_isinwheel():

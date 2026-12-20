@@ -183,11 +183,15 @@ def carte_produit(p):
     ref = ' referrerpolicy="no-referrer"' if src.startswith('http') else ''
     url = url_fiche(p)
     nom = html.escape(p['nom'])
+    marque = marques()[p['marque']]['nom']
+    court = p['nom'][len(marque):].strip() if p['nom'].lower().startswith(marque.lower() + ' ') else p['nom']   # marque écrite au-dessus
+    # Carte façon boutique (lot L) : image carrée en grand, puis marque, nom et prix ; toute la carte mène à la fiche.
     return ('<article class="carte"><a class="carte__lien" href="%s">'
             '<span class="carte__img%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"%s></span>'
-            '<span class="carte__corps"><span class="carte__nom">%s</span>%s'
-            '<span class="carte__voir">Voir la fiche</span></span></a></article>') % (
-        url, ' carte__img--photo' if est_photo(p) else '', html.escape(src, quote=True), w, h, nom, ref, nom,
+            '<span class="carte__corps"><span class="carte__marque">%s</span><span class="carte__nom">%s</span>%s'
+            '</span></a></article>') % (
+        url, ' carte__img--photo' if est_photo(p) else '', html.escape(src, quote=True), w, h, nom, ref,
+        html.escape(marque), html.escape(court),
         prix_html(p, o).replace('<p class="decision__prix">', '<span class="carte__prix">').replace('</p>', '</span>'))
 
 
