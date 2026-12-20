@@ -93,5 +93,23 @@ def main():
         print('Flux %s : %d lignes, %d modèles reliés, %d lignes à classer' % (m, len(lignes), len(offres), len(a_classer)))
 
 
+def lister(awinmid):
+    """Flux disponibles pour un annonceur : numéro, nom, langue, nombre de produits, statut (jamais la clé ni l'URL du flux)."""
+    cle = lire_cle(CLE)
+    try:
+        lignes = list(csv.DictReader(io.StringIO(telecharger(LISTE % cle).decode('utf-8', 'replace'))))
+    except Exception as e:
+        sys.exit('Liste des flux : échec (%s).' % type(e).__name__)
+    trouves = [r for r in lignes if r.get('Advertiser ID') == str(awinmid)]
+    for r in trouves:
+        print('feed_id=%s | %s | langue %s | %s produits | %s' % (r.get('Feed ID'), r.get('Feed Name'), r.get('Language'),
+                                                              r.get('No of products'), r.get('Membership Status')))
+    if not trouves:   # noms de colonnes seulement (la colonne URL contient la clé : jamais ses valeurs)
+        print('Aucun flux pour %s parmi %d lignes. Colonnes : %s' % (awinmid, len(lignes), ', '.join(lignes[0].keys() if lignes else [])))
+
+
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--lister':
+        lister(sys.argv[2])
+    else:
+        main()

@@ -288,3 +288,21 @@ ISINWHEEL = {
          'sont réservés aux voies privées en France.'),
     ],
 }
+
+
+ELEKWHEELS = {
+    'titre': 'Elekwheels : la marque et tous ses vélos électriques',
+    'h1': 'Elekwheels : tous les modèles',
+    # releve_elekwheels.json (fiches /fr du 20/12/2026) : 6 vélos, 250 W, 25 km/h ; marques.json service (politiques d'expédition et de retour)
+    'chapo': 'Vélos électriques urbains et à gros pneus de la marque Elekwheels, vendus sur elekwheels.com et expédiés depuis l’Union européenne.',
+    'texte': [],
+    'faq': [
+        # marques.json service : « France 2 à 5 jours ouvrés 3 à 7 jours ouvrés Gratuit » ; « 80 € de frais d'expédition + frais de remise en stock de 10 % »
+        ('Où acheter un vélo Elekwheels en France ?',
+         'Sur elekwheels.com, la boutique de la marque : livraison gratuite en France en 3 à 7 jours ouvrés selon Elekwheels. '
+         'Un retour est possible sous 14 jours, avec 80 € de frais d’envoi et 10 % de frais de remise en stock pour un vélo neuf.'),
+        # fiches : « Vitesse maximale 25 km/h », « Moteur sans balais de 250 W », « Certification CE EN15194 » (C1, C2, C3, E3)
+        ('Les vélos Elekwheels sont-ils autorisés sur la voie publique ?',
+         'Oui : la marque annonce une assistance limitée à 25 km/h et un moteur de 250 W, les limites d’un vélo à assistance électrique en France.'),
+    ],
+}

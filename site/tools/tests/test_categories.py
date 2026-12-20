@@ -19,8 +19,9 @@ ATTENDU = {
     'enfants/index.html': [p for p in P if p['categorie'] in ('trottinette-enfant', 'moto-enfant')],
     'scooters-electriques/index.html': [p for p in P if p['categorie'] == 'scooter'],
     'marques/isinwheel.html': [p for p in P if p['marque'] == 'isinwheel'],
+    'marques/elekwheels.html': [p for p in P if p['marque'] == 'elekwheels'],
 }
-FILTRES = [c for c in ATTENDU if c not in ('marques/isinwheel.html', 'catalogue.html')]
+FILTRES = [c for c in ATTENDU if c not in ('marques/isinwheel.html', 'marques/elekwheels.html', 'catalogue.html')]
 _CACHE = {}
 
 
@@ -204,7 +205,7 @@ def test_filtres_de_la_page_isinwheel():
 def test_voir_aussi():
     d = _gen()
     for chemin in ATTENDU:
-        if chemin != 'velos-electriques/index.html':
+        if chemin not in ('velos-electriques/index.html', 'marques/elekwheels.html'):      # pas encore de guide vélo
             assert 'href="/conseils/trottinette-electrique-assurance-reglementation"' in _main(d, chemin)[1], chemin
     m = _main(d, 'scooters-electriques/index.html')[1]
     assert 'href="/conseils/scooter-electrique-pliable-45-km-h"' in m

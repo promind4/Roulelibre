@@ -47,5 +47,43 @@
     "verifie_le": "2026-12-16"
    }
   ]
+ },
+ "elekwheels": {
+  "nom": "Elekwheels",
+  "awinmid": 132067,
+  "vendeur": {
+   "nom": "Elekwheels",
+   "url": "https://elekwheels.com/fr"
+  },
+  "service": [
+   {
+    "titre": "Livraison gratuite",
+    "texte": "en 3 à 7 jours ouvrés",
+    "source_url": "https://elekwheels.com/fr/policies/shipping-policy",
+    "citation": "France 2 à 5 jours ouvrés 3 à 7 jours ouvrés Gratuit",
+    "verifie_le": "2026-12-20"
+   },
+   {
+    "titre": "Retours sous 14 jours",
+    "texte": "80 € de frais d’envoi et 10 % de remise en stock",
+    "source_url": "https://elekwheels.com/fr/policies/refund-policy",
+    "citation": "Neuf et non utilisé Dans les 14 jours 80 € de frais d’expédition + frais de remise en stock de 10 %",
+    "verifie_le": "2026-12-20"
+   },
+   {
+    "titre": "Expédié depuis l’Union européenne",
+    "texte": "entrepôt situé dans l’UE",
+    "source_url": "https://elekwheels.com/fr/policies/shipping-policy",
+    "citation": "All orders are shipped from our EU warehouse (except for certain accessories).",
+    "verifie_le": "2026-12-20"
+   },
+   {
+    "titre": "Paiement en plusieurs fois",
+    "texte": "avec Klarna, selon le pays",
+    "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+    "citation": "Oui, nous supportons les options de paiement en plusieurs fois Klarna dans certains pays.",
+    "verifie_le": "2026-12-20"
+   }
+  ]
  }
 }

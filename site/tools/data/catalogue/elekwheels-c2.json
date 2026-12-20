@@ -1,0 +1,114 @@
+{
+ "slug": "elekwheels-c2",
+ "nom": "Elekwheels C2",
+ "marque": "elekwheels",
+ "ordre": 202,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/elekwheels-c2.webp",
+ "galerie": [
+  "produits/elekwheels-c2-g1.webp",
+  "produits/elekwheels-c2-g2.webp",
+  "produits/elekwheels-c2-g3.webp",
+  "produits/elekwheels-c2-g4.webp",
+  "produits/elekwheels-c2-g5.webp",
+  "produits/elekwheels-c2-g6.webp",
+  "produits/elekwheels-c2-g7.webp",
+  "produits/elekwheels-c2-g8.webp",
+  "produits/elekwheels-c2-g9.webp",
+  "produits/elekwheels-c2-g10.webp",
+  "produits/elekwheels-c2-g11.webp",
+  "produits/elekwheels-c2-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0976/9009/1803/files/Elekwheels_C2_All-Terrain_City_Electric_Bike_black_2.webp?v=1793674204",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
+ "url_marchand": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique ville et chemins, moteur 250 W, batterie 36 V 13 Ah, pneus de 26 × 2,35 pouces, 25,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "autonomie": {
+   "valeur": 90,
+   "unite": "km",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20",
+   "note": "60 à 90 km selon la fiche"
+  },
+  "batterie": {
+   "valeur": "36 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "poids": {
+   "valeur": 25.5,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "pneus": {
+   "valeur": "26 × 2,35 pouces",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "freins": {
+   "valeur": "Disques de 160 mm, coupure du moteur au freinage",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "suspensions": {
+   "valeur": "Fourche suspendue, 120 mm de débattement",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  }
+ },
+ "alternatives": [
+  "elekwheels-c1",
+  "isinwheel-eb3"
+ ],
+ "points_forts": [
+  "Fourche suspendue de 120 mm de débattement",
+  "Pneus de 26 × 2,35 pouces pour les chemins",
+  "Shimano 7 vitesses et application"
+ ]
+}

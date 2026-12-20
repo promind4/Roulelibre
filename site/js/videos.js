@@ -77,6 +77,13 @@
     {"id": "CjgbLFtBGww", "model": "isinwheel-ucitys", "channel": "isinwheel", "title": "Déballage de l’isinwheel U City S", "official": true},
     {"id": "nVYl_E8-Zw0", "model": "isinwheel-m60", "channel": "isinwheel", "title": "Présentation de l’isinwheel M60", "official": true},
     {"id": "BoGMIGO7CxA", "model": "isinwheel-m60", "channel": "isinwheel", "title": "Déballage de l’isinwheel M60", "official": true},
+    {"id": "SIyEVW4wUCI", "model": "elekwheels-c1", "channel": "TaytechTV", "title": "ELEKWHEELS C1 - TEST DE CE VÉLO ÉLECTRIQUE LÉGER !", "lang": "Français"},
+    {"id": "TMmdltNfk54", "model": "elekwheels-c1", "channel": "Elekwheels Bikes", "title": "Elekwheels C1 Assembly Video | 80KM Smart City Electric Bike with App Control", "official": true},
+    {"id": "7k2XtaVqLXo", "model": "elekwheels-c2", "channel": "Elekwheels Bikes", "title": "Elekwheels C2 Assembly Video | Versatile All-Terrain Electric Bike", "official": true},
+    {"id": "7l-s5-Wnpp4", "model": "elekwheels-c3", "channel": "Elekwheels Bikes", "title": "Elekwheels C3 Assembly Video | Smart & Practical Electric Bike for City Life", "official": true},
+    {"id": "6cd8sS3oXtY", "model": "elekwheels-e6x", "channel": "Elekwheels Bikes", "title": "Elekwheels E6 X New 3.0 Version Assembly Video | Long-Range Moped-Style Fat Electric Bike", "official": true},
+    {"id": "oaqYpstRViU", "model": "elekwheels-e7", "channel": "LazyTV", "title": "🔋 JE TEST UN FAT BIKE AVEC 2 BATTERIES ! Elekwheels E7 Pro", "lang": "Français"},
+    {"id": "-PRJTSyurdg", "model": "elekwheels-e7", "channel": "Elekwheels Bikes", "title": "Elekwheels E7 Pro Assembly Video | 80KM+80KM Long Range Full Suspension Fat Electric Bike", "official": true},
     // ISINWHEEL:END
   ];
 
@@ -150,7 +157,7 @@
       var f = e.target.value;
       document.querySelectorAll('[data-videos] .video').forEach(function (li) {
         var show = f === 'all' || (f === 'official' ? li.dataset.official === '1' :
-          f === 'isinwheel' ? li.dataset.model.indexOf('isinwheel-') === 0 : li.dataset.model === f);
+          (f === 'isinwheel' || f === 'elekwheels') ? li.dataset.model.indexOf(f + '-') === 0 : li.dataset.model === f);
         li.hidden = !show;
       });
       document.querySelectorAll('[data-video-group]').forEach(function (g) {

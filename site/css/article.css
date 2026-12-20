@@ -162,6 +162,7 @@
 .art__alts { margin-top: clamp(40px, 5vw, 56px); }
 .art__alts h2, .art__faq h2, .fiche__bloc > h2, .cat__bloc > h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; }
 .cartes, .cat__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 20px 16px; }
+@media (min-width: 561px) { .cat__grille--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* 3, 6 ou 9 modèles : rangées pleines */
 .carte { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; min-width: 0; background: var(--white);
   border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; transition: border-color .2s var(--ease); }
 .carte:hover { border-color: var(--muted-2); }

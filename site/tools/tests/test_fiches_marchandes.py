@@ -51,11 +51,12 @@ def test_caracteristiques_en_pictogrammes():
 
 
 def test_encadre_du_marchand_source_et_garantie_du_modele():
-    service = marques()['isinwheel']['service']
-    assert service and all(s['source_url'].startswith('https://www.isinwheel.fr/') and s['verifie_le'] and s['citation'] for s in service)
+    for mq, site in (('isinwheel', 'https://www.isinwheel.fr/'), ('elekwheels', 'https://elekwheels.com/fr/')):
+        service = marques()[mq]['service']
+        assert len(service) == 4 and all(s['source_url'].startswith(site) and s['verifie_le'] and s['citation'] for s in service), mq
     for p in P:
         _, m = _main(p)
-        if p['marque'] != 'isinwheel':
+        if p['marque'] not in ('isinwheel', 'elekwheels'):
             assert 'fiche__service' not in m, p['slug']
             continue
         assert 'class="fiche__service"' in m and 'Livraison gratuite' in m
@@ -71,7 +72,7 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
     for p in P:
         h, m = _main(p)
         assert 'AggregateRating' not in h and '"review"' not in h
-        mod = r['modeles'].get(p['slug'], {})
+        mod = releve_marchand(p['marque'])['modeles'].get(p['slug'], {})
         assert ('id="avis"' in m) == bool(mod.get('nb_avis')), p['slug']
         for a in mod.get('avis', []):
             assert set(a) == {'auteur', 'note', 'date', 'titre', 'texte', 'photos', 'verifie'}, p['slug']
@@ -82,6 +83,9 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
             assert a['texte'] not in textes, (p['slug'], textes.get(a['texte']))
             textes[a['texte']] = p['slug']
         assert m.count('class="avis-c__item"') % 2 == 0, p['slug']            # lot I : nombre pair d'avis
+    e = releve_marchand('elekwheels')['modeles']                # Elekwheels : extraits d'acheteurs vérifiés seulement
+    assert all(a['verifie'] for x in e.values() for a in x['avis']) and len(e['elekwheels-e7']['avis']) == 2
+    assert not e['elekwheels-e3']['nb_avis']
     assert not r['modeles']['isinwheel-r3']['nb_avis']
     assert r['modeles']['isinwheel-d2']['avis']                # lot J : avis non vérifiés repris (D2)
     for slug in ('isinwheel-gt2', 'isinwheel-s-nova-pro', 'isinwheel-gt4s', 'isinwheel-mini', 'isinwheel-a14'):
@@ -92,11 +96,10 @@ def test_videos_de_la_fiche_et_de_la_page_videos():
     import re as _re
     js = aide.lire(aide.SITE + 'js/videos.js')
     page = aide.lire(aide.SITE + 'videos.html')
-    r = releve_marchand('isinwheel')['modeles']
     for p in P:
-        v = r.get(p['slug'], {}).get('videos', [])
+        v = releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', [])
         _, m = _main(p)
-        if p['marque'] == 'isinwheel':
+        if p['marque'] in ('isinwheel', 'elekwheels'):
             assert ('data-videos="%s"' % p['slug'] in m) == bool(v), p['slug']
         assert ('data-videos="%s"' % p['slug'] in page) == bool(v), p['slug']
         for x in v:
@@ -109,8 +112,8 @@ def test_prix_du_releve_pour_les_modeles_hors_flux():
     for p in P:
         o = offre(p)
         assert o and (o['achat'] or o['mensuel_min']), p['slug']
-        if o.get('url') is None and p['marque'] == 'isinwheel':
-            assert o['achat'] == r[p['slug']]['prix'], p['slug']
+        if o.get('url') is None and p['marque'] in ('isinwheel', 'elekwheels'):
+            assert o['achat'] == releve_marchand(p['marque'])['modeles'][p['slug']]['prix'], p['slug']
 
 
 def test_page_catalogue_tous_les_modeles_avec_filtres():

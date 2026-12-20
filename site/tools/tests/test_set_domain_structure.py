@@ -19,6 +19,7 @@ NOUVELLES = {
     'enfants/index.html': '/enfants',
     'scooters-electriques/index.html': '/scooters-electriques',
     'marques/isinwheel.html': '/marques/isinwheel',
+    'marques/elekwheels.html': '/marques/elekwheels',
     'location-trottinette-electrique.html': '/location-trottinette-electrique',
 }
 FILS = {
@@ -32,6 +33,7 @@ FILS = {
     'enfants/index.html': ['Accueil', 'Enfants'],
     'scooters-electriques/index.html': ['Accueil', 'Scooters électriques'],
     'marques/isinwheel.html': ['Accueil', 'isinwheel'],
+    'marques/elekwheels.html': ['Accueil', 'Elekwheels'],
 }
 _FAIT = []
 

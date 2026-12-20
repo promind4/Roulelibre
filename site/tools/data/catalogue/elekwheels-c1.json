@@ -1,0 +1,116 @@
+{
+ "slug": "elekwheels-c1",
+ "nom": "Elekwheels C1",
+ "marque": "elekwheels",
+ "ordre": 201,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/elekwheels-c1.webp",
+ "galerie": [
+  "produits/elekwheels-c1-g1.webp",
+  "produits/elekwheels-c1-g2.webp",
+  "produits/elekwheels-c1-g3.webp",
+  "produits/elekwheels-c1-g4.webp",
+  "produits/elekwheels-c1-g5.webp",
+  "produits/elekwheels-c1-g6.webp",
+  "produits/elekwheels-c1-g7.webp",
+  "produits/elekwheels-c1-g8.webp",
+  "produits/elekwheels-c1-g9.webp",
+  "produits/elekwheels-c1-g10.webp",
+  "produits/elekwheels-c1-g11.webp",
+  "produits/elekwheels-c1-g12.webp",
+  "produits/elekwheels-c1-g13.webp",
+  "produits/elekwheels-c1-g14.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0976/9009/1803/files/Elekwheels_C1_smart_city_ebike_black_1.webp?v=1793673926",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
+ "url_marchand": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique urbain à cadre bas, moteur 250 W, batterie amovible 36 V 10 Ah, roues de 26 pouces, 26,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "autonomie": {
+   "valeur": 80,
+   "unite": "km",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20",
+   "note": "60 à 80 km selon la fiche"
+  },
+  "batterie": {
+   "valeur": "36 V, 10 Ah",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "poids": {
+   "valeur": 26.5,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "charge_max": {
+   "valeur": 100,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "pneus": {
+   "valeur": "26 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "freins": {
+   "valeur": "Disques de 160 mm, coupure du moteur au freinage",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "suspensions": {
+   "valeur": "Fourche suspendue, 60 mm de débattement",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "verifie_le": "2026-12-20"
+  }
+ },
+ "alternatives": [
+  "elekwheels-c3",
+  "elekwheels-c2"
+ ],
+ "points_forts": [
+  "Application : verrouillage, feux et historique des trajets",
+  "Cadre bas, facile à enjamber",
+  "Shimano 7 vitesses et freins à disque"
+ ]
+}

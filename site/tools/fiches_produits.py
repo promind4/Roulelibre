@@ -160,10 +160,11 @@ def avis_clients(p):
     bloc = ('<section class="fiche__bloc avis-c" id="avis" aria-labelledby="avis-t"><h2 id="avis-t">Avis clients</h2>'
             '<div class="avis-c__resume"><div class="avis-c__note">%s<p><strong>%s sur 5</strong><br>%d avis sur %s</p></div>'
             '%s%s</div>%s<p class="avis-c__plus">%s</p>'
-            '<p class="avis-c__source">Avis publiés sur %s via Judge.me, reproduits sans modification ; seuls les avis écrits sur ce modèle sont repris. La mention « Achat vérifié » est celle du marchand.</p></section>'
+            '<p class="avis-c__source">Avis publiés sur %s via Judge.me, reproduits sans modification ; %s. La mention « Achat vérifié » est celle du marchand.</p></section>'
             % (etoiles(m['note']), note, nb, domaine(p), '<ul class="avis-c__repartition" aria-label="Répartition des notes">%s</ul>' % barres if barres else '',
                boutique, '<ul class="avis-c__liste">%s</ul>' % ''.join(cartes) if cartes else '',
-               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost', url=lien_avis), domaine(p)))
+               lien_partenaire(p, 'Lire tous les avis sur %s' % domaine(p), classe='btn btn--ghost', url=lien_avis), domaine(p),
+               r.get('mention_avis', 'seuls les avis écrits sur ce modèle sont repris')))
     return court, bloc
 
 

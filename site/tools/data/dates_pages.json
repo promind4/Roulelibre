@@ -16,8 +16,8 @@
   "maj": "2026-12-18"
  },
  "catalogue.html": {
-  "contenu": "445fb3a26244722a283cb805d78fd21871512537",
-  "maj": "2026-12-18"
+  "contenu": "20af4a866b04b7a0c6aa36efae436aabd86a83c5",
+  "maj": "2026-12-20"
  },
  "circular-210-super.html": {
   "contenu": "7d92c45988ac0f07fa785936610a4b18879b87c7",
@@ -32,8 +32,8 @@
   "maj": "2026-12-18"
  },
  "comparatif-velos.html": {
-  "contenu": "1738613ab11feec72ba6f8566c5f9e6db2708d01",
-  "maj": "2026-12-18"
+  "contenu": "0e16231bdeb6ff30a5ad03ed9410d55ddb4553cd",
+  "maj": "2026-12-20"
  },
  "confidentialite.html": {
   "contenu": "2c8eefa304fbbce73e3bb4ec18a870c34e33155b",
@@ -76,8 +76,8 @@
   "maj": "2026-12-18"
  },
  "index.html": {
-  "contenu": "0f1cd82ec6a7509831903137eebc4a074550db05",
-  "maj": "2026-12-18"
+  "contenu": "21cd56a0c68d3b3048d57035bb9b73002071c026",
+  "maj": "2026-12-20"
  },
  "isinwheel-gt2.html": {
   "contenu": "dbbce97094bd79f875bc143511983566e4a509fa",
@@ -95,9 +95,13 @@
   "contenu": "f2fefe6a33ad47ace73ee04f203f06c01651df25",
   "maj": "2026-12-18"
  },
+ "marques/elekwheels.html": {
+  "contenu": "874214ec4f5ca5733b5be295503ffbf10421f43a",
+  "maj": "2026-12-20"
+ },
  "marques/isinwheel.html": {
-  "contenu": "858d0ca5cb82ae4acb537ff59ac9eeb90b26a565",
-  "maj": "2026-12-18"
+  "contenu": "dae7d05ca0cb0eb6c14318488a3c858c953fd761",
+  "maj": "2026-12-20"
  },
  "mentions-legales.html": {
   "contenu": "7c088db6264e4a21951de4dabf26610bb5375a15",
@@ -136,8 +140,8 @@
   "maj": "2026-12-18"
  },
  "trottinettes/index.html": {
-  "contenu": "43d8bb248ccdb2959ac43e9bb20b14ef92e03101",
-  "maj": "2026-12-18"
+  "contenu": "0dfc411bdd9c8b1d6901aa6209627565c3b36b97",
+  "maj": "2026-12-20"
  },
  "trottinettes/isinwheel-d1-l.html": {
   "contenu": "edf2966485e8e8a1b56605ed79870b2f7125bc7c",
@@ -212,39 +216,63 @@
   "maj": "2026-12-18"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "de99e10f9e6b048d90efcc429b6f3e1417bfee07",
-  "maj": "2026-12-18"
+  "contenu": "94ee7a1246ea2e39d5ce4545862f26792606f8ad",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-c1.html": {
+  "contenu": "f52e9544c28da537e00d769cd65193a6409c9b2c",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-c2.html": {
+  "contenu": "bccfd01ef93481ba6226629cb944b132a45d2669",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-c3.html": {
+  "contenu": "5fa4af952570920bd7da96b632253a41dce874ee",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-e3.html": {
+  "contenu": "e60c07093d68231c65ae494c8d56ec00caa18fd5",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-e6x.html": {
+  "contenu": "1f272ded1b58232676f2d16e96a3fd52f1daea95",
+  "maj": "2026-12-20"
+ },
+ "velos-electriques/elekwheels-e7.html": {
+  "contenu": "41608f295dab69a478995f10a07227f3b24bb05c",
+  "maj": "2026-12-20"
  },
  "velos-electriques/index.html": {
-  "contenu": "52965278655c00bfd4d06b1beca4cef48ef4532f",
-  "maj": "2026-12-18"
+  "contenu": "e98e9ae21d992d248256736e23b11a81da21a453",
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-eb1s.html": {
   "contenu": "94185d59a2c4c992d6bbaded5ccd3f5be1ce94b8",
-  "maj": "2026-12-18"
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-eb3.html": {
-  "contenu": "d59f4ab336b7419181f45439da802c35f03ba707",
-  "maj": "2026-12-18"
+  "contenu": "a23906045886fbe7c4255fb4f81f8996ecbc950a",
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-eb8.html": {
-  "contenu": "248afb408ef6a4c7bd782ef693176356163ff7cd",
-  "maj": "2026-12-18"
+  "contenu": "54825366993dcfe9b77048ce7f767e79dcb14ae0",
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-m60.html": {
-  "contenu": "655bc6e6f8b5fe38a825a8a4b4214ca558a99c40",
-  "maj": "2026-12-18"
+  "contenu": "95d3ed2eeb01f29369458fbac6a2ec0c4c07a670",
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-u4.html": {
-  "contenu": "94c066bb2390064735fb68bcef72773ad3016dfe",
-  "maj": "2026-12-18"
+  "contenu": "13120a88fb0fb007dce7085054bc10abf25b899c",
+  "maj": "2026-12-20"
  },
  "velos-electriques/isinwheel-ucitys.html": {
-  "contenu": "16b24c83671b5d0787b8ef756934d5c38016ddfb",
-  "maj": "2026-12-18"
+  "contenu": "1e717e577f3f3d7f9653617601faf3f3e1104ae6",
+  "maj": "2026-12-20"
  },
  "videos.html": {
-  "contenu": "52e6042c08b570639f5276a6e136cde22b88729b",
-  "maj": "2026-12-18"
+  "contenu": "b59894f49bdbd01362bf2374890f392b8a59feb9",
+  "maj": "2026-12-20"
  }
 }

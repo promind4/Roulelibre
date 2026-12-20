@@ -1,0 +1,268 @@
+{
+ "vu_le": "2026-12-20",
+ "source": "Fiches produits françaises d’elekwheels.com (/fr/products/<fiche>), relevé du 20/12/2026. Prix : /products/<fiche>.js (prix des variantes ; « dès » si plusieurs prix). Note, nombre et répartition : widget Judge.me de la fiche. Extraits : seulement les avis d’acheteurs vérifiés (mention du marchand), en français, de 45 à 420 caractères, sans signature, auteur en prénom + initiale. Les avis non vérifiés ne sont pas repris : prénoms récurrents d’une fiche à l’autre, textes en plusieurs langues sur la page française. Vidéos : chaîne officielle Elekwheels Bikes et tests en français.",
+ "mention_avis": "seuls les avis d’acheteurs vérifiés, écrits sur ce modèle, sont repris",
+ "modeles": {
+  "elekwheels-c1": {
+   "prix": 76900,
+   "prix_max": 76900,
+   "disponible": true,
+   "url": "https://elekwheels.com/fr/products/c1-smart-city-electric-bike-with-app-control",
+   "note": 4.92,
+   "nb_avis": 13,
+   "repartition": [
+    [
+     5,
+     12
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "avis": [],
+   "videos": [
+    {
+     "id": "SIyEVW4wUCI",
+     "titre": "ELEKWHEELS C1 - TEST DE CE VÉLO ÉLECTRIQUE LÉGER !",
+     "langue": "Français",
+     "chaine": "TaytechTV",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "TMmdltNfk54",
+     "titre": "Elekwheels C1 Assembly Video | 80KM Smart City Electric Bike with App Control",
+     "langue": "",
+     "chaine": "Elekwheels Bikes",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "elekwheels-c2": {
+   "prix": 80900,
+   "prix_max": 80900,
+   "disponible": true,
+   "url": "https://elekwheels.com/fr/products/c2-all-terrain-city-electric-bike",
+   "note": 4.91,
+   "nb_avis": 11,
+   "repartition": [
+    [
+     5,
+     10
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "avis": [],
+   "videos": [
+    {
+     "id": "7k2XtaVqLXo",
+     "titre": "Elekwheels C2 Assembly Video | Versatile All-Terrain Electric Bike",
+     "langue": "",
+     "chaine": "Elekwheels Bikes",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "elekwheels-c3": {
+   "prix": 84900,
+   "prix_max": 84900,
+   "disponible": true,
+   "url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "note": 4.92,
+   "nb_avis": 12,
+   "repartition": [
+    [
+     5,
+     11
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "avis": [],
+   "videos": [
+    {
+     "id": "7l-s5-Wnpp4",
+     "titre": "Elekwheels C3 Assembly Video | Smart & Practical Electric Bike for City Life",
+     "langue": "",
+     "chaine": "Elekwheels Bikes",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "elekwheels-e3": {
+   "prix": 79900,
+   "prix_max": 79900,
+   "disponible": true,
+   "url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": []
+  },
+  "elekwheels-e6x": {
+   "prix": 99900,
+   "prix_max": 99900,
+   "disponible": false,
+   "url": "https://elekwheels.com/fr/products/e6-x-fat-electric-bike-moped-style-full-suspension",
+   "note": 4.78,
+   "nb_avis": 51,
+   "repartition": [
+    [
+     5,
+     42
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "avis": [
+    {
+     "auteur": "Sebastien M.",
+     "note": 3,
+     "date": "2026-09-19",
+     "titre": "",
+     "texte": "Look très sympa. assemblage assez facile. Très confortable au roulage et assez maniable .Freinage efficace. Puissance agréable. \nDeux points négatifs :\n-Il manque 2 pièces ( en plastique je pense ) qui permettent de maintenir l'écran d'affichage sur la potence. Du coup, obligé de bricoler 2 cales pour qu'il ne bouge pas.\n-la fourche a beaucoup de jeux au niveau de la suspension.",
+     "photos": [],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "6cd8sS3oXtY",
+     "titre": "Elekwheels E6 X New 3.0 Version Assembly Video | Long-Range Moped-Style Fat Electric Bike",
+     "langue": "",
+     "chaine": "Elekwheels Bikes",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "elekwheels-e7": {
+   "prix": 104900,
+   "prix_max": 124900,
+   "disponible": true,
+   "url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "note": 4.85,
+   "nb_avis": 41,
+   "repartition": [
+    [
+     5,
+     35
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "avis": [
+    {
+     "auteur": "Jean-Louis B.",
+     "note": 5,
+     "date": "2026-08-11",
+     "titre": "",
+     "texte": "Vélo électrique très bien, sauf que les cales pieds du passager sont trop prêt des pédales et impossible de pédaler. C'est un défaut auquel je ne m'attendais pas.",
+     "photos": [],
+     "verifie": true
+    },
+    {
+     "auteur": "Louis R.",
+     "note": 5,
+     "date": "2026-08-14",
+     "titre": "",
+     "texte": "Je suis très heureux, j'ai maintenant un super fat bike !! J'ai réussi le montage facilement, j'ai bientôt 83 ans. Ce vélo électrique me permet de garder un contact avec l'extérieur. J'ai bien choisi...",
+     "photos": [],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "oaqYpstRViU",
+     "titre": "🔋 JE TEST UN FAT BIKE AVEC 2 BATTERIES ! Elekwheels E7 Pro",
+     "langue": "Français",
+     "chaine": "LazyTV",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "-PRJTSyurdg",
+     "titre": "Elekwheels E7 Pro Assembly Video | 80KM+80KM Long Range Full Suspension Fat Electric Bike",
+     "langue": "",
+     "chaine": "Elekwheels Bikes",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  }
+ }
+}

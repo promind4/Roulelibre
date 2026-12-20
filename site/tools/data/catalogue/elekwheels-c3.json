@@ -1,0 +1,114 @@
+{
+ "slug": "elekwheels-c3",
+ "nom": "Elekwheels C3",
+ "marque": "elekwheels",
+ "ordre": 203,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/elekwheels-c3.webp",
+ "galerie": [
+  "produits/elekwheels-c3-g1.webp",
+  "produits/elekwheels-c3-g2.webp",
+  "produits/elekwheels-c3-g3.webp",
+  "produits/elekwheels-c3-g4.webp",
+  "produits/elekwheels-c3-g5.webp",
+  "produits/elekwheels-c3-g6.webp",
+  "produits/elekwheels-c3-g7.webp",
+  "produits/elekwheels-c3-g8.webp",
+  "produits/elekwheels-c3-g9.webp",
+  "produits/elekwheels-c3-g10.webp",
+  "produits/elekwheels-c3-g11.webp",
+  "produits/elekwheels-c3-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0976/9009/1803/files/Elekwheels_c3_city_e-bike_light_blue_4.webp?v=1793674418",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
+ "url_marchand": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique urbain à cadre bas en aluminium, moteur 250 W, batterie 36 V 13 Ah, roues de 26 pouces, 25 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "autonomie": {
+   "valeur": 90,
+   "unite": "km",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20",
+   "note": "60 à 90 km selon la fiche"
+  },
+  "batterie": {
+   "valeur": "36 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "poids": {
+   "valeur": 25,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "pneus": {
+   "valeur": "26 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "freins": {
+   "valeur": "Disques de 160 mm, coupure du moteur au freinage",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "suspensions": {
+   "valeur": "Fourche suspendue, 50 mm de débattement",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://elekwheels.com/fr/products/c3-city-electric-bike",
+   "verifie_le": "2026-12-20"
+  }
+ },
+ "alternatives": [
+  "elekwheels-c1",
+  "elekwheels-c2"
+ ],
+ "points_forts": [
+  "Cadre bas en aluminium, 25 kg",
+  "Porte-bagages arrière de 45 cm et garde-boue inclus",
+  "Shimano 7 vitesses et application"
+ ]
+}

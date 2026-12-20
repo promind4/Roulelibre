@@ -1,0 +1,129 @@
+{
+ "slug": "elekwheels-e3",
+ "nom": "Elekwheels E3",
+ "marque": "elekwheels",
+ "ordre": 204,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/elekwheels-e3.webp",
+ "galerie": [
+  "produits/elekwheels-e3-g1.webp",
+  "produits/elekwheels-e3-g2.webp",
+  "produits/elekwheels-e3-g3.webp",
+  "produits/elekwheels-e3-g4.webp",
+  "produits/elekwheels-e3-g5.webp",
+  "produits/elekwheels-e3-g6.webp",
+  "produits/elekwheels-e3-g7.webp",
+  "produits/elekwheels-e3-g8.webp",
+  "produits/elekwheels-e3-g9.webp",
+  "produits/elekwheels-e3-g10.webp",
+  "produits/elekwheels-e3-g11.webp",
+  "produits/elekwheels-e3-g12.webp",
+  "produits/elekwheels-e3-g13.webp",
+  "produits/elekwheels-e3-g14.webp",
+  "produits/elekwheels-e3-g15.webp",
+  "produits/elekwheels-e3-g16.webp",
+  "produits/elekwheels-e3-g17.webp",
+  "produits/elekwheels-e3-g18.webp",
+  "produits/elekwheels-e3-g19.webp",
+  "produits/elekwheels-e3-g20.webp",
+  "produits/elekwheels-e3-g21.webp",
+  "produits/elekwheels-e3-g22.webp",
+  "produits/elekwheels-e3-g23.webp",
+  "produits/elekwheels-e3-g24.webp",
+  "produits/elekwheels-e3-g25.webp",
+  "produits/elekwheels-e3-g26.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0976/9009/1803/files/ElekwheelsE316inchmoped-stylee-bikeorange3.webp?v=1796374372",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
+ "url_marchand": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pour adolescents, style cyclomoteur, pneus larges de 16 × 4 pouces, moteur 250 W, batterie 48 V 15 Ah, 34,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20",
+   "note": "avec assistance au pédalage ; accélérateur limité à 6 km/h"
+  },
+  "autonomie": {
+   "valeur": 90,
+   "unite": "km",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20",
+   "note": "60 à 90 km selon la fiche, au niveau d’assistance 1"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "moteur": {
+   "valeur": "250 W, 60 Nm",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "poids": {
+   "valeur": 34.5,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "charge_max": {
+   "valeur": 125,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "pneus": {
+   "valeur": "Larges, 16 × 4 pouces",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "freins": {
+   "valeur": "Disques de 160 mm, coupure du moteur au freinage",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "suspensions": {
+   "valeur": "Fourche à suspension",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://elekwheels.com/fr/products/e3-16-inch-moped-style-fat-tire-e-bike-for-teens",
+   "verifie_le": "2026-12-20"
+  }
+ },
+ "alternatives": [
+  "elekwheels-e6x",
+  "elekwheels-e7"
+ ],
+ "points_forts": [
+  "Conçu pour les adolescents, roues de 16 pouces",
+  "Pneus larges de 16 × 4 pouces",
+  "Feu stop et clignotants"
+ ]
+}

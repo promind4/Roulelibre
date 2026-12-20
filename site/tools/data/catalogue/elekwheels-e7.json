@@ -1,0 +1,137 @@
+{
+ "slug": "elekwheels-e7",
+ "nom": "Elekwheels E7",
+ "marque": "elekwheels",
+ "ordre": 206,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/elekwheels-e7.webp",
+ "galerie": [
+  "produits/elekwheels-e7-g1.webp",
+  "produits/elekwheels-e7-g2.webp",
+  "produits/elekwheels-e7-g3.webp",
+  "produits/elekwheels-e7-g4.webp",
+  "produits/elekwheels-e7-g5.webp",
+  "produits/elekwheels-e7-g6.webp",
+  "produits/elekwheels-e7-g7.webp",
+  "produits/elekwheels-e7-g8.webp",
+  "produits/elekwheels-e7-g9.webp",
+  "produits/elekwheels-e7-g10.webp",
+  "produits/elekwheels-e7-g11.webp",
+  "produits/elekwheels-e7-g12.webp",
+  "produits/elekwheels-e7-g13.webp",
+  "produits/elekwheels-e7-g14.webp",
+  "produits/elekwheels-e7-g15.webp",
+  "produits/elekwheels-e7-g16.webp",
+  "produits/elekwheels-e7-g17.webp",
+  "produits/elekwheels-e7-g18.webp",
+  "produits/elekwheels-e7-g19.webp",
+  "produits/elekwheels-e7-g20.webp",
+  "produits/elekwheels-e7-g21.webp",
+  "produits/elekwheels-e7-g22.webp",
+  "produits/elekwheels-e7-g23.webp",
+  "produits/elekwheels-e7-g24.webp",
+  "produits/elekwheels-e7-g25.webp",
+  "produits/elekwheels-e7-g26.webp",
+  "produits/elekwheels-e7-g27.webp",
+  "produits/elekwheels-e7-g28.webp",
+  "produits/elekwheels-e7-g29.webp",
+  "produits/elekwheels-e7-g30.webp",
+  "produits/elekwheels-e7-g31.webp",
+  "produits/elekwheels-e7-g32.webp",
+  "produits/elekwheels-e7-g33.webp",
+  "produits/elekwheels-e7-g34.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0976/9009/1803/files/Elekwheels_e7_full_suspension_ebike_black1_new.webp?v=1786417139",
+ "image_marchand_l": 2000,
+ "image_marchand_h": 2000,
+ "url_marchand": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique tout-terrain à gros pneus de 20 pouces, suspension intégrale, une batterie 48 V 15 Ah (deux sur l’E7 Pro), 42,1 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "autonomie": {
+   "valeur": 80,
+   "unite": "km",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20",
+   "note": "en mode d’assistance 1 ; 160 km pour l’E7 Pro à deux batteries"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah (deux sur l’E7 Pro)",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "moteur": {
+   "valeur": "250 W, 80 Nm",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "poids": {
+   "valeur": 42.1,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20",
+   "note": "E7 Pro : 46,5 kg"
+  },
+  "charge_max": {
+   "valeur": 200,
+   "unite": "kg",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4 pouces",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 180 mm",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "suspensions": {
+   "valeur": "Intégrale, avant et arrière",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://elekwheels.com/fr/products/e7-fat-tire-all-terrain-electric-bike",
+   "verifie_le": "2026-12-20"
+  }
+ },
+ "alternatives": [
+  "elekwheels-e6x",
+  "isinwheel-m60"
+ ],
+ "points_forts": [
+  "Version Pro à deux batteries : 160 km annoncés",
+  "Suspension intégrale et freins hydrauliques",
+  "Charge utile de 200 kg"
+ ]
+}

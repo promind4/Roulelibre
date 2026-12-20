@@ -230,7 +230,7 @@ PAGES = {
 CATEGORIES_PAGES = {c: (lib, filtre) for c, lib, filtre in CAT.PAGES if os.path.exists(S + c)}
 for _c in CATEGORIES_PAGES:
     PAGES[_c] = (url_page(_c), 'website')
-PRIORITES = {'/': '1.0', '/trottinettes': '0.9', '/marques/isinwheel': '0.7'}   # les autres pages : 0.8
+PRIORITES = {'/': '1.0', '/trottinettes': '0.9', '/marques/isinwheel': '0.7', '/marques/elekwheels': '0.7'}   # les autres pages : 0.8
 LABELS = {'agaru-ultra.html': 'Agaru Ultra', 'e-scooter-360.html': 'E-scooter 360', 'agaru-smart.html': 'Agaru Smart', 'circular-210-super.html': 'Circular 210 Super', 'a-propos.html': 'Qui sommes-nous', 'location-trottinette-electrique.html': 'Augment : location et achat', 'comparateur.html': 'Comparatif Augment', 'configurateur.html': 'Simuler sa location', 'videos.html': 'Vidéos',
           'mentions-legales.html': 'Mentions légales', 'confidentialite.html': 'Confidentialité'}
 for p in CATALOGUE:
@@ -438,6 +438,8 @@ def structure_llms():
     lignes.append('- [Location Augment](%s/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ' % SITE)
     if 'marques/isinwheel.html' in CATEGORIES_PAGES:
         lignes.append('- [isinwheel](%s/marques/isinwheel) : la marque et tous ses modèles' % SITE)
+    if 'marques/elekwheels.html' in CATEGORIES_PAGES:
+        lignes.append('- [Elekwheels](%s/marques/elekwheels) : la marque et tous ses vélos électriques' % SITE)
     lignes.append('- [Comparatif Augment](%s/comparateur) : les modèles Augment critère par critère, guides pratiques, FAQ technique' % SITE)
     lignes.append('- Fiches produits : %s' % ', '.join(SITE + url_fiche(p) for p in CATALOGUE))
     lignes.append('- [Simulateur de location Augment](%s/configurateur) : prix mensuel selon la durée, l\'acompte et les options' % SITE)

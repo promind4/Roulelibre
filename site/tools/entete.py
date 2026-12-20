@@ -38,6 +38,8 @@ def rubrique(chemin):
         return 'catalogue'
     if chemin == 'marques/isinwheel.html' or nom.startswith('isinwheel-'):
         return 'isinwheel'
+    if chemin == 'marques/elekwheels.html':
+        return 'elekwheels'
     if nom in AUGMENT or nom.startswith('agaru-'):
         return 'augment'
     return None
@@ -56,7 +58,7 @@ def _menus():
 
 
 # Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
-LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('videos', 'Vidéos', '/videos'))
+LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('elekwheels', 'Gamme Elekwheels', '/marques/elekwheels'), ('videos', 'Vidéos', '/videos'))
 
 
 # Modèle mis en avant dans le bandeau du haut (lot I : la Circular 210 Super, nouvelle offre d'Augment)
@@ -155,6 +157,7 @@ def pied():
         <li><a href="/location-trottinette-electrique">Gamme Augment</a></li>
         <li><a href="/comparateur">Comparatif Augment</a></li>
         <li><a href="/marques/isinwheel">Gamme isinwheel</a></li>
+        <li><a href="/marques/elekwheels">Gamme Elekwheels</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/comparatif-trottinettes">Comparatif des trottinettes</a></li>
         <li><a href="/comparatif-velos">Comparatif des vélos</a></li>
@@ -183,7 +186,7 @@ def pied():
     </div>
   </div>
   <div class="wrap footer__legal">
-    <p>© 2026 Roulelibre. Augment, Agaru, 360 et isinwheel sont des marques de leurs propriétaires respectifs.</p>
+    <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel et Elekwheels sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>'''
 
