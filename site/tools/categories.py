@@ -177,6 +177,11 @@ def barre_filtres(groupes):
                       % (k, 'true' if k == 'tous' else 'false', esc(lib)) for k, lib in boutons))
 
 
+def titre_groupe(u, lib, n):
+    """Intertitre d'un groupe de modèles (Trottinettes urbaines…), en grand, avec le nombre de modèles (lot N)."""
+    return '<h2 id="g-%s" class="cat__groupe">%s <span class="cat__groupe-n">%d modèle%s</span></h2>' % (u, lib, n, 's' if n > 1 else '')
+
+
 def cartes(chemin, produits):
     """Cartes des modèles ; groupées sous des intertitres pour /trottinettes, /enfants et la page de marque (GROUPES).
     Page de marque : chaque groupe et chaque carte portent leur clé de filtre (data-filtre), précédés de la barre de filtres."""
@@ -189,11 +194,11 @@ def cartes(chemin, produits):
             groupes.append(u)
             k = filtre_de(u)
             cartes_g = grille(g).replace('<article class="carte">', '<article class="carte" data-filtre="%s">' % k)
-            blocs.append('<section class="cat__bloc" aria-labelledby="g-%s" data-filtre="%s"><h2 id="g-%s">%s</h2>%s</section>'
-                         % (u, k, u, lib, cartes_g))
+            blocs.append('<section class="cat__bloc" aria-labelledby="g-%s" data-filtre="%s">%s%s</section>'
+                         % (u, k, titre_groupe(u, lib, len(g)), cartes_g))
         return '%s<div class="cat__modeles" id="modeles">%s</div>' % (barre_filtres(groupes), '\n      '.join(blocs))
     if chemin in GROUPES:
-        return '\n      '.join('<section class="cat__bloc" aria-labelledby="g-%s"><h2 id="g-%s">%s</h2>%s</section>' % (u, u, lib, grille(g))
+        return '\n      '.join('<section class="cat__bloc" aria-labelledby="g-%s">%s%s</section>' % (u, titre_groupe(u, lib, len(g)), grille(g))
                                 for u, lib, f in GROUPES[chemin] for g in [[p for p in produits if f(p)]] if g)
     return '<section class="cat__bloc" aria-label="Modèles">%s</section>' % grille(produits)
 

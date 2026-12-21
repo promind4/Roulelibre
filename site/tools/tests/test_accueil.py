@@ -83,24 +83,31 @@ def test_bande_de_categories_sans_nombre_de_modeles():
             assert os.path.exists(aide.SITE + src[1:]), src
 
 
-def test_selection_courte_une_categorie_au_moins_dans_l_ordre_du_catalogue():
+def test_selection_meilleures_ventes_et_augment():
+    """Lot N : meilleures ventes relevées chez chaque marchand, une marque après l'autre, Augment retenus intercalés tous les 4 ;
+    pas d'Agaru Ultra ; 12 modèles au plus, carrousel à flèches."""
     _, m = _page()
     sel = re.search(r'<section class="section selection".*?</section>', m, re.S).group(0)
     cartes = re.findall(r'<article class="carte"><a class="carte__lien" href="([^"]+)"', sel)
     par_url = {url_fiche(p): p for p in P}
-    assert 0 < len(cartes) <= 8
-    assert cartes == [url_fiche(p) for p in P if url_fiche(p) in cartes]            # ordre du catalogue
-    assert {par_url[u]['categorie'] for u in cartes} == {p['categorie'] for p in P}  # au moins un par catégorie
-    assert 'href="/catalogue"' in sel and 'Voir le catalogue' in sel and 'data-defile' in sel          # lot K : carrousel à flèches
-    assert accueil.selection(P) == [par_url[u] for u in cartes]
+    choisis = [par_url[u] for u in cartes]
+    assert 0 < len(cartes) <= accueil.MAX_SELECTION == 12
+    assert accueil.selection(P) == choisis
+    assert 'agaru-ultra' not in [p['slug'] for p in choisis]
+    assert {p['marque'] for p in choisis} >= {'augment', 'isinwheel', 'elekwheels'}
+    mv = accueil.meilleures_ventes()
+    assert [p['slug'] for p in choisis][:2] == [mv['isinwheel'][0], mv['elekwheels'][0]]       # les n°1 des ventes en tête
+    assert [p['slug'] for p in choisis if p['marque'] == 'augment'] == [s for s in accueil.AUGMENT_ACCUEIL if s in {p['slug'] for p in P}]
+    assert 'href="/catalogue"' in sel and 'Voir le catalogue' in sel and 'data-defile' in sel
 
 
-def test_selection_regle():
-    faux = [{'slug': 'a%d' % i, 'categorie': c} for i, c in enumerate(['t'] * 10 + ['v', 'e', 'm', 's'])]
-    sel = accueil.selection(faux)
-    assert len(sel) == 8 and {p['categorie'] for p in sel} == {'t', 'v', 'e', 'm', 's'}
-    assert sel == [p for p in faux if p in sel]
-    assert [p['slug'] for p in sel][:3] == ['a0', 'a1', 'a2']
+def test_selection_regle(monkeypatch):
+    faux = [{'slug': s, 'categorie': 't', 'marque': s.split('-')[0]} for s in
+            ['augment-x', 'iw-1', 'iw-2', 'iw-3', 'ew-1', 'ew-2', 'augment-y', 'autre-1']]
+    monkeypatch.setattr(accueil, 'meilleures_ventes', lambda: {'iw': ['iw-1', 'iw-2', 'iw-3', 'absent'], 'ew': ['ew-1', 'ew-2']})
+    monkeypatch.setattr(accueil, 'AUGMENT_ACCUEIL', ['augment-x', 'augment-y'])
+    sel = [p['slug'] for p in accueil.selection(faux, n=8)]
+    assert sel == ['iw-1', 'ew-1', 'iw-2', 'augment-x', 'ew-2', 'iw-3', 'augment-y', 'autre-1']
 
 
 def test_liens_vers_les_rubriques():
@@ -138,17 +145,16 @@ def test_style_sobre_sans_fleche_ni_surtitre_ni_point_final():
 
 
 def test_bloc_conseils_repris_sans_louer_ou_acheter():
-    """Bloc des guides repris de la page Augment, sauf la carte « louer ou acheter » (remplacée par le guide batterie)
-    et l'intro « Location ou achat » : l'angle louer/acheter reste sur la page Augment."""
+    """Bloc des guides repris de la page Augment, sans la carte « louer ou acheter » (remplacée par le guide batterie) ni l'intro
+    « Location ou achat » ; lot N : deux guides seulement (GUIDES_RETIRES_ACCUEIL sortent), sur deux colonnes."""
     _, m = _page()
     bloc = absolutise(re.search(r'<section class="section section--white hconseils".*?</section>', _source(), re.S).group(0), '/')
     assert accueil.GUIDE_RETIRE in bloc                       # la page Augment garde la carte
-    attendu = re.sub(r'<li class="hcard"><a href="/conseils/%s">.*?</li>' % accueil.GUIDE_RETIRE,
-                     lambda x: accueil.carte_guide(accueil.GUIDE_ACCUEIL), bloc, count=1, flags=re.S).replace(*accueil.INTRO_GUIDES)
-    assert attendu in m
-    assert accueil.GUIDE_RETIRE not in m and accueil.INTRO_GUIDES[0] not in m
-    assert m.count('class="hcard"') == bloc.count('class="hcard"')
+    assert accueil.GUIDE_RETIRE not in m and accueil.INTRO_GUIDES[0] not in m and accueil.INTRO_GUIDES[1] in m
+    assert m.count('class="hcard"') == 2 and 'class="hcards hcards--2"' in m
     assert 'href="/conseils/%s"' % accueil.GUIDE_ACCUEIL in m
+    for slug in accueil.GUIDES_RETIRES_ACCUEIL:
+        assert 'href="/conseils/%s"' % slug not in m
 
 
 def test_faq_generale_lisible_par_set_domain(monkeypatch):

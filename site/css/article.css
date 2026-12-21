@@ -395,6 +395,10 @@
 .cat__modeles > .cat__bloc { margin-top: 0; }
 .cat__modeles > .cat__bloc[hidden] { display: none; }
 .cat__bloc { margin-top: clamp(40px, 5vw, 56px); }
+/* Lot N : intertitres des groupes (Trottinettes urbaines…) bien visibles, avec le nombre de modèles. */
+.cat__bloc > h2.cat__groupe { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 22px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+.cat__groupe-n { font-family: var(--f-body, inherit); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .cat__filtres + .cat__bloc { margin-top: clamp(28px, 3.4vw, 40px); }
 .cat__table td { vertical-align: middle; }
 .cat__table th a { color: var(--ink); }

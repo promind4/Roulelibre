@@ -22,7 +22,9 @@ from versions import remplacer_versions
 
 SOURCE = 'location-trottinette-electrique.html'
 TITRE = 'Trottinette électrique : bien choisir son modèle, comparatif et prix | Roulelibre'
-MAX_SELECTION = 8
+MAX_SELECTION = 12
+# Modèles Augment gardés dans la sélection de l'accueil (pas l'Agaru Ultra), intercalés entre les meilleures ventes.
+AUGMENT_ACCUEIL = ['agaru-smart', 'circular-210-super', 'e-scooter-360']
 # Encarts des catégories : (page de categories.py, libellé, image) ; le nombre de modèles vient du filtre de categories.PAGES.
 # Images PROVISOIRES (lot F, en attendant les visuels dédiés) : photo du site ('photo', fichier de img/) ou photo de catalogue
 # d'un modèle de la catégorie ('produit', slug ; repli sur le premier modèle de la catégorie si ce slug n'y est plus).
@@ -76,19 +78,33 @@ def description(produits):
     return 'Comparez les trottinettes électriques %s%s. Prix, autonomie et conseils pour choisir.' % (noms_marques(produits), autres)
 
 
+def meilleures_ventes():
+    """Classement « meilleures ventes » relevé chez chaque marchand (tools/data/meilleures_ventes.json), par marque."""
+    import json
+    d = json.load(io.open(S + 'tools/data/meilleures_ventes.json', encoding='utf-8'))
+    return {k: v for k, v in d.items() if not k.startswith('_')}
+
+
 def selection(produits, n=MAX_SELECTION):
-    """Sélection courte de l'accueil : le premier modèle de chaque catégorie, complétée dans l'ordre du catalogue
-    jusqu'à n modèles, puis remise dans l'ordre du catalogue."""
+    """Sélection de l'accueil (décision de l'éditeur, 21/12/2026) : les meilleures ventes des marchands, une marque après l'autre
+    (rang 1 de chaque marque, puis rang 2…), avec les modèles Augment retenus (AUGMENT_ACCUEIL) intercalés tous les 4 modèles.
+    Repli sur l'ordre du catalogue si le classement manque."""
+    par_slug = {p['slug']: p for p in produits}
+    rangs = [[par_slug[s] for s in liste if s in par_slug] for liste in meilleures_ventes().values()]
+    ventes = [r[i] for i in range(max([len(r) for r in rangs] or [0])) for r in rangs if i < len(r)]
+    augment = [par_slug[s] for s in AUGMENT_ACCUEIL if s in par_slug]
     choisis = []
-    for p in produits:
-        if p['categorie'] not in {x['categorie'] for x in choisis}:
-            choisis.append(p)
+    while len(choisis) < n and (ventes or augment):
+        if augment and len(choisis) % 4 == 3 or not ventes:
+            choisis.append(augment.pop(0))
+        else:
+            choisis.append(ventes.pop(0))
     for p in produits:
         if len(choisis) >= n:
             break
         if p not in choisis:
             choisis.append(p)
-    return [p for p in produits if p in choisis][:n]
+    return choisis[:n]
 
 
 def tete(src, produits):
@@ -212,8 +228,9 @@ def videos(src):
 # « louer ou acheter » y est remplacée par celle d'un guide qui vaut pour toutes les marques.
 GUIDE_RETIRE = 'louer-ou-acheter-trottinette-electrique'
 GUIDE_ACCUEIL = 'batterie-trottinette-electrique-duree-de-vie'
+GUIDES_RETIRES_ACCUEIL = ['forfait-mobilites-durables-trottinette-electrique']
 INTRO_GUIDES = ('Location ou achat, règles et assurance, impact sur la planète&nbsp;:',
-                'Règles et assurance, batterie, impact sur la planète&nbsp;:')
+                'Règles et assurance, batterie&nbsp;:')
 
 
 def carte_guide(slug):
@@ -231,6 +248,10 @@ def conseils(src):
     carte = re.search(r'<li class="hcard"><a href="/conseils/%s">.*?</li>' % GUIDE_RETIRE, bloc, re.S)
     if carte:
         bloc = bloc.replace(carte.group(0), carte_guide(GUIDE_ACCUEIL), 1)
+    # Deux guides seulement sur l'accueil (décision de l'éditeur, 21/12/2026) : GUIDES_RETIRES_ACCUEIL sortent du bloc.
+    for slug in GUIDES_RETIRES_ACCUEIL:
+        bloc = re.sub(r'<li class="hcard"><a href="/conseils/%s">.*?</li>' % slug, '', bloc, count=1, flags=re.S)
+    bloc = bloc.replace('class="hcards"', 'class="hcards hcards--2"', 1)
     bloc = bloc.replace(*INTRO_GUIDES)
     return '<!-- ============================== GUIDES (repris de la page Augment) ============================== -->\n  ' + bloc
 

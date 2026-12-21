@@ -144,8 +144,8 @@ def pied():
       </a>
       <p class="footer__about">Site éditorial qui compare des trottinettes, vélos et scooters électriques de plusieurs marques vendus en France.</p>
     </div>
-    <div>
-      <h4>Catalogue</h4>
+    <details class="footer__col" open data-pied>
+      <summary><h4>Catalogue</h4></summary>
       <ul>
         <li><a href="/catalogue">Tout le catalogue</a></li>
         <li><a href="/trottinettes">Toutes les trottinettes</a></li>
@@ -155,9 +155,9 @@ def pied():
         <li><a href="/enfants">Enfants</a></li>
         <li><a href="/scooters-electriques">Scooters électriques</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Le site</h4>
+    </details>
+    <details class="footer__col" open data-pied>
+      <summary><h4>Le site</h4></summary>
       <ul>
         <li><a href="/location-trottinette-electrique">Gamme Augment</a></li>
         <li><a href="/comparateur">Comparatif Augment</a></li>
@@ -169,9 +169,9 @@ def pied():
         <li><a href="/conseils/trottinette-electrique-assurance-reglementation">Assurance et réglementation</a></li>
         <li><a href="/videos">Nos vidéos</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Informations légales</h4>
+    </details>
+    <details class="footer__col" open data-pied>
+      <summary><h4>Informations légales</h4></summary>
       <ul>
         <li><a href="/a-propos">Qui sommes-nous</a></li>
         <li><a href="/mentions-legales">Mentions légales</a></li>
@@ -180,15 +180,15 @@ def pied():
         <li><a href="/a-propos#financement">Liens commerciaux</a></li>
         <li><button class="linklike" type="button" data-cookie-open>Gestion des cookies</button></li>
       </ul>
-    </div>
-    <div>
-      <h4>Sources</h4>
+    </details>
+    <details class="footer__col" open data-pied>
+      <summary><h4>Sources</h4></summary>
       <ul>
         <li>Fiches des fabricants</li>
         <li>Prix relevés chez les marchands</li>
         <li>service-public.fr</li>
       </ul>
-    </div>
+    </details>
   </div>
   <div class="wrap footer__legal">
     <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel et Elekwheels sont des marques de leurs propriétaires respectifs.</p>

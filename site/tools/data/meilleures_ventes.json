@@ -1,0 +1,7 @@
+{
+  "_source": "Tri « meilleures ventes » des boutiques (collections/all?sort_by=best-selling), relevé le 21/12/2026 dans le navigateur. Rang = position du premier produit du modèle dans la liste (accessoires ignorés ; plusieurs annonces d'un même modèle : la mieux placée).",
+  "isinwheel": ["isinwheel-s9max", "isinwheel-gt2", "isinwheel-s9", "isinwheel-gt1", "isinwheel-d1-plus", "isinwheel-gt4", "isinwheel-h7pro",
+                "isinwheel-s4", "isinwheel-m60", "isinwheel-mini", "isinwheel-eb3", "isinwheel-gt1-dual", "isinwheel-u4", "isinwheel-minispider",
+                "isinwheel-eb1s", "isinwheel-ucitys", "isinwheel-landturbo-pro"],
+  "elekwheels": ["elekwheels-e7", "elekwheels-e3", "elekwheels-c1", "elekwheels-c2", "elekwheels-c3", "elekwheels-e6x"]
+}

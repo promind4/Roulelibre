@@ -33,8 +33,8 @@
   --f-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  --wrap: 1320px;
-  --gutter: clamp(16px, 4vw, 48px);
+  --wrap: 1440px;
+  --gutter: clamp(14px, 2.6vw, 36px);
   --radius: 14px;
   --radius-lg: 22px;
   --shadow: 0 1px 0 rgba(18,20,18,.04), 0 12px 32px -12px rgba(18,20,18,.18);
@@ -296,6 +296,21 @@ h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
 .footer__badge { display: inline-flex; align-self: start; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .04em; color: var(--white); border: 1px solid #3A3D3A; border-radius: 999px; padding: 6px 12px; }
 @media (max-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } .footer__top > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .footer__top { grid-template-columns: 1fr; } }
+/* Colonnes du pied : <details> ouverts (sans JS, tout reste visible) ; sur mobile, main.js les replie et chaque titre ouvre sa liste. */
+.footer__col > summary { list-style: none; }
+.footer__col > summary::-webkit-details-marker { display: none; }
+@media (min-width: 721px) { .footer__col > summary { pointer-events: none; } }
+@media (max-width: 720px) {
+  .footer__top { gap: 0; padding-block: 48px 24px; }
+  .footer__top > :first-child { margin-bottom: 20px; }
+  .footer__col { border-top: 1px solid #2A2D2A; }
+  .footer__col:last-child { border-bottom: 1px solid #2A2D2A; }
+  .footer__col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; }
+  .footer__col > summary h4 { margin: 0; font-size: 15px; color: #E7E8E3; }
+  .footer__col > summary::after { content: "+"; font-size: 22px; line-height: 1; color: #8E918A; transition: transform .2s var(--ease); }
+  .footer__col[open] > summary::after { transform: rotate(45deg); }
+  .footer__col > ul { padding-bottom: 14px; }
+}
 
 /* ---------- Cookies ---------- */
 .cookie {
@@ -516,3 +531,14 @@ h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
 .nouveau-modele__t { margin: 0 0 6px; font-size: clamp(19px, 1.8vw, 23px); font-weight: 700; color: var(--ink, #121412); line-height: 1.2; }
 .nouveau-modele p { margin-bottom: 10px; }
 @media (max-width: 640px) { .nouveau-modele { grid-template-columns: 1fr; } }
+
+/* Flèches des rangées qui défilent (data-defile, main.js) : accueil et univers des pages de marque ; masquées aux extrémités. */
+.defile { position: relative; }
+.defile__fleche { position: absolute; top: 38%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line-soft); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer;
+  box-shadow: 0 8px 22px -12px rgba(18,20,18,.45); }
+.defile__fleche:hover { border-color: var(--ink); }
+.defile__fleche[disabled] { opacity: 0; pointer-events: none; }
+.defile__fleche--prec { left: -18px; }
+.defile__fleche--suiv { right: -18px; }
+@media (max-width: 760px) { .defile__fleche--prec { left: 6px; } .defile__fleche--suiv { right: 6px; } }

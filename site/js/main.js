@@ -479,3 +479,13 @@ document.querySelectorAll('[data-filtres]').forEach(function (barre) {
     });
   });
 });
+
+// Pied de page (lot N) : colonnes en <details> ouverts ; sur mobile, repliées en accordéon (un titre ouvre sa liste), rouvertes sur grand écran.
+(function () {
+  var cols = document.querySelectorAll('[data-pied]');
+  if (!cols.length || !window.matchMedia) return;
+  var mq = window.matchMedia('(max-width: 720px)');
+  function maj() { cols.forEach(function (d) { d.open = !mq.matches; }); }
+  maj();
+  if (mq.addEventListener) mq.addEventListener('change', maj); else if (mq.addListener) mq.addListener(maj);
+})();

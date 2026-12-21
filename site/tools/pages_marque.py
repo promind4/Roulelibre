@@ -55,7 +55,13 @@ def univers(t, groupes):
                       % (g, img.replace('.webp', '-400.webp') if len(tuiles) and False else img, typo(lib), n, 's' if n > 1 else ''))
     if len(tuiles) < 2:
         return ''
-    return ('<nav class="mq-univers mq-univers--%d" aria-label="Univers de la marque"><ul>%s</ul></nav>' % (len(tuiles), ''.join(tuiles)))
+    # Sur mobile, la rangée défile : flèches du carrousel de l'accueil (main.js, data-defile), masquées quand tout est visible.
+    fl = ('<button class="defile__fleche defile__fleche--%s" type="button" data-defile-%s aria-label="%s">'
+          '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+          'stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg></button>')
+    return ('<nav class="mq-univers mq-univers--%d defile" aria-label="Univers de la marque" data-defile>%s<ul data-defile-piste>%s</ul>%s</nav>'
+            % (len(tuiles), fl % ('prec', 'prec', 'Univers précédents', 'm15 18-6-6 6-6'), ''.join(tuiles),
+               fl % ('suiv', 'suiv', 'Univers suivants', 'm9 18 6-6-6-6')))
 
 
 def campagne(marque, t):

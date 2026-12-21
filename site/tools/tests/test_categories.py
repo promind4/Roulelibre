@@ -108,7 +108,7 @@ def test_fil_ariane():
 def test_enfants_sous_deux_intertitres():
     d = _gen()
     m = _main(d, 'enfants/index.html')[1]
-    titres = re.findall(r'<h2 id="g-[^"]+">(.*?)</h2>', m)
+    titres = re.findall(r'<h2 id="g-[^"]+" class="cat__groupe">(.*?) <span class="cat__groupe-n">\d+ modèles?</span></h2>', m)
     assert titres == ['Trottinettes électriques pour enfant', 'Motos électriques pour enfant']
     trot, moto = m.split('id="g-trottinette-enfant"')[1].split('id="g-moto-enfant"')
     assert all(url_fiche(p) in trot for p in P if p['categorie'] == 'trottinette-enfant')
@@ -163,7 +163,7 @@ def test_page_isinwheel():
     h, m = _main(d, 'marques/isinwheel.html')
     assert 'bridés à 25' not in m                          # des modèles isinwheel dépassent 25 km/h
     modeles = m.split('id="modeles"', 1)[1]
-    titres = re.findall(r'<h2 id="g-[^"]+">(.*?)</h2>', modeles)
+    titres = re.findall(r'<h2 id="g-[^"]+" class="cat__groupe">(.*?) <span class="cat__groupe-n">\d+ modèles?</span></h2>', modeles)
     assert titres[:2] == ['Trottinettes urbaines', 'Trottinettes tout-terrain'] and 'Vélos électriques' in titres
     assert m.count('rel="sponsored noopener"') == 3                  # lot M : bouton vers la boutique + 2 créatives AWIN
     assert m.count('href="https://www.awin1.com/cread.php?s=') == 2
