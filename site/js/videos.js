@@ -149,6 +149,13 @@
   if (!lists.length) return;
   lists.forEach(function (ul) {
     var m = ul.getAttribute('data-videos'), max = +ul.getAttribute('data-max') || Infinity, n = 0;
+    if (m && m.slice(-1) === '*') {        // « marque-* » : vidéos de tous les modèles de la marque, en français d'abord (pages de marque)
+      var pre = m.slice(0, -1);
+      var sel = VIDEOS.map(function (v, i) { return [v, i]; }).filter(function (x) { return x[0].model.indexOf(pre) === 0; });
+      sel.sort(function (a, b) { return (b[0].lang === 'Français') - (a[0].lang === 'Français') || a[1] - b[1]; });
+      ul.innerHTML = sel.slice(0, max).map(function (x) { return card(x[0], x[1]); }).join('');
+      return;
+    }
     ul.innerHTML = VIDEOS.map(function (v, i) { return (!m || v.model === m) && n++ < max ? card(v, i) : ''; }).join('');
   });
 

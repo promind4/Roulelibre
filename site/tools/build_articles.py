@@ -67,6 +67,16 @@ for _a in ARTICLES:
         _e['maj'], _e['empreinte'] = MAJ, _h
 
 def esc(s): return s.replace('&', '&amp;').replace('"', '&quot;')
+
+# Sources pointant vers la boutique d'un marchand partenaire : lien de suivi AWIN (rel="sponsored"), comme partout ailleurs (lot M).
+from catalogue import marques, url_affiliee
+HOTES = {mq['vendeur']['url'].split('//', 1)[1].split('/', 1)[0].replace('www.', ''): cle for cle, mq in marques().items()}
+
+def source(titre, url):
+    hote = url.split('//', 1)[-1].split('/', 1)[0].replace('www.', '')
+    if hote in HOTES and 'awin1.com' not in url:
+        return '<li><a href="%s" target="_blank" rel="sponsored noopener" data-marque="%s">%s</a></li>' % (url_affiliee(HOTES[hote], url), HOTES[hote], titre)
+    return '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (url, titre)
 def txt(h): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h).replace('&nbsp;', ' ').replace('&amp;', '&')).strip()
 
 def umami_tag():
@@ -164,7 +174,7 @@ for a in ARTICLES:
                  plus=a.get('plus') or ('À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif de la gamme Augment</a>, les fiches <a href="%s">Agaru Ultra</a>, <a href="%s">Agaru Smart</a>, <a href="%s">Circular 210 Super</a> et <a href="%s">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.'
                                        % (FICHE['agaru-ultra'], FICHE['agaru-smart'], FICHE['circular-210-super'], FICHE['e-scooter-360'])),
                  faq=''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>' % (q.replace(' ?', '&nbsp;?'), r) for q, r in a['faq']),
-                 sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, t) for t, u in a['sources']),
+                 sources=''.join(source(t, u) for t, u in a['sources']),
                  lies=''.join(carte(BY[s], small=True) for s in a['lies'] if s in BY))
     html = page_head(a['titre_seo'], a['description'], seo_block(url, a['titre_seo'], a['description'], img_url, 'article', ld)) + absolutise(main, '/conseils/') + foot
     os.makedirs(ROOT + 'conseils', exist_ok=True)

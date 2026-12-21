@@ -59,7 +59,8 @@ GROUPES = {
            ('moto-enfant', 'Motos électriques pour enfant', lambda p: p['categorie'] == 'moto-enfant'),
            ('scooter', 'Scooters électriques', lambda p: p['categorie'] == 'scooter')],
 }
-GROUPES[ELEK] = GROUPES[ISIN]
+GROUPES[ELEK] = [('velo-ville', 'Vélos de ville', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'urbaine'),
+                 ('velo-gros-pneus', 'Vélos à gros pneus', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'tout-terrain')]
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {
     'comparatif-trottinettes.html': [], 'comparatif-velos.html': [],
@@ -155,7 +156,8 @@ def grille(produits):
 # Sans JS, la barre reste masquée (attribut hidden) et tous les modèles restent visibles, groupés par catégorie.
 FILTRES_MARQUE = [('urbaine', 'Trottinettes urbaines', ('urbaine',)), ('tout-terrain', 'Trottinettes tout-terrain', ('tout-terrain',)),
                   ('scooter', 'Scooters électriques', ('scooter',)), ('velo', 'Vélos électriques', ('velo',)),
-                  ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant'))]
+                  ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant')),
+                  ('velo-ville', 'Vélos de ville', ('velo-ville',)), ('velo-gros-pneus', 'Vélos à gros pneus', ('velo-gros-pneus',))]
 FILTRABLES = (CAT, ISIN, ELEK)        # pages à boutons de filtre (les autres : liens vers les pages de catégorie)
 
 
@@ -262,22 +264,6 @@ def entete_marque(marque):
     return '<div class="cat__marque">%s</div>' % (lien_partenaire(racine, 'Voir %s' % site, classe='btn btn--ghost'))
 
 
-def mosaique(chemin, produits):
-    """Quatre photos d'ambiance de la marque (textes_structure, clé « mosaique »), chacune menant à la fiche du modèle (lot L)."""
-    par_slug = {p['slug']: p for p in produits}
-    tuiles = ''.join('<li><a href="%s"><img src="/img/%s" width="600" height="600" alt="%s" loading="eager"></a></li>'
-                     % (url_fiche(par_slug[s]), img, esc(par_slug[s]['nom']))
-                     for s, img in textes(chemin).get('mosaique', []) if s in par_slug)
-    return '<ul class="cat__mosaique" aria-label="Quelques modèles de la marque">%s</ul>' % tuiles if tuiles else ''
-
-
-def atouts_marque(marque):
-    """Conditions du marchand (marques.json, sourcées) en 4 mentions, comme l'encadré des fiches."""
-    s = marques()[marque].get('service', [])
-    return ('<ul class="fiche__service cat__atouts" aria-label="Conditions du marchand">%s</ul>'
-            % ''.join('<li><strong>%s</strong> %s</li>' % (typo(x['titre']), typo(x['texte'])) for x in s)) if s else ''
-
-
 def prix_tri(p):
     o = offre(p)
     return (o['achat'] or (o['mensuel_min'] or 0) * 24) if o else 10 ** 9
@@ -318,25 +304,40 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
     blocs += [texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
               faq(chemin), voir_aussi(chemin, produits)]
     marque = PAGES_MARQUE.get(chemin)
+    if marque:
+        import pages_marque as M
+        nb = {u: len([p for p in produits if f(p)]) for u, lib, f in GROUPES[chemin]}
+        main = '''<main id="contenu">
+  <article class="cat mq">
+    <div class="wrap">
+      %(fil)s
+      %(hero)s
+      %(univers)s
+      %(campagne)s
+      %(catalogue)s
+      %(clients)s
+      %(videos)s
+      %(conditions)s
+      %(fin)s
+    </div>
+  </article>
+</main>''' % dict(fil=fil(chemin, libelle), hero=M.hero(marque, t, produits), univers=M.univers(t, nb), campagne=M.campagne(marque, t),
+                  catalogue=cartes(chemin, produits), clients=M.clients(marque, produits), videos=M.videos(marque),
+                  conditions=M.conditions(marque), fin=chr(10).join(b for b in (faq(chemin), voir_aussi(chemin, produits)) if b))
+        ecrire(dossier, chemin, head, main, foot)
+        return
     main = '''<main id="contenu">
   <article class="cat">
     <div class="wrap">
       %(fil)s
-      <header class="cat__head%(cls)s">
-        <div class="cat__head-texte">
+      <header class="cat__head">
         <h1>%(h1)s</h1>
         <p class="art__chapo">%(chapo)s</p>
-        %(atouts)s
-        %(marque)s
-        </div>
-        %(mosaique)s
       </header>
       %(blocs)s
     </div>
   </article>
-</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']), cls=' cat__head--marque' if marque else '',
-                  atouts=atouts_marque(marque) if marque else '', mosaique=mosaique(chemin, produits) if marque else '',
-                  marque=entete_marque(marque) if marque else '', blocs='\n      '.join(b for b in blocs if b))
+</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']), blocs=(chr(10) + '      ').join(b for b in blocs if b))
     ecrire(dossier, chemin, head, main, foot)
 
 

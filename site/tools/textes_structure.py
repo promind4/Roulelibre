@@ -276,9 +276,14 @@ ISINWHEEL = {
     # marques.json vendeur isinwheel.fr ; CAT categories des modèles isinwheel (trottinette, velo, trottinette-enfant, moto-enfant)
     'chapo': 'Trottinettes, vélos électriques et véhicules pour enfant de la marque isinwheel, vendus en France sur '
              'isinwheel.fr.',
-    # photos d'ambiance des fiches du marchand (lot L) : (modèle, image) ; un tour d'horizon du catalogue en 4 images
-    'mosaique': [('isinwheel-s9max', 'produits/isinwheel-s9max-g2.webp'), ('isinwheel-eb8', 'produits/isinwheel-eb8-g4.webp'),
-                 ('isinwheel-gt2', 'produits/isinwheel-gt2-g2.webp'), ('isinwheel-a12', 'produits/isinwheel-a12-g3.webp')],
+    # page de marque (lot M) : photo d'ambiance du bandeau, univers (groupe, libellé, photo), créatives AWIN (id dans bannieres_isinwheel.json)
+    'hero': ('produits/isinwheel-s9-g10.webp', 'Un homme casqué roule en trottinette électrique isinwheel devant un château'),
+    'univers': [('urbaine', 'Trottinettes urbaines', 'produits/isinwheel-s9max-g2.webp'),
+                ('tout-terrain', 'Trottinettes tout-terrain', 'produits/isinwheel-gt2-g2.webp'),
+                ('velo', 'Vélos électriques', 'produits/isinwheel-u4-g3.webp'),
+                ('trottinette-enfant', 'Enfants', 'produits/isinwheel-a12-g2.webp'),
+                ('scooter', 'Scooter électrique', 'produits/isinwheel-h7pro-g7.webp')],
+    'campagne': [3444993, 3444994],
     'texte': [],
     'faq': [
         # marques.json ; AVI « livraison gratuite en France » ; fiches « Le prix affiché par isinwheel.fr au moment de la commande fait foi »
@@ -298,8 +303,10 @@ ELEKWHEELS = {
     'h1': 'Elekwheels : tous les modèles',
     # releve_elekwheels.json (fiches /fr du 20/12/2026) : 6 vélos, 250 W, 25 km/h ; marques.json service (politiques d'expédition et de retour)
     'chapo': 'Vélos électriques urbains et à gros pneus de la marque Elekwheels, vendus sur elekwheels.com et expédiés depuis l’Union européenne.',
-    'mosaique': [('elekwheels-c1', 'produits/elekwheels-c1-g1.webp'), ('elekwheels-c2', 'produits/elekwheels-c2-g1.webp'),
-                 ('elekwheels-e6x', 'produits/elekwheels-e6x-g2.webp'), ('elekwheels-e3', 'produits/elekwheels-e3-g2.webp')],
+    'hero': ('produits/elekwheels-c1-g1.webp', 'Une cycliste roule en ville sur un vélo électrique Elekwheels C1'),
+    'univers': [('velo-ville', 'Vélos de ville', 'produits/elekwheels-c3-g1.webp'),
+                ('velo-gros-pneus', 'Vélos à gros pneus', 'produits/elekwheels-e6x-g2.webp')],
+    'campagne': [],
     'texte': [],
     'faq': [
         # marques.json service : « France 2 à 5 jours ouvrés 3 à 7 jours ouvrés Gratuit » ; « 80 € de frais d'expédition + frais de remise en stock de 10 % »

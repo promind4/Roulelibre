@@ -165,13 +165,16 @@ def test_page_isinwheel():
     modeles = m.split('id="modeles"', 1)[1]
     titres = re.findall(r'<h2 id="g-[^"]+">(.*?)</h2>', modeles)
     assert titres[:2] == ['Trottinettes urbaines', 'Trottinettes tout-terrain'] and 'Vélos électriques' in titres
-    assert m.count('rel="sponsored noopener"') == 1
+    assert m.count('rel="sponsored noopener"') == 3                  # lot M : bouton vers la boutique + 2 créatives AWIN
+    assert m.count('href="https://www.awin1.com/cread.php?s=') == 2
     assert 'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>', m).group(0) or \
         'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>.*?</a>', m, re.S).group(0)
     assert marques()['isinwheel']['awinmid']
     assert 'cat__essentiel' not in m                      # plus de puces (lot F)
-    avant = m.split('id="modeles"', 1)[0]                 # lot L : en-tête illustré = conditions du marchand + mosaïque de 4 photos liées aux fiches
-    assert 'cat__atouts' in avant and 'Livraison gratuite' in avant and avant.count('<li><a href="/') == 4 and 'cat__mosaique' in avant
+    avant = m.split('id="modeles"', 1)[0]                 # lot M : bandeau, univers (5 tuiles vers les groupes), créatives
+    assert 'class="mq-hero"' in avant and avant.count('class="mq-univers__tuile" href="#g-') == 5 and 'class="mq-campagne"' in avant
+    apres = m.split('id="modeles"', 1)[1]
+    assert 'class="mq-clients"' in apres and apres.count('#avis"><img') % 6 == 0 and 'Livraison gratuite' in apres
     assert 'id="faq-t"' in m
 
 
