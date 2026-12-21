@@ -10,7 +10,42 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-m60.webp", "galerie": ["produits/isinwheel-m60-g1.webp", "produits/isinwheel-m60-g2.webp", "produits/isinwheel-m60-g3.webp", "produits/isinwheel-m60-g4.webp", "produits/isinwheel-m60-g5.webp", "produits/isinwheel-m60-g6.webp", "produits/isinwheel-m60-g7.webp", "produits/isinwheel-m60-g8.webp", "produits/isinwheel-m60-g9.webp", "produits/isinwheel-m60-g10.webp", "produits/isinwheel-m60-g11.webp", "produits/isinwheel-m60-g12.webp", "produits/isinwheel-m60-g13.webp", "produits/isinwheel-m60-g14.webp", "produits/isinwheel-m60-g15.webp", "produits/isinwheel-m60-g16.webp", "produits/isinwheel-m60-g17.webp", "produits/isinwheel-m60-g18.webp", "produits/isinwheel-m60-g19.webp", "produits/isinwheel-m60-g20.webp", "produits/isinwheel-m60-g21.webp", "produits/isinwheel-m60-g22.webp", "produits/isinwheel-m60-g23.webp", "produits/isinwheel-m60-g24.webp", "produits/isinwheel-m60-g25.webp", "produits/isinwheel-m60-g26.webp", "produits/isinwheel-m60-g27.webp", "produits/isinwheel-m60-g28.webp", "produits/isinwheel-m60-g29.webp", "produits/isinwheel-m60-g30.webp", "produits/isinwheel-m60-g31.webp", "produits/isinwheel-m60-g32.webp", "produits/isinwheel-m60-g33.webp"],
+ "image": "produits/isinwheel-m60.webp",
+ "galerie": [
+  "produits/isinwheel-m60-g1.webp",
+  "produits/isinwheel-m60-g2.webp",
+  "produits/isinwheel-m60-g3.webp",
+  "produits/isinwheel-m60-g4.webp",
+  "produits/isinwheel-m60-g5.webp",
+  "produits/isinwheel-m60-g6.webp",
+  "produits/isinwheel-m60-g7.webp",
+  "produits/isinwheel-m60-g8.webp",
+  "produits/isinwheel-m60-g9.webp",
+  "produits/isinwheel-m60-g10.webp",
+  "produits/isinwheel-m60-g11.webp",
+  "produits/isinwheel-m60-g12.webp",
+  "produits/isinwheel-m60-g13.webp",
+  "produits/isinwheel-m60-g14.webp",
+  "produits/isinwheel-m60-g15.webp",
+  "produits/isinwheel-m60-g16.webp",
+  "produits/isinwheel-m60-g17.webp",
+  "produits/isinwheel-m60-g18.webp",
+  "produits/isinwheel-m60-g19.webp",
+  "produits/isinwheel-m60-g20.webp",
+  "produits/isinwheel-m60-g21.webp",
+  "produits/isinwheel-m60-g22.webp",
+  "produits/isinwheel-m60-g23.webp",
+  "produits/isinwheel-m60-g24.webp",
+  "produits/isinwheel-m60-g25.webp",
+  "produits/isinwheel-m60-g26.webp",
+  "produits/isinwheel-m60-g27.webp",
+  "produits/isinwheel-m60-g28.webp",
+  "produits/isinwheel-m60-g29.webp",
+  "produits/isinwheel-m60-g30.webp",
+  "produits/isinwheel-m60-g31.webp",
+  "produits/isinwheel-m60-g32.webp",
+  "produits/isinwheel-m60-g33.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1093F3E6-BD09-4ad0-9BB3-15EFE423AA41.png?v=1748413242",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -73,5 +108,56 @@
   "Pneus de 26 × 4 pouces",
   "Fourche à suspension hydraulique et selle amortissante",
   "Batterie amovible 48 V 13 Ah"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris foncé",
+      "image": "produits/isinwheel-m60-g1.webp"
+     },
+     {
+      "nom": "Bleu clair",
+      "image": "produits/isinwheel-m60-g2.webp"
+     },
+     {
+      "nom": "Blanc",
+      "image": "produits/isinwheel-m60-g17.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 52285583163760,
+    "opts": {
+     "Couleur": "Gris foncé"
+    },
+    "prix": 95899,
+    "dispo": true,
+    "img": "produits/isinwheel-m60-g1.webp"
+   },
+   {
+    "id": 52285583196528,
+    "opts": {
+     "Couleur": "Bleu clair"
+    },
+    "prix": 95899,
+    "dispo": true,
+    "img": "produits/isinwheel-m60-g2.webp"
+   },
+   {
+    "id": 52326812778864,
+    "opts": {
+     "Couleur": "Blanc"
+    },
+    "prix": 89899,
+    "dispo": false,
+    "img": "produits/isinwheel-m60-g17.webp"
+   }
+  ],
+  "images": {}
+ }
 }

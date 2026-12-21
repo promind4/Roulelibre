@@ -10,7 +10,25 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-u4.webp", "galerie": ["produits/isinwheel-u4-g1.webp", "produits/isinwheel-u4-g2.webp", "produits/isinwheel-u4-g3.webp", "produits/isinwheel-u4-g4.webp", "produits/isinwheel-u4-g5.webp", "produits/isinwheel-u4-g6.webp", "produits/isinwheel-u4-g7.webp", "produits/isinwheel-u4-g8.webp", "produits/isinwheel-u4-g9.webp", "produits/isinwheel-u4-g10.webp", "produits/isinwheel-u4-g11.webp", "produits/isinwheel-u4-g12.webp", "produits/isinwheel-u4-g13.webp", "produits/isinwheel-u4-g14.webp", "produits/isinwheel-u4-g15.webp", "produits/isinwheel-u4-g16.webp"],
+ "image": "produits/isinwheel-u4.webp",
+ "galerie": [
+  "produits/isinwheel-u4-g1.webp",
+  "produits/isinwheel-u4-g2.webp",
+  "produits/isinwheel-u4-g3.webp",
+  "produits/isinwheel-u4-g4.webp",
+  "produits/isinwheel-u4-g5.webp",
+  "produits/isinwheel-u4-g6.webp",
+  "produits/isinwheel-u4-g7.webp",
+  "produits/isinwheel-u4-g8.webp",
+  "produits/isinwheel-u4-g9.webp",
+  "produits/isinwheel-u4-g10.webp",
+  "produits/isinwheel-u4-g11.webp",
+  "produits/isinwheel-u4-g12.webp",
+  "produits/isinwheel-u4-g13.webp",
+  "produits/isinwheel-u4-g14.webp",
+  "produits/isinwheel-u4-g15.webp",
+  "produits/isinwheel-u4-g16.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/1_4cfcb74b-b667-49bc-8832-9ac7044dbfca.jpg?v=1752220296",
  "image_marchand_l": 1500,
  "image_marchand_h": 1500,
@@ -72,5 +90,43 @@
   "Cadre pliable et batterie amovible",
   "Suspension et freins à disque",
   "Selle réglable de 74 à 92 cm du sol"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/isinwheel-u4-g1.webp"
+     },
+     {
+      "nom": "Blanc",
+      "image": "produits/isinwheel-u4-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 51638131523952,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 55899,
+    "dispo": true,
+    "img": "produits/isinwheel-u4-g1.webp"
+   },
+   {
+    "id": 52321453474160,
+    "opts": {
+     "Couleur": "Blanc"
+    },
+    "prix": 55899,
+    "dispo": false,
+    "img": "produits/isinwheel-u4-g2.webp"
+   }
+  ],
+  "images": {}
+ }
 }

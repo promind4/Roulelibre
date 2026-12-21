@@ -10,7 +10,28 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-a12.webp", "galerie": ["produits/isinwheel-a12-g1.webp", "produits/isinwheel-a12-g2.webp", "produits/isinwheel-a12-g3.webp", "produits/isinwheel-a12-g4.webp", "produits/isinwheel-a12-g5.webp", "produits/isinwheel-a12-g6.webp", "produits/isinwheel-a12-g7.webp", "produits/isinwheel-a12-g8.webp", "produits/isinwheel-a12-g9.webp", "produits/isinwheel-a12-g10.webp", "produits/isinwheel-a12-g11.webp", "produits/isinwheel-a12-g12.webp", "produits/isinwheel-a12-g13.webp", "produits/isinwheel-a12-g14.webp", "produits/isinwheel-a12-g15.webp", "produits/isinwheel-a12-g16.webp", "produits/isinwheel-a12-g17.webp", "produits/isinwheel-a12-g18.webp", "produits/isinwheel-a12-g19.webp"],
+ "image": "produits/isinwheel-a12.webp",
+ "galerie": [
+  "produits/isinwheel-a12-g1.webp",
+  "produits/isinwheel-a12-g2.webp",
+  "produits/isinwheel-a12-g3.webp",
+  "produits/isinwheel-a12-g4.webp",
+  "produits/isinwheel-a12-g5.webp",
+  "produits/isinwheel-a12-g6.webp",
+  "produits/isinwheel-a12-g7.webp",
+  "produits/isinwheel-a12-g8.webp",
+  "produits/isinwheel-a12-g9.webp",
+  "produits/isinwheel-a12-g10.webp",
+  "produits/isinwheel-a12-g11.webp",
+  "produits/isinwheel-a12-g12.webp",
+  "produits/isinwheel-a12-g13.webp",
+  "produits/isinwheel-a12-g14.webp",
+  "produits/isinwheel-a12-g15.webp",
+  "produits/isinwheel-a12-g16.webp",
+  "produits/isinwheel-a12-g17.webp",
+  "produits/isinwheel-a12-g18.webp",
+  "produits/isinwheel-a12-g19.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/deb5a5cde4124459b065d6f02a7ebe88.jpg?v=1765275131",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -77,5 +98,78 @@
   "Trois vitesses : 8, 13 et 25 km/h",
   "Suspension à ressorts à l’avant et à l’arrière",
   "Démarrage à clé et poignée d’accélérateur rotative"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Standard 12 pouces",
+      "image": "produits/isinwheel-a12-g1.webp"
+     },
+     {
+      "nom": "Premium 12 pouces",
+      "image": "produits/isinwheel-a12-g18.webp"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/isinwheel-a12-g1.webp"
+     },
+     {
+      "nom": "Rouge",
+      "image": "produits/isinwheel-a12-g19.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 51677302817136,
+    "opts": {
+     "Version": "Standard 12 pouces",
+     "Couleur": "Bleu"
+    },
+    "prix": 25899,
+    "dispo": true,
+    "img": "produits/isinwheel-a12-g1.webp"
+   },
+   {
+    "id": 51677314023792,
+    "opts": {
+     "Version": "Standard 12 pouces",
+     "Couleur": "Rouge"
+    },
+    "prix": 25899,
+    "dispo": true,
+    "img": "produits/isinwheel-a12-g19.webp"
+   },
+   {
+    "id": 54112900153712,
+    "opts": {
+     "Version": "Premium 12 pouces",
+     "Couleur": "Bleu"
+    },
+    "prix": 27899,
+    "dispo": true,
+    "img": "produits/isinwheel-a12-g18.webp"
+   },
+   {
+    "id": 54112900186480,
+    "opts": {
+     "Version": "Premium 12 pouces",
+     "Couleur": "Rouge"
+    },
+    "prix": 27899,
+    "dispo": true,
+    "img": "produits/isinwheel-a12-g5.webp"
+   }
+  ],
+  "images": {}
+ }
 }

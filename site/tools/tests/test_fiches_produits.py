@@ -49,7 +49,7 @@ def test_sections_seulement_si_les_donnees_existent():
     for p in P:
         h, m = _main(d, p)
         assert ('id="pourqui-t"' in m) == bool(p.get('pour_qui')), p['slug']
-        assert ('id="faq-t"' in m) == bool(p.get('faq')), p['slug']
+        assert ('id="faq-t"' in m), p['slug']                    # lot L : une FAQ sur chaque fiche (écrite à la main ou construite depuis le catalogue)
         assert ('>Notre avis détaillé</a>' in m) == bool(p.get('page')), p['slug']          # lot J : bouton à côté de « Voir l'offre"
         if p.get('page'):
             assert 'href="%s"' % url_avis(p) in m

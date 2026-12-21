@@ -169,7 +169,9 @@ def test_page_isinwheel():
     assert 'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>', m).group(0) or \
         'isinwheel.fr' in re.search(r'<a [^>]*rel="sponsored noopener"[^>]*>.*?</a>', m, re.S).group(0)
     assert marques()['isinwheel']['awinmid']
-    assert 'cat__essentiel' not in m and 'Livraison gratuite' not in m.split('id="modeles"', 1)[0]     # plus de puces (lot F)
+    assert 'cat__essentiel' not in m                      # plus de puces (lot F)
+    avant = m.split('id="modeles"', 1)[0]                 # lot L : en-tête illustré = conditions du marchand + mosaïque de 4 photos liées aux fiches
+    assert 'cat__atouts' in avant and 'Livraison gratuite' in avant and avant.count('<li><a href="/') == 4 and 'cat__mosaique' in avant
     assert 'id="faq-t"' in m
 
 

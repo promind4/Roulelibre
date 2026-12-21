@@ -547,8 +547,8 @@ def page(p, dossier=S):
     </div>
   </article>
 </main>''' % dict(p, fil=fil_avis(TOUS[p['slug']]), fiche=url_fiche(TOUS[p['slug']]), hero_img=hero_img, hero_cls=' art__hero--banniere' if ban.get('haut') else ' art__hero--photo' if 'hero_photo' in p else ' art__hero--distant' if 'hero_distant' in p else '',
-                  mention_haut='', ban_cote=('<div class="banniere banniere--v">%s<p class="banniere__mention">Publicité</p></div>' % banniere(ban['cote'], p['slug'])) if ban.get('cote') else '',
-                  ban_bas=(('        <div class="banniere banniere--' + ('carre' if ban['bas']['w'] == ban['bas']['h'] else 'h') + '">%s<p class="banniere__mention">Publicité</p></div>' + chr(10)) % banniere(ban['bas'], p['slug'])) if ban.get('bas') else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
+                  mention_haut='', ban_cote=('<div class="banniere banniere--v">%s</div>' % banniere(ban['cote'], p['slug'])) if ban.get('cote') else '',
+                  ban_bas=(('        <div class="banniere banniere--' + ('carre' if ban['bas']['w'] == ban['bas']['h'] else 'h') + '">%s</div>' + chr(10)) % banniere(ban['bas'], p['slug'])) if ban.get('bas') else '', marchand=marchand, toc=''.join('<a href="#%s">%s</a>' % (i, re.sub('<[^>]+>', '', t)) for i, t in toc),
                   bref=''.join('<li>%s</li>' % b for b in p['bref']), cta_b=''.join(p['cta_b']), faq=faq,
                   decision=encadre_decision(TOUS[p['slug']], p['texte_bouton']), alts=cartes_alternatives(p['alternatives'], TOUS),
                   sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % s for s in p['sources']))

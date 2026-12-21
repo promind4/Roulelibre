@@ -276,6 +276,9 @@ ISINWHEEL = {
     # marques.json vendeur isinwheel.fr ; CAT categories des modèles isinwheel (trottinette, velo, trottinette-enfant, moto-enfant)
     'chapo': 'Trottinettes, vélos électriques et véhicules pour enfant de la marque isinwheel, vendus en France sur '
              'isinwheel.fr.',
+    # photos d'ambiance des fiches du marchand (lot L) : (modèle, image) ; un tour d'horizon du catalogue en 4 images
+    'mosaique': [('isinwheel-s9max', 'produits/isinwheel-s9max-g2.webp'), ('isinwheel-eb8', 'produits/isinwheel-eb8-g4.webp'),
+                 ('isinwheel-gt2', 'produits/isinwheel-gt2-g2.webp'), ('isinwheel-a12', 'produits/isinwheel-a12-g3.webp')],
     'texte': [],
     'faq': [
         # marques.json ; AVI « livraison gratuite en France » ; fiches « Le prix affiché par isinwheel.fr au moment de la commande fait foi »
@@ -295,6 +298,8 @@ ELEKWHEELS = {
     'h1': 'Elekwheels : tous les modèles',
     # releve_elekwheels.json (fiches /fr du 20/12/2026) : 6 vélos, 250 W, 25 km/h ; marques.json service (politiques d'expédition et de retour)
     'chapo': 'Vélos électriques urbains et à gros pneus de la marque Elekwheels, vendus sur elekwheels.com et expédiés depuis l’Union européenne.',
+    'mosaique': [('elekwheels-c1', 'produits/elekwheels-c1-g1.webp'), ('elekwheels-c2', 'produits/elekwheels-c2-g1.webp'),
+                 ('elekwheels-e6x', 'produits/elekwheels-e6x-g2.webp'), ('elekwheels-e3', 'produits/elekwheels-e3-g2.webp')],
     'texte': [],
     'faq': [
         # marques.json service : « France 2 à 5 jours ouvrés 3 à 7 jours ouvrés Gratuit » ; « 80 € de frais d'expédition + frais de remise en stock de 10 % »

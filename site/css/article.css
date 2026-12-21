@@ -248,6 +248,10 @@
 .avis-c__boutique strong { display: block; font-size: 22px; color: var(--ink); }
 .avis-c__photos h3 { margin: 24px 0 10px; font-size: 16px; }
 .avis-c__photos ul { display: grid; grid-template-columns: repeat(8, 88px); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.avis-c__photos ul.avis-c__bande { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; scrollbar-width: thin; }
+.avis-c__bande li { flex: 0 0 96px; scroll-snap-align: start; }
+.avis-c__liste > .avis-c__item:last-child:nth-child(odd) { grid-column: 1 / -1; }      /* avis seul sur sa rangée (photos : aucun écarté) */
+.avis-c__bande img { width: 96px; height: 96px; object-fit: cover; display: block; }
 .avis-c__photos ul.avis-c__photos--4 { grid-template-columns: repeat(4, 88px); }
 .avis-c__pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .avis-c__photo { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; }
@@ -272,22 +276,23 @@
 .avis-c__item blockquote { margin: 0 0 10px; }
 .avis-c__item blockquote p { margin: 0; font-size: 15px; line-height: 1.55; }
 .avis-c__source { margin: 12px 0 0; font-size: 12.5px; color: var(--muted-2); }
-.fiche__videos .videos__grid { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
-.fiche__videos .videos__grid--1 { max-width: 560px; }
+/* Vidéos de la fiche (lot L) : toutes les vidéos, --c colonnes ; la dernière rangée, si elle est incomplète, est centrée */
+.fiche__videos .videos__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.fiche__videos .videos__grid > li { flex: 0 0 calc((100% - (var(--c, 2) - 1) * 20px) / var(--c, 2)); min-width: 0; }
+.fiche__videos .videos__grid--1 { max-width: 560px; margin-inline: auto; }
 .fiche__videos .videos__grid:empty { min-height: 280px; }
 .fiche__videos-plus { margin: 16px 0 0; font-size: 14.5px; }
 .art__alts .cartes--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 .art__alts .cartes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .art__alts .cartes--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1000px) { .fiche__videos .videos__grid--4, .fiche__videos .videos__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fiche__videos .videos__grid--3 > :last-child { display: none; } }
+@media (max-width: 1000px) { .fiche__videos .videos__grid { --c: 2 !important; } }
 @media (max-width: 760px) {
   .avis-c__resume { grid-template-columns: minmax(0, 1fr); }
   .avis-c__boutique { max-width: none; text-align: left; }
   .avis-c__liste { grid-template-columns: minmax(0, 1fr); }
   .avis-c__photos ul, .avis-c__photos ul.avis-c__photos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .avis-c__photos img { width: 100%; height: auto; aspect-ratio: 1; }
-  .fiche__videos .videos__grid, .fiche__videos .videos__grid--3, .fiche__videos .videos__grid--4 { grid-template-columns: minmax(0, 1fr); }
-  .fiche__videos .videos__grid--3 > :last-child { display: revert; }
+  .fiche__videos .videos__grid { --c: 1 !important; }
   .art__alts .cartes--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .art__alts .cartes--3 > :last-child { display: none; }
   .art__alts .cartes--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }      /* lot L : 2 × 2 sur mobile, images lisibles */
@@ -410,3 +415,34 @@
 .cmp__table .cat__voie { display: block; font-size: 11.5px; color: var(--muted-2); }
 .cmp__note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted-2); }
 @media (max-width: 760px) { .cmp__table tbody th { min-width: 168px; } .cmp__modele img { width: 44px; height: 44px; } .cmp__table { font-size: 13.5px; } }
+
+/* Choix de variante (lot L) : couleur, version ; boutons avec la photo de la variante, comme chez les marchands */
+.fiche__variantes { margin: 14px 0 4px; }
+.fiche__variante { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+.fiche__variante legend { padding: 0; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.fiche__choix-liste { display: flex; flex-wrap: wrap; gap: 8px; }
+.fiche__choix { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; background: var(--white); border: 1.5px solid var(--line-soft);
+  border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.fiche__choix:not(:has(img)) { padding: 9px 16px; }
+.fiche__choix img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--paper-2); }
+.fiche__choix:hover { border-color: var(--muted-2); }
+.fiche__choix[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+.fiche__choix:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fiche__variante-msg { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* Pages de marque (lot L) : texte, conditions du marchand et mosaïque de 4 photos d'ambiance ; le catalogue vient juste après */
+.cat__head--marque { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.cat__head-texte { min-width: 0; }
+.cat__atouts { margin: 20px 0 18px; max-width: 560px; }
+.cat__mosaique { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cat__mosaique li { aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg); background: var(--white); }
+.cat__mosaique a, .cat__mosaique img { display: block; width: 100%; height: 100%; }
+.cat__mosaique img { object-fit: cover; transition: transform .35s var(--ease); }
+.cat__mosaique a:hover img { transform: scale(1.03); }
+@media (max-width: 860px) { .cat__head--marque { grid-template-columns: minmax(0, 1fr); } .cat__mosaique { order: -1; } }
+.avis-c__suite { margin-top: 16px; }
+.avis-c__suite summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 10px 0; list-style: none; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.avis-c__suite summary::-webkit-details-marker { display: none; }
+.avis-c__suite[open] summary { margin-bottom: 8px; }
+.avis-c__photos .avis-c__bande .avis-c__photo { width: 96px; height: 96px; }
+.avis-c__photos .avis-c__bande img { width: 96px; height: 96px; aspect-ratio: auto; }

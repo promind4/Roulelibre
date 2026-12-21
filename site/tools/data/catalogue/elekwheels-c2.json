@@ -110,5 +110,75 @@
   "Fourche suspendue de 120 mm de débattement",
   "Pneus de 26 × 2,35 pouces pour les chemins",
   "Shimano 7 vitesses et application"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/elekwheels-c2-g2.webp"
+     },
+     {
+      "nom": "Blanc",
+      "image": "produits/elekwheels-c2-g7.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 53967651569947,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 80900,
+    "dispo": true
+   },
+   {
+    "id": 53967651602715,
+    "opts": {
+     "Couleur": "Blanc"
+    },
+    "prix": 80900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/elekwheels-c2-g2.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c2-g3.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c2-g4.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c2-g5.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c2-g6.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c2-g7.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c2-g8.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c2-g9.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c2-g10.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c2-g11.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c2.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
 }

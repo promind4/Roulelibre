@@ -119,5 +119,75 @@
   "Suspension intégrale",
   "Freins à disque hydrauliques de 180 mm",
   "Alarme antivol avec télécommande"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/elekwheels-e6x-g1.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/elekwheels-e6x-g7.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 51926036414747,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 99900,
+    "dispo": false
+   },
+   {
+    "id": 51926036381979,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 99900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/elekwheels-e6x-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/elekwheels-e6x-g3.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/elekwheels-e6x-g4.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/elekwheels-e6x-g5.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/elekwheels-e6x-g6.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/elekwheels-e6x-g7.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-e6x-g8.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-e6x-g9.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-e6x-g10.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-e6x-g11.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-e6x.webp": {
+    "Couleur": "Gris"
+   }
+  }
+ }
 }

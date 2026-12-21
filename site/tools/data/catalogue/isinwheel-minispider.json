@@ -10,7 +10,30 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-minispider.webp", "galerie": ["produits/isinwheel-minispider-g1.webp", "produits/isinwheel-minispider-g2.webp", "produits/isinwheel-minispider-g3.webp", "produits/isinwheel-minispider-g4.webp", "produits/isinwheel-minispider-g5.webp", "produits/isinwheel-minispider-g6.webp", "produits/isinwheel-minispider-g7.webp", "produits/isinwheel-minispider-g8.webp", "produits/isinwheel-minispider-g9.webp", "produits/isinwheel-minispider-g10.webp", "produits/isinwheel-minispider-g11.webp", "produits/isinwheel-minispider-g12.webp", "produits/isinwheel-minispider-g13.webp", "produits/isinwheel-minispider-g14.webp", "produits/isinwheel-minispider-g15.webp", "produits/isinwheel-minispider-g16.webp", "produits/isinwheel-minispider-g17.webp", "produits/isinwheel-minispider-g18.webp", "produits/isinwheel-minispider-g19.webp", "produits/isinwheel-minispider-g20.webp", "produits/isinwheel-minispider-g21.webp"],
+ "image": "produits/isinwheel-minispider.webp",
+ "galerie": [
+  "produits/isinwheel-minispider-g1.webp",
+  "produits/isinwheel-minispider-g2.webp",
+  "produits/isinwheel-minispider-g3.webp",
+  "produits/isinwheel-minispider-g4.webp",
+  "produits/isinwheel-minispider-g5.webp",
+  "produits/isinwheel-minispider-g6.webp",
+  "produits/isinwheel-minispider-g7.webp",
+  "produits/isinwheel-minispider-g8.webp",
+  "produits/isinwheel-minispider-g9.webp",
+  "produits/isinwheel-minispider-g10.webp",
+  "produits/isinwheel-minispider-g11.webp",
+  "produits/isinwheel-minispider-g12.webp",
+  "produits/isinwheel-minispider-g13.webp",
+  "produits/isinwheel-minispider-g14.webp",
+  "produits/isinwheel-minispider-g15.webp",
+  "produits/isinwheel-minispider-g16.webp",
+  "produits/isinwheel-minispider-g17.webp",
+  "produits/isinwheel-minispider-g18.webp",
+  "produits/isinwheel-minispider-g19.webp",
+  "produits/isinwheel-minispider-g20.webp",
+  "produits/isinwheel-minispider-g21.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/mini9_02459fa5-342b-4fb1-8bd3-1646e1296634.jpg?v=1753670787",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -83,5 +106,56 @@
   "Se transforme en skateboard électrique quand on retire le guidon",
   "Deux vitesses, 6 et 10 km/h, réglées par télécommande",
   "Roues lumineuses à LED"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Violet",
+      "image": "produits/isinwheel-minispider-g3.webp"
+     },
+     {
+      "nom": "Bleu",
+      "image": "produits/isinwheel-minispider-g1.webp"
+     },
+     {
+      "nom": "Rose",
+      "image": "produits/isinwheel-minispider-g12.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 52440521310576,
+    "opts": {
+     "Couleur": "Violet"
+    },
+    "prix": 9800,
+    "dispo": true,
+    "img": "produits/isinwheel-minispider-g3.webp"
+   },
+   {
+    "id": 52440521245040,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 9800,
+    "dispo": false,
+    "img": "produits/isinwheel-minispider-g1.webp"
+   },
+   {
+    "id": 52440521277808,
+    "opts": {
+     "Couleur": "Rose"
+    },
+    "prix": 9800,
+    "dispo": false,
+    "img": "produits/isinwheel-minispider-g12.webp"
+   }
+  ],
+  "images": {}
+ }
 }

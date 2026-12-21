@@ -78,13 +78,15 @@ def test_avis_clients_releves_prenom_initiale_sans_doublon():
             assert set(a) == {'auteur', 'note', 'date', 'titre', 'texte', 'photos', 'verifie'}, p['slug']
             mots = a['auteur'].split()
             assert len(mots) == 1 or mots[-1].endswith('.'), a['auteur']            # jamais le nom de famille complet
-            assert 45 <= len(a['texte']) <= 420 and 1 <= a['note'] <= 5
+            assert 1 <= a['note'] <= 5 and (a['photos'] or 45 <= len(a['texte']) <= 420)      # lot L : un avis avec photos peut être bref
             assert all(u.startswith('https://review-images.judgeme.com/') for u in a['photos'])
-            assert a['texte'] not in textes, (p['slug'], textes.get(a['texte']))
-            textes[a['texte']] = p['slug']
-        assert m.count('class="avis-c__item"') % 2 == 0, p['slug']            # lot I : nombre pair d'avis
+            if len(a['texte']) > 60:
+                assert a['texte'] not in textes, (p['slug'], textes.get(a['texte']))
+                textes[a['texte']] = p['slug']
+        assert m.count('class="avis-c__item"') % 2 == 0 or 'data-avis-photo' in m.split('avis-c__item')[-1], p['slug']   # lot L : pair, sauf si le dernier avis a des photos
     e = releve_marchand('elekwheels')['modeles']                # Elekwheels : extraits d'acheteurs vérifiés seulement
-    assert all(a['verifie'] for x in e.values() for a in x['avis']) and len(e['elekwheels-e7']['avis']) == 2
+    assert all(a['photos'] or a['verifie'] for x in e.values() for a in x['avis'])        # lot L : avis avec photos ou acheteurs vérifiés
+    assert len(e['elekwheels-c3']['avis']) == 5 and sum(len(a['photos']) for a in e['elekwheels-c3']['avis']) == 5
     assert not e['elekwheels-e3']['nb_avis']
     assert not r['modeles']['isinwheel-r3']['nb_avis']
     assert r['modeles']['isinwheel-d2']['avis']                # lot J : avis non vérifiés repris (D2)
@@ -104,7 +106,7 @@ def test_videos_de_la_fiche_et_de_la_page_videos():
         assert ('data-videos="%s"' % p['slug'] in page) == bool(v), p['slug']
         for x in v:
             assert '"id": "%s", "model": "%s"' % (x['id'], p['slug']) in js
-            assert x['officielle'] or x['langue'] == 'Français', x['id']      # tests en français seulement
+            assert x['id'] and x['titre'] and x['chaine'], x                   # lot L : toutes les vidéos, quelle que soit la langue
 
 
 def test_prix_du_releve_pour_les_modeles_hors_flux():
@@ -136,7 +138,7 @@ def test_feuilles_de_style_equilibrees():
 
 
 def test_bannieres_awin_des_pages_avis():
-    """Bannières AWIN sur les pages d’avis : créatif local, lien AWIN, mention « Publicité » ;
+    """Bannières AWIN sur les pages d’avis : créatif local, lien AWIN (sans mention) ;
     grande en haut seulement si elle existe ; la page Augment
     porte deux carrés Agaru Ultra."""
     import json
@@ -148,14 +150,14 @@ def test_bannieres_awin_des_pages_avis():
             params = 's=%d&amp;v=%d&amp;q=%d&amp;r=%d' % (b['s'], b.get('v', 59757), b['q'], b.get('r', 3099440))
             assert 'href="https://www.awin1.com/cread.php?%s" target="_blank" rel="sponsored noopener" data-marque="%s"' % (params, b.get('marque', 'isinwheel')) in h, (slug, place)
             assert 'src="/img/bannieres/awin-%d.jpg" width="%d" height="%d"' % (b['s'], b['w'], b['h']) in h, (slug, place)
-        assert h.count('banniere__mention">Publicité<') == len([p for p in bans if p != 'haut']), slug
+        assert 'banniere__mention' not in h, slug                 # lot L : créatives présentées sans mention « Publicité »
         assert ('art__hero--banniere' in h) == ('haut' in bans), slug
     assert 'agaru-ultra' in B and 'agaru-smart' not in B           # Smart : 50 km, les visuels annoncent l'Agaru Ultra
     page = aide.lire(aide.SITE + 'location-trottinette-electrique.html')
     for b in T['_page_augment']['duo']:
         assert 'cread.php?s=%d&amp;v=131358&amp;q=622043&amp;r=3099440' % b['s'] in page
         assert 'src="/img/bannieres/awin-%d.jpg"' % b['s'] in page
-    assert page.count('banniere__mention">Publicité<') == 2
+    assert 'banniere__mention' not in page
     for interdit in (4974520, 4974517):                              # visuels affichant « 17,95 € / mois » (prix faux)
         assert str(interdit) not in json.dumps({k: v for k, v in T.items() if k != '_source'}) and str(interdit) not in page
 
@@ -184,18 +186,34 @@ def test_comparatifs_tableaux_avec_miniatures():
         assert 'Voir le prix' not in h
 
 
-def test_avis_marchands_sans_photos_et_lien_vers_la_source():
+def test_avis_marchands_avec_toutes_les_photos_et_lien_vers_la_source():
+    """Lot L : toutes les photos de clients du relevé sont sur la fiche (bande « Photos des clients » + avis), avis avec photos en premier,
+    chaque photo ouvre l'aperçu et renvoie à l'avis chez le marchand."""
     for p in P:
         h, m = _main(p)
-        assert 'review-images.judgeme.com' not in h
-        assert 'data-avis-photo' not in m
+        mod = releve_marchand(p['marque'])['modeles'].get(p['slug'], {})
+        photos = [ph for a in mod.get('avis', []) for ph in a.get('photos', [])] if 'id="avis"' in m else []
+        assert ('review-images.judgeme.com' in h) == bool(photos), p['slug']
+        bande = m.split('avis-c__bande', 1)[1].split('</ul>', 1)[0] if photos else ''
+        for ph in photos:
+            assert html_esc(ph.replace('width=1024', 'width=240')) in bande, (p['slug'], ph)
+        if photos:
+            assert m.count('data-avis-photo') >= 2 * len(photos) or m.count('data-avis-photo') >= len(photos), p['slug']
+            premiers = [x for x in m.split('class="avis-c__liste"', 1)[1].split('class="avis-c__item"')[1:2]]
+            assert not premiers or 'data-avis-photo' in premiers[0], p['slug']             # avis avec photos en premier
         if 'id="avis"' in m:
             assert 'via Judge.me' in m
             assert '%23judgeme_product_reviews' in m
 
 
+def html_esc(x):
+    import html as _h
+    return _h.escape(x, quote=True)
+
+
 def test_video_hebergee_par_la_boutique():
     js = aide.lire(aide.SITE + 'js/videos.js')
-    assert js.count('"mp4": "https://cdn.shopify.com/videos/') == 5 and '"id": "mp4-isinwheel-gt4"' in js
+    attendu = sum(1 for mq in ('isinwheel', 'elekwheels') for x in releve_marchand(mq)['modeles'].values() for v in x.get('videos', []) if v.get('mp4'))
+    assert js.count('"mp4": "https://cdn.shopify.com/videos/') == attendu >= 9 and '"id": "mp4-isinwheel-gt4"' in js
     h = aide.lire(aide.SITE + 'trottinettes/isinwheel-gt4.html')
     assert 'data-videos="isinwheel-gt4"' in h

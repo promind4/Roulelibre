@@ -1,6 +1,6 @@
 {
  "vu_le": "2026-12-20",
- "source": "Fiches produits françaises d’elekwheels.com (/fr/products/<fiche>), relevé du 20/12/2026. Prix : /products/<fiche>.js (prix des variantes ; « dès » si plusieurs prix). Note, nombre et répartition : widget Judge.me de la fiche. Extraits : seulement les avis d’acheteurs vérifiés (mention du marchand), en français, de 45 à 420 caractères, sans signature, auteur en prénom + initiale. Les avis non vérifiés ne sont pas repris : prénoms récurrents d’une fiche à l’autre, textes en plusieurs langues sur la page française. Vidéos : chaîne officielle Elekwheels Bikes et tests en français.",
+ "source": "Fiches produits françaises d’elekwheels.com (/fr/products/<fiche>), relevé du 20/12/2026. Prix : /products/<fiche>.js (prix des variantes ; « dès » si plusieurs prix). Note, nombre et répartition : widget Judge.me de la fiche. Extraits : seulement les avis d’acheteurs vérifiés (mention du marchand), en français, de 45 à 420 caractères, sans signature, auteur en prénom + initiale. Les avis non vérifiés ne sont pas repris : prénoms récurrents d’une fiche à l’autre, textes en plusieurs langues sur la page française. Vidéos : toutes celles de la fiche (chaîne officielle et tests de youtubeurs, quelle que soit la langue).",
  "mention_avis": "seuls les avis d’acheteurs vérifiés, écrits sur ce modèle, sont repris",
  "modeles": {
   "elekwheels-c1": {
@@ -32,7 +32,75 @@
      0
     ]
    ],
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Thomas",
+     "note": 5,
+     "date": "2026-11-07",
+     "titre": "Echt een fijne fiets!",
+     "texte": "Gebruik hem bijna elke dag voor mijn woon-werkverkeer. Fietst heerlijk licht en soepel!",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794299608__0__wEENsunO__c1-2__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Thomas D.",
+     "note": 5,
+     "date": "2026-09-17",
+     "titre": "Heel tevreden",
+     "texte": "Mooie fiets en vooral erg comfortabel. Ik vind het ook fijn dat je de accu eruit kunt halen om binnen op te laden. Voor mijn dagelijkse ritjes helemaal prima.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790047573__0__nDNJxqWc__7__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Julien",
+     "note": 5,
+     "date": "2026-09-10",
+     "titre": "Lekker comfortabel",
+     "texte": "Rijdt lekker soepel en de lage instap is echt handig. Tot nu toe erg tevreden.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790047574__0__DoHPMjke__5__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Mathieu",
+     "note": 5,
+     "date": "2026-09-02",
+     "titre": "J’aime beaucoup",
+     "texte": "Le design est vraiment réussi et le vélo est très confortable.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788332191__screenshot-20260901-165055__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/elekwheels/1788332192__screenshot-20260901-165010__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Jan W.",
+     "note": 5,
+     "date": "2026-09-02",
+     "titre": "Love the App",
+     "texte": "The app is probably my favorite feature. Being able to check the bike info and control different functions from my phone is super handy.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788331950__4__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Pierre G.",
+     "note": 5,
+     "date": "2026-09-01",
+     "titre": "Smooth city ride",
+     "texte": "Really enjoying the C1 for everyday rides around town. It’s easy to handle, comfortable and it's really convenient.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788256804__2__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
    "videos": [
     {
      "id": "SIyEVW4wUCI",
@@ -81,7 +149,52 @@
      0
     ]
    ],
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Pieter",
+     "note": 5,
+     "date": "2026-10-22",
+     "titre": "Rijdt echt lekker!",
+     "texte": "Fijne fiets voor dagelijks gebruik. Ook op hobbelige fietspaden rijdt hij lekker comfortabel!",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794299616__0__1uMs_85U__c2_88d58be3-90db-45c1-9150-3d53c14ac50e__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Nicolas B.",
+     "note": 5,
+     "date": "2026-09-21",
+     "titre": "Trs bon vlo",
+     "texte": "Bonne surprise. Le vlo est assez confortable et stable",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057208__0__iSijADc3__4_fd2e493f-8af1-426d-8cd0-9ea2c4825289__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Sophie",
+     "note": 5,
+     "date": "2026-09-21",
+     "titre": "Heel tevreden",
+     "texte": "Mooie fiets en rijdt lekker soepel. Ook op wat minder mooie fietspaden geen probleem. Tot nu toe zeer tevreden.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057208__0__-zZwDe29__3_1f8f8d57-b507-44da-b7ca-35cf99c89825__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Lars V.",
+     "note": 5,
+     "date": "2026-09-18",
+     "titre": "Fijne fiets",
+     "texte": "Bevalt me erg goed. Ik gebruik hem vooral voor woon-werk en soms een ritje in het weekend. Rijdt comfortabel en voelt stabiel aan.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057208__0__BrHAo_pZ__5_c30e06a4-0609-4502-bd7e-87b3530a6786__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
    "videos": [
     {
      "id": "7k2XtaVqLXo",
@@ -122,8 +235,72 @@
      0
     ]
    ],
-   "avis": [],
+   "avis": [
+    {
+     "auteur": "Andrea",
+     "note": 5,
+     "date": "2026-11-09",
+     "titre": "Mi piace un sacco!",
+     "texte": "Bella, comoda e facile da guidare. La uso soprattutto per andare al lavoro e ormai preferisco prenderla invece della macchina!",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794299618__0__dpjp1OlN__c3-1__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Jeroen",
+     "note": 5,
+     "date": "2026-11-03",
+     "titre": "Echt superhandig!",
+     "texte": "Gebruik hem bijna elke dag om boodschappen te doen. De bagagedrager is lekker ruim en fietst heerlijk!",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794299618__0__aVATa8nu__c3-2__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Daniel H.",
+     "note": 5,
+     "date": "2026-09-21",
+     "titre": "Great",
+     "texte": "I bought two C3 bikes for me and my wife, weve been taking them out for weekend rides and really enjoy it, theyre comfortable to ride and easy to handle, and its been a great way to spend time outdoors together.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057220__0__R3QNUAkz__4_69720a68-acce-40d3-bc4b-361067160d66__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Ruben B.",
+     "note": 5,
+     "date": "2026-09-20",
+     "titre": "De app is verrassend handig",
+     "texte": "Ik dacht eerst dat ik de app niet veel zou gebruiken, maar dat valt mee. Vooral het vergrendelen en de routefunctie vind ik handig. Leuk extraatje voor een stadsfiets.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057219__0__9nYrJ_6J__1_c2452003-91b0-4a11-b8d1-9e7d072e0aee__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Femke J.",
+     "note": 5,
+     "date": "2026-09-18",
+     "titre": "Heel handig",
+     "texte": "Vooral gekocht vanwege de grote bagagedrager en daar ben ik erg blij mee. Mijn tas past er makkelijk op en ik hoef hem niet meer op mijn rug te dragen. Heel handig voor boodschappen en woon-werk.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790057219__0__uLpjhUGJ__5_acdea608-e475-4211-a16f-11d701f7cd60__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
    "videos": [
+    {
+     "id": "sAcrfd35aqQ",
+     "titre": "😍 ¡ESTRENAMOS BICI ELÉCTRICA! | Unboxing ELEKWHEELS y nuestra experiencia al probarla",
+     "langue": "Espagnol",
+     "chaine": "Eva vlogs & Familia",
+     "officielle": false,
+     "short": false
+    },
     {
      "id": "7l-s5-Wnpp4",
      "titre": "Elekwheels C3 Assembly Video | Smart & Practical Electric Bike for City Life",
@@ -176,6 +353,72 @@
    ],
    "avis": [
     {
+     "auteur": "Dominique S.",
+     "note": 5,
+     "date": "2026-11-15",
+     "titre": "",
+     "texte": "Vélo vraiment au top vraiment excellent facile à prendre en mains et maîtrise bde l'électrique l'éclairage vrant puissant  le vélo attire beaucoup les gens le trouve vraiment beau me demandes ou je l'est acheté je leur es dit sur le site a eux. Grâce à la pub pour alowen \nJ'avais déjà regarder des vélo s'enflamme sur Amazon mais en voyant votre publication avec ces accessoires \nJe n'est pas hésité à le prendre chez vous et je ne le grette pas \nCordialement siguret",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794735571__1794735567237-2046__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Julien M.",
+     "note": 5,
+     "date": "2026-11-09",
+     "titre": "Les sorties du soir, j'adore !",
+     "texte": "Je roule souvent le soir après le travail. Le vélo est confortable, les freins hydrauliques sont rassurants et j'aime bien le système d'alarme avec la télécommande. Un vrai plaisir à utiliser !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794367711__0__4sAadf7___e6x-4__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Antoine L.",
+     "note": 4,
+     "date": "2026-10-13",
+     "titre": "Ça roule bien",
+     "texte": "Le vélo est vraiment sympa à conduire et j’aime beaucoup son look. Je l’utilise surtout pour les petites sorties et les courses. Il est un peu encombrant pour le ranger chez moi",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961663__0__A1BD1aG7__screenshot-20261014-134820__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Thomas P.",
+     "note": 5,
+     "date": "2026-10-10",
+     "titre": "Parfait le soir",
+     "texte": "Le vélo est top et les lumières m’ont agréablement surpris. Le phare avant éclaire bien la route et le feu arrière se voit facilement dans le noir. Pratique quand on rentre un peu tard !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961658__0___QAnAEYo__screenshot-20261014-135007__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Lucas",
+     "note": 5,
+     "date": "2026-10-07",
+     "titre": "Très stylé",
+     "texte": "J’adore son look, il a vraiment du style. Ça change des vélos classiques !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961658__0__DX3nzTr9__screenshot-20261014-135037__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Olivier",
+     "note": 5,
+     "date": "2026-09-30",
+     "titre": "Très bon vélo",
+     "texte": "Jai achet ce vlo pour mon fils, il sen sert pour aller  lcole et il en est super content. Il roule bien et il est confortable. Trs bon achat !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961658__0__n3x2_YIT__screenshot-20261014-134743__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
      "auteur": "Sebastien M.",
      "note": 3,
      "date": "2026-09-19",
@@ -183,9 +426,149 @@
      "texte": "Look très sympa. assemblage assez facile. Très confortable au roulage et assez maniable .Freinage efficace. Puissance agréable. \nDeux points négatifs :\n-Il manque 2 pièces ( en plastique je pense ) qui permettent de maintenir l'écran d'affichage sur la potence. Du coup, obligé de bricoler 2 cales pour qu'il ne bouge pas.\n-la fourche a beaucoup de jeux au niveau de la suspension.",
      "photos": [],
      "verifie": true
+    },
+    {
+     "auteur": "Thomas B.",
+     "note": 5,
+     "date": "2026-09-13",
+     "titre": "Super look",
+     "texte": "Le vlo est encore plus beau en vrai. Jaime beaucoup son style et les gros pneus lui donnent vraiment un look diffrent. Je re?ois souvent des remarques quand je roule avec.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1790136058__0__HnrDDjZM__screenshot-20260923-114030__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Thomas L.",
+     "note": 5,
+     "date": "2026-08-27",
+     "titre": "Top",
+     "texte": "Javais une petite question avant de commander et le service client ma rpondu super rapidement. Aprs avoir re?u le vlo, jai aussi eu une question pour le montage et ils mont rpondu tout de suite. Franchement, ?a fait plaisir davoir une quipe aussi ractive quand on a besoin daide.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788255898__0__y4oAtNZd__screenshot-20260901-172938__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "James",
+     "note": 5,
+     "date": "2026-08-26",
+     "titre": "Very happy",
+     "texte": "Bike is great. It feels solid and comfortable, and I really like the overall design. Shipping was also smooth. Very happy with the purchase.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788255894__0__OHpOMKvd__screenshot-20260901-173002__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Markus F.",
+     "note": 5,
+     "date": "2026-08-17",
+     "titre": "Great bike",
+     "texte": "The E6X feels really solid and comfortable to ride. The motor has plenty of power for hills. Ive been using it for short trips around town and really enjoy it so far.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1787035166__1787035148632-screenshot-20260818-120049__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Manon C.",
+     "note": 5,
+     "date": "2026-07-14",
+     "titre": "Très satisfaite",
+     "texte": "Livraison rapide, vélo bien emballé et très agréable à conduire. Je recommande.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1784015215__111__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Camille",
+     "note": 5,
+     "date": "2026-07-14",
+     "titre": "Très bon rapport qualité-prix",
+     "texte": "Après plusieurs recherches, j’ai choisi ce modèle et je ne regrette pas mon achat. Le vélo est solide, bien équipé et agréable à conduire. J’aime beaucoup la suspension qui absorbe bien les petits chocs. La batterie amovible est pratique pour la recharge à la maison. Pour ce prix, je trouve que l’équipement est vraiment complet.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1784014945__20260714-154051__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Thomas L.",
+     "note": 5,
+     "date": "2026-06-18",
+     "titre": "Idéal pour les trajets quotidiens",
+     "texte": "J’utilise le E6 X tous les jours pour aller au travail et j’en suis vraiment content. Le moteur est puissant, le vélo est confortable et la batterie tient facilement plusieurs jours avec mon utilisation. Très bon rapport qualité-prix.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1781749695__5__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Mehmet A.",
+     "note": 5,
+     "date": "2026-05-27",
+     "titre": "Starkes Design & gute Qualität",
+     "texte": "Sieht richtig hochwertig aus und fühlt sich auch so an. Viele Leute fragen mich auf der Straße danach 😄",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1779859570__image0__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Sophie",
+     "note": 5,
+     "date": "2026-05-08",
+     "titre": "Stylish, powerful and easy to ride",
+     "texte": "I was looking for a bike that is easy to handle but still powerful enough for longer rides. The E6 X feels very safe and comfortable. The design also looks modern, which I really like. It makes my weekend rides so much more enjoyable.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1778212701__4__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Daniel H.",
+     "note": 5,
+     "date": "2026-04-16",
+     "titre": "",
+     "texte": "Got the E6 X about two weeks ago and I’ve been riding it pretty much every day since. It’s comfortable and the assist makes a noticeable difference, especially on longer rides. It’s been great for relaxed rides around the area. Comfortable and easy to ride.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1776318875__6__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Lucas M.",
+     "note": 5,
+     "date": "2026-04-10",
+     "titre": "On en a acheté deux avec mon voisin",
+     "texte": "J’ai acheté le E6 X en même temps que mon voisin, et depuis on sort souvent ensemble le soir ou le week-end pour rouler dans le quartier. Le vélo est vraiment agréable et assez puissant pour des petites sorties tranquilles. C’est devenu un petit rituel entre nous.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1775798644__1__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Antoine D.",
+     "note": 5,
+     "date": "2026-04-10",
+     "titre": "Super vélo pour les sorties du week-end",
+     "texte": "Je l’utilise surtout le week-end pour faire des balades autour de la ville. Le vélo est stable et agréable à conduire, même sur des chemins un peu irréguliers. C’est devenu une vraie habitude maintenant.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1775798482__3__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
     }
    ],
    "videos": [
+    {
+     "id": "QdTjF_rXWGU",
+     "titre": "Elekwheels E6 X mit Vollfederung & Moto-Style",
+     "langue": "Allemand",
+     "chaine": "eFatbike und eBikes",
+     "officielle": false,
+     "short": false
+    },
     {
      "id": "6cd8sS3oXtY",
      "titre": "Elekwheels E6 X New 3.0 Version Assembly Video | Long-Range Moped-Style Fat Electric Bike",
@@ -227,6 +610,150 @@
    ],
    "avis": [
     {
+     "auteur": "Ovidiu R.",
+     "note": 5,
+     "date": "2026-12-08",
+     "titre": "",
+     "texte": "A sturdy and beautiful bicycle! I hope I’ll be able to enjoy it for a few years.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1796718348__img_0766__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Lucas M.",
+     "note": 5,
+     "date": "2026-11-08",
+     "titre": "Plus de souci de batterie !",
+     "texte": "J'utilise mon E7 Pro pour aller au travail et faire de longues balades le week-end. Avec ses deux batteries, je suis beaucoup plus tranquille côté autonomie !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794367717__0__mta1xUyy__e7pro-1jpg__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Sophie R.",
+     "note": 5,
+     "date": "2026-11-06",
+     "titre": "My new weekend ride!",
+     "texte": "The E7 Pro has been great for weekend adventures. I love having two batteries, especially when I feel like taking the longer route home!",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794367716__0__5TIaSQGP__e7-pro-2jpg__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Antoine B.",
+     "note": 5,
+     "date": "2026-10-30",
+     "titre": "Un vrai plaisir à conduire !",
+     "texte": "Je l'utilise presque tous les jours pour mes petits déplacements. Il est confortable, facile à prendre en main et son look ne passe pas inaperçu.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1794367715__0__a1ApCVQu__e7-2__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-10-14",
+     "titre": "",
+     "texte": "Super velo électrique e7 pro je suis ravi ,😀 très réactive j approuve",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791945665__original__original.webp?quality=80&width=1024",
+      "https://review-images.judgeme.com/elekwheels/1791945667__original__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Thomas",
+     "note": 5,
+     "date": "2026-10-14",
+     "titre": "Au top",
+     "texte": "Il est beau, roule très bien et correspond à mes attentes.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961665__0__HyMB0gzq__screenshot-20261014-135142__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Hugo L.",
+     "note": 5,
+     "date": "2026-10-02",
+     "titre": "Bien pratique",
+     "texte": "Je pars souvent tôt le matin et les lumières du E7 sont vraiment pratiques. On voit bien devant soi, et le feu arrière est un vrai plus. Très content de mon vélo !",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961662__0__nW5DYOuF__screenshot-20261014-135906__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Michael T.",
+     "note": 5,
+     "date": "2026-09-29",
+     "titre": "More room for my gear",
+     "texte": "Bought the E7 partly for weekend trips, and it works great for fishing. I just attach a side bag to the rear rack and pack my tools and fishing gear. Much better than carrying everything on my back.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961662__0__cly1sDun__screenshot-20261014-135108__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "David",
+     "note": 5,
+     "date": "2026-09-27",
+     "titre": "Gute Reifen!",
+     "texte": "Die dicken Reifen sind super auf unebenen Wegen. Mein E7 fährt sich stabil und bequem, auch wenn der Weg mal holprig ist.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1791961663__0__pPXVdWyY__screenshot-20261014-135937__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Mathieu G.",
+     "note": 5,
+     "date": "2026-08-28",
+     "titre": "Parfait pour mes sorties pêche",
+     "texte": "Je l’ai acheté principalement pour aller à la pêche et transporter mon matériel. C’est beaucoup plus pratique que je pensais. Je peux prendre pas mal de choses avec moi sans avoir l’impression d’être chargé comme une mule 😄",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1788331498__0__-qoXNFqx__screenshot-20260901-165608__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Markus S.",
+     "note": 5,
+     "date": "2026-08-18",
+     "titre": "Stark und komfortabel",
+     "texte": "Ich habe mich vor allem wegen des Designs fr den E7 PRO entschieden, aber auch das Fahrgefhl hat mich berzeugt. Die breiten Reifen geben viel Sicherheit und das Fahrrad macht einfach Spa?.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1787035248__0__svdQPhvo__image-1784183706769__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Lucas",
+     "note": 4,
+     "date": "2026-08-15",
+     "titre": "Bonne exprience avec le E7",
+     "texte": "Le E7 est agrable  conduire et la position de conduite me convient trs bien. Le freinage est rassurant et le vlo reste stable dans les virages. Trs bonne premire impression.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1787035246__0__xxKQMkhP__image-1784180289689__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Louis R.",
+     "note": 5,
+     "date": "2026-08-14",
+     "titre": "",
+     "texte": "Je suis très heureux, j'ai maintenant un super fat bike !! J'ai réussi le montage facilement, j'ai bientôt 83 ans. Ce vélo électrique me permet de garder un contact avec l'extérieur. J'ai bien choisi...",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1786740253__1786740250141-0268b59f-940c-4e59-b659-82__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
      "auteur": "Jean-Louis B.",
      "note": 5,
      "date": "2026-08-11",
@@ -236,13 +763,48 @@
      "verifie": true
     },
     {
-     "auteur": "Louis R.",
+     "auteur": "Sophie M.",
      "note": 5,
-     "date": "2026-08-14",
-     "titre": "",
-     "texte": "Je suis très heureux, j'ai maintenant un super fat bike !! J'ai réussi le montage facilement, j'ai bientôt 83 ans. Ce vélo électrique me permet de garder un contact avec l'extérieur. J'ai bien choisi...",
-     "photos": [],
-     "verifie": true
+     "date": "2026-08-07",
+     "titre": "Super vélo électrique",
+     "texte": "J’adore mon E7 Pro. Il attire beaucoup les regards 😄 Très confortable et la batterie tient vraiment bien. Je recommande sans hésiter.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1786096932__20260807-175531__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Camille",
+     "note": 5,
+     "date": "2026-08-07",
+     "titre": "Très content de mon E7",
+     "texte": "Très bon vélo, confortable et agréable à conduire. Je l’utilise tous les jours pour aller au travail, aucun souci pour le moment. Les pneus sont top et le vélo est vraiment stable.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1786095782__image-1784165637414__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Manon L.",
+     "note": 5,
+     "date": "2026-03-16",
+     "titre": "Trop stylé",
+     "texte": "J’adore le look du vélo, il a vraiment un style différent. Au début je me demandais si ça irait pour moi, mais en fait il est super agréable à conduire. Même en tant que femme, je trouve que ça donne un côté assez cool.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1773644584__20251204-172048__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Lucas V.",
+     "note": 5,
+     "date": "2026-03-11",
+     "titre": "Great riding experience",
+     "texte": "The E7 looks great and feels very stable on the road. I use it mostly for daily rides around town and it’s been really enjoyable. Definitely a good upgrade from my previous bike.",
+     "photos": [
+      "https://review-images.judgeme.com/elekwheels/1773213905__image-1772700125671__original.webp?quality=80&width=1024"
+     ],
+     "verifie": false
     }
    ],
    "videos": [

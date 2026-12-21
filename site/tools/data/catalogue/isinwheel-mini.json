@@ -10,7 +10,29 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-mini.webp", "galerie": ["produits/isinwheel-mini-g1.webp", "produits/isinwheel-mini-g2.webp", "produits/isinwheel-mini-g3.webp", "produits/isinwheel-mini-g4.webp", "produits/isinwheel-mini-g5.webp", "produits/isinwheel-mini-g6.webp", "produits/isinwheel-mini-g7.webp", "produits/isinwheel-mini-g8.webp", "produits/isinwheel-mini-g9.webp", "produits/isinwheel-mini-g10.webp", "produits/isinwheel-mini-g11.webp", "produits/isinwheel-mini-g12.webp", "produits/isinwheel-mini-g13.webp", "produits/isinwheel-mini-g14.webp", "produits/isinwheel-mini-g15.webp", "produits/isinwheel-mini-g16.webp", "produits/isinwheel-mini-g17.webp", "produits/isinwheel-mini-g18.webp", "produits/isinwheel-mini-g19.webp", "produits/isinwheel-mini-g20.webp"],
+ "image": "produits/isinwheel-mini.webp",
+ "galerie": [
+  "produits/isinwheel-mini-g1.webp",
+  "produits/isinwheel-mini-g2.webp",
+  "produits/isinwheel-mini-g3.webp",
+  "produits/isinwheel-mini-g4.webp",
+  "produits/isinwheel-mini-g5.webp",
+  "produits/isinwheel-mini-g6.webp",
+  "produits/isinwheel-mini-g7.webp",
+  "produits/isinwheel-mini-g8.webp",
+  "produits/isinwheel-mini-g9.webp",
+  "produits/isinwheel-mini-g10.webp",
+  "produits/isinwheel-mini-g11.webp",
+  "produits/isinwheel-mini-g12.webp",
+  "produits/isinwheel-mini-g13.webp",
+  "produits/isinwheel-mini-g14.webp",
+  "produits/isinwheel-mini-g15.webp",
+  "produits/isinwheel-mini-g16.webp",
+  "produits/isinwheel-mini-g17.webp",
+  "produits/isinwheel-mini-g18.webp",
+  "produits/isinwheel-mini-g19.webp",
+  "produits/isinwheel-mini-g20.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/00_fa9ab49d-9dce-45eb-b0e9-41dd5559a0f1.jpg?v=1764214355",
  "image_marchand_l": 1600,
  "image_marchand_h": 1600,
@@ -84,5 +106,43 @@
   "Trois roues",
   "Deux vitesses : 6 et 10 km/h",
   "Frein à pied arrière et frein à main sur télécommande"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/isinwheel-mini-g1.webp"
+     },
+     {
+      "nom": "Rose",
+      "image": "produits/isinwheel-mini-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 42052112023716,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 12899,
+    "dispo": true,
+    "img": "produits/isinwheel-mini-g1.webp"
+   },
+   {
+    "id": 42052112056484,
+    "opts": {
+     "Couleur": "Rose"
+    },
+    "prix": 12899,
+    "dispo": false,
+    "img": "produits/isinwheel-mini-g2.webp"
+   }
+  ],
+  "images": {}
+ }
 }

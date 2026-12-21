@@ -112,5 +112,75 @@
   "Application : verrouillage, feux et historique des trajets",
   "Cadre bas, facile à enjamber",
   "Shimano 7 vitesses et freins à disque"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/elekwheels-c1-g7.webp"
+     },
+     {
+      "nom": "Blanc",
+      "image": "produits/elekwheels-c1-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 53755366244635,
+    "opts": {
+     "Couleur": "Blanc"
+    },
+    "prix": 76900,
+    "dispo": true
+   },
+   {
+    "id": 53755366211867,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 76900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/elekwheels-c1-g2.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c1-g3.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c1-g4.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c1-g5.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c1-g6.webp": {
+    "Couleur": "Blanc"
+   },
+   "produits/elekwheels-c1-g7.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c1-g8.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c1-g9.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c1-g10.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c1-g11.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/elekwheels-c1.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
 }

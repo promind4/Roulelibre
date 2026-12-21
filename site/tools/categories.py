@@ -262,6 +262,22 @@ def entete_marque(marque):
     return '<div class="cat__marque">%s</div>' % (lien_partenaire(racine, 'Voir %s' % site, classe='btn btn--ghost'))
 
 
+def mosaique(chemin, produits):
+    """Quatre photos d'ambiance de la marque (textes_structure, clé « mosaique »), chacune menant à la fiche du modèle (lot L)."""
+    par_slug = {p['slug']: p for p in produits}
+    tuiles = ''.join('<li><a href="%s"><img src="/img/%s" width="600" height="600" alt="%s" loading="eager"></a></li>'
+                     % (url_fiche(par_slug[s]), img, esc(par_slug[s]['nom']))
+                     for s, img in textes(chemin).get('mosaique', []) if s in par_slug)
+    return '<ul class="cat__mosaique" aria-label="Quelques modèles de la marque">%s</ul>' % tuiles if tuiles else ''
+
+
+def atouts_marque(marque):
+    """Conditions du marchand (marques.json, sourcées) en 4 mentions, comme l'encadré des fiches."""
+    s = marques()[marque].get('service', [])
+    return ('<ul class="fiche__service cat__atouts" aria-label="Conditions du marchand">%s</ul>'
+            % ''.join('<li><strong>%s</strong> %s</li>' % (typo(x['titre']), typo(x['texte'])) for x in s)) if s else ''
+
+
 def prix_tri(p):
     o = offre(p)
     return (o['achat'] or (o['mensuel_min'] or 0) * 24) if o else 10 ** 9
@@ -301,20 +317,26 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
         blocs.append(encart_scooters(generees))
     blocs += [texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
               faq(chemin), voir_aussi(chemin, produits)]
+    marque = PAGES_MARQUE.get(chemin)
     main = '''<main id="contenu">
   <article class="cat">
     <div class="wrap">
       %(fil)s
-      <header class="cat__head">
+      <header class="cat__head%(cls)s">
+        <div class="cat__head-texte">
         <h1>%(h1)s</h1>
         <p class="art__chapo">%(chapo)s</p>
+        %(atouts)s
         %(marque)s
+        </div>
+        %(mosaique)s
       </header>
       %(blocs)s
     </div>
   </article>
-</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']),
-                  marque=entete_marque(PAGES_MARQUE[chemin]) if chemin in PAGES_MARQUE else '', blocs='\n      '.join(b for b in blocs if b))
+</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']), cls=' cat__head--marque' if marque else '',
+                  atouts=atouts_marque(marque) if marque else '', mosaique=mosaique(chemin, produits) if marque else '',
+                  marque=entete_marque(marque) if marque else '', blocs='\n      '.join(b for b in blocs if b))
     ecrire(dossier, chemin, head, main, foot)
 
 

@@ -133,5 +133,149 @@
   "Version Pro à deux batteries : 160 km annoncés",
   "Suspension intégrale et freins hydrauliques",
   "Charge utile de 200 kg"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/elekwheels-e7-g2.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/elekwheels-e7-g7.webp"
+     }
+    ]
+   },
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "E7 · 1 batterie"
+     },
+     {
+      "nom": "E7 Pro · 2 batteries"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 52497349148955,
+    "opts": {
+     "Couleur": "Noir",
+     "Version": "E7 · 1 batterie"
+    },
+    "prix": 104900,
+    "dispo": true
+   },
+   {
+    "id": 52497349181723,
+    "opts": {
+     "Couleur": "Noir",
+     "Version": "E7 Pro · 2 batteries"
+    },
+    "prix": 124900,
+    "dispo": true
+   },
+   {
+    "id": 52497349214491,
+    "opts": {
+     "Couleur": "Gris",
+     "Version": "E7 · 1 batterie"
+    },
+    "prix": 104900,
+    "dispo": true
+   },
+   {
+    "id": 52497349247259,
+    "opts": {
+     "Couleur": "Gris",
+     "Version": "E7 Pro · 2 batteries"
+    },
+    "prix": 124900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/elekwheels-e7-g2.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g3.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g4.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g5.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g6.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g7.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g8.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g9.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g10.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g11.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 · 1 batterie"
+   },
+   "produits/elekwheels-e7-g12.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g13.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g14.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g15.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g16.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g17.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g18.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7-g19.webp": {
+    "Couleur": "Gris",
+    "Version": "E7 Pro · 2 batteries"
+   },
+   "produits/elekwheels-e7.webp": {
+    "Couleur": "Noir",
+    "Version": "E7 · 1 batterie"
+   }
+  }
+ }
 }

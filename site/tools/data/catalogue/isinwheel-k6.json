@@ -10,7 +10,20 @@
  ],
  "etat": "neuf",
  "page": null,
- "image": "produits/isinwheel-k6.webp", "galerie": ["produits/isinwheel-k6-g1.webp", "produits/isinwheel-k6-g2.webp", "produits/isinwheel-k6-g3.webp", "produits/isinwheel-k6-g4.webp", "produits/isinwheel-k6-g5.webp", "produits/isinwheel-k6-g6.webp", "produits/isinwheel-k6-g7.webp", "produits/isinwheel-k6-g8.webp", "produits/isinwheel-k6-g9.webp", "produits/isinwheel-k6-g10.webp", "produits/isinwheel-k6-g11.webp"],
+ "image": "produits/isinwheel-k6.webp",
+ "galerie": [
+  "produits/isinwheel-k6-g1.webp",
+  "produits/isinwheel-k6-g2.webp",
+  "produits/isinwheel-k6-g3.webp",
+  "produits/isinwheel-k6-g4.webp",
+  "produits/isinwheel-k6-g5.webp",
+  "produits/isinwheel-k6-g6.webp",
+  "produits/isinwheel-k6-g7.webp",
+  "produits/isinwheel-k6-g8.webp",
+  "produits/isinwheel-k6-g9.webp",
+  "produits/isinwheel-k6-g10.webp",
+  "produits/isinwheel-k6-g11.webp"
+ ],
  "image_marchand": "https://cdn.shopify.com/s/files/1/0594/3469/6868/files/K6_1800x1800_54d44fa1-cb52-4cf8-9221-ac9e2b9013d1.webp?v=1794385022",
  "image_marchand_l": 1000,
  "image_marchand_h": 1000,
@@ -21,7 +34,13 @@
  "description": "Trottinette électrique pour enfant à partir de 6 ans, moteur 150 W, trois vitesses jusqu’à 16 km/h, suspension avant et arrière, 7,1 kg.",
  "conseil_choix": "La K6 offre trois modes, dont un premier à 5 km/h, et des suspensions avant et arrière. Pour choisir entre elle et la S7, faites d’abord la comparaison à la hauteur du guidon utile pour l’enfant. La K6 culmine à 102 cm et sa vitesse maximale annoncée est de 16 km/h.",
  "specs": {
-  "garantie": {"valeur": 12, "unite": "mois", "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension", "verifie_le": "2026-12-17", "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"},
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.isinwheel.fr/products/k6-trottinette-electrique-enfant-a-double-suspension",
+   "verifie_le": "2026-12-17",
+   "note": "fiche du marchand : « 14 jours de remboursement et 12 mois de garantie »"
+  },
   "vitesse_max": {
    "valeur": 16,
    "unite": "km/h",
@@ -73,5 +92,56 @@
   "Suspension à l’avant et à l’arrière",
   "Guidon réglable sur trois hauteurs : 88, 94,5 et 102 cm",
   "Trois vitesses : 5, 10 et 16 km/h"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Rouge",
+      "image": "produits/isinwheel-k6-g3.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/isinwheel-k6-g2.webp"
+     },
+     {
+      "nom": "Orange",
+      "image": "produits/isinwheel-k6-g4.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 68193291010416,
+    "opts": {
+     "Couleur": "Rouge"
+    },
+    "prix": 16899,
+    "dispo": true,
+    "img": "produits/isinwheel-k6-g3.webp"
+   },
+   {
+    "id": 68193291043184,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 19899,
+    "dispo": false,
+    "img": "produits/isinwheel-k6-g2.webp"
+   },
+   {
+    "id": 68193291075952,
+    "opts": {
+     "Couleur": "Orange"
+    },
+    "prix": 19899,
+    "dispo": false,
+    "img": "produits/isinwheel-k6-g4.webp"
+   }
+  ],
+  "images": {}
+ }
 }

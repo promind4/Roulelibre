@@ -57,6 +57,10 @@ def _menus():
     ]
 
 
+# Ordre du menu (lot L) : catalogue, gammes des marques, puis guides et vidéos.
+ORDRE_MENU = ('catalogue', 'augment', 'isinwheel', 'elekwheels', 'conseils', 'videos')
+
+
 # Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
 LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('elekwheels', 'Gamme Elekwheels', '/marques/elekwheels'), ('videos', 'Vidéos', '/videos'))
 
@@ -97,13 +101,14 @@ def bandeau(releve=None):
 def entete(chemin=None):
     actif, ici = (rubrique(chemin), url_page(chemin)) if chemin else (None, None)
     cur = ' aria-current="page"'
-    items = []
+    items = {}
     for cle, lib, liens in _menus():
         sous = ''.join('<li><a href="%s"%s>%s</a></li>' % (u, cur if u == ici else '', html.escape(l)) for l, u in liens)
-        items.append('\n        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-%s" data-sub%s>%s</button>'
-                     '<ul class="nav__sub" id="sm-%s">%s</ul></li>' % (cle, cur if actif == cle else '', lib, cle, sous))
+        items[cle] = ('\n        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-%s" data-sub%s>%s</button>'
+                      '<ul class="nav__sub" id="sm-%s">%s</ul></li>' % (cle, cur if actif == cle else '', lib, cle, sous))
     for cle, lib, u in LIENS:
-        items.append('\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib))
+        items[cle] = '\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib)
+    items = [items[c] for c in ORDRE_MENU]
     return '''<a class="skip" href="#contenu">Aller au contenu</a>
 <!-- BANDEAU : modèle mis en avant (PROMO), calculé par tools/entete.py (bandeau()) depuis le dernier relevé augment.eco. -->
 <div class="notice" data-promo>

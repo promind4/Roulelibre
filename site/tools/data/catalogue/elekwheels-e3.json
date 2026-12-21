@@ -125,5 +125,93 @@
   "Conçu pour les adolescents, roues de 16 pouces",
   "Pneus larges de 16 × 4 pouces",
   "Feu stop et clignotants"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Orange",
+      "image": "produits/elekwheels-e3-g1.webp"
+     },
+     {
+      "nom": "Bleu",
+      "image": "produits/elekwheels-e3-g6.webp"
+     },
+     {
+      "nom": "Violet",
+      "image": "produits/elekwheels-e3-g10.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 54973872603419,
+    "opts": {
+     "Couleur": "Orange"
+    },
+    "prix": 79900,
+    "dispo": true
+   },
+   {
+    "id": 54973872636187,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 79900,
+    "dispo": true
+   },
+   {
+    "id": 54973872668955,
+    "opts": {
+     "Couleur": "Violet"
+    },
+    "prix": 79900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/elekwheels-e3-g1.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/elekwheels-e3-g3.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/elekwheels-e3-g4.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/elekwheels-e3-g5.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/elekwheels-e3-g6.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/elekwheels-e3-g7.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/elekwheels-e3-g8.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/elekwheels-e3-g9.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/elekwheels-e3-g10.webp": {
+    "Couleur": "Violet"
+   },
+   "produits/elekwheels-e3-g11.webp": {
+    "Couleur": "Violet"
+   },
+   "produits/elekwheels-e3-g12.webp": {
+    "Couleur": "Violet"
+   },
+   "produits/elekwheels-e3-g13.webp": {
+    "Couleur": "Violet"
+   },
+   "produits/elekwheels-e3.webp": {
+    "Couleur": "Orange"
+   }
+  }
+ }
 }

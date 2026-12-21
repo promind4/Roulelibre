@@ -324,27 +324,30 @@ document.querySelectorAll('img[data-animation-src]').forEach(function (img) {
 });
 
 // Galerie de la fiche produit : vignettes, flèches précédente / suivante (en boucle), compteur, balayage de la grande image.
-// Sans JS, chaque vignette ouvre l'image.
+// Sans JS, chaque vignette ouvre l'image. Variantes (lot L) : un choix de couleur ou de version masque les photos des autres
+// variantes (data-cible), place celles du choix en tête, met à jour le prix quand il diffère et garde la variante dans le lien marchand.
 document.querySelectorAll('[data-galerie]').forEach(function (zone) {
   var grande = zone.querySelector('.fiche__img img');
-  var vignettes = zone.querySelectorAll('[data-vignette]');
+  var toutes = [].slice.call(zone.querySelectorAll('[data-vignette]'));
   var compteur = zone.querySelector('[data-compteur]');
-  if (!grande || !vignettes.length) return;
+  if (!grande || !toutes.length) return;
   var i = 0;
+  function visibles() { return toutes.filter(function (a) { return !a.parentNode.hidden; }); }
   function montre(n) {
-    i = (n + vignettes.length) % vignettes.length;
-    var a = vignettes[i];
+    var vs = visibles();
+    i = (n + vs.length) % vs.length;
+    var a = vs[i];
     grande.removeAttribute('srcset');
     grande.src = a.getAttribute('href');
     grande.parentNode.className = 'fiche__img fiche__img--' + a.dataset.cadrage;
-    vignettes.forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
-    if (compteur) compteur.textContent = (i + 1) + ' / ' + vignettes.length;
+    toutes.forEach(function (v) { v.setAttribute('aria-current', v === a ? 'true' : 'false'); });
+    if (compteur) compteur.textContent = (i + 1) + ' / ' + vs.length;
     var ul = a.closest('ul'), li = a.parentNode;
     ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft, behavior: 'smooth' });
   }
   zone.addEventListener('click', function (e) {
     var a = e.target.closest('[data-vignette]');
-    if (a) { e.preventDefault(); montre([].indexOf.call(vignettes, a)); return; }
+    if (a) { e.preventDefault(); montre(visibles().indexOf(a)); return; }
     if (e.target.closest('[data-prec]')) montre(i - 1);
     if (e.target.closest('[data-suiv]')) montre(i + 1);
   });
@@ -355,6 +358,57 @@ document.querySelectorAll('[data-galerie]').forEach(function (zone) {
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) montre(i + (dx < 0 ? 1 : -1));
   });
+
+  var bloc = document.querySelector('[data-variantes]');
+  if (!bloc) return;
+  var donnees = {};
+  try { donnees = JSON.parse(bloc.getAttribute('data-variantes')); } catch (e) { return; }
+  var choix = {};
+  bloc.querySelectorAll('.fiche__choix[aria-pressed="true"]').forEach(function (b) { choix[b.dataset.option] = b.dataset.valeur; });
+  var liste = toutes[0].closest('ul');
+  var lienOffre = document.querySelector('.fiche__btns a[href*="awin1.com"]');
+  var base = lienOffre ? new URL(lienOffre.href) : null;
+  var cibleBase = base ? base.searchParams.get('ued') : null;
+  function concerne(a) {
+    var c = a.dataset.cible ? JSON.parse(a.dataset.cible) : null;
+    return !c || Object.keys(c).every(function (k) { return !(k in choix) || choix[k] === c[k]; });
+  }
+  function combo() {
+    return (donnees.combos || []).filter(function (c) {
+      return Object.keys(choix).every(function (k) { return c.opts[k] === choix[k]; });
+    })[0];
+  }
+  var initial = true;
+  function applique(montrePremiere) {
+    toutes.forEach(function (a) { a.parentNode.hidden = !concerne(a); });
+    var propres = toutes.filter(function (a) { return a.dataset.cible && concerne(a); });
+    var autres = toutes.filter(function (a) { return !a.dataset.cible && concerne(a); });
+    propres.concat(autres).forEach(function (a) { liste.appendChild(a.parentNode); });
+    toutes.filter(function (a) { return !concerne(a); }).forEach(function (a) { liste.appendChild(a.parentNode); });
+    toutes.sort(function (x, y) { return [].indexOf.call(liste.children, x.parentNode) - [].indexOf.call(liste.children, y.parentNode); });
+    var c = combo();
+    if (c && c.img && !initial) {          // la photo de la variante choisie passe en tête (comme chez le marchand)
+      var vedette = toutes.filter(function (a) { return a.parentNode.hidden === false && a.getAttribute('href') === '/img/' + c.img; })[0];
+      if (vedette) { liste.insertBefore(vedette.parentNode, liste.firstChild); toutes.splice(toutes.indexOf(vedette), 1); toutes.unshift(vedette); }
+    }
+    var msg = bloc.querySelector('[data-variante-msg]');
+    if (msg) msg.hidden = !c || c.dispo !== false;
+    var prix = document.querySelector('.fiche__prix .price');
+    if (c && c.prix && prix) prix.textContent = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(c.prix / 100);
+    if (c && c.id && base && cibleBase && cibleBase.indexOf('?') < 0) {
+      var u = new URL(lienOffre.href); u.searchParams.set('ued', cibleBase + '?variant=' + c.id); lienOffre.href = u.toString();
+    }
+    if (montrePremiere !== false) montre(0);
+  }
+  bloc.addEventListener('click', function (e) {
+    var b = e.target.closest('.fiche__choix');
+    if (!b) return;
+    bloc.querySelectorAll('.fiche__choix[data-option="' + b.dataset.option + '"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    choix[b.dataset.option] = b.dataset.valeur;
+    initial = false;
+    applique();
+  });
+  applique();
 });
 
 // Photos des clients : aperçu dans une fenêtre (photo, avis, auteur) au lieu d'un nouvel onglet ; le bouton mène à l'avis chez le marchand.
@@ -378,6 +432,7 @@ document.querySelectorAll('[data-galerie]').forEach(function (zone) {
       avis.textContent = d.texte;
       lien.href = zone ? zone.getAttribute('data-lien-avis') : '#';
       lien.setAttribute('data-produit', location.pathname.split('/').pop());
+      if (zone && zone.dataset.marque) lien.setAttribute('data-marque', zone.dataset.marque);
       dlg.showModal();
       return;
     }

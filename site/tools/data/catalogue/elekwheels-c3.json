@@ -110,5 +110,75 @@
   "Cadre bas en aluminium, 25 kg",
   "Porte-bagages arrière de 45 cm et garde-boue inclus",
   "Shimano 7 vitesses et application"
- ]
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu clair",
+      "image": "produits/elekwheels-c3-g2.webp"
+     },
+     {
+      "nom": "Bleu marine",
+      "image": "produits/elekwheels-c3-g7.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 53969412587803,
+    "opts": {
+     "Couleur": "Bleu clair"
+    },
+    "prix": 84900,
+    "dispo": true
+   },
+   {
+    "id": 53969412620571,
+    "opts": {
+     "Couleur": "Bleu marine"
+    },
+    "prix": 84900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/elekwheels-c3-g2.webp": {
+    "Couleur": "Bleu clair"
+   },
+   "produits/elekwheels-c3-g3.webp": {
+    "Couleur": "Bleu clair"
+   },
+   "produits/elekwheels-c3-g4.webp": {
+    "Couleur": "Bleu clair"
+   },
+   "produits/elekwheels-c3-g5.webp": {
+    "Couleur": "Bleu clair"
+   },
+   "produits/elekwheels-c3-g6.webp": {
+    "Couleur": "Bleu clair"
+   },
+   "produits/elekwheels-c3-g7.webp": {
+    "Couleur": "Bleu marine"
+   },
+   "produits/elekwheels-c3-g8.webp": {
+    "Couleur": "Bleu marine"
+   },
+   "produits/elekwheels-c3-g9.webp": {
+    "Couleur": "Bleu marine"
+   },
+   "produits/elekwheels-c3-g10.webp": {
+    "Couleur": "Bleu marine"
+   },
+   "produits/elekwheels-c3-g11.webp": {
+    "Couleur": "Bleu marine"
+   },
+   "produits/elekwheels-c3.webp": {
+    "Couleur": "Bleu clair"
+   }
+  }
+ }
 }
