@@ -194,10 +194,10 @@ def crumbs_avis(p):
 
 def crumbs_categorie(chemin, libelle):
     """Fil des pages de categories.py, comme le fil visible (categories.fil)."""
-    if chemin.startswith('trottinettes/') and chemin != 'trottinettes/index.html':
-        return crumbs_multi([('Accueil', '/'), ('Trottinettes', '/trottinettes'), (libelle, url_page(chemin))])
-    if chemin.startswith('velos-electriques/') and chemin != 'velos-electriques/index.html':
-        return crumbs_multi([('Accueil', '/'), ('Vélos électriques', '/velos-electriques'), (libelle, url_page(chemin))])
+    dossier = chemin.split('/')[0]
+    if '/' in chemin and not chemin.endswith('/index.html') and dossier in CAT.PARENTS_FIL:
+        nom, href = CAT.PARENTS_FIL[dossier]
+        return crumbs_multi([('Accueil', '/'), (nom, href), (libelle, url_page(chemin))])
     return crumbs_multi([('Accueil', '/'), ({'trottinettes/index.html': 'Trottinettes'}.get(chemin, libelle), url_page(chemin))])
 
 

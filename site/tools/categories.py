@@ -14,7 +14,7 @@ from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_a
 from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee, vignette_produit
 from gabarit import gabarit, ecrire
 from textes_structure import CATEGORIES, ISINWHEEL, ELEKWHEELS, CATALOGUE, COMPARATIFS
-from textes_criteres import TEXTES_CRITERES, REPERES
+from textes_criteres import TEXTES_CRITERES, REPERES, GUIDES_CRITERES
 
 ISIN = 'marques/isinwheel.html'
 ELEK = 'marques/elekwheels.html'
@@ -76,29 +76,92 @@ def _au_plus(p, k, seuil):
     return v is not None and v <= seuil
 
 
+def corpus(p):
+    """Texte de la fiche du catalogue lu pour les critères « par mots » (freins, suspensions, pliage, siège…) : description, points forts,
+    puis freins, suspensions et pneus des caractéristiques. Un critère n'est vrai que si la fiche le dit."""
+    s = [p.get('description') or ''] + list(p.get('points_forts') or [])
+    for k, lib in (('freins', 'Freins'), ('suspensions', 'Suspensions'), ('pneus', 'Pneus')):
+        v = (p.get('specs', {}).get(k) or {}).get('valeur')
+        if v:
+            s.append('%s : %s' % (lib, v))
+    return ' ¦ '.join(s)
+
+
+def _mots(p, motif):
+    return bool(re.search(motif, corpus(p), re.I))
+
+
+def prix_achat(p):
+    """Prix d'achat relevé chez le marchand, en centimes ; None sans prix d'achat (abonnement seul, prix inconnu)."""
+    o = offre(p)
+    return o.get('achat') if o else None
+
+
+def _prix_max(p, euros):
+    c = prix_achat(p)
+    return c is not None and c <= euros * 100
+
+
+def indice_eau(p):
+    """Second chiffre de l'indice IP annoncé (IPX4 -> 4, IP54 -> 4) ; 0 sans indice."""
+    m = re.search(r'IP[0-9X]([0-9])', str((p.get('specs', {}).get('etancheite') or {}).get('valeur', '')))
+    return int(m.group(1)) if m else 0
+
+
 TROTT = lambda p: p['categorie'] == 'trottinette'
 VELO = lambda p: p['categorie'] == 'velo'
-# Pages par critère (lot N, chantier 2) : (chemin, pastille, filtre, page parente). Seuils sur les valeurs des fabricants (catalogue) ;
-# un modèle sans la donnée n'y figure pas. Textes : textes_criteres.TEXTES_CRITERES. Générée seulement avec MIN_CRITERE modèles ou plus.
+ENF = lambda p: p['categorie'] in ENFANTS
+T, V, E = 'trottinettes/index.html', 'velos-electriques/index.html', 'enfants/index.html'
+# Pages par critère (lot N, chantier 2) : (chemin, libellé court, filtre, page parente). Seuils sur les valeurs des fabricants (catalogue) ou
+# sur ce que dit la fiche (corpus) ; un modèle sans la donnée n'y figure pas. Textes : textes_criteres.TEXTES_CRITERES. Une page n'est
+# générée qu'avec MIN_CRITERE modèles ou plus. Libellés et mots-clés : suggestions de recherche de Google (21/12/2026).
 CRITERES = [
-    ('trottinettes/puissantes.html', '1000 W et plus', lambda p: TROTT(p) and (puissance(p) or 0) >= 1000, 'trottinettes/index.html'),
-    ('trottinettes/double-moteur.html', 'Double moteur', lambda p: TROTT(p) and moteurs(p) == 2, 'trottinettes/index.html'),
-    ('trottinettes/charge-150-kg.html', '150 kg et plus', lambda p: TROTT(p) and _au_moins(p, 'charge_max', 150), 'trottinettes/index.html'),
-    ('trottinettes/legeres.html', 'Légères', lambda p: TROTT(p) and _au_plus(p, 'poids', 17), 'trottinettes/index.html'),
-    ('trottinettes/grande-autonomie.html', 'Grande autonomie', lambda p: TROTT(p) and _au_moins(p, 'autonomie', 60), 'trottinettes/index.html'),
-    ('trottinettes/grosses-roues.html', 'Grosses roues', lambda p: TROTT(p) and (pouces(p) or 0) >= 11, 'trottinettes/index.html'),
-    ('trottinettes/45-kmh.html', '45 km/h et plus', lambda p: TROTT(p) and _au_moins(p, 'vitesse_max', 45), 'trottinettes/index.html'),
-    ('velos-electriques/gros-pneus.html', 'Gros pneus', lambda p: VELO(p) and gros_pneus(p), 'velos-electriques/index.html'),
-    ('velos-electriques/charge-150-kg.html', '150 kg et plus', lambda p: VELO(p) and _au_moins(p, 'charge_max', 150), 'velos-electriques/index.html'),
-    ('velos-electriques/grande-autonomie.html', 'Grande autonomie', lambda p: VELO(p) and _au_moins(p, 'autonomie', 80), 'velos-electriques/index.html'),
+    ('trottinettes/puissantes.html', '1000 W et plus', lambda p: TROTT(p) and (puissance(p) or 0) >= 1000, T),
+    ('trottinettes/double-moteur.html', 'Double moteur', lambda p: TROTT(p) and moteurs(p) == 2, T),
+    ('trottinettes/double-suspension.html', 'Double suspension',
+     lambda p: TROTT(p) and _mots(p, r"double suspension|suspensions?[^¦]{0,50}?(?:avant et (?:à l.)?arri[èe]re|l.avant et (?:à )?l.arri[èe]re)|suspension int[ée]grale"), T),
+    ('trottinettes/freins-disque.html', 'Freins à disque',
+     lambda p: TROTT(p) and _mots(p, r"disques?[^¦]{0,60}?(?:avant et (?:à l.)?arri[èe]re|l.avant et (?:à )?l.arri[èe]re)"), T),
+    ('trottinettes/freins-hydrauliques.html', 'Freins hydrauliques', lambda p: TROTT(p) and _mots(p, r"disques? hydrauliques?"), T),
+    ('trottinettes/pneus-tubeless.html', 'Pneus tubeless', lambda p: TROTT(p) and _mots(p, r"tubeless"), T),
+    ('trottinettes/grosses-roues.html', 'Grosses roues', lambda p: TROTT(p) and (pouces(p) or 0) >= 11, T),
+    ('trottinettes/etanches.html', 'Étanches', lambda p: TROTT(p) and indice_eau(p) >= 4, T),
+    ('trottinettes/pliables.html', 'Pliables', lambda p: TROTT(p) and bool(re.search(r'pliable|pliant', p.get('description') or '', re.I)), T),
+    ('trottinettes/legeres.html', 'Légères', lambda p: TROTT(p) and _au_plus(p, 'poids', 17), T),
+    ('trottinettes/grande-autonomie.html', 'Grande autonomie', lambda p: TROTT(p) and _au_moins(p, 'autonomie', 60), T),
+    ('trottinettes/charge-120-kg.html', '120 kg et plus', lambda p: TROTT(p) and _au_moins(p, 'charge_max', 120), T),
+    ('trottinettes/charge-150-kg.html', '150 kg et plus', lambda p: TROTT(p) and _au_moins(p, 'charge_max', 150), T),
+    ('trottinettes/25-kmh.html', '25 km/h', lambda p: TROTT(p) and _au_plus(p, 'vitesse_max', 25), T),
+    ('trottinettes/45-kmh.html', '45 km/h et plus', lambda p: TROTT(p) and _au_moins(p, 'vitesse_max', 45), T),
+    ('trottinettes/moins-de-300-euros.html', 'Moins de 300 €', lambda p: TROTT(p) and _prix_max(p, 300), T),
+    ('trottinettes/moins-de-500-euros.html', 'Moins de 500 €', lambda p: TROTT(p) and _prix_max(p, 500), T),
+    ('trottinettes/avec-siege.html', 'Avec siège',
+     lambda p: p['categorie'] in ('trottinette', 'scooter') and _mots(p, r"si[èe]ge|assise|selle"), T),
+    ('velos-electriques/gros-pneus.html', 'Gros pneus', lambda p: VELO(p) and gros_pneus(p), V),
+    ('velos-electriques/avec-suspension.html', 'Avec suspension', lambda p: VELO(p) and _mots(p, r"suspension|suspendue"), V),
+    ('velos-electriques/suspension-integrale.html', 'Suspension intégrale', lambda p: VELO(p) and _mots(p, r"suspension int[ée]grale"), V),
+    ('velos-electriques/freins-hydrauliques.html', 'Freins hydrauliques',
+     lambda p: VELO(p) and _mots(p, r"disques? hydrauliques?|freins? hydrauliques?"), V),
+    ('velos-electriques/pliables.html', 'Pliables', lambda p: VELO(p) and bool(re.search(r'pliable|pliant', p.get('description') or '', re.I)), V),
+    ('velos-electriques/grande-autonomie.html', 'Grande autonomie', lambda p: VELO(p) and _au_moins(p, 'autonomie', 80), V),
+    ('velos-electriques/charge-150-kg.html', '150 kg et plus', lambda p: VELO(p) and _au_moins(p, 'charge_max', 150), V),
+    ('velos-electriques/moins-de-700-euros.html', 'Moins de 700 €', lambda p: VELO(p) and _prix_max(p, 700), V),
+    ('enfants/trottinettes.html', 'Trottinettes', lambda p: p['categorie'] == 'trottinette-enfant', E),
+    ('enfants/motos-electriques.html', 'Motos', lambda p: p['categorie'] == 'moto-enfant', E),
+    ('enfants/des-3-ans.html', 'Dès 3 ans', lambda p: ENF(p) and _au_plus(p, 'age_min', 3), E),
+    ('enfants/des-6-ans.html', 'Dès 6 ans', lambda p: ENF(p) and _au_plus(p, 'age_min', 6), E),
 ]
 MIN_CRITERE = 2
 PARENT_CRITERE = {c: parent for c, _, _, parent in CRITERES}
 PAGES += [(c, lib, f) for c, lib, f, _ in CRITERES]
-# Pages qui affichent la rangée des critères de leur famille (en plus des pages par critère elles-mêmes).
-RANGEE_CRITERES = {'trottinettes/index.html': 'trottinettes/index.html', 'trottinettes/urbaines.html': 'trottinettes/index.html',
-                   'trottinettes/tout-terrain.html': 'trottinettes/index.html', 'velos-electriques/index.html': 'velos-electriques/index.html'}
+# Pages qui affichent la rangée « par critère » de leur famille, en bas de page (en plus des pages par critère elles-mêmes).
+RANGEE_CRITERES = {T: T, 'trottinettes/urbaines.html': T, 'trottinettes/tout-terrain.html': T, V: V, E: E}
 RANGEE_CRITERES.update(PARENT_CRITERE)
+TITRE_RANGEE = {T: 'Trottinettes électriques par critère', V: 'Vélos électriques par critère', E: 'Électrique pour enfant par critère'}
+# Dossier de la page -> famille (image de bannière img/banniere-<famille>.webp) et page parente du fil d'Ariane.
+FAMILLE = {'trottinettes': 'trottinettes', 'velos-electriques': 'velos', 'enfants': 'enfants', 'scooters-electriques': 'scooters'}
+PARENTS_FIL = {'trottinettes': ('Trottinettes', '/trottinettes'), 'velos-electriques': ('Vélos électriques', '/velos-electriques'),
+               'enfants': ('Enfants', '/enfants'), 'scooters-electriques': ('Scooters électriques', '/scooters-electriques')}
 COMPARATIF = {    # page -> colonnes du tableau (clé de spec, libellé)
     'comparatif-trottinettes.html': (('vitesse_max', 'Vitesse'), ('autonomie', 'Autonomie'), ('poids', 'Poids'), ('charge_max', 'Charge max'),
                                      ('moteur', 'Moteur'), ('batterie', 'Batterie'), ('garantie', 'Garantie')),
@@ -164,16 +227,16 @@ def cle(chemin):
 
 def textes(chemin):
     if chemin in TEXTES_CRITERES:
-        return dict(TEXTES_CRITERES[chemin], faq=[], puces=[])
+        return dict(TEXTES_CRITERES[chemin], puces=[])
     return {ISIN: ISINWHEEL, ELEK: ELEKWHEELS, CAT: CATALOGUE}.get(chemin) or COMPARATIFS.get(cle(chemin)) or CATEGORIES[cle(chemin)]
 
 
 def fil(chemin, libelle):
     morceaux = ['<a href="/">Accueil</a>']
-    if chemin.startswith('trottinettes/') and chemin != 'trottinettes/index.html':
-        morceaux += ['<a href="/trottinettes">Trottinettes</a>', '<span aria-current="page">%s</span>' % esc(libelle)]
-    elif chemin.startswith('velos-electriques/') and chemin != 'velos-electriques/index.html':
-        morceaux += ['<a href="/velos-electriques">Vélos électriques</a>', '<span aria-current="page">%s</span>' % esc(libelle)]
+    dossier = chemin.split('/')[0]
+    if '/' in chemin and not chemin.endswith('/index.html') and dossier in PARENTS_FIL:
+        nom, href = PARENTS_FIL[dossier]
+        morceaux += ['<a href="%s">%s</a>' % (href, nom), '<span aria-current="page">%s</span>' % esc(libelle)]
     else:
         morceaux.append('<span aria-current="page">%s</span>' % esc({'trottinettes/index.html': 'Trottinettes'}.get(chemin, libelle)))
     return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % SEP.join(morceaux)
@@ -185,14 +248,76 @@ def filtres(chemin, generees):
     return '<nav class="cat__filtres" aria-label="Filtrer le catalogue"><ul>%s</ul></nav>' % liens
 
 
+def banniere(chemin, t):
+    """Bandeau d'en-tête des catégories : le titre (h1) et le chapô au centre, sur la photo de la famille (img/banniere-<famille>.webp,
+    16:9, recadrée sur la bande centrale) ou, tant qu'elle manque, sur un fond sombre dégradé. Remplace l'ancien en-tête sans image."""
+    fam = 'catalogue' if chemin == CAT else FAMILLE.get(chemin.split('/')[0], '')
+    fichier = 'img/banniere-%s.webp' % fam
+    image, classe = '', ' cat__banniere--sans-image'
+    if fam and os.path.exists(S + fichier):
+        from PIL import Image
+        with Image.open(S + fichier) as im:
+            w, h = im.size
+        image = ('<img class="cat__banniere-img" src="/%s" width="%d" height="%d" alt="" fetchpriority="high" decoding="async">' % (fichier, w, h))
+        classe = ''
+    return ('<header class="cat__banniere%s">%s<div class="cat__banniere-texte"><h1>%s</h1><p class="art__chapo">%s</p></div></header>'
+            % (classe, image, typo(t['h1']), typo(t['chapo'])))
+
+
 def rangee_criteres(chemin, generees):
-    """Pastilles des pages par critère de la famille (trottinettes ou vélos), sous les filtres ; page en cours allumée."""
+    """Pastilles des pages par critère de la famille (trottinettes, vélos, enfants), EN BAS de la page (décision de l'éditeur) ;
+    sur une page par critère, les autres critères de la famille, la page en cours allumée. Libellés longs (mots-clés) : textes_criteres."""
     famille = RANGEE_CRITERES.get(chemin)
-    liens = [(c, lib) for c, lib, _, parent in CRITERES if parent == famille and c in generees]
+    liens = [(c, TEXTES_CRITERES[c]['ancre']) for c, _, _, parent in CRITERES if parent == famille and c in generees]
     if not famille or not liens:
         return ''
-    return ('<nav class="cat__criteres" aria-labelledby="criteres-t"><p id="criteres-t" class="cat__criteres-t">Par critère</p><ul>%s</ul></nav>'
-            % ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib)) for c, lib in liens))
+    return ('<section class="cat__bloc cat__criteres" aria-labelledby="criteres-t"><h2 id="criteres-t">%s</h2><ul>%s</ul></section>'
+            % (typo(TITRE_RANGEE[famille]), ''.join('<li><a href="%s"%s>%s</a></li>'
+                                                     % (url_page(c), ' aria-current="page"' if c == chemin else '', typo(lib)) for c, lib in liens)))
+
+
+def eur(c):
+    """Centimes -> « 398,99 € » (espace insécable) ; sans décimales quand le prix est rond."""
+    return ('%d' % (c // 100) if c % 100 == 0 else '%d,%02d' % (c // 100, c % 100)) + '&nbsp;€'
+
+
+def chiffres_critere(produits):
+    """Bloc « en chiffres » d'une page par critère : fourchettes de prix, d'autonomie, de poids… calculées sur les modèles de la page, et
+    les modèles qui ressortent. Chaque page a ainsi ses propres chiffres ; rien n'est écrit à la main."""
+    def f(x):
+        return ('%g' % x).replace('.', ',')
+
+    def plage(vals, unite, fmt=f):
+        v = sorted(set(vals))
+        if not v:
+            return None
+        return ('%s&nbsp;%s' % (fmt(v[0]), unite)) if len(v) == 1 else 'de %s à %s&nbsp;%s' % (fmt(v[0]), fmt(v[-1]), unite)
+    prix = [(prix_achat(p), p) for p in produits if prix_achat(p)]
+    lignes = [('Prix d’achat relevés', None if not prix else ('de %s à %s' % (eur(min(c for c, _ in prix)), eur(max(c for c, _ in prix)))
+                                                               if min(c for c, _ in prix) != max(c for c, _ in prix) else eur(prix[0][0]))),
+              ('Autonomie annoncée', plage([nombre_spec(p, 'autonomie') for p in produits if nombre_spec(p, 'autonomie')], 'km')),
+              ('Poids', plage([nombre_spec(p, 'poids') for p in produits if nombre_spec(p, 'poids')], 'kg')),
+              ('Vitesse maximale', plage([nombre_spec(p, 'vitesse_max') for p in produits if nombre_spec(p, 'vitesse_max')], 'km/h')),
+              ('Charge maximale', plage([nombre_spec(p, 'charge_max') for p in produits if nombre_spec(p, 'charge_max')], 'kg'))]
+    lignes = [(k, v) for k, v in lignes if v]
+    if len(produits) < MIN_CRITERE or not lignes:
+        return ''
+    liste = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in lignes)
+    faits = []
+    if prix:
+        c, p = min(prix, key=lambda x: x[0])
+        faits.append('Le moins cher : <a href="%s">%s</a> (%s).' % (url_fiche(p), esc(p['nom']), eur(c)))
+    aut = [(nombre_spec(p, 'autonomie'), p) for p in produits if nombre_spec(p, 'autonomie')]
+    if len(aut) > 1:
+        v, p = max(aut, key=lambda x: x[0])
+        faits.append('La plus grande autonomie annoncée : <a href="%s">%s</a> (%s&nbsp;km).' % (url_fiche(p), esc(p['nom']), f(v)))
+    leg = [(nombre_spec(p, 'poids'), p) for p in produits if nombre_spec(p, 'poids')]
+    if len(leg) > 1:
+        v, p = min(leg, key=lambda x: x[0])
+        faits.append('Le plus léger : <a href="%s">%s</a> (%s&nbsp;kg).' % (url_fiche(p), esc(p['nom']), f(v)))
+    return ('<section class="cat__bloc cat__chiffres" aria-labelledby="chiffres-t"><h2 id="chiffres-t">Ces %d modèles en chiffres</h2>'
+            '<dl class="cat__chiffres-liste">%s</dl><p class="cat__chiffres-note">%s Caractéristiques annoncées par les fabricants ; prix relevés chez les marchands.</p></section>'
+            % (len(produits), liste, " ".join(faits)))
 
 
 def compte_critere(produits):
@@ -350,8 +475,8 @@ def texte(chemin, generees):
                 break
         else:
             raise ValueError('passage « %s » introuvable dans le texte de %s' % (passage, chemin))
-    return ('<section class="cat__bloc cat__texte" aria-labelledby="choix-t"><h2 id="choix-t">Comment choisir</h2>%s%s</section>'
-            % (''.join('<p>%s</p>' % x for x in paras), '<ul class="cat__puces">%s</ul>' % ''.join(puce(x) for x in puces) if puces else ''))
+    return ('<section class="cat__bloc cat__texte" aria-labelledby="choix-t"><h2 id="choix-t">%s</h2>%s%s</section>'
+            % ('À savoir avant de choisir' if chemin in PARENT_CRITERE else 'Comment choisir', ''.join('<p>%s</p>' % x for x in paras), '<ul class="cat__puces">%s</ul>' % ''.join(puce(x) for x in puces) if puces else ''))
 
 
 def faq(chemin):
@@ -368,7 +493,8 @@ def titre_guide(chemin):
 
 
 def voir_aussi(chemin, produits):
-    liens = [(url_page(g), titre_guide(g)) for g in GUIDES.get(chemin, [REG] if chemin.startswith('trottinettes/') else [])]
+    guides = GUIDES_CRITERES.get(chemin, [REG] if chemin.startswith('trottinettes/') else []) if chemin in PARENT_CRITERE else GUIDES.get(chemin, [])
+    liens = [(url_page(g), titre_guide(g)) for g in guides]
     if chemin in FILTRABLES:
         liens = [(url_avis(p), 'Notre avis : %s' % esc(p['nom'])) for p in produits if p.get('page')] + liens
     if not liens:
@@ -417,17 +543,20 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
                % (fil(chemin, libelle), typo(t['h1']), typo(t['chapo']), comparatif(chemin, produits))
         ecrire(dossier, chemin, head, main, foot)
         return
-    blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '', rangee_criteres(chemin, generees)]
+    blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '']
     if chemin in PARENT_CRITERE:
         blocs.append(compte_critere(produits))
     if chemin == 'trottinettes/index.html' and AFFICHER_TABLEAU:
         blocs.append(tableau(produits))
     blocs.append(cartes(chemin, produits))
+    if chemin in PARENT_CRITERE:
+        blocs.append(chiffres_critere(produits))
     if chemin == 'trottinettes/index.html':
         blocs.append(encart_scooters(generees))
+    # Ordre du bas de page : repères ou texte, FAQ, rangée « par critère » (en bas, décision de l'éditeur), voir aussi.
     blocs += [reperes(chemin, generees, tous) if chemin in REPERES else
               texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
-              faq(chemin), voir_aussi(chemin, produits)]
+              faq(chemin), rangee_criteres(chemin, generees), voir_aussi(chemin, produits)]
     marque = PAGES_MARQUE.get(chemin)
     if marque:
         import pages_marque as M
@@ -455,14 +584,11 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
   <article class="cat">
     <div class="wrap">
       %(fil)s
-      <header class="cat__head">
-        <h1>%(h1)s</h1>
-        <p class="art__chapo">%(chapo)s</p>
-      </header>
+      %(banniere)s
       %(blocs)s
     </div>
   </article>
-</main>''' % dict(fil=fil(chemin, libelle), h1=typo(t['h1']), chapo=typo(t['chapo']), blocs=(chr(10) + '      ').join(b for b in blocs if b))
+</main>''' % dict(fil=fil(chemin, libelle), banniere=banniere(chemin, t), blocs=(chr(10) + '      ').join(b for b in blocs if b))
     ecrire(dossier, chemin, head, main, foot)
 
 

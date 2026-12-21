@@ -215,3 +215,92 @@ def test_voir_aussi():
     m = _main(d, 'scooters-electriques/index.html')[1]
     assert 'href="/conseils/scooter-electrique-pliable-45-km-h"' in m
     assert 'href="/conseils/trottinette-ou-scooter-electrique-choisir"' in m
+
+
+# ---------------------------------------------------------------------------------------------- lot N : pages par critère, bandeau, barre
+
+def _criteres_generes():
+    d = _gen()
+    return [(c, f) for c, _, f, _ in categories.CRITERES if len([p for p in P if f(p)]) >= categories.MIN_CRITERE], d
+
+
+def test_pages_par_critere_toutes_generees_avec_au_moins_deux_modeles():
+    ok, d = _criteres_generes()
+    assert len(ok) >= 25                          # une trentaine de critères (suggestions de recherche réelles)
+    for c, f in ok:
+        h, m = _main(d, c)
+        assert len(re.findall(r'<article class="carte"', m)) == len([p for p in P if f(p)]), c
+        for p in P:
+            assert ('href="%s"' % url_fiche(p) in m.split('id="chiffres-t"')[0]) == bool(f(p)), (c, p['slug'])
+
+
+def test_pages_par_critere_uniques_et_completes():
+    """Chaque page a son titre, sa description, son h1, son texte, sa FAQ et ses chiffres : aucune n'est un doublon d'une autre."""
+    ok, d = _criteres_generes()
+    vus = {'titre': set(), 'desc': set(), 'h1': set(), 'texte': set(), 'faq': set()}
+    for c, f in ok:
+        h, m = _main(d, c)
+        titre = re.search(r'<title>(.*?)</title>', h, re.S).group(1)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', h).group(1)
+        h1 = re.search(r'<h1>(.*?)</h1>', m, re.S).group(1)
+        texte = re.search(r'id="choix-t">.*?</section>', m, re.S).group(0)
+        faq = re.search(r'id="faq-t">.*?</section>', m, re.S).group(0)
+        for k, v in (('titre', titre), ('desc', desc), ('h1', h1), ('texte', texte), ('faq', faq)):
+            assert v not in vus[k], (c, k)
+            vus[k].add(v)
+        assert 'id="chiffres-t"' in m and 'Ces %d modèles en chiffres' % len([p for p in P if f(p)]) in m, c
+        assert len(re.findall(r'class="hfaq__item"', faq)) >= 2, c
+        assert len(re.sub(r'<[^>]+>', ' ', m).split()) > 250, c
+
+
+def test_regles_des_criteres_sur_les_fiches():
+    """Un critère « par mots » n'est vrai que si la fiche le dit : freins à disque avant ET arrière, siège, pliable, tubeless."""
+    par = {c: {p['slug'] for p in P if f(p)} for c, _, f, _ in categories.CRITERES}
+    assert 'agaru-smart' not in par['trottinettes/freins-disque.html']         # disque à l'arrière seulement
+    assert par['trottinettes/avec-siege.html'] == {'isinwheel-h7pro', 'e-scooter-360'}
+    assert {'isinwheel-gt2-pro', 'isinwheel-gt4', 'isinwheel-gt4s'} == par['trottinettes/pneus-tubeless.html']
+    assert 'isinwheel-gt2' not in par['trottinettes/pliables.html'] and 'isinwheel-s9' in par['trottinettes/pliables.html']
+    assert par['trottinettes/45-kmh.html'] and all(
+        next(p for p in P if p['slug'] == s)['specs']['vitesse_max']['valeur'] >= 45 for s in par['trottinettes/45-kmh.html'])
+    assert all(next(p for p in P if p['slug'] == s)['categorie'] == 'velo' for s in par['velos-electriques/suspension-integrale.html'])
+    for c in ('trottinettes/moins-de-300-euros.html', 'trottinettes/moins-de-500-euros.html', 'velos-electriques/moins-de-700-euros.html'):
+        seuil = int(re.search(r'moins-de-(\d+)-euros', c).group(1)) * 100
+        assert all(categories.prix_achat(next(p for p in P if p['slug'] == s)) <= seuil for s in par[c]), c
+
+
+def test_banniere_titre_au_centre_et_plus_d_ancien_en_tete():
+    d = _gen()
+    for c in list(ATTENDU) + ['trottinettes/puissantes.html']:
+        if c.startswith('marques/'):
+            continue
+        h, m = _main(d, c)
+        assert 'class="cat__head"' not in m, c
+        ban = re.search(r'<header class="cat__banniere[^"]*">.*?</header>', m, re.S).group(0)
+        assert '<h1>' in ban and 'art__chapo' in ban, c
+        assert m.count('<h1>') == 1, c
+
+
+def test_rangee_des_criteres_en_bas_de_page():
+    """Décision de l'éditeur : les pastilles « par critère » sont après les modèles, le texte et la FAQ, avant « Voir aussi »."""
+    d = _gen()
+    for c in ('trottinettes/index.html', 'trottinettes/urbaines.html', 'velos-electriques/index.html', 'enfants/index.html', 'trottinettes/legeres.html'):
+        h, m = _main(d, c)
+        assert m.count('class="cat__bloc cat__criteres"') == 1, c
+        i = m.index('class="cat__bloc cat__criteres"')
+        assert m.index('<article class="carte"') < i, c
+        assert 'id="faq-t"' not in m[i:] and m.index('id="faq-t"') < i, c
+        assert 'class="cat__filtres"' in m and m.index('class="cat__filtres"') < m.index('<article class="carte"'), c
+        nav = re.search(r'<nav class="cat__filtres".*?</nav>', m, re.S).group(0)
+        assert 'criteres' not in nav, c               # la barre du haut ne contient que les grandes catégories
+    h, m = _main(d, 'trottinettes/legeres.html')
+    assert re.search(r'<a href="/trottinettes/legeres" aria-current="page">', m)       # la page en cours est allumée dans la rangée
+    assert 'trottinettes/index.html' not in categories.PARENT_CRITERE and 'cat__criteres' not in _main(d, 'catalogue.html')[1]
+
+
+def test_fil_ariane_des_pages_par_critere():
+    d = _gen()
+    for c, lib in (('trottinettes/45-kmh.html', '45 km/h et plus'), ('velos-electriques/pliables.html', 'Pliables'), ('enfants/des-3-ans.html', 'Dès 3 ans')):
+        h, m = _main(d, c)
+        nav = re.search(r'<nav class="art__crumbs".*?</nav>', m, re.S).group(0)
+        assert re.search(r'<span aria-current="page">(.*?)</span>', nav).group(1) == lib, c
+        assert nav.count('<a ') == 2, c

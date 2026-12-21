@@ -372,14 +372,37 @@
 .cat__head h1 { font-size: clamp(32px, 4vw, 50px); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 .cat__head .notice-reg { max-width: 62ch; }
 .cat__marque { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.cat__filtres { margin-top: clamp(20px, 2.6vw, 32px); }
-.cat__filtres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.cat__filtres a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px;
-  font-size: 14px; font-weight: 500; white-space: nowrap;
-  color: var(--ink-2); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none;
-  transition: background .2s var(--ease), color .2s var(--ease); }
-.cat__filtres a:hover { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
-.cat__filtres a[aria-current="page"] { background: var(--ink); color: var(--white); box-shadow: none; }
+/* Barre des catégories (lot N) : libellés séparés par un trait oblique, léger dégradé orangé, fond qui monte et soulignement qui se
+   dessine au survol ; défile à l'horizontale quand elle ne tient pas (mobile). */
+.cat__filtres { margin-top: clamp(14px, 1.8vw, 22px); border-block: 1px solid var(--line-soft);
+  background: linear-gradient(90deg, rgba(255,90,31,.08), rgba(255,90,31,0) 60%); }
+.cat__filtres ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.cat__filtres ul::-webkit-scrollbar { display: none; }
+.cat__filtres li { display: flex; align-items: center; flex: 0 0 auto; }
+.cat__filtres li + li::before { content: ""; width: 1px; height: 28px; background: var(--ink); opacity: .26; transform: rotate(18deg);
+  transition: transform .35s var(--ease), opacity .35s var(--ease); }
+.cat__filtres li:hover::before, .cat__filtres li:hover + li::before { transform: rotate(0deg); opacity: .55; }
+.cat__filtres a { position: relative; display: block; padding: 18px clamp(14px, 2.2vw, 30px); font-family: var(--f-display); font-size: 16px; font-weight: 600;
+  letter-spacing: -.01em; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color .25s var(--ease); }
+.cat__filtres a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(255,90,31,.14), rgba(255,90,31,0) 80%);
+  opacity: 0; transition: opacity .3s var(--ease); }
+.cat__filtres a::after { content: ""; position: absolute; left: clamp(14px, 2.2vw, 30px); right: clamp(14px, 2.2vw, 30px); bottom: 11px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.cat__filtres a:hover, .cat__filtres a:focus-visible, .cat__filtres a[aria-current="page"] { color: var(--ink); }
+.cat__filtres a:hover::before, .cat__filtres a:focus-visible::before, .cat__filtres a[aria-current="page"]::before { opacity: 1; }
+.cat__filtres a:hover::after, .cat__filtres a:focus-visible::after, .cat__filtres a[aria-current="page"]::after { transform: scaleX(1); }
+.cat__filtres a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+/* Bandeau d'en-tête des catégories (lot N) : titre et chapô centrés sur la photo de la famille, ou sur un fond sombre tant qu'elle manque. */
+.cat__banniere { position: relative; isolation: isolate; display: grid; place-items: center; text-align: center; overflow: hidden;
+  margin-top: clamp(14px, 2vw, 24px); min-height: clamp(230px, 24vw, 340px); padding: clamp(28px, 4vw, 56px) clamp(18px, 4vw, 64px);
+  border-radius: var(--radius-lg); background: var(--ink); color: #fff; }
+.cat__banniere-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+.cat__banniere::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(18,20,18,.58), rgba(18,20,18,.2) 75%), linear-gradient(to top, rgba(18,20,18,.45), rgba(18,20,18,.05)); }
+.cat__banniere--sans-image { background: radial-gradient(60% 130% at 82% 0%, rgba(255,90,31,.38), rgba(255,90,31,0) 62%), linear-gradient(135deg, #1d201d, #0e100e); }
+.cat__banniere-texte { max-width: 840px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cat__banniere h1 { margin: 0; color: #fff; font-size: clamp(30px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.cat__banniere .art__chapo { margin: 0; max-width: 62ch; color: rgba(255,255,255,.88); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.5; }
 /* Page de marque : filtres dans la page (boutons aria-pressed, main.js) ; masqués sans JS (attribut hidden). */
 .cat__tri { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(24px, 3vw, 36px); }
 .cat__tri[hidden] { display: none; }
@@ -535,13 +558,18 @@
 .avis-c__photos .avis-c__bande img { width: 96px; height: 96px; aspect-ratio: auto; }
 
 /* Lot N : pastilles des pages par critère (sous les filtres), ligne de compte, repères éditoriaux en texte courant. */
-.cat__criteres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
-.cat__criteres-t { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.cat__criteres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.cat__criteres a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--white);
-  border: 1px solid var(--line-soft); color: var(--ink-2); font-size: 14px; font-weight: 500; text-decoration: none; }
-.cat__criteres a:hover { border-color: var(--ink); color: var(--ink); }
+.cat__criteres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cat__criteres a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: var(--white);
+  border: 1px solid var(--line-soft); color: var(--ink-2); font-size: 14.5px; font-weight: 500; text-decoration: none;
+  transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.cat__criteres a:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
 .cat__criteres a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #1A0A03; }
+.cat__chiffres-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; }
+.cat__chiffres-liste > div { padding: 16px 18px; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); }
+.cat__chiffres-liste dt { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.cat__chiffres-liste dd { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.015em; }
+.cat__chiffres-note { margin: 14px 0 0; max-width: 80ch; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.cat__chiffres-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .cat__compte { margin: 18px 0 0; font-size: 14.5px; color: var(--muted); }
 .cat__compte + .cat__bloc { margin-top: 18px; }
 .cat__reperes-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }

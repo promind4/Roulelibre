@@ -489,3 +489,9 @@ document.querySelectorAll('[data-filtres]').forEach(function (barre) {
   maj();
   if (mq.addEventListener) mq.addEventListener('change', maj); else if (mq.addListener) mq.addListener(maj);
 })();
+
+// Barre des catégories (lot N) : sur mobile, elle défile à l'horizontale ; la catégorie en cours est ramenée au centre.
+document.querySelectorAll('.cat__filtres ul').forEach(function (ul) {
+  var a = ul.querySelector('[aria-current="page"]');
+  if (a && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = Math.max(0, a.parentNode.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2);
+});

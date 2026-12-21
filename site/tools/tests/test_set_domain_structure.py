@@ -37,7 +37,7 @@ FILS = {
 }
 # Pages par critère (lot N) : Accueil › famille › pastille.
 NOUVELLES.update({c: '/' + c[:-len('.html')] for c, _, _, _ in categories.CRITERES})
-FILS.update({c: ['Accueil', {'trottinettes/index.html': 'Trottinettes', 'velos-electriques/index.html': 'Vélos électriques'}[parent], lib]
+FILS.update({c: ['Accueil', {'trottinettes/index.html': 'Trottinettes', 'velos-electriques/index.html': 'Vélos électriques', 'enfants/index.html': 'Enfants'}[parent], lib]
              for c, lib, _, parent in categories.CRITERES})
 _FAIT = []
 

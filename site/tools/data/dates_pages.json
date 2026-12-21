@@ -16,7 +16,7 @@
   "maj": "2026-12-21"
  },
  "catalogue.html": {
-  "contenu": "75457d44ad642f401a8c50cb6b43d411fbacee4f",
+  "contenu": "ff228b3b49b7511aee1a2e4de55f8d0c1cba702e",
   "maj": "2026-12-21"
  },
  "circular-210-super.html": {
@@ -47,8 +47,16 @@
   "contenu": "c5e678f697119ddd8e766deb5f007f5c0ae685c2",
   "maj": "2026-12-21"
  },
+ "enfants/des-3-ans.html": {
+  "contenu": "2d253951510ca0078a0cb3d79e8600993870e044",
+  "maj": "2026-12-21"
+ },
+ "enfants/des-6-ans.html": {
+  "contenu": "dee73c89e7423a3790bbe39b41df39da5475d5f3",
+  "maj": "2026-12-21"
+ },
  "enfants/index.html": {
-  "contenu": "1f1668a9d7af486eedfc7e13b8c430bd737dceb3",
+  "contenu": "334626b9e694ece10a01fff9c6b21dfed771aa94",
   "maj": "2026-12-21"
  },
  "enfants/isinwheel-a12.html": {
@@ -73,6 +81,14 @@
  },
  "enfants/isinwheel-s7.html": {
   "contenu": "0e2b967fcaed7df416a649487694e165f03f1a17",
+  "maj": "2026-12-21"
+ },
+ "enfants/motos-electriques.html": {
+  "contenu": "56b956dee216d38fe2305db81155830a024e721f",
+  "maj": "2026-12-21"
+ },
+ "enfants/trottinettes.html": {
+  "contenu": "6fea47e4b8d919f7481f0b6d3bcac3d0272db609",
   "maj": "2026-12-21"
  },
  "index.html": {
@@ -112,15 +128,19 @@
   "maj": "2026-12-21"
  },
  "scooters-electriques/index.html": {
-  "contenu": "05ab71b2ab06f5a2965ada04403cf2dfff755156",
+  "contenu": "06af7894bbcdb5f71a2c601b0f356fa914f6b8f3",
   "maj": "2026-12-21"
  },
  "scooters-electriques/isinwheel-h7pro.html": {
   "contenu": "288f6bd083f2413efa5b8be2fee1d9a04947e492",
   "maj": "2026-12-21"
  },
+ "trottinettes/25-kmh.html": {
+  "contenu": "a5f02318a9ae135fa4b6d0472723af4b1b7f2ebd",
+  "maj": "2026-12-21"
+ },
  "trottinettes/45-kmh.html": {
-  "contenu": "4f261e52b5219ab02f1273ef45c54969b8d82e56",
+  "contenu": "4675043c1500e1ff9d6ffa84fa8b6158f4243ae3",
   "maj": "2026-12-21"
  },
  "trottinettes/a-acheter.html": {
@@ -139,8 +159,16 @@
   "contenu": "67b577c7398a30c9cc82c90f2e19ad05fb76f607",
   "maj": "2026-12-21"
  },
+ "trottinettes/avec-siege.html": {
+  "contenu": "1a0f357175801bd6ea580a20c26daf3ece6034e1",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/charge-120-kg.html": {
+  "contenu": "35fe9bda1035cd584d5e3261150cdb8f4ee5fde4",
+  "maj": "2026-12-21"
+ },
  "trottinettes/charge-150-kg.html": {
-  "contenu": "b3ac51370fdd5e4193e0b4df66b6dbc8b7196dca",
+  "contenu": "14c6fe3de1ce94ceefa3aecfa70d803927d5d401",
   "maj": "2026-12-21"
  },
  "trottinettes/circular-210-super.html": {
@@ -148,19 +176,35 @@
   "maj": "2026-12-21"
  },
  "trottinettes/double-moteur.html": {
-  "contenu": "425e0c33bbbf445046255fc06227c8ea71826aa7",
+  "contenu": "9047b87d6986562f1d0cacaa1d591f2c60272617",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/double-suspension.html": {
+  "contenu": "778d732a15f8573c10a1c847a9315404713f8db4",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/etanches.html": {
+  "contenu": "d249ce3af18ec42cb6ed77718ce6d10e815368db",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/freins-disque.html": {
+  "contenu": "5c97f850994b3254f96c892686bd375b3e19ce84",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/freins-hydrauliques.html": {
+  "contenu": "61f4f26878997b6762fb96b08284a0a15f445176",
   "maj": "2026-12-21"
  },
  "trottinettes/grande-autonomie.html": {
-  "contenu": "0b4962a2c2ef4b1a44efbc972e2c43e25c36708a",
+  "contenu": "510d0e3f9187b4f2bf049ac112ca53940f95f0fd",
   "maj": "2026-12-21"
  },
  "trottinettes/grosses-roues.html": {
-  "contenu": "d4a4e2dbd0b859b7f8f4cef49521010b310bcba6",
+  "contenu": "7adcd2290a38cbd0950171a0827086171bb08d4c",
   "maj": "2026-12-21"
  },
  "trottinettes/index.html": {
-  "contenu": "05f8a5b7775c1c5e844673976dabd7734d7dd0a9",
+  "contenu": "96d60204a2a1f6c9c8051376218de4eec76455fb",
   "maj": "2026-12-21"
  },
  "trottinettes/isinwheel-d1-l.html": {
@@ -232,23 +276,43 @@
   "maj": "2026-12-21"
  },
  "trottinettes/legeres.html": {
-  "contenu": "a8e0efa7c8a2dfb2f26a01e1e0fb038ad12b67dc",
+  "contenu": "da1e60f65655aca272e5624d6cc9c43daa81de13",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/moins-de-300-euros.html": {
+  "contenu": "1889f6a0dcc6b2602b8dfe56e4b98a351a981ba9",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/moins-de-500-euros.html": {
+  "contenu": "06d3967eabe4e181aacdb7b60835fa83c7fbe6ee",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/pliables.html": {
+  "contenu": "87bfc21c1bfa0e9e65717918c0b564539d36c663",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/pneus-tubeless.html": {
+  "contenu": "2b7696e5a7cb6a456c2ebcd5823a6c05dc94e5b6",
   "maj": "2026-12-21"
  },
  "trottinettes/puissantes.html": {
-  "contenu": "ed913f58c352315ba8ad3c1b879923aa1fe89aa9",
+  "contenu": "5bc757d13b6a5bf900c1ba40c90e4b6704dfeff9",
   "maj": "2026-12-21"
  },
  "trottinettes/tout-terrain.html": {
-  "contenu": "b3a9ac580abee1bd0ec74b0cd6a937774ea01db7",
+  "contenu": "f630fd7b714271e1892824b08a09019b7b991c7a",
   "maj": "2026-12-21"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "7e43b38c7e1640f88eaf7384ee834426515b1c13",
+  "contenu": "ae2c6b3fa82c0d41f72660ed78f6a6fbe02814f1",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/avec-suspension.html": {
+  "contenu": "0fb931fa6f949a0853ee2bbc763451caeae00459",
   "maj": "2026-12-21"
  },
  "velos-electriques/charge-150-kg.html": {
-  "contenu": "d998c9a23a6c52abdb1fde3c2c1d0bf538b35e9b",
+  "contenu": "0e6e248623cd7fa4170c74c322b36f94afbb6165",
   "maj": "2026-12-21"
  },
  "velos-electriques/elekwheels-c1.html": {
@@ -275,16 +339,20 @@
   "contenu": "978ca1046a17ef84702cdd7e31896cd07cbbba33",
   "maj": "2026-12-21"
  },
+ "velos-electriques/freins-hydrauliques.html": {
+  "contenu": "ecda7f4318366fee8ff0355efbac18105a373fc0",
+  "maj": "2026-12-21"
+ },
  "velos-electriques/grande-autonomie.html": {
-  "contenu": "805c1e88e9c80d3c9b548b9faf582e5a9c10d4a9",
+  "contenu": "878eea201319152f7a3163fae5d71510a587dc17",
   "maj": "2026-12-21"
  },
  "velos-electriques/gros-pneus.html": {
-  "contenu": "4c68f00a832872a1a3da5b3865e539ff77db6c4b",
+  "contenu": "7cf610134d341fc2aa7eb90fb5392ab087d749b1",
   "maj": "2026-12-21"
  },
  "velos-electriques/index.html": {
-  "contenu": "2748b366a1e4519af81500b4629478ef092e0979",
+  "contenu": "d23874d5a7e0fc20a13301bd01ecd6036adf3aac",
   "maj": "2026-12-21"
  },
  "velos-electriques/isinwheel-eb1s.html": {
@@ -309,6 +377,18 @@
  },
  "velos-electriques/isinwheel-ucitys.html": {
   "contenu": "83e7f90d7a854e2b6034b5088240647989d15785",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/moins-de-700-euros.html": {
+  "contenu": "fee78f3b012857d9b8756a87bcb06a73dbcc3790",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/pliables.html": {
+  "contenu": "b28c6d8e08c33dc4212e9b575ca604cde36ee1ab",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/suspension-integrale.html": {
+  "contenu": "48e7cb5954b0a0533cb1cbe176d5d5b42fbb5002",
   "maj": "2026-12-21"
  },
  "videos.html": {

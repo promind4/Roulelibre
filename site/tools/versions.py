@@ -5,8 +5,8 @@ Appliquées par remplacer_versions : générateurs (pages_produits, fiches_produ
 import re
 
 STYLE_CSS = '20261230a'
-MAIN_JS = '20261230a'
-ARTICLE_CSS = '20261230b'
+MAIN_JS = '20261231a'
+ARTICLE_CSS = '20261231a'
 VIDEOS_JS = '20261229a'        # js/videos.js : liste des vidéos (pages Vidéos, Augment, fiches)
 HOME_CSS = '20261230b'          # home.css : accueil et page Augment
 
