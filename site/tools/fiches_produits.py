@@ -89,10 +89,19 @@ def galerie(p):
     if len(vues) == 1:
         return '<div class="fiche__media">%s</div>' % grande
     cibles = (p.get('variantes') or {}).get('images', {})        # image -> {option: valeur} : visible seulement pour cette variante
+    def alt(i, v):
+        """Texte alternatif de chaque photo (lot M, Google Images) : nom du modèle, variante si la photo en montre une, rang."""
+        detail = ' '.join(cibles.get(v, {}).values())
+        return '%s%s, photo %d sur %d' % (p['nom'], ' ' + detail.lower() if detail else '', i + 1, len(vues))
+
+    def srcset(v):
+        petite = vignette(v)
+        return ' srcset="%s 400w, /img/%s 1000w" sizes="96px"' % (esc(petite), esc(v)) if petite != '/img/' + v else ''
     vign = ''.join('<li><a href="/img/%s" data-vignette data-cadrage="%s" aria-label="Image %d sur %d"%s%s>'
-                   '<img src="%s" width="96" height="96" alt="" loading="lazy"></a></li>'
+                   '<img src="%s"%s width="96" height="96" alt="%s" loading="lazy"></a></li>'
                    % (esc(v), cadrage(v), i + 1, len(vues), ' aria-current="true"' if i == 0 else '',
-                      ' data-cible="%s"' % esc(json.dumps(cibles[v], ensure_ascii=False)) if v in cibles else '', esc(vignette(v)))
+                      ' data-cible="%s"' % esc(json.dumps(cibles[v], ensure_ascii=False)) if v in cibles else '', esc(vignette(v)),
+                      srcset(v), esc(alt(i, v)))
                    for i, v in enumerate(vues))
     fleche = ('<button class="fiche__fleche fiche__fleche--%s" type="button" data-%s aria-label="Image %s">'
               '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '

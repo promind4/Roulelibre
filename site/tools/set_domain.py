@@ -38,12 +38,18 @@ def prix_ld(c):
     return ('%d' % v) if v == int(v) else ('%.2f' % v)
 
 
+def images_produit(p):
+    """Toutes les photos du modèle (image principale puis galerie, 20 au plus) pour Google Images (lot M) ; une seule : chaîne."""
+    imgs = [image_produit(p, SITE)] + [SITE + '/img/' + g for g in p.get('galerie', [])[:20]]
+    return imgs if len(imgs) > 1 else imgs[0]
+
+
 def product(p):
     """Balisage Product d'un modèle du catalogue : prix et disponibilité viennent du relevé ou du flux, jamais du code.
     Sans prix connu (modèle absent du flux), le produit est décrit sans Offer."""
     o, mq = offre(p, RELEVE), MARQUES[p['marque']]
     ld = {'@type': 'Product', 'name': p['nom'], 'description': p['description'], 'brand': {'@type': 'Brand', 'name': mq['nom']},
-          'image': image_produit(p, SITE)}
+          'image': images_produit(p)}
     if not o or not (o['achat'] or o['mensuel_min']):
         return ld
     if o['mensuel_min'] and 'location' in p['modes']:
@@ -156,7 +162,8 @@ def noms_marques_llms():
 ORG = {'@type': 'Organization', '@id': SITE + '/#editeur', 'name': NAME, 'legalName': 'Azura', 'email': 'contact@roulelibre.fr', 'url': SITE + '/', 'logo': SITE + '/img/logo-512.png',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Cours d’Albret', 'addressLocality': 'Bordeaux', 'postalCode': '33000', 'addressCountry': 'FR'},
        'publishingPrinciples': SITE + '/a-propos'}
-WEBSITE = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': NAME, 'url': SITE + '/', 'inLanguage': 'fr-FR', 'publisher': {'@id': SITE + '/#editeur'}}
+WEBSITE = {'@type': 'WebSite', '@id': SITE + '/#site', 'name': NAME, 'alternateName': ['Roule libre', 'roulelibre.fr'], 'url': SITE + '/',
+           'inLanguage': 'fr-FR', 'publisher': {'@id': SITE + '/#editeur'}}       # alternateName : recherche « roule libre » (lot M)
 
 def crumbs(label, path):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -316,8 +323,8 @@ def images_de(html):
             continue
         u = urllib.parse.urljoin(SITE + '/', best).split('?')[0]
         adresse = urllib.parse.urlsplit(u)
-        if adresse.hostname == 'www.awin1.com' or adresse.path.startswith('/img/bannieres/'):
-            continue  # bannière partenaire, pas une image éditoriale
+        if adresse.hostname != urllib.parse.urlsplit(SITE).hostname or adresse.path.startswith('/img/bannieres/'):
+            continue  # image hébergée ailleurs (photos de clients chez Judge.me) ou bannière partenaire : pas une image du site
         if u not in out:
             out.append(u)
     return out
@@ -376,6 +383,15 @@ for f, (path, kind) in PAGES.items():
     elif f in LABELS:
         graph.append(crumbs(LABELS[f], path))
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    og = (OG, 1200, 630)
+    if f in FICHES and not FICHES[f]['image'].startswith('http'):       # fiche : une photo du produit pour le partage (lot M)
+        try:
+            from PIL import Image as _Image
+            _src = (FICHES[f].get('galerie') or [FICHES[f]['image']])[0]
+            with _Image.open(S + 'img/' + _src) as _im:
+                og = (SITE + '/img/' + _src, _im.width, _im.height)
+        except (OSError, ImportError):
+            pass
     block = ('\n<!-- SEO:START -->\n'
              '<link rel="canonical" href="%s">\n'
              '<meta property="og:type" content="%s">\n'
@@ -385,11 +401,11 @@ for f, (path, kind) in PAGES.items():
              '<meta property="og:description" content="%s">\n'
              '<meta property="og:url" content="%s">\n'
              '<meta property="og:image" content="%s">\n'
-             '<meta property="og:image:width" content="1200">\n'
-             '<meta property="og:image:height" content="630">\n'
+             '<meta property="og:image:width" content="%d">\n'
+             '<meta property="og:image:height" content="%d">\n'
              '<meta name="twitter:card" content="summary_large_image">\n'
              '<script type="application/ld+json">%s</script>\n'
-             '%s<!-- SEO:END -->') % (url, kind, esc(NAME), esc(title), esc(desc), url, OG, ld, umami_tag())
+             '%s<!-- SEO:END -->') % (url, kind, esc(NAME), esc(title), esc(desc), url, og[0], og[1], og[2], ld, umami_tag())
     html = html.replace('</head>', block + '\n</head>', 1)
     ecrire_texte(p, newline='', texte=html)
     if 'noindex' not in html:
