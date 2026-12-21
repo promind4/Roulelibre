@@ -145,7 +145,7 @@ for a in ARTICLES:
           <p class="art__cta-t">%(cta_t)s</p>
           <p>%(cta_x)s</p>
           <div class="art__cta-btns">%(cta_b)s</div>
-          <p class="art__cta-more">À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif de la gamme Augment</a>, les fiches <a href="%(f_ultra)s">Agaru Ultra</a>, <a href="%(f_smart)s">Agaru Smart</a>, <a href="%(f_circular)s">Circular 210 Super</a> et <a href="%(f_360)s">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.</p>
+          <p class="art__cta-more">%(plus)s</p>
         </section>
         <section class="art__faq" aria-labelledby="faq-art"><h2 id="faq-art">Questions fréquentes</h2>%(faq)s</section>
         %(catalogue)s
@@ -161,7 +161,8 @@ for a in ARTICLES:
                  bref=''.join('<li>%s</li>' % b for b in a['en_bref']), corps=lier_modeles(a['corps'], PUBLIES),
                  cta_t=cta['titre'], cta_x=cta['texte'], cta_b=''.join(boutons_avec_fiche(cta['boutons'], PUBLIES)),
                  catalogue=bloc_catalogue(modeles_du_guide(a, PUBLIES)),
-                 f_ultra=FICHE['agaru-ultra'], f_smart=FICHE['agaru-smart'], f_circular=FICHE['circular-210-super'], f_360=FICHE['e-scooter-360'],
+                 plus=a.get('plus') or ('À voir aussi&nbsp;: <a href="/location-trottinette-electrique">la location de trottinette électrique Augment</a>, <a href="/comparateur">le comparatif de la gamme Augment</a>, les fiches <a href="%s">Agaru Ultra</a>, <a href="%s">Agaru Smart</a>, <a href="%s">Circular 210 Super</a> et <a href="%s">E-scooter 360</a>, et <a href="/videos">les tests en vidéo</a>.'
+                                       % (FICHE['agaru-ultra'], FICHE['agaru-smart'], FICHE['circular-210-super'], FICHE['e-scooter-360'])),
                  faq=''.join('<details class="hfaq__item"><summary><span class="hfaq__q">%s</span><span class="hfaq__icon" aria-hidden="true">+</span></summary><p class="hfaq__a">%s</p></details>' % (q.replace(' ?', '&nbsp;?'), r) for q, r in a['faq']),
                  sources=''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, t) for t, u in a['sources']),
                  lies=''.join(carte(BY[s], small=True) for s in a['lies'] if s in BY))

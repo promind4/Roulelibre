@@ -186,7 +186,7 @@ dict(
   'L’assurance responsabilité civile est obligatoire. Sans elle, l’amende peut monter jusqu’à 3&nbsp;750&nbsp;€.',
   'Il faut avoir au moins 14&nbsp;ans, et la vitesse est limitée à 25&nbsp;km/h.',
   'Interdit&nbsp;: rouler à deux, porter des écouteurs, tenir son téléphone, rouler sur le trottoir.',
-  'Le casque est obligatoire hors agglomération, et vivement conseillé en ville.',
+  'Le casque est obligatoire à Paris et dans plusieurs départements, et hors agglomération sur les routes à 80&nbsp;km/h&nbsp;: voir le guide dédié.',
  ],
  corps='''
 <h2 id="assurance">Assurance obligatoire, et l’amende si vous n’en avez pas</h2>
@@ -221,14 +221,14 @@ dict(
 <p>Une trottinette électrique doit avoir des feux avant et arrière, des catadioptres, un système de freinage et un avertisseur sonore. Bonne nouvelle&nbsp;: les modèles vendus en magasin les ont déjà. L’Agaru d’Augment ajoute des clignotants intégrés aux poignées et un double système de freinage, bien utiles en ville.</p>
 
 <h2 id="casque">Et le casque, alors&nbsp;?</h2>
-<p>En ville, il n’est pas obligatoire. Hors agglomération, il l’est. Notre avis&nbsp;: portez-le tout le temps. À 25&nbsp;km/h, une chute sur la tête n’a rien d’anodin. Augment propose d’ailleurs un casque Alpina Soho à 39&nbsp;€ lors de la commande.</p>
+<p>Il est obligatoire à Paris et dans plusieurs départements, et hors agglomération sur les routes limitées à 80&nbsp;km/h (voir <a href="/conseils/casque-trottinette-electrique-obligatoire">notre guide sur le casque</a>). Ailleurs, il n’est pas obligatoire. Notre avis&nbsp;: portez-le tout le temps. À 25&nbsp;km/h, une chute sur la tête n’a rien d’anodin. Augment propose d’ailleurs un casque Alpina Soho à 39&nbsp;€ lors de la commande.</p>
 ''',
  cta=dict(titre='Une trottinette déjà équipée pour la ville', texte='Feux, clignotants, double freinage, étanchéité IPX5&nbsp;: comparez les deux Agaru et le scooter 360 critère par critère.',
           boutons=['<a class="btn btn--primary" href="../comparateur.html">Voir le comparatif</a>', lien_partenaire(ULTRA, 'Voir l’Agaru sur augment.eco')]),
  faq=[
   ('L’assurance est-elle obligatoire pour une trottinette électrique ?', 'Oui. Une trottinette électrique doit être couverte par une assurance responsabilité civile. Rouler sans assurance expose à une amende pouvant atteindre 3 750 €.'),
   ('À partir de quel âge peut-on conduire une trottinette électrique ?', 'À partir de 14 ans, depuis le décret n° 2023-848 du 31 août 2023. Avant, l’âge minimum était de 12 ans.'),
-  ('Le casque est-il obligatoire en trottinette électrique ?', 'Il est obligatoire hors agglomération, quand la circulation y est autorisée. En ville, il n’est pas obligatoire mais fortement recommandé.'),
+  ('Le casque est-il obligatoire en trottinette électrique ?', 'Oui à Paris et dans plusieurs départements, et hors agglomération sur les routes limitées à 80 km/h, selon service-public.gouv.fr. Ailleurs, il est fortement recommandé.'),
   ('Peut-on rouler sur le trottoir en trottinette électrique ?', 'Non, sauf autorisation locale. Sur un trottoir, il faut descendre et marcher à côté de la trottinette.'),
  ],
  sources=[('Sécurité routière : réglementation des engins de déplacement personnels motorisés', 'https://www.securite-routiere.gouv.fr/reglementation-liee-aux-modes-de-deplacements/reglementation-des-edpm'),
@@ -920,3 +920,6 @@ dict(
 ),
 
 ]
+
+from articles_velos import ARTICLES_VELOS            # guides du lot L (vélos électriques, casque)
+ARTICLES += ARTICLES_VELOS

@@ -311,6 +311,8 @@ def lier_modeles(corps, produits):
 def _de_la_categorie(p, categorie):
     if categorie == 'scooter':
         return p['categorie'] == 'scooter'
+    if categorie == 'velo':
+        return p['categorie'] == 'velo'
     return p['categorie'] == 'trottinette' and p.get('usage') == 'urbaine'
 
 

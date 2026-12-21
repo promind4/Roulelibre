@@ -14,6 +14,16 @@
   "maj": "2026-12-18",
   "publie": "2026-11-08"
  },
+ "casque-trottinette-electrique-obligatoire": {
+  "empreinte": "68976cff384d9bd6008d9c7898e8d63b853b0d4e",
+  "maj": "2026-12-21",
+  "publie": "2026-12-21"
+ },
+ "elekwheels-c1-c2-c3-quel-velo-electrique-de-ville": {
+  "empreinte": "ba8d41acd6f2994d3e33102db68f6503da541652",
+  "maj": "2026-12-21",
+  "publie": "2026-12-21"
+ },
  "forfait-mobilites-durables-trottinette-electrique": {
   "empreinte": "8a96f13d04025e1e8714745c985728eed2771686",
   "maj": "2026-12-18",
@@ -40,8 +50,8 @@
   "publie": "2026-11-08"
  },
  "trottinette-electrique-assurance-reglementation": {
-  "empreinte": "ed95b8c0182e706f5bcd518071c8766206e7419b",
-  "maj": "2026-12-16",
+  "empreinte": "48c2ddb3d116c42e068a49db2692d2212e7dbd5d",
+  "maj": "2026-12-21",
   "publie": "2026-11-08"
  },
  "trottinette-electrique-ecologique": {
@@ -63,5 +73,15 @@
   "empreinte": "fc15b07956acb7cfde67a5ba0ef46aa3a8282284",
   "maj": "2026-12-18",
   "publie": "2026-11-08"
+ },
+ "velo-electrique-gros-pneus-fat-bike-quel-modele": {
+  "empreinte": "76b55fc39278c2f68cc636d7a0b483f8021ec147",
+  "maj": "2026-12-21",
+  "publie": "2026-12-21"
+ },
+ "velo-electrique-ou-trottinette-electrique": {
+  "empreinte": "f700fc70561bd9b5f4ec09f5b90fffefb30ab1bc",
+  "maj": "2026-12-21",
+  "publie": "2026-12-21"
  }
 }

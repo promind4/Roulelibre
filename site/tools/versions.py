@@ -6,7 +6,7 @@ import re
 
 STYLE_CSS = '20261224c'
 MAIN_JS = '20261227b'
-ARTICLE_CSS = '20261227c'
+ARTICLE_CSS = '20261228a'
 VIDEOS_JS = '20261227a'        # js/videos.js : liste des vidéos (pages Vidéos, Augment, fiches)
 HOME_CSS = '20261226a'          # home.css : accueil et page Augment
 
