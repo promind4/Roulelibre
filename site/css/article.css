@@ -533,3 +533,19 @@
 .avis-c__suite[open] summary { margin-bottom: 8px; }
 .avis-c__photos .avis-c__bande .avis-c__photo { width: 96px; height: 96px; }
 .avis-c__photos .avis-c__bande img { width: 96px; height: 96px; aspect-ratio: auto; }
+
+/* Lot N : pastilles des pages par critère (sous les filtres), ligne de compte, repères éditoriaux en texte courant. */
+.cat__criteres { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.cat__criteres-t { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cat__criteres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cat__criteres a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--white);
+  border: 1px solid var(--line-soft); color: var(--ink-2); font-size: 14px; font-weight: 500; text-decoration: none; }
+.cat__criteres a:hover { border-color: var(--ink); color: var(--ink); }
+.cat__criteres a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #1A0A03; }
+.cat__compte { margin: 18px 0 0; font-size: 14.5px; color: var(--muted); }
+.cat__compte + .cat__bloc { margin-top: 18px; }
+.cat__reperes-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 48px; }
+.cat__repere h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.01em; }
+.cat__repere p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.cat__repere a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+@media (max-width: 760px) { .cat__reperes-grille { grid-template-columns: minmax(0, 1fr); gap: 22px; } }

@@ -119,6 +119,10 @@
   "contenu": "288f6bd083f2413efa5b8be2fee1d9a04947e492",
   "maj": "2026-12-21"
  },
+ "trottinettes/45-kmh.html": {
+  "contenu": "4f261e52b5219ab02f1273ef45c54969b8d82e56",
+  "maj": "2026-12-21"
+ },
  "trottinettes/a-acheter.html": {
   "contenu": "f2838b064bc4550eed5bb16dc915dd20d931a5e7",
   "maj": "2026-12-16"
@@ -135,12 +139,28 @@
   "contenu": "67b577c7398a30c9cc82c90f2e19ad05fb76f607",
   "maj": "2026-12-21"
  },
+ "trottinettes/charge-150-kg.html": {
+  "contenu": "b3ac51370fdd5e4193e0b4df66b6dbc8b7196dca",
+  "maj": "2026-12-21"
+ },
  "trottinettes/circular-210-super.html": {
   "contenu": "2feff31f0b64ae22765209859dfa7ee09aaf5637",
   "maj": "2026-12-21"
  },
+ "trottinettes/double-moteur.html": {
+  "contenu": "425e0c33bbbf445046255fc06227c8ea71826aa7",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/grande-autonomie.html": {
+  "contenu": "0b4962a2c2ef4b1a44efbc972e2c43e25c36708a",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/grosses-roues.html": {
+  "contenu": "d4a4e2dbd0b859b7f8f4cef49521010b310bcba6",
+  "maj": "2026-12-21"
+ },
  "trottinettes/index.html": {
-  "contenu": "ba0ac220327b749168900a1a116155d4f7ca5042",
+  "contenu": "05f8a5b7775c1c5e844673976dabd7734d7dd0a9",
   "maj": "2026-12-21"
  },
  "trottinettes/isinwheel-d1-l.html": {
@@ -211,12 +231,24 @@
   "contenu": "7768e5778749ccf5a1e1b233b3477282595019c3",
   "maj": "2026-12-21"
  },
+ "trottinettes/legeres.html": {
+  "contenu": "a8e0efa7c8a2dfb2f26a01e1e0fb038ad12b67dc",
+  "maj": "2026-12-21"
+ },
+ "trottinettes/puissantes.html": {
+  "contenu": "ed913f58c352315ba8ad3c1b879923aa1fe89aa9",
+  "maj": "2026-12-21"
+ },
  "trottinettes/tout-terrain.html": {
-  "contenu": "93afe62d30d62a070b4507c7956746598c679087",
+  "contenu": "b3a9ac580abee1bd0ec74b0cd6a937774ea01db7",
   "maj": "2026-12-21"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "0ab991dc10d1fe85b5e5835c87c3f97b67041358",
+  "contenu": "7e43b38c7e1640f88eaf7384ee834426515b1c13",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/charge-150-kg.html": {
+  "contenu": "d998c9a23a6c52abdb1fde3c2c1d0bf538b35e9b",
   "maj": "2026-12-21"
  },
  "velos-electriques/elekwheels-c1.html": {
@@ -243,8 +275,16 @@
   "contenu": "978ca1046a17ef84702cdd7e31896cd07cbbba33",
   "maj": "2026-12-21"
  },
+ "velos-electriques/grande-autonomie.html": {
+  "contenu": "805c1e88e9c80d3c9b548b9faf582e5a9c10d4a9",
+  "maj": "2026-12-21"
+ },
+ "velos-electriques/gros-pneus.html": {
+  "contenu": "4c68f00a832872a1a3da5b3865e539ff77db6c4b",
+  "maj": "2026-12-21"
+ },
  "velos-electriques/index.html": {
-  "contenu": "15a6306ab9c737c7da51982768000f2130f900e2",
+  "contenu": "2748b366a1e4519af81500b4629478ef092e0979",
   "maj": "2026-12-21"
  },
  "velos-electriques/isinwheel-eb1s.html": {

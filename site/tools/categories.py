@@ -14,6 +14,7 @@ from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_a
 from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee, vignette_produit
 from gabarit import gabarit, ecrire
 from textes_structure import CATEGORIES, ISINWHEEL, ELEKWHEELS, CATALOGUE, COMPARATIFS
+from textes_criteres import TEXTES_CRITERES, REPERES
 
 ISIN = 'marques/isinwheel.html'
 ELEK = 'marques/elekwheels.html'
@@ -34,6 +35,70 @@ PAGES = [
     ('comparatif-trottinettes.html', 'Comparatif des trottinettes', lambda p: p['categorie'] in ('trottinette', 'scooter')),
     ('comparatif-velos.html', 'Comparatif des vélos', lambda p: p['categorie'] == 'velo'),
 ]
+
+
+def nombre_spec(p, k):
+    v = (p.get('specs', {}).get(k) or {}).get('valeur')
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+
+
+def moteurs(p):
+    """Nombre de moteurs : 2 si la fiche annonce « 2 × … W », sinon 1."""
+    return 2 if re.match(r'\s*2\s*[×x]', str((p.get('specs', {}).get('moteur') or {}).get('valeur', ''))) else 1
+
+
+def puissance(p):
+    """Puissance la plus élevée annoncée (nominale ou en crête, deux moteurs comptés), en W ; None si la fiche n'en donne pas."""
+    s = str((p.get('specs', {}).get('moteur') or {}).get('valeur', ''))
+    w = [int(re.sub(r'\D', '', x)) for x in re.findall(r'(\d{1,3}(?:[\s  ]\d{3})+|\d+)\s*W', s)]
+    if not w:
+        return None
+    return max([w[0] * moteurs(p)] + w[1:])
+
+
+def pouces(p):
+    """Diamètre des pneus en pouces (premier chiffre suivi de « × » ou de « pouces »), None si inconnu."""
+    m = re.search(r'(\d+(?:,\d+)?)\s*(?:×|pouces)', str((p.get('specs', {}).get('pneus') or {}).get('valeur', '')))
+    return float(m.group(1).replace(',', '.')) if m else None
+
+
+def gros_pneus(p):
+    return bool(re.search(r'×\s*4(?:,\d+)?\s*pouces', str((p.get('specs', {}).get('pneus') or {}).get('valeur', ''))))
+
+
+def _au_moins(p, k, seuil):
+    v = nombre_spec(p, k)
+    return v is not None and v >= seuil
+
+
+def _au_plus(p, k, seuil):
+    v = nombre_spec(p, k)
+    return v is not None and v <= seuil
+
+
+TROTT = lambda p: p['categorie'] == 'trottinette'
+VELO = lambda p: p['categorie'] == 'velo'
+# Pages par critère (lot N, chantier 2) : (chemin, pastille, filtre, page parente). Seuils sur les valeurs des fabricants (catalogue) ;
+# un modèle sans la donnée n'y figure pas. Textes : textes_criteres.TEXTES_CRITERES. Générée seulement avec MIN_CRITERE modèles ou plus.
+CRITERES = [
+    ('trottinettes/puissantes.html', '1000 W et plus', lambda p: TROTT(p) and (puissance(p) or 0) >= 1000, 'trottinettes/index.html'),
+    ('trottinettes/double-moteur.html', 'Double moteur', lambda p: TROTT(p) and moteurs(p) == 2, 'trottinettes/index.html'),
+    ('trottinettes/charge-150-kg.html', '150 kg et plus', lambda p: TROTT(p) and _au_moins(p, 'charge_max', 150), 'trottinettes/index.html'),
+    ('trottinettes/legeres.html', 'Légères', lambda p: TROTT(p) and _au_plus(p, 'poids', 17), 'trottinettes/index.html'),
+    ('trottinettes/grande-autonomie.html', 'Grande autonomie', lambda p: TROTT(p) and _au_moins(p, 'autonomie', 60), 'trottinettes/index.html'),
+    ('trottinettes/grosses-roues.html', 'Grosses roues', lambda p: TROTT(p) and (pouces(p) or 0) >= 11, 'trottinettes/index.html'),
+    ('trottinettes/45-kmh.html', '45 km/h et plus', lambda p: TROTT(p) and _au_moins(p, 'vitesse_max', 45), 'trottinettes/index.html'),
+    ('velos-electriques/gros-pneus.html', 'Gros pneus', lambda p: VELO(p) and gros_pneus(p), 'velos-electriques/index.html'),
+    ('velos-electriques/charge-150-kg.html', '150 kg et plus', lambda p: VELO(p) and _au_moins(p, 'charge_max', 150), 'velos-electriques/index.html'),
+    ('velos-electriques/grande-autonomie.html', 'Grande autonomie', lambda p: VELO(p) and _au_moins(p, 'autonomie', 80), 'velos-electriques/index.html'),
+]
+MIN_CRITERE = 2
+PARENT_CRITERE = {c: parent for c, _, _, parent in CRITERES}
+PAGES += [(c, lib, f) for c, lib, f, _ in CRITERES]
+# Pages qui affichent la rangée des critères de leur famille (en plus des pages par critère elles-mêmes).
+RANGEE_CRITERES = {'trottinettes/index.html': 'trottinettes/index.html', 'trottinettes/urbaines.html': 'trottinettes/index.html',
+                   'trottinettes/tout-terrain.html': 'trottinettes/index.html', 'velos-electriques/index.html': 'velos-electriques/index.html'}
+RANGEE_CRITERES.update(PARENT_CRITERE)
 COMPARATIF = {    # page -> colonnes du tableau (clé de spec, libellé)
     'comparatif-trottinettes.html': (('vitesse_max', 'Vitesse'), ('autonomie', 'Autonomie'), ('poids', 'Poids'), ('charge_max', 'Charge max'),
                                      ('moteur', 'Moteur'), ('batterie', 'Batterie'), ('garantie', 'Garantie')),
@@ -98,6 +163,8 @@ def cle(chemin):
 
 
 def textes(chemin):
+    if chemin in TEXTES_CRITERES:
+        return dict(TEXTES_CRITERES[chemin], faq=[], puces=[])
     return {ISIN: ISINWHEEL, ELEK: ELEKWHEELS, CAT: CATALOGUE}.get(chemin) or COMPARATIFS.get(cle(chemin)) or CATEGORIES[cle(chemin)]
 
 
@@ -105,6 +172,8 @@ def fil(chemin, libelle):
     morceaux = ['<a href="/">Accueil</a>']
     if chemin.startswith('trottinettes/') and chemin != 'trottinettes/index.html':
         morceaux += ['<a href="/trottinettes">Trottinettes</a>', '<span aria-current="page">%s</span>' % esc(libelle)]
+    elif chemin.startswith('velos-electriques/') and chemin != 'velos-electriques/index.html':
+        morceaux += ['<a href="/velos-electriques">Vélos électriques</a>', '<span aria-current="page">%s</span>' % esc(libelle)]
     else:
         morceaux.append('<span aria-current="page">%s</span>' % esc({'trottinettes/index.html': 'Trottinettes'}.get(chemin, libelle)))
     return '<nav class="art__crumbs" aria-label="Fil d’Ariane">%s</nav>' % SEP.join(morceaux)
@@ -112,8 +181,56 @@ def fil(chemin, libelle):
 
 def filtres(chemin, generees):
     liens = ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib))
-                    for c, lib, _ in PAGES if c not in FILTRABLES and c not in COMPARATIF and c in generees)
+                    for c, lib, _ in PAGES if c not in FILTRABLES and c not in COMPARATIF and c not in PARENT_CRITERE and c in generees)
     return '<nav class="cat__filtres" aria-label="Filtrer le catalogue"><ul>%s</ul></nav>' % liens
+
+
+def rangee_criteres(chemin, generees):
+    """Pastilles des pages par critère de la famille (trottinettes ou vélos), sous les filtres ; page en cours allumée."""
+    famille = RANGEE_CRITERES.get(chemin)
+    liens = [(c, lib) for c, lib, _, parent in CRITERES if parent == famille and c in generees]
+    if not famille or not liens:
+        return ''
+    return ('<nav class="cat__criteres" aria-labelledby="criteres-t"><p id="criteres-t" class="cat__criteres-t">Par critère</p><ul>%s</ul></nav>'
+            % ''.join('<li><a href="%s"%s>%s</a></li>' % (url_page(c), ' aria-current="page"' if c == chemin else '', esc(lib)) for c, lib in liens))
+
+
+def compte_critere(produits):
+    """Ligne sous l'en-tête d'une page par critère : nombre de modèles et marques, d'après les fiches des fabricants."""
+    noms = []
+    for p in produits:
+        n = marques()[p['marque']]['nom']
+        if n not in noms:
+            noms.append(n)
+    mq = noms[0] if len(noms) == 1 else ', '.join(noms[:-1]) + ' et ' + noms[-1]
+    return '<p class="cat__compte">%d modèles %s, selon les caractéristiques annoncées par les fabricants.</p>' % (len(produits), esc(mq))
+
+
+def chiffres_reperes(tous):
+    """Chiffres calculés pour les repères ({poids_min}…) depuis le catalogue."""
+    def borne(f, k, fn):
+        v = [nombre_spec(p, k) for p in tous if f(p) and nombre_spec(p, k) is not None]
+        return ('%g' % fn(v)).replace('.', ',') if v else '?'
+    return {'poids_min': borne(TROTT, 'poids', min), 'poids_max': borne(TROTT, 'poids', max),
+            'poids_velo_min': borne(VELO, 'poids', min), 'poids_velo_max': borne(VELO, 'poids', max),
+            'autonomie_velo_max': borne(VELO, 'autonomie', max)}
+
+
+def reperes(chemin, generees, tous):
+    """Repères éditoriaux en texte courant (chantier 3) : une question en intertitre, une réponse avec des liens vers les pages par critère."""
+    r = REPERES.get(chemin)
+    if not r:
+        return ''
+    ch = chiffres_reperes(tous)
+
+    def lien(m):
+        ancre, cible = m.group(1), m.group(2)
+        ok = cible in generees or (not cible.startswith(('trottinettes/', 'velos-electriques/')) and os.path.exists(S + cible))
+        return '<a href="%s">%s</a>' % (url_page(cible), ancre) if ok else ancre
+    items = ''.join('<div class="cat__repere"><h3>%s</h3><p>%s</p></div>'
+                    % (typo(q), re.sub(r'\[\[(.+?)\|(.+?)\]\]', lien, typo(a.format(**ch)))) for q, a in r['items'])
+    return ('<section class="cat__bloc cat__reperes" aria-labelledby="reperes-t"><h2 id="reperes-t">%s</h2><div class="cat__reperes-grille">%s</div></section>'
+            % (typo(r['titre']), items))
 
 
 def case(p, k):
@@ -251,7 +368,7 @@ def titre_guide(chemin):
 
 
 def voir_aussi(chemin, produits):
-    liens = [(url_page(g), titre_guide(g)) for g in GUIDES[chemin]]
+    liens = [(url_page(g), titre_guide(g)) for g in GUIDES.get(chemin, [REG] if chemin.startswith('trottinettes/') else [])]
     if chemin in FILTRABLES:
         liens = [(url_avis(p), 'Notre avis : %s' % esc(p['nom'])) for p in produits if p.get('page')] + liens
     if not liens:
@@ -300,13 +417,16 @@ def page(chemin, libelle, produits, generees, tous, dossier=S):
                % (fil(chemin, libelle), typo(t['h1']), typo(t['chapo']), comparatif(chemin, produits))
         ecrire(dossier, chemin, head, main, foot)
         return
-    blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '']
+    blocs = [filtres(chemin, generees) if chemin not in FILTRABLES else '', rangee_criteres(chemin, generees)]
+    if chemin in PARENT_CRITERE:
+        blocs.append(compte_critere(produits))
     if chemin == 'trottinettes/index.html' and AFFICHER_TABLEAU:
         blocs.append(tableau(produits))
     blocs.append(cartes(chemin, produits))
     if chemin == 'trottinettes/index.html':
         blocs.append(encart_scooters(generees))
-    blocs += [texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
+    blocs += [reperes(chemin, generees, tous) if chemin in REPERES else
+              texte(chemin, generees) if chemin not in FILTRABLES and (textes(chemin)['texte'] or textes(chemin).get('puces')) else '',
               faq(chemin), voir_aussi(chemin, produits)]
     marque = PAGES_MARQUE.get(chemin)
     if marque:
@@ -352,12 +472,15 @@ ANCIENNES = ('trottinettes/a-louer.html', 'trottinettes/a-acheter.html')   # sup
 def generer(dossier=S):
     tous = charger()
     contenu = [(c, lib, [p for p in tous if f(p)]) for c, lib, f in PAGES]
+    contenu = [(c, lib, prods if c not in PARENT_CRITERE or len(prods) >= MIN_CRITERE else []) for c, lib, prods in contenu]
     generees = {c for c, _, prods in contenu if prods}
     for c, lib, prods in contenu:
         if prods:
             page(c, lib, prods, generees, tous, dossier)
         else:
             print(c, 'vide : non générée')
+            if c in PARENT_CRITERE and os.path.exists(dossier + c):
+                os.remove(dossier + c)
     for c in ANCIENNES:
         if os.path.exists(dossier + c):
             os.remove(dossier + c)

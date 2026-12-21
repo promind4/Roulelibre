@@ -14,6 +14,16 @@
 - [Comparatif des trottinettes](https://www.roulelibre.fr/comparatif-trottinettes) : tableau des trottinettes et scooters du catalogue, prix et caractéristiques
 - [Comparatif des vélos](https://www.roulelibre.fr/comparatif-velos) : tableau des vélos électriques du catalogue, prix et caractéristiques
 - [Scooters électriques](https://www.roulelibre.fr/scooters-electriques) : scooters pliables 45 km/h (cyclomoteurs)
+- [Trottinettes électriques puissantes : 1000 W et plus](https://www.roulelibre.fr/trottinettes/puissantes)
+- [Trottinettes électriques à double moteur](https://www.roulelibre.fr/trottinettes/double-moteur)
+- [Trottinettes électriques pour 150 kg et plus](https://www.roulelibre.fr/trottinettes/charge-150-kg)
+- [Trottinettes électriques légères : moins de 17 kg](https://www.roulelibre.fr/trottinettes/legeres)
+- [Trottinettes électriques à grande autonomie : 60 km et plus](https://www.roulelibre.fr/trottinettes/grande-autonomie)
+- [Trottinettes électriques à grosses roues : 11 pouces et plus](https://www.roulelibre.fr/trottinettes/grosses-roues)
+- [Trottinettes électriques 45 km/h et plus](https://www.roulelibre.fr/trottinettes/45-kmh)
+- [Vélos électriques à gros pneus](https://www.roulelibre.fr/velos-electriques/gros-pneus)
+- [Vélos électriques pour 150 kg et plus](https://www.roulelibre.fr/velos-electriques/charge-150-kg)
+- [Vélos électriques à grande autonomie : 80 km et plus](https://www.roulelibre.fr/velos-electriques/grande-autonomie)
 - [Location Augment](https://www.roulelibre.fr/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ
 - [isinwheel](https://www.roulelibre.fr/marques/isinwheel) : la marque et tous ses modèles
 - [Elekwheels](https://www.roulelibre.fr/marques/elekwheels) : la marque et tous ses vélos électriques

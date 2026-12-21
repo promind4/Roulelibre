@@ -196,6 +196,8 @@ def crumbs_categorie(chemin, libelle):
     """Fil des pages de categories.py, comme le fil visible (categories.fil)."""
     if chemin.startswith('trottinettes/') and chemin != 'trottinettes/index.html':
         return crumbs_multi([('Accueil', '/'), ('Trottinettes', '/trottinettes'), (libelle, url_page(chemin))])
+    if chemin.startswith('velos-electriques/') and chemin != 'velos-electriques/index.html':
+        return crumbs_multi([('Accueil', '/'), ('Vélos électriques', '/velos-electriques'), (libelle, url_page(chemin))])
     return crumbs_multi([('Accueil', '/'), ({'trottinettes/index.html': 'Trottinettes'}.get(chemin, libelle), url_page(chemin))])
 
 
@@ -451,6 +453,9 @@ LLMS_CATEGORIES = [
 def structure_llms():
     lignes = ['- [Accueil](%s/) : comparer et choisir une trottinette, un vélo ou un scooter électrique, toutes marques' % SITE]
     lignes += [l % (SITE + url_page(c)) for c, l in LLMS_CATEGORIES if c in CATEGORIES_PAGES]
+    # Pages par critère (lot N) : titre de la page (textes_criteres), seulement celles qui sont générées
+    from textes_criteres import TEXTES_CRITERES
+    lignes += ['- [%s](%s)' % (TEXTES_CRITERES[c]['h1'], SITE + url_page(c)) for c, _, _, _ in CAT.CRITERES if c in CATEGORIES_PAGES]
     lignes.append('- [Location Augment](%s/location-trottinette-electrique) : la gamme Augment, la location expliquée, avis clients, FAQ' % SITE)
     if 'marques/isinwheel.html' in CATEGORIES_PAGES:
         lignes.append('- [isinwheel](%s/marques/isinwheel) : la marque et tous ses modèles' % SITE)

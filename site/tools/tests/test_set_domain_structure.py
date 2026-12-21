@@ -35,6 +35,10 @@ FILS = {
     'marques/isinwheel.html': ['Accueil', 'isinwheel'],
     'marques/elekwheels.html': ['Accueil', 'Elekwheels'],
 }
+# Pages par critère (lot N) : Accueil › famille › pastille.
+NOUVELLES.update({c: '/' + c[:-len('.html')] for c, _, _, _ in categories.CRITERES})
+FILS.update({c: ['Accueil', {'trottinettes/index.html': 'Trottinettes', 'velos-electriques/index.html': 'Vélos électriques'}[parent], lib]
+             for c, lib, _, parent in categories.CRITERES})
 _FAIT = []
 
 
