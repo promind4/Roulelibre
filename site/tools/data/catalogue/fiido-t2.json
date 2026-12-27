@@ -1,0 +1,186 @@
+{
+ "slug": "fiido-t2",
+ "nom": "Fiido T2",
+ "marque": "fiido",
+ "ordre": 302,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/fiido-t2.webp",
+ "galerie": [
+  "produits/fiido-t2-g1.webp",
+  "produits/fiido-t2-g2.webp",
+  "produits/fiido-t2-g3.webp",
+  "produits/fiido-t2-g4.webp",
+  "produits/fiido-t2-g5.webp",
+  "produits/fiido-t2-g6.webp",
+  "produits/fiido-t2-g7.webp",
+  "produits/fiido-t2-g8.webp",
+  "produits/fiido-t2-g9.webp",
+  "produits/fiido-t2-g10.webp",
+  "produits/fiido-t2-g11.webp",
+  "produits/fiido-t2-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0633/5633/8411/files/t2-main-1-green.jpg?v=1758720766",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique longtail pour transporter enfants ou courses : 200 kg de charge totale, batterie de 998,4 Wh, gros pneus de 20 pouces.",
+ "specs": {
+  "autonomie": {
+   "valeur": 136,
+   "unite": "km",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "998,4 Wh, amovible",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 39.5,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27",
+   "note": "33,3 kg sans la batterie"
+  },
+  "charge_max": {
+   "valeur": 200,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques à 4 pistons",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Fourche avant, 60 mm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "verifie_le": "2026-12-27",
+   "note": "hors pièces d’usure"
+  }
+ },
+ "alternatives": [
+  "fiido-m1-pro",
+  "fiido-c11-pro"
+ ],
+ "points_forts": [
+  "200 kg de charge totale, porte-bagages à 80 kg",
+  "Freins hydrauliques à 4 pistons",
+  "Jusqu’à 136 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Vert forêt",
+      "image": "produits/fiido-t2-g1.webp"
+     },
+     {
+      "nom": "Gris"
+     }
+    ]
+   },
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Standard"
+     },
+     {
+      "nom": "Édition familiale"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 44952575672555,
+    "opts": {
+     "Couleur": "Vert forêt",
+     "Version": "Standard"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 48018104156395,
+    "opts": {
+     "Couleur": "Vert forêt",
+     "Version": "Édition familiale"
+    },
+    "prix": 169900,
+    "dispo": true
+   },
+   {
+    "id": 44952575705323,
+    "opts": {
+     "Couleur": "Gris",
+     "Version": "Standard"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 48018104189163,
+    "opts": {
+     "Couleur": "Gris",
+     "Version": "Édition familiale"
+    },
+    "prix": 169900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/fiido-t2-g1.webp": {
+    "Couleur": "Vert forêt"
+   }
+  }
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "vu_le": "2026-12-27",
+ "source": "Fiches de fr.fiido.com (/products/<fiche>), relevé du 27/12/2026. Prix : /products/<fiche>.js (« dès » si plusieurs prix). Note, nombre et répartition : widget Judge.me de la fiche. Extraits : première page du widget, seulement les avis écrits sur ce modèle, auteur en prénom + initiale.",
+ "mention_avis": "seuls les avis écrits sur ce modèle sont repris",
+ "modeles": {
+  "fiido-c11-pro": {
+   "prix": 109900,
+   "prix_max": 120900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "u_c5MeP9t5o",
+     "titre": "Montage et Premier Test du Fiido C11 Pro : Ça vaut le coup ?",
+     "langue": "",
+     "chaine": "Adil Moukile",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "I4XdX9TWfvY",
+     "titre": "Review Fiido C11 Pro - Incroyable rapport qualité/prix ! - Déballage, présentation et test complet",
+     "langue": "",
+     "chaine": "Lucian",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "d6IoyJ3c-v0",
+     "titre": "FIIDO C11 PRO – Le meilleur vélo de ville? (Test & Avis) #bike #vae #veloelectrique",
+     "langue": "",
+     "chaine": "TomRider78",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "IXhMXx7dtIw",
+     "titre": "The best electric bike for newbies? | Fiido C11 Pro",
+     "langue": "",
+     "chaine": "Electroheads",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "CM-zqtbXWY8",
+     "titre": "How to Assemble & Use the Fiido C11 Pro — Step-by-Step Setup Tutorial",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "uWyPdOaaHzQ",
+     "titre": "Installation Video for C11 Front Basket",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "fiido-t2": {
+   "prix": 149900,
+   "prix_max": 169900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-t2-longtail-cargo-ebike-for-versatile-all-terrain",
+   "note": 4.79,
+   "nb_avis": 199,
+   "repartition": [
+    [
+     5,
+     164
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "avis": [
+    {
+     "auteur": "Cheyene M.",
+     "note": 4,
+     "date": "2026-08-16",
+     "titre": "J’adore mon vélo !",
+     "texte": "J’adore mon vélo fiido t2 je l’ai reçu très rapidement par contre il ne tiens pas les 136km plutôt du 75/80 km avec mes enfant et dans une régions valloné plus qu’à attendre le kit enfants qui est plus long à recevoir mais dans l’ensemble j’en suis très satisfaite ! 🥰",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-eu/1786871426__img_0907__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-05-20",
+     "titre": "Vélo T2",
+     "texte": "Je viens de recevoir mon vélo cargo T2. Le vélo est arrivé avec le délai comme indiqué sur le site internet. Le service client répond rapidement. Et à l'écoute... J'adore mon vélo! Qu est ce qu il est beau! Il ne reste plus qu a voir dans le temps...",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-eu/1779297518__1000034966__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "A.p.",
+     "note": 5,
+     "date": "2026-05-18",
+     "titre": "Un cargo familial redoutable pour les petits budgets !",
+     "texte": "J’ai acheté le Fiido T2 (édition familiale) et, après un premier test en conditions réelles, je peux dire que c’est le vélo cargo que toutes les familles à petit budget devraient avoir. Nous sommes partis en promenade avec une configuration XXL qu'on pourrait qualifier d' \"extrême\" : Sur le porte-bagages : Ma femme et ma fille de 8 ans (environ 85 kg). Dans la remorque double : Mes deux autres filles de 6 et 2 ans (environ 40 kg remorque incluse). Le pilote (moi-même) : 95 kg. 😅 Total : Un convoi qui dépasse un petit peu la charge maximale théorique annoncée... et pourtant, le vélo ne bronche pas ! Tout tient parfaitement en place. Les points forts : Le freinage : C’était ma grande interrogation avec un tel poids, mais les freins ont arrêté notre \"convoi\" sans aucun problème et en toute sécurité. L'assistance électrique : Hormis dans quelques montées particulièrement raides où il faut donner un peu plus de jambes, le moteur s'est montré largement suffisant pour nous emmener partout où nous le voulions. Autonomie : 60% restant après la ballade de 15 km et ce malgré la charge... La barrière de sécurité enfant est finalement arrivée quelques jours apres car elle était en rupture de stock. Je souligne d'ailleurs que malgré la distance (chine), le SAV reste très réactif, efficace et transparent. En résumé : Un rapport qualité/prix exceptionnel pour les familles qui veulent passer au cargo sans se ruiner. Je recommande les yeux fermés !",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-fr/1780238116__1000031434__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Dalila",
+     "note": 5,
+     "date": "2026-04-15",
+     "titre": "Je suis satisfaite de mon velo",
+     "texte": "Après plusieurs semaines d’utilisation, je peux dire que c’est un excellent investissement. Le vélo est à la fois pratique, confortable et très facile à utiliser au quotidien. La batterie tient bien la charge, ce qui permet de faire de bons trajets sans stress, et l’assistance électrique est fluide et agréable. J’apprécie aussi son design compact et moderne, parfait pour la ville. Il se plie facilement, ce qui est super pratique pour le rangement ou le transport. Que ce soit pour aller au travail ou pour des balades, il fait parfaitement le job. Je recommande sans hésiter 👍",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-fr/1776267827__img_2e8c4d92-f94b-47c8-98a0-1d1085c23ac6__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Je F.",
+     "note": 5,
+     "date": "2026-03-23",
+     "titre": "Fiido T2",
+     "texte": "Très bon, puissant et très fort, je l’aime trop Et à un excellent prix. Merci beaucoup Fiido",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-fr/1774298713__1000271329__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/fiido-fr/1774298715__1000271334__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/fiido-fr/1774298718__1000271330__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Piotr K.",
+     "note": 5,
+     "date": "2026-09-06",
+     "titre": "Wspaniały rower",
+     "texte": "Wspaniały rower, jazda na nim to sama przyjemność",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-pl/1788728746__1788728730307-img_20260823_160218__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Isabella L.",
+     "note": 5,
+     "date": "2026-05-21",
+     "titre": "Absolute Kaufempfehlung",
+     "texte": "Ich habe das Fiido T2 Longtail Pedelec gekauft und bin absolut begeistert! Erst mal muss ich sagen Preis-Leistung ist Spitzenklasse. Man bekommt ( im Vergleich zu den MarkenBikes) für wenig Geld einen starken Motor der mich & 2 Kinder auf den Gepäckträger bei einer Steigung von 16% gut unterstützt. (Kinder sind 2 & 4 Jahre alt) Der Akku hat uns letztens locker 100km fahren lassen. Optisch ist das Bike ein absoluter Hingucker. Schöne Details. Bremsen sind sehr gut. Ich kann es nur empfehlen. Der Kundenservice ist außerdem auch sehr freundlich, antwortet schnell und ist hilfsbereit.",
+     "photos": [
+      "https://review-images.judgeme.com/de-fiido/1779368477__img_6290__original.png?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Y.z.",
+     "note": 5,
+     "date": "2026-05-11",
+     "titre": "Great e-bike, fulfills all my requirements and expectations",
+     "texte": "I bought this bike in July 2025 and after almost a year I can say that it is just great. It fulfills all my requirements: moving safely, quickly, flexibly and elegantly from A to B, possibly with an adult passenger and some cargo loads, but without being too unwieldy when riding alone. This bike remains stable at high speed and heavy loads. And surprisingly, riding without motor assistance is not a big challenge, as long as there is no steep uphill. This bike is also extremely ideal for plane-spotting. Its large front basket is enough for my photography equipment and a ladder can be easily carried at the back if needed. Its battery range is enough for me to ride to the airport (around 10km) and around the airport fence (and then back to home of course). Although some technical problems occur during my ride, the customer-service team of Fiido is always helpful. They respond rather quickly and give real solutions to the problems. Another aspect I like is the modular design: one can replace any electrical parts (controller, motor, display etc.) easily even without professional electric & mechanic knowledge. After all, it is a great bike and I would definitely recommend it to my friends. (A lot of people on the street were fascinated by my bike and asked me where I bought it.) List of added accessories: - front basket and cargo net - back seat and rear pegs - back basket - mirrors - phone holder - bottle cage - direction indicators What I really like about the bike: - cargo and passenger capacity - strong and durable frame - powerful brakes - trailer capability - strong power assist - built-in track recording system - highly modular and customizable - long battery range Minor downsides: - extremely difficult to be brought onto train (only those with low-floor-accessible bicycle carriage can carry it) - the battery level display is sometimes inaccurate Problems occurred during my riding: - In August 2025, after a long ride uphill with heavy loads (approx. 140kg including rider), the bike jerks when starting with the throttle. Problem got fully solved after the controller got replaced. - In December 2025, after a long ride uphill off-road in snow at low temperature with heavy loads (approx. 140kg including rider), the bike shut off. Problem got solved after the battery and controller got replaced. - In April 2026, after a long ride uphill off-road at low temperature with heavy loads (approx. 140kg including rider), the controller burned out with visible smoke. Problem got solved after the controller got replaced. (This time, I contacted Fiido to upgrade to the US-version controller, which has a maximum current of 26A instead of 13A like the EU version.) Some suggestions to the bike: - a built-in direction indicator system would be useful for bike at this size - a stronger controller as official optional upgrade for heavy users like me would be great (the EU version controller with maximum current 13A is really not enough for me) - an official possibility of carrying extra battery/batteries like Titan would be great - it would be perfect if orders could be shipped directly to Switzerland (not only to EU region)",
+     "photos": [
+      "https://review-images.judgeme.com/fiido-eu/1778458730___20260424023138_10_66__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/fiido-eu/1778458734___20260509013412_23_66__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/fiido-eu/1778458737___20260509013414_24_66__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "r0KvfkPpgjM",
+     "titre": "Ce vélo 🚴 a remplacé ma voiture 🚫🚗!! (Pour transporter mes enfants)",
+     "langue": "",
+     "chaine": "BonheursurSeine",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "0NP5rz4OINA",
+     "titre": "Best Budget Cargo E-Bike? Fiido T2 Review",
+     "langue": "",
+     "chaine": "TechUtopia",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "TSWGRjdTsPM",
+     "titre": "FIIDO T2 Longtail 2025  Le vélo cargo PARFAIT ? - Pidzoom TPMS et Attaque surprise !",
+     "langue": "",
+     "chaine": "Tazkiller85",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "Yx4W-vY1OJU",
+     "titre": "How to Assemble & Use the Fiido T2 Electric Cargo Bike",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "E3FivhkDo64",
+     "titre": "Vidéo d'instructions sur la façon d'installer la clôture de sécurité pour enfants T2",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "fiido-c11": {
+   "prix": 89900,
+   "prix_max": 100900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "9Pswb7QVsXU",
+     "titre": "Fiido C11 : Cet UNBOXING Nous a Rendus FOUS 🤪 - Déballage et 1er test !",
+     "langue": "",
+     "chaine": "Mc Aventure",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "gkR_6TTTcD8",
+     "titre": "Fiido C11 Review - The Best Value City Cruiser?",
+     "langue": "",
+     "chaine": "TechLine",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "DjPF48HXbuQ",
+     "titre": "Fiido C11 - Easy-to-Ride Commuter E-Bike Review | BikeRide.com",
+     "langue": "",
+     "chaine": "BikeRide",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "-Ca2AO9a9-I",
+     "titre": "FIIDO C11 - A pasteleira a abater pelas outras marcas",
+     "langue": "",
+     "chaine": "Filipe View",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "EY1HLz_mCcY",
+     "titre": "★ FIIDO C11 ELECTRIC BIKE REVIEW ★",
+     "langue": "",
+     "chaine": "Mark Pulling ",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "qRTQMqTFdQw",
+     "titre": "Fiido C11 -  Das City eBike für unter 900€",
+     "langue": "",
+     "chaine": "Life of YVI and ROB",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "zMIlf3Rfq_g",
+     "titre": "La MIGLIORE Bici Elettrica da CITTÀ con ANTIFURTO ! Fiido C11",
+     "langue": "",
+     "chaine": "Federico Dalla Palma",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "esAtHckuNXw",
+     "titre": "How to Assemble & Use the Fiido C11",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "0jvad7NwNmA",
+     "titre": "Vidéo d'installation pour le panier avant du C11",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "fiido-c21": {
+   "prix": 99900,
+   "prix_max": 131900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "msoKdkzci3A",
+     "titre": "FIIDO C21 : Le Vélo Électrique Urbain qui Réinvente la Mobilité !",
+     "langue": "",
+     "chaine": "Hugo_BSQT - iTech / Astuces 📱",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "iFLFNHwpaBs",
+     "titre": "Fiido C21 Review - Does Not Look Like an E-bike!",
+     "langue": "",
+     "chaine": "TechLine",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "XggyukekNG4",
+     "titre": "Fiido C21 E Gravel & City E Bike | Review | Jason Santos",
+     "langue": "",
+     "chaine": "Jason Santos",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "SbQt6BH_9SE",
+     "titre": "How to Assemble & Use the Fiido C21 E-gravel Bike",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "bcXZPioFZEE",
+     "titre": "Guide d'installation de la batterie Fiido P2",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "hR927yRy4r4",
+     "titre": "Installation des garde-boues pour Fiido E-GRAVEL",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "ZY03zuTcrf4",
+     "titre": "Installation du porte-bagages Fiido E-Gravel",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "fiido-d3-pro": {
+   "prix": 39900,
+   "prix_max": 44900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-d3-pro-mini-velo-electrique-pour-femme-1",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "K_vSERhx1M8",
+     "titre": "We get new Fiido E-Bikes for our Motorhome trips ",
+     "langue": "",
+     "chaine": "Leigh & Nick | The Lodge Guys",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "O1xUUQa3Fuo",
+     "titre": "Fiido D3 Pro Review - Big Guy, Little Bike",
+     "langue": "",
+     "chaine": "Soldier Knows Best",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "4pQuOB4jtnM",
+     "titre": "eBike Review - Fiido D3PRO! Tiny But Efficent!",
+     "langue": "",
+     "chaine": "Trucker Cassie",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "yz5E0XNf8fA",
+     "titre": "Fiido D3 Pro E-bike: Recensione, Motore 250W e Test Reale",
+     "langue": "",
+     "chaine": "FoxTech Channel",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "7hne7lg8AYI",
+     "titre": "How to Assemble & Use the Fiido D3pro Mini Electric Bike",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "fiido-m1-pro": {
+   "prix": 109900,
+   "prix_max": 109900,
+   "disponible": true,
+   "url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "note": null,
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "j_q3NygfYjM",
+     "titre": "FIIDO M1 PRO 2025 VAE BMX - MON CHOUCHOU ! Autorisé Polyvalent et capteur de couple",
+     "langue": "",
+     "chaine": "Tazkiller85",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "aXifVmHgWqs",
+     "titre": "Le fat bike de ville tres confortable ce Fiido M1 pro",
+     "langue": "",
+     "chaine": "103 mob stories",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "q7x09RyYN4o",
+     "titre": "Fiido M1 Pro 2025 Review - Iconic Fat Tire E-Bike Makes a Retro Comeback",
+     "langue": "",
+     "chaine": "TechLine",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "rOYBNFVOTj4",
+     "titre": "We rode the Fiido M1 Pro to every château in our village - one is yours if you want it!",
+     "langue": "",
+     "chaine": "Oh No Another Chateau",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "m9e8TFlZm-g",
+     "titre": "NEW Fiido M1 Pro E-Bike - Can We All Now Switch to Electric Bikes?",
+     "langue": "",
+     "chaine": "V-Told's Moto Show",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "GAKUTgn9OhY",
+     "titre": "How to Assemble & Use the Fiido M1 Pro 2025 E-bike",
+     "langue": "",
+     "chaine": "FIIDO E-bike Official",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  }
+ }
+}

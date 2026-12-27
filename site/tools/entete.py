@@ -40,6 +40,8 @@ def rubrique(chemin):
         return 'isinwheel'
     if chemin == 'marques/elekwheels.html':
         return 'elekwheels'
+    if chemin == 'marques/fiido.html':
+        return 'fiido'
     if nom in AUGMENT or nom.startswith('agaru-'):
         return 'augment'
     return None
@@ -52,17 +54,19 @@ def _menus():
                                     ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
         ('augment', 'Gamme Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
+        ('marques', 'Marques', [('isinwheel', '/marques/isinwheel'), ('Elekwheels', '/marques/elekwheels'), ('Fiido', '/marques/fiido')]),
         ('conseils', 'Guides &amp; conseils', [('Tous les guides', '/conseils'), ('Comparatif des trottinettes', '/comparatif-trottinettes'),
                                               ('Comparatif des vélos', '/comparatif-velos')]),
     ]
 
 
 # Ordre du menu (lot L) : catalogue, gammes des marques, puis guides et vidéos.
-ORDRE_MENU = ('catalogue', 'augment', 'isinwheel', 'elekwheels', 'conseils', 'videos')
+ORDRE_MENU = ('catalogue', 'augment', 'marques', 'conseils', 'videos')
+PARTENAIRES = ('isinwheel', 'elekwheels', 'fiido')
 
 
-# Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse). isinwheel : lien simple vers la page de la marque (lot F).
-LIENS = (('isinwheel', 'Gamme isinwheel', '/marques/isinwheel'), ('elekwheels', 'Gamme Elekwheels', '/marques/elekwheels'), ('videos', 'Vidéos', '/videos'))
+# Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse).
+LIENS = (('videos', 'Vidéos', '/videos'),)
 
 
 # Modèle mis en avant dans le bandeau du haut (lot I : la Circular 210 Super, nouvelle offre d'Augment)
@@ -105,7 +109,7 @@ def entete(chemin=None):
     for cle, lib, liens in _menus():
         sous = ''.join('<li><a href="%s"%s>%s</a></li>' % (u, cur if u == ici else '', html.escape(l)) for l, u in liens)
         items[cle] = ('\n        <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sm-%s" data-sub%s>%s</button>'
-                      '<ul class="nav__sub" id="sm-%s">%s</ul></li>' % (cle, cur if actif == cle else '', lib, cle, sous))
+                      '<ul class="nav__sub" id="sm-%s">%s</ul></li>' % (cle, cur if actif == cle or (cle == 'marques' and actif in PARTENAIRES) else '', lib, cle, sous))
     for cle, lib, u in LIENS:
         items[cle] = '\n        <li class="nav__item"><a href="%s"%s>%s</a></li>' % (u, cur if actif == cle else '', lib)
     items = [items[c] for c in ORDRE_MENU]
@@ -163,6 +167,7 @@ def pied():
         <li><a href="/comparateur">Comparatif Augment</a></li>
         <li><a href="/marques/isinwheel">Gamme isinwheel</a></li>
         <li><a href="/marques/elekwheels">Gamme Elekwheels</a></li>
+        <li><a href="/marques/fiido">Gamme Fiido</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/comparatif-trottinettes">Comparatif des trottinettes</a></li>
         <li><a href="/comparatif-velos">Comparatif des vélos</a></li>
@@ -191,7 +196,7 @@ def pied():
     </details>
   </div>
   <div class="wrap footer__legal">
-    <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel et Elekwheels sont des marques de leurs propriétaires respectifs.</p>
+    <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel, Elekwheels et Fiido sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>'''
 

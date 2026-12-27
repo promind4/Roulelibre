@@ -318,3 +318,24 @@ ELEKWHEELS = {
          'Oui : la marque annonce une assistance limitée à 25 km/h et un moteur de 250 W, les limites d’un vélo à assistance électrique en France.'),
     ],
 }
+
+
+FIIDO = {
+    'titre': 'Fiido : la marque et ses vélos électriques',
+    'h1': 'Fiido : les modèles',
+    # releve_fiido.json (fiches fr.fiido.com du 27/12/2026) : 6 vélos, 250 W, 25 km/h
+    'chapo': 'Vélos électriques de ville, à gros pneus et cargo de la marque Fiido, vendus sur fr.fiido.com.',
+    'hero': ('produits/fiido-c11-pro-g2.webp', 'Vélo électrique Fiido C11 Pro'),
+    'univers': [('velo-ville', 'Vélos de ville', 'produits/fiido-c11-g1.webp'),
+                ('velo-gros-pneus', 'Gros pneus et cargo', 'produits/fiido-t2-g1.webp')],
+    'campagne': [],
+    'texte': [],
+    'faq': [
+        ('Où acheter un vélo Fiido en France ?',
+         'Sur fr.fiido.com, la boutique de la marque : livraison gratuite, avec 5 à 10 jours ouvrés annoncés pour les vélos. '
+         'Un retour est possible sous 30 jours, avec les frais d’envoi aller-retour à votre charge.'),
+        ('Les vélos Fiido sont-ils autorisés sur la voie publique ?',
+         'Les six modèles présentés ici sont annoncés avec un moteur de 250 W et une assistance limitée à 25 km/h, '
+         'les limites d’un vélo à assistance électrique en France.'),
+    ],
+}

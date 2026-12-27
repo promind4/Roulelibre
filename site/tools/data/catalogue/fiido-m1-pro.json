@@ -1,0 +1,115 @@
+{
+ "slug": "fiido-m1-pro",
+ "nom": "Fiido M1 Pro",
+ "marque": "fiido",
+ "ordre": 306,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/fiido-m1-pro.webp",
+ "galerie": [
+  "produits/fiido-m1-pro-g1.webp",
+  "produits/fiido-m1-pro-g2.webp",
+  "produits/fiido-m1-pro-g3.webp",
+  "produits/fiido-m1-pro-g4.webp",
+  "produits/fiido-m1-pro-g5.webp",
+  "produits/fiido-m1-pro-g6.webp",
+  "produits/fiido-m1-pro-g7.webp",
+  "produits/fiido-m1-pro-g8.webp",
+  "produits/fiido-m1-pro-g9.webp",
+  "produits/fiido-m1-pro-g10.webp",
+  "produits/fiido-m1-pro-g11.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0633/5633/8411/files/7-m1-pro_fa3bc01a-6640-43a2-bd21-37c2c49eee9e.webp?v=1775184334",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique à gros pneus de 20 pouces, moteur 250 W, batterie amovible de 556,8 Wh, fourche suspendue et freins à disque hydrauliques.",
+ "specs": {
+  "autonomie": {
+   "valeur": 88,
+   "unite": "km",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "556,8 Wh, amovible",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 50 Nm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 26.8,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27",
+   "note": "23,7 kg sans la batterie"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Fourche avant, 80 mm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.fiido.com/products/fiido-m1-pro-vtt-electrique-de-gros-pneus",
+   "verifie_le": "2026-12-27",
+   "note": "hors pièces d’usure"
+  }
+ },
+ "alternatives": [
+  "fiido-t2",
+  "fiido-c11-pro"
+ ],
+ "points_forts": [
+  "Pneus larges de 20 × 4,0 pouces",
+  "Fourche suspendue de 80 mm",
+  "Jusqu’à 88 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain"
+}

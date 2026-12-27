@@ -24,7 +24,7 @@ def test_menu_complet():
 def test_sous_menus_accessibles():
     h = entete.entete()
     boutons = re.findall(r'<button class="nav__btn"[^>]*>', h)
-    assert len(boutons) == 3                                 # Catalogue, Augment et Guides ; isinwheel est un lien simple (lots F et J)
+    assert len(boutons) == 4                                 # Catalogue, Augment, Marques (partenaires regroupés) et Guides
     for b in boutons:
         assert 'aria-expanded="false"' in b and 'aria-controls="' in b
 
@@ -87,12 +87,12 @@ def test_sous_menu_catalogue_et_lien_isinwheel():
         ('/catalogue', 'Tout le catalogue'), ('/trottinettes', 'Toutes les trottinettes'), ('/trottinettes/urbaines', 'Trottinettes urbaines'),
         ('/trottinettes/tout-terrain', 'Trottinettes tout-terrain'), ('/velos-electriques', 'Vélos électriques'),
         ('/enfants', 'Enfants'), ('/scooters-electriques', 'Scooters électriques')]
-    # lot F : plus de sous-menu isinwheel, un clic mène directement à la page de la marque
-    assert 'sm-isinwheel' not in h and '#modeles' not in h
-    # lot G : « Gamme Augment » et « Gamme isinwheel »
-    assert '<li class="nav__item"><a href="/marques/isinwheel">Gamme isinwheel</a></li>' in h and 'data-sub>Gamme Augment</button>' in h
-    assert '<li class="nav__item"><a href="/marques/isinwheel" aria-current="page">Gamme isinwheel</a></li>' in entete.entete('marques/isinwheel.html')
-
+    # Décembre 2026 : les marques partenaires sont regroupées sous « Marques », à côté de « Gamme Augment »
+    assert '#modeles' not in h and 'data-sub>Gamme Augment</button>' in h and 'data-sub>Marques</button>' in h
+    mq = re.search(r'<ul class="nav__sub" id="sm-marques">(.*?)</ul>', h).group(1)
+    assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', mq) == [
+        ('/marques/isinwheel', 'isinwheel'), ('/marques/elekwheels', 'Elekwheels'), ('/marques/fiido', 'Fiido')]
+    assert entete.rubrique('velos-electriques/fiido-c11.html') == 'fiido'
 
 def test_pages_ont_l_entete_commun():
     """Toutes les pages du site (écrites à la main et générées) portent l'en-tête commun, avec leur rubrique active."""

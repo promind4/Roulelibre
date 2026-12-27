@@ -85,5 +85,43 @@
     "verifie_le": "2026-12-20"
    }
   ]
+ },
+ "fiido": {
+  "nom": "Fiido",
+  "awinmid": 85523,
+  "vendeur": {
+   "nom": "Fiido",
+   "url": "https://fr.fiido.com/"
+  },
+  "service": [
+   {
+    "titre": "Livraison gratuite",
+    "texte": "vélos en 5 à 10 jours ouvrés",
+    "source_url": "https://fr.fiido.com/policies/shipping-policy",
+    "citation": "Vélos électriques : livraison prévue sous 5 à 10 jours ouvrables",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Retours sous 30 jours",
+    "texte": "frais aller-retour à votre charge",
+    "source_url": "https://fr.fiido.com/policies/refund-policy",
+    "citation": "Les frais d’expédition aller-retour sont à votre charge",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Préparation en 3 à 5 jours",
+    "texte": "pour la plupart des produits en stock",
+    "source_url": "https://fr.fiido.com/policies/shipping-policy",
+    "citation": "La plupart des produits en stock sont traités sous 3 à 5 jours ouvrables.",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Remboursement sous 7 jours",
+    "texte": "après réception et contrôle du retour",
+    "source_url": "https://fr.fiido.com/policies/refund-policy",
+    "citation": "votre remboursement sera effectué dans les 7 jours ouvrables",
+    "verifie_le": "2026-12-27"
+   }
+  ]
  }
 }

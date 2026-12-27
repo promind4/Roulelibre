@@ -51,12 +51,13 @@ def test_caracteristiques_en_pictogrammes():
 
 
 def test_encadre_du_marchand_source_et_garantie_du_modele():
-    for mq, site in (('isinwheel', 'https://www.isinwheel.fr/'), ('elekwheels', 'https://elekwheels.com/fr/')):
+    for mq, site in (('isinwheel', 'https://www.isinwheel.fr/'), ('elekwheels', 'https://elekwheels.com/fr/'),
+                     ('fiido', 'https://fr.fiido.com/')):
         service = marques()[mq]['service']
         assert len(service) == 4 and all(s['source_url'].startswith(site) and s['verifie_le'] and s['citation'] for s in service), mq
     for p in P:
         _, m = _main(p)
-        if p['marque'] not in ('isinwheel', 'elekwheels'):
+        if p['marque'] not in ('isinwheel', 'elekwheels', 'fiido'):
             assert 'fiche__service' not in m, p['slug']
             continue
         assert 'class="fiche__service"' in m and 'Livraison gratuite' in m
@@ -101,7 +102,7 @@ def test_videos_de_la_fiche_et_de_la_page_videos():
     for p in P:
         v = releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', [])
         _, m = _main(p)
-        if p['marque'] in ('isinwheel', 'elekwheels'):
+        if p['marque'] in ('isinwheel', 'elekwheels', 'fiido'):
             assert ('data-videos="%s"' % p['slug'] in m) == bool(v), p['slug']
         assert ('data-videos="%s"' % p['slug'] in page) == bool(v), p['slug']
         for x in v:
@@ -114,7 +115,7 @@ def test_prix_du_releve_pour_les_modeles_hors_flux():
     for p in P:
         o = offre(p)
         assert o and (o['achat'] or o['mensuel_min']), p['slug']
-        if o.get('url') is None and p['marque'] in ('isinwheel', 'elekwheels'):
+        if o.get('url') is None and p['marque'] in ('isinwheel', 'elekwheels', 'fiido'):
             assert o['achat'] == releve_marchand(p['marque'])['modeles'][p['slug']]['prix'], p['slug']
 
 
@@ -213,7 +214,7 @@ def html_esc(x):
 
 def test_video_hebergee_par_la_boutique():
     js = aide.lire(aide.SITE + 'js/videos.js')
-    attendu = sum(1 for mq in ('isinwheel', 'elekwheels') for x in releve_marchand(mq)['modeles'].values() for v in x.get('videos', []) if v.get('mp4'))
+    attendu = sum(1 for mq in ('isinwheel', 'elekwheels', 'fiido') for x in releve_marchand(mq)['modeles'].values() for v in x.get('videos', []) if v.get('mp4'))
     assert js.count('"mp4": "https://cdn.shopify.com/videos/') == attendu >= 9 and '"id": "mp4-isinwheel-gt4"' in js
     h = aide.lire(aide.SITE + 'trottinettes/isinwheel-gt4.html')
     assert 'data-videos="isinwheel-gt4"' in h

@@ -1,0 +1,190 @@
+{
+ "slug": "fiido-c11",
+ "nom": "Fiido C11",
+ "marque": "fiido",
+ "ordre": 303,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/fiido-c11.webp",
+ "galerie": [
+  "produits/fiido-c11-g1.webp",
+  "produits/fiido-c11-g2.webp",
+  "produits/fiido-c11-g3.webp",
+  "produits/fiido-c11-g4.webp",
+  "produits/fiido-c11-g5.webp",
+  "produits/fiido-c11-g6.webp",
+  "produits/fiido-c11-g7.webp",
+  "produits/fiido-c11-g8.webp",
+  "produits/fiido-c11-g9.webp",
+  "produits/fiido-c11-g10.webp",
+  "produits/fiido-c11-g11.webp",
+  "produits/fiido-c11-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0633/5633/8411/files/1-c11-new-logo_7e0127e3-7ef4-44c2-bf63-a2b72604ca61.webp?v=1781169472",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville, moteur 250 W, batterie amovible de 499,2 Wh, 7 vitesses, freins à disque hydrauliques et pneus 700C.",
+ "specs": {
+  "autonomie": {
+   "valeur": 90,
+   "unite": "km",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "499,2 Wh, amovible",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 24.5,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27",
+   "note": "21,1 kg sans la batterie"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "700C",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Fourche avant amortissante",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-velo-electrique-de-ville",
+   "verifie_le": "2026-12-27",
+   "note": "hors pièces d’usure"
+  }
+ },
+ "alternatives": [
+  "fiido-c11-pro",
+  "fiido-c21"
+ ],
+ "points_forts": [
+  "Jusqu’à 90 km d’autonomie annoncée",
+  "Freins hydrauliques et fourche amortissante",
+  "Transmission à 7 vitesses"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu Émeraude",
+      "image": "produits/fiido-c11-g1.webp"
+     },
+     {
+      "nom": "Blanc",
+      "image": "produits/fiido-c11-g10.webp"
+     }
+    ]
+   },
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Standard"
+     },
+     {
+      "nom": "Édition City"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 44678204326123,
+    "opts": {
+     "Couleur": "Bleu Émeraude",
+     "Version": "Standard"
+    },
+    "prix": 89900,
+    "dispo": true
+   },
+   {
+    "id": 48038864060651,
+    "opts": {
+     "Couleur": "Bleu Émeraude",
+     "Version": "Édition City"
+    },
+    "prix": 100900,
+    "dispo": true
+   },
+   {
+    "id": 44678204358891,
+    "opts": {
+     "Couleur": "Blanc",
+     "Version": "Standard"
+    },
+    "prix": 89900,
+    "dispo": true
+   },
+   {
+    "id": 48038864093419,
+    "opts": {
+     "Couleur": "Blanc",
+     "Version": "Édition City"
+    },
+    "prix": 100900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/fiido-c11-g1.webp": {
+    "Couleur": "Bleu Émeraude"
+   },
+   "produits/fiido-c11-g10.webp": {
+    "Couleur": "Blanc"
+   }
+  }
+ }
+}

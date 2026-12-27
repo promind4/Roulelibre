@@ -1,0 +1,149 @@
+{
+ "slug": "fiido-c11-pro",
+ "nom": "Fiido C11 Pro",
+ "marque": "fiido",
+ "ordre": 301,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/fiido-c11-pro.webp",
+ "galerie": [
+  "produits/fiido-c11-pro-g1.webp",
+  "produits/fiido-c11-pro-g2.webp",
+  "produits/fiido-c11-pro-g3.webp",
+  "produits/fiido-c11-pro-g4.webp",
+  "produits/fiido-c11-pro-g5.webp",
+  "produits/fiido-c11-pro-g6.webp",
+  "produits/fiido-c11-pro-g7.webp",
+  "produits/fiido-c11-pro-g8.webp",
+  "produits/fiido-c11-pro-g9.webp",
+  "produits/fiido-c11-pro-g10.webp",
+  "produits/fiido-c11-pro-g11.webp",
+  "produits/fiido-c11-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0633/5633/8411/files/1-c11-pro_82ae0838-0876-44c6-965b-d6c30722edff.webp?v=1793771954",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à cadre bas, moteur 250 W, batterie amovible de 499,2 Wh, freins à disque hydrauliques et fourche amortissante.",
+ "specs": {
+  "autonomie": {
+   "valeur": 104,
+   "unite": "km",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "499,2 Wh, amovible",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 24.5,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27",
+   "note": "21,1 kg sans la batterie"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "27,6 × 1,57 pouces",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Fourche avant amortissante",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.fiido.com/products/fiido-c11-pro-city-e-bike",
+   "verifie_le": "2026-12-27",
+   "note": "hors pièces d’usure"
+  }
+ },
+ "alternatives": [
+  "fiido-c11",
+  "fiido-c21"
+ ],
+ "points_forts": [
+  "Jusqu’à 104 km d’autonomie annoncée",
+  "Freins hydrauliques et fourche amortissante",
+  "Cadre bas et batterie amovible"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Standard"
+     },
+     {
+      "nom": "Édition City"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 48038875922667,
+    "opts": {
+     "Version": "Standard"
+    },
+    "prix": 109900,
+    "dispo": true
+   },
+   {
+    "id": 48038875955435,
+    "opts": {
+     "Version": "Édition City"
+    },
+    "prix": 120900,
+    "dispo": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "slug": "fiido-c21",
+ "nom": "Fiido C21",
+ "marque": "fiido",
+ "ordre": 304,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/fiido-c21.webp",
+ "galerie": [
+  "produits/fiido-c21-g1.webp",
+  "produits/fiido-c21-g2.webp",
+  "produits/fiido-c21-g3.webp",
+  "produits/fiido-c21-g4.webp",
+  "produits/fiido-c21-g5.webp",
+  "produits/fiido-c21-g6.webp",
+  "produits/fiido-c21-g7.webp",
+  "produits/fiido-c21-g8.webp",
+  "produits/fiido-c21-g9.webp",
+  "produits/fiido-c21-g10.webp",
+  "produits/fiido-c21-g11.webp",
+  "produits/fiido-c21-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0633/5633/8411/files/1-L.webp?v=1758721088",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique léger pour la ville et les chemins : 17,5 kg, moteur 250 W, 9 vitesses, freins à disque hydrauliques et pneus 700C.",
+ "specs": {
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "208,8 Wh",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 17.5,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "700C, à crampons",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.fiido.com/products/fiido-c21-ebike-urbain-leger-avec-passage-sur-gravier",
+   "verifie_le": "2026-12-27",
+   "note": "hors pièces d’usure"
+  }
+ },
+ "alternatives": [
+  "fiido-c11",
+  "fiido-c11-pro"
+ ],
+ "points_forts": [
+  "17,5 kg seulement",
+  "Transmission à 9 vitesses",
+  "Jusqu’à 100 km d’autonomie annoncée"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Taille",
+    "valeurs": [
+     {
+      "nom": "Gris L (170 cm-195 cm)"
+     },
+     {
+      "nom": "Gris M (160 cm -175 cm)"
+     },
+     {
+      "nom": "Gris XL (190 cm-205 cm)"
+     }
+    ]
+   },
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Standard"
+     },
+     {
+      "nom": "Extender (200km)"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43892511965419,
+    "opts": {
+     "Taille": "Gris L (170 cm-195 cm)",
+     "Version": "Standard"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 48038877888747,
+    "opts": {
+     "Taille": "Gris L (170 cm-195 cm)",
+     "Version": "Extender (200km)"
+    },
+    "prix": 131900,
+    "dispo": true
+   },
+   {
+    "id": 43892511932651,
+    "opts": {
+     "Taille": "Gris M (160 cm -175 cm)",
+     "Version": "Standard"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 48038877921515,
+    "opts": {
+     "Taille": "Gris M (160 cm -175 cm)",
+     "Version": "Extender (200km)"
+    },
+    "prix": 131900,
+    "dispo": true
+   },
+   {
+    "id": 45967223193835,
+    "opts": {
+     "Taille": "Gris XL (190 cm-205 cm)",
+     "Version": "Standard"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 48038877954283,
+    "opts": {
+     "Taille": "Gris XL (190 cm-205 cm)",
+     "Version": "Extender (200km)"
+    },
+    "prix": 131900,
+    "dispo": true
+   }
+  ]
+ }
+}
