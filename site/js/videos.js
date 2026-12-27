@@ -149,6 +149,15 @@
     {"id": "rOYBNFVOTj4", "model": "fiido-m1-pro", "channel": "Oh No Another Chateau", "title": "We rode the Fiido M1 Pro to every château in our village - one is yours if you want it!"},
     {"id": "m9e8TFlZm-g", "model": "fiido-m1-pro", "channel": "V-Told's Moto Show", "title": "NEW Fiido M1 Pro E-Bike - Can We All Now Switch to Electric Bikes?"},
     {"id": "GAKUTgn9OhY", "model": "fiido-m1-pro", "channel": "FIIDO E-bike Official", "title": "How to Assemble & Use the Fiido M1 Pro 2025 E-bike", "official": true},
+    {"id": "Kbjr1QH8PDE", "model": "engwe-m20", "channel": "103 mob stories", "title": "Fat bike version motocross (Engwe M20)"},
+    {"id": "XSWq8AiNGPo", "model": "engwe-m20", "channel": "ENGWE-BIKES", "title": "ENGWE M20💥#fattirebike #ebike #ridewithengwe #engwe #ebike", "official": true},
+    {"id": "kC7U4AOrTpo", "model": "engwe-m1", "channel": "ENGWE-BIKES", "title": "💥INTRODUCING M1 | The powerful long-range moped-styled Ebike #ebike #engweebikes #fattirebike #M1", "official": true},
+    {"id": "qsB-1LaUNEw", "model": "engwe-p275-se", "channel": "ENGWE Official Support", "title": "ENGWE P275 SE Unboxing & Assembly", "official": true},
+    {"id": "Tbfkc5BoSM8", "model": "engwe-o20-boost", "channel": "ENGWE Official Support", "title": "ENGWE O20 Boost Unboxing&Assembly", "official": true},
+    {"id": "ZkykPigy7jY", "model": "engwe-o20-boost", "channel": "ENGWE Official Support", "title": "O20 BOOST Kickstand Incorrect Use & Proper Operation", "official": true},
+    {"id": "DV3917vvLvg", "model": "engwe-o20-boost", "channel": "ENGWE-BIKES", "title": "Introducing ENGWE O20 Boost 🎉 #ebike #engwe #foldingebike #ridewithengwe #EngweO20Boost", "official": true},
+    {"id": "RLvNsES-kWQ", "model": "engwe-l20-boost", "channel": "103 mob stories", "title": "Tu vas adorer ce Fat bike, Engwe L20 boost"},
+    {"id": "X_AnW3DDkz4", "model": "engwe-l20-3-0-pro", "channel": "ENGWE-BIKES", "title": "Introducing ENGWE L20 3.0 Pro🔥🔥🔥#fattirebike #ebike #engwe #ridewithengwe #engwel2030", "official": true},
     // ISINWHEEL:END
   ];
 

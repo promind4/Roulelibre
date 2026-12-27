@@ -1,0 +1,593 @@
+{
+ "vu_le": "2026-12-27",
+ "source": "Fiches de fr.engwe.com, relevé du 27/12/2026 dans le navigateur. Prix : /products/<fiche>.js (« dès » si plusieurs prix). Note et nombre : données de la fiche. Extraits : première page Judge.me, avis écrits sur ce modèle, auteur en prénom + initiale ; la série datée du 23/12/2026 (ton publicitaire, textes uniformes) est écartée.",
+ "mention_avis": "seuls les avis écrits sur ce modèle sont repris",
+ "modeles": {
+  "engwe-m20": {
+   "prix": 109900,
+   "prix_max": 129900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/engwe-m20",
+   "note": 4.97,
+   "nb_avis": 328,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-11-10",
+     "titre": "",
+     "texte": "Colis conforme à la commande. Utilisation simple et bonne charge de la batterie. Excellent achat, je recommande ce modèle.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1797936000__fatbikesclubgraz4__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-10-31",
+     "titre": "",
+     "texte": "Tres bon vélo, agréable à conduire, bonne assistance électrique si on le souhaite et bonne accélération. Look sympa :) Service client réactif à toutes mes demandes.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1793431769__1793431761223-20261019_152502__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-10-06",
+     "titre": "",
+     "texte": "Un vélo exceptionnel et magnifique en couleur noir",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1791272206__1791272201971-1000145027__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Alessandro S.",
+     "note": 5,
+     "date": "2026-07-15",
+     "titre": "L'autonomie est impressionnante!",
+     "texte": "Même avec mon poids et une remorque de temps en temps, les deux batteries tiennent vraiment longtemps. Franchement, je suis bluffé.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1784086243__1784086215592-_20241101182257__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Tiago N.",
+     "note": 5,
+     "date": "2026-07-15",
+     "titre": "",
+     "texte": "Ce vélo électrique est vraiment génial ! Il est puissant, robuste et bien solide, c'est exactement ce que je cherchais. En plus, avec son moteur de 250 W limité à 25 km/h, il est parfaitement conforme aux normes européennes et je peux rouler légalement sur les pistes cyclables en France.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1784093558__1784093553222-1000006726__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Patoche",
+     "note": 5,
+     "date": "2026-03-24",
+     "titre": "",
+     "texte": "livraison en moins d’une semaine, le M20 était très bien protégé et livré en parfait état. Le montage n’est pas très compliqué et quelques pièces de rechanges sont fournies (plaquettes de frein, fusible). Après 50km parcourus le M20 est vraiment très agréable sur route et chemin, il est très maniable d’une bonne puissance pour 80kg et adapté pour mes 1m80. C’est vraiment un très bon rapport qualité / prix. Je regrette juste que la notice explicative ne soit pas plus détaillée et précise sur les fonctionnalités et les caractéristiques mais le service d’assistance est réactif. Comme moi faites vous plaisir avec ce beau fat Bike",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1774327305__1774327285232-18b284b9-c0c2-4022-94b4-c1__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Diego H.",
+     "note": 5,
+     "date": "2026-03-18",
+     "titre": "Best buy",
+     "texte": "Franchement, au début j’étais un peu sceptique sur les performances, mais au final c’est vraiment top, aussi bien sur route que sur les chemins. Je recommande sans hésiter ! Même en montée, ça marche super bien malgré mon gabarit. J’adore aussi le fait que quand on freine, la lumière s’allume pour prévenir — c’est vraiment un gros plus 👍",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1773830239__1773830197883-_dsc4898__original.JPG?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1773830241__1773830204689-_dsc4902__original.JPG?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1773830244__1773830229365-_dsc4901__original.JPG?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Patrice B.",
+     "note": 5,
+     "date": "2025-12-24",
+     "titre": "👍",
+     "texte": "Produit génial et sav impressionnant ! Le phare était cassé ils m’en ont envoyé un autre en deux jours . Super vélo ! À acheter !!!!",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766573484__1766573469488-_dsc4974__original.JPG?quality=80&width=1024"
+     ],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "Kbjr1QH8PDE",
+     "titre": "Fat bike version motocross (Engwe M20)",
+     "langue": "",
+     "chaine": "103 mob stories",
+     "officielle": false,
+     "short": false
+    },
+    {
+     "id": "XSWq8AiNGPo",
+     "titre": "ENGWE M20💥#fattirebike #ebike #ridewithengwe #engwe #ebike",
+     "langue": "",
+     "chaine": "ENGWE-BIKES",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "engwe-m1": {
+   "prix": 109900,
+   "prix_max": 129900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/engwe-m1",
+   "note": 5.0,
+   "nb_avis": 251,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Séverine",
+     "note": 5,
+     "date": "2026-09-12",
+     "titre": "",
+     "texte": "Super contente. Très confortable. Ma fille non voyante peu enfin profiter de ballades en vélo.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1789242515__1789242490180-img_1685__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Martial C.",
+     "note": 5,
+     "date": "2026-08-03",
+     "titre": "",
+     "texte": "super vélo, conforme a la règlementation, facile a terminer de monter. je l'utilise depuis 1 semaine et recommande",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1785747470__1785747462111-m1-1__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonyme",
+     "note": 5,
+     "date": "2026-04-07",
+     "titre": "",
+     "texte": "Génial, facile à prendre en main et à installer.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1775568058__1775568056297-img_7142__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Quentin M.",
+     "note": 5,
+     "date": "2025-12-25",
+     "titre": "Super achat !!!",
+     "texte": "Trop bien ! Magnifique achat",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766628368__1766628348412-justemarc__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Charles M.",
+     "note": 5,
+     "date": "2025-12-23",
+     "titre": "Excellent",
+     "texte": "Life changing. Superb piece of kit. Well impressed and delighted with purchase",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766489038__1766489029694-img_20250223_100107__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Genni",
+     "note": 5,
+     "date": "2025-11-17",
+     "titre": "Super",
+     "texte": "Très bon rapport qualité prix. Vélo confortable. Fonctionne très bien à 2",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763375396__1763375392952-pedrosantana-1__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Romain P.",
+     "note": 5,
+     "date": "2025-09-26",
+     "titre": "Puissance inattendue et super confort !",
+     "texte": "Honnêtement, je n’attendais pas grand-chose du Engwe M1 vu son prix, plutôt abordable pour un VTT électrique. Mais dès que je l’ai essayé… grosse surprise ! Le moteur envoie vraiment fort, sans lag, et l’assistance est super naturelle. Les pneus fat rendent la conduite hyper stable, même dans la boue ou le sable. Et les accessoires — le panier avant et la boîte centrale — sont pratiques et vraiment bien pensés. Très content de mon achat !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763375284__1763375278957-img_20250223_100942__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1763375286__1763375282899-img_20250223_100956__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Samuel D.",
+     "note": 5,
+     "date": "2025-08-21",
+     "titre": "Meilleur e-bike que j’ai eu",
+     "texte": "À chaque fois que je roule avec, les gens le remarquent et me posent des questions. Beaucoup trouvent le vélo super beau et surtout très intéressant niveau prix. Pour moi, c’est clairement le meilleur e-bike que j’ai eu jusqu’ici.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763375231__1763375225113-alessandrofiorilla__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
+   "videos": [
+    {
+     "id": "kC7U4AOrTpo",
+     "titre": "💥INTRODUCING M1 | The powerful long-range moped-styled Ebike #ebike #engweebikes #fattirebike #M1",
+     "langue": "",
+     "chaine": "ENGWE-BIKES",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "engwe-p275-se": {
+   "prix": 99900,
+   "prix_max": 99900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/engwe-p275-se",
+   "note": 5.0,
+   "nb_avis": 203,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Antoine L.",
+     "note": 5,
+     "date": "2026-03-18",
+     "titre": "Franchement, pour le prix, ça vaut le coup",
+     "texte": "Ce vélo électrique en 27,5 pouces donne une vraie impression de solidité, et les pneus larges passent nickel même sur des chemins un peu irréguliers. En plus, il est vraiment stylé, et pour l’instant il roule super bien. Il est arrivé dans un gros carton, il fallait faire un petit montage final, mais l’électronique et les freins étaient déjà installés, donc ça va. Les soudures en bas du cadre ont l’air bien faites. Honnêtement, pour ce prix-là, c’est une très bonne affaire.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1773799287__1773799282251-lqdpjwb76jgglxnnc9dnd8cwbm__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Julien M.",
+     "note": 5,
+     "date": "2026-03-18",
+     "titre": "Super vélo",
+     "texte": "Il est arrivé bien emballé, en parfait état. Avec la notice en ligne (en français), le montage se fait sans souci. Il roule super bien et il est vraiment facile à prendre en main. Pour le prix, c’est carrément correct.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1773799415__1773799412390-lqdpjwaxvf6lpxnnc9dnd8cw_6__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Lydia P.",
+     "note": 5,
+     "date": "2026-03-01",
+     "titre": "",
+     "texte": "J'adore mon vélo ! Il est beau, léger, confortable, rapide et d'un prix super attractif ! Je suis bluffée par la puissance de la batterie, j'ai fait 90 kms avec une charge, rien à voir avec la batterie de mon ancien vélo ! Bref je recommande à 100% l'achat de ce vélo !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1772380943__img_2483__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Nicolas B.",
+     "note": 5,
+     "date": "2026-01-23",
+     "titre": "",
+     "texte": "J'ai acheté ce vélo pour mon/ma partenaire. Je l'ai aussi utilisé à quelques reprises. Il est parfait pour la ville, même en hiver, il est très facile à conduire. Ce vélo est vraiment fantastique. Nous avons rencontré quelques problèmes lors de l'installation, mais le service client a répondu rapidement par e-mail. Je recommande vivement cette marque. Excellent rapport qualité-prix ! Et le service après-vente est exceptionnel !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1769156039__1769156035069-1__original.png?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Clément P.",
+     "note": 5,
+     "date": "2026-01-22",
+     "titre": "",
+     "texte": "J'utilise mon P275 SE pour aller au travail et en revenir tous les jours, et c'est fantastique. Même par grand vent hivernal, la conduite est incroyablement douce et l'assistance électrique est très naturelle. Mes trajets sont désormais beaucoup plus faciles et agréables.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1769077261__1769077235510-3__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "qsB-1LaUNEw",
+     "titre": "ENGWE P275 SE Unboxing & Assembly",
+     "langue": "",
+     "chaine": "ENGWE Official Support",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "engwe-o20-boost": {
+   "prix": 119900,
+   "prix_max": 119900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "note": 5.0,
+   "nb_avis": 118,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Marie-christine",
+     "note": 5,
+     "date": "2026-12-14",
+     "titre": "",
+     "texte": "Avec mon mari nous en avons acheté deux. Le mien je l’utilise tous les jours pour aller travailler, c est un vrai régal. On a rajouté sur les velos une tige de selle zoom pour plus de confort et les paniers a l avant.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1797254918__img_7499__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Heike F.",
+     "note": 5,
+     "date": "2026-08-11",
+     "titre": "",
+     "texte": "Je l'utilise depuis quelques jours et mes amis l'adorent. Je leur ai déjà recommandé ce vélo : je le recommande vivement !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1786443116__1786443106637-img_20260524_063622__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1786443119__1786443107113-img_20260524_063628__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Leu M.",
+     "note": 5,
+     "date": "2026-07-09",
+     "titre": "Cette vélo est incroyable !",
+     "texte": "Ce vélo est puissant, rapide et la batterie offre une excellente autonomie. Je roule presque tous les soirs et je n'ai besoin de le recharger qu'une fois par semaine. Il se plie très facilement et rentre sans problème dans le coffre de la voiture. En plus, son rapport qualité-prix est exceptionnel, il vaut vraiment chaque euro dépensé ! Nous allons l'utiliser très souvent. Merci ENGWE !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1783597982__1783597980076-unnamed1__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Thomas D.",
+     "note": 5,
+     "date": "2026-07-03",
+     "titre": "",
+     "texte": "Honnêtement, c'est l'un des meilleurs cadeaux que j'ai pu lui offrir. Je l'ai acheté pour son anniversaire, et elle est tombée amoureuse de cette couleur. Après une petite balade, elle m'a dit qu'elle se sentait super à l'aise et que le vélo était vraiment agréable à rouler. Je lui ai aussi installé un porte-bagages avec un coffre. C'est vraiment pratique pour transporter nos affaires. Franchement, ENGWE a fait un excellent travail !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1783074945__1783074692647-6__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Nicolas M.",
+     "note": 5,
+     "date": "2026-07-03",
+     "titre": "",
+     "texte": "Cette voiture est vraiment légère et pratique. J'adore son design. Je suis très satisfait de mon achat !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1783074277__1783074224178-_20260617034108_576_108__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "Tbfkc5BoSM8",
+     "titre": "ENGWE O20 Boost Unboxing&Assembly",
+     "langue": "",
+     "chaine": "ENGWE Official Support",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "ZkykPigy7jY",
+     "titre": "O20 BOOST Kickstand Incorrect Use & Proper Operation",
+     "langue": "",
+     "chaine": "ENGWE Official Support",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "DV3917vvLvg",
+     "titre": "Introducing ENGWE O20 Boost 🎉 #ebike #engwe #foldingebike #ridewithengwe #EngweO20Boost",
+     "langue": "",
+     "chaine": "ENGWE-BIKES",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "engwe-l20-boost": {
+   "prix": 114900,
+   "prix_max": 114900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/l20-boost",
+   "note": 4.97,
+   "nb_avis": 180,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Travis R.",
+     "note": 5,
+     "date": "2026-07-22",
+     "titre": "Super 👍",
+     "texte": "C'est mon tout premier vélo électrique et je ne savais pas trop à quoi m'attendre. Finalement, il est très facile à prendre en main et l'assistance est douce et naturelle. J'ai été à l'aise dès les premiers kilomètres.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1784706090__1784706082098-screenshot_2026-07-22_15-3__original.png?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Samuel G.",
+     "note": 5,
+     "date": "2025-12-23",
+     "titre": "",
+     "texte": "Very nice bike, it looks like great quality. Assembly was quick and super easy, and the seat is very comfortable. My husband tested it and he’s really happy with it. I’ll be trying it myself soon on our next weekend trip. Highly recommended!",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766489512__1766489509686-_20241114163334__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Benjamin W.",
+     "note": 5,
+     "date": "2025-12-23",
+     "titre": "not bad",
+     "texte": "The bike has very good assistance, even on very steep climbs. The battery range isn’t quite as high as advertised, but it’s still decent overall.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766489500__1766489497743-dsc01246__original.JPG?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Cristina B.",
+     "note": 4,
+     "date": "2025-11-18",
+     "titre": "",
+     "texte": "Pour le prix c'est vraiment un super vélo ! Juste je ne mets pas la cinquième étoile à cause de freins, vue le poids du vélo, des freins hydrauliques ça aurait été bien mieux..... Pour le reste au top",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763492938__1763492925145-messenger_creation_9e5547d__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Claire D.",
+     "note": 5,
+     "date": "2025-11-12",
+     "titre": "Un vélo électrique qui donne le sourire !",
+     "texte": "Ce vélo électrique est un vrai plaisir à conduire ! Mon mari est aussi complètement séduit. Il apprécie surtout la maniabilité et le confort que procurent les pneus larges. Que ce soit sur la route ou sur les chemins, il roule vraiment très bien. L’assistance du moteur est puissante et très fluide. Le montage s’est fait sans difficulté, grâce à la vidéo très claire sur le site du vendeur. Le ENGWE L20 Boost est réussi aussi bien sur le plan technique qu’esthétique. Et pour le prix, c’est une super affaire ! Nous le recommandons sans hésitation !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763026690__1763026687942-_20241114163359__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Sophie M.",
+     "note": 5,
+     "date": "2025-10-16",
+     "titre": "Solide, confortable et super agréable à rouler !",
+     "texte": "Mon mari l’a choisi pour sa taille et son poids (il est très grand 😊), donc il lui fallait un vélo bien solide — et celui-ci coche toutes les cases ! L’esthétique, le confort, la maniabilité… tout y est. Ce n’est pas un vélo pour les sportifs (il pèse quand même 34 kg), mais pour des balades tranquilles, il est parfait ! Du coup… j’ai craqué aussi 😄 Je devrais recevoir le mien bientôt 🤗 Et oui, je l’ai essayé — il est vraiment super !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763027106__1763027103562-dsc01304__original.JPG?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Jean-luc M.",
+     "note": 5,
+     "date": "2025-08-29",
+     "titre": "Un excellent vélo, conforme à mes attentes !",
+     "texte": "Je suis très satisfait de ce vélo, il correspond parfaitement à la description du vendeur. Il est agréable à conduire, confortable, et surtout silencieux, que ce soit avec ou sans assistance électrique. Après plusieurs sorties, je peux dire que je suis entièrement ravi de mon achat !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763026798__1763026776873-img_1744__original.jpeg?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1763026800__1763026784450-img_1714__original.jpeg?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1763026803__1763026793221-img_1758__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Mateusz C.",
+     "note": 5,
+     "date": "2025-08-21",
+     "titre": "Excellent à tous points de vue.",
+     "texte": "Ce vélo électrique est superbe, robuste et facile à contrôler. Il est arrivé très rapidement. L'assistance électrique est facilement réglable. Le moteur fournit toute la puissance nécessaire, ce qui le rend facile à manier, même en tout-terrain. Grâce aux pneus larges et à la fourche à suspension, je n'ai pratiquement ressenti aucune vibration sur terrain accidenté. Enfin, la batterie a une autonomie incroyable et ne se décharge presque jamais. Je le rachèterais sans hésiter et je le recommande vivement !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1755766343__0__NcPXUlhq__1__original.avif?quality=80&width=1024"
+     ],
+     "verifie": true
+    }
+   ],
+   "videos": [
+    {
+     "id": "RLvNsES-kWQ",
+     "titre": "Tu vas adorer ce Fat bike, Engwe L20 boost",
+     "langue": "",
+     "chaine": "103 mob stories",
+     "officielle": false,
+     "short": false
+    }
+   ]
+  },
+  "engwe-l20-3-0-pro": {
+   "prix": 169900,
+   "prix_max": 169900,
+   "disponible": true,
+   "url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "note": 4.96,
+   "nb_avis": 80,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Michel L.",
+     "note": 5,
+     "date": "2026-07-08",
+     "titre": "",
+     "texte": "Cela fait déjà plus d’un mois que je roule avec mon L20 3.0 Pro. Avant, j’avais un EP-2. Je suis vraiment content d’avoir fait ce choix, car ce vélo est tout simplement génial. J’ai choisi la version noire, ce qui me permet de l’associer facilement avec des pédales et des poignées de toutes les couleurs. Dans l’ensemble, ce vélo est vraiment agréable à conduire, très amusant et offre une excellente maniabilité.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1783512346__1783512337703-img_20251228_114501__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Jack R.",
+     "note": 5,
+     "date": "2025-12-24",
+     "titre": "Satisfaisant",
+     "texte": "Le vélo acheté est satisfaisant.",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1766566134__1766566130342-screenshot_2025-12-24_16-3__original.png?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Paul",
+     "note": 5,
+     "date": "2025-12-03",
+     "titre": "",
+     "texte": "J’ai récemment acheté un L20 3.0 pro et j’en suis très satisfait. Il est confortable et agréable à manier. La qualité des matériaux inspire confiance et donne une vraie sensation de solidité. C’est un excellent achat que je recommande sans hésiter 🤩",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1764770325__image__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Philippe G.",
+     "note": 5,
+     "date": "2025-11-06",
+     "titre": "Super service et vélo puissant !",
+     "texte": "Le contact avec ENGWE a été vraiment excellent – très pro ! Les réponses arrivent vite, le montage est facile et le moteur central envoie du lourd. Je suis totalement satisfait !",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763017643__1763017623415-brunomeeuws2__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/engwe-fr/1763017644__1763017632045-brunomeeuws3__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Maxime F.",
+     "note": 5,
+     "date": "2025-10-31",
+     "titre": "Rapport qualité-prix imbattable pour les trajets domicile-travail !",
+     "texte": "L’Engwe L20 3.0 Pro est un vélo pliant compact, parfait pour les navetteurs et les campeurs. Le prix est imbattable : bien moins cher que les vélos pliants Cube, mais avec une super performance et un équipement au top. Recommandé à 100 % ! 👍",
+     "photos": [
+      "https://review-images.judgeme.com/engwe-fr/1763017793__1763017789642-andreasharms__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
+   "videos": [
+    {
+     "id": "X_AnW3DDkz4",
+     "titre": "Introducing ENGWE L20 3.0 Pro🔥🔥🔥#fattirebike #ebike #engwe #ridewithengwe #engwel2030",
+     "langue": "",
+     "chaine": "ENGWE-BIKES",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  }
+ }
+}

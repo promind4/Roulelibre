@@ -21,6 +21,7 @@ NOUVELLES = {
     'marques/isinwheel.html': '/marques/isinwheel',
     'marques/elekwheels.html': '/marques/elekwheels',
     'marques/fiido.html': '/marques/fiido',
+    'marques/engwe.html': '/marques/engwe',
     'location-trottinette-electrique.html': '/location-trottinette-electrique',
 }
 FILS = {
@@ -36,6 +37,7 @@ FILS = {
     'marques/isinwheel.html': ['Accueil', 'isinwheel'],
     'marques/elekwheels.html': ['Accueil', 'Elekwheels'],
     'marques/fiido.html': ['Accueil', 'Fiido'],
+    'marques/engwe.html': ['Accueil', 'Engwe'],
 }
 # Pages par critère (lot N) : Accueil › famille › pastille.
 NOUVELLES.update({c: '/' + c[:-len('.html')] for c, _, _, _ in categories.CRITERES})

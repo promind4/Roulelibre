@@ -1,0 +1,199 @@
+{
+ "slug": "engwe-m1",
+ "nom": "Engwe M1",
+ "marque": "engwe",
+ "ordre": 402,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-m1.webp",
+ "galerie": [
+  "produits/engwe-m1-g1.webp",
+  "produits/engwe-m1-g2.webp",
+  "produits/engwe-m1-g3.webp",
+  "produits/engwe-m1-g4.webp",
+  "produits/engwe-m1-g5.webp",
+  "produits/engwe-m1-g6.webp",
+  "produits/engwe-m1-g7.webp",
+  "produits/engwe-m1-g8.webp",
+  "produits/engwe-m1-g9.webp",
+  "produits/engwe-m1-g10.webp",
+  "produits/engwe-m1-g11.webp",
+  "produits/engwe-m1-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0683/8560/3641/files/5.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-m1",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique à gros pneus, moteur 250 W, double suspension, freins à disque hydrauliques et version à deux batteries.",
+ "specs": {
+  "autonomie": {
+   "valeur": 170,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27",
+   "note": "version à deux batteries"
+  },
+  "moteur": {
+   "valeur": "250 W, 65 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Double suspension",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.engwe.com/products/engwe-m1",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-m20",
+  "engwe-l20-boost"
+ ],
+ "points_forts": [
+  "Jusqu’à 170 km annoncés avec deux batteries",
+  "Freins hydrauliques de 160 mm",
+  "Double suspension et pneus de 4 pouces"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "2 batteries"
+     },
+     {
+      "nom": "1 batterie"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/engwe-m1-g1.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-m1-g2.webp"
+     },
+     {
+      "nom": "Jaune",
+      "image": "produits/engwe-m1-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 44357360746632,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Bleu"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587523444872,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587523412104,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Jaune"
+    },
+    "prix": 129900,
+    "dispo": false
+   },
+   {
+    "id": 44357360779400,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Bleu"
+    },
+    "prix": 109900,
+    "dispo": false
+   },
+   {
+    "id": 43587523379336,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 109900,
+    "dispo": false
+   },
+   {
+    "id": 43587523346568,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Jaune"
+    },
+    "prix": 109900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-m1-g1.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-m1-g2.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-m1-g3.webp": {
+    "Couleur": "Jaune"
+   },
+   "produits/engwe-m1-g4.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-m1-g5.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-m1-g6.webp": {
+    "Couleur": "Jaune"
+   }
+  }
+ }
+}

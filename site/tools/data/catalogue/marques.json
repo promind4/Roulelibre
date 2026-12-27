@@ -123,5 +123,43 @@
     "verifie_le": "2026-12-27"
    }
   ]
+ },
+ "engwe": {
+  "nom": "Engwe",
+  "awinmid": 65774,
+  "vendeur": {
+   "nom": "Engwe",
+   "url": "https://fr.engwe.com/"
+  },
+  "service": [
+   {
+    "titre": "Livraison gratuite",
+    "texte": "annoncée par la boutique",
+    "source_url": "https://fr.engwe.com/",
+    "citation": "Livraison Gratuite",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Expédition sous 3 jours ouvrés",
+    "texte": "après confirmation de la commande",
+    "source_url": "https://fr.engwe.com/policies/shipping-policy",
+    "citation": "nous commencerons à traiter votre commande dans les 2 jours ouvrables et votre envoi sera expédié le troisième jour ouvrable",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Retours sous 30 jours",
+    "texte": "frais de retour à votre charge",
+    "source_url": "https://fr.engwe.com/policies/refund-policy",
+    "citation": "ENGWE ne prend pas en charge les frais d’expédition pour les retours initiés par le client",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Remboursement sous 3 jours ouvrés",
+    "texte": "après réception et contrôle du retour",
+    "source_url": "https://fr.engwe.com/policies/refund-policy",
+    "citation": "nous traiterons votre remboursement dans un délai de 3 jours ouvrables",
+    "verifie_le": "2026-12-27"
+   }
+  ]
  }
 }

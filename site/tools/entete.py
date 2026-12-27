@@ -42,6 +42,8 @@ def rubrique(chemin):
         return 'elekwheels'
     if chemin == 'marques/fiido.html':
         return 'fiido'
+    if chemin == 'marques/engwe.html':
+        return 'engwe'
     if nom in AUGMENT or nom.startswith('agaru-'):
         return 'augment'
     return None
@@ -54,7 +56,7 @@ def _menus():
                                     ('Enfants', '/enfants'), ('Scooters électriques', '/scooters-electriques')]),
         ('augment', 'Gamme Augment', [('Présentation et location', '/location-trottinette-electrique'), ('Les modèles', '/location-trottinette-electrique#gamme'),
                                 ('Simuler sa location', '/configurateur'), ('Service tout couvert', '/location-trottinette-electrique#service'), ('Comparatif Augment', '/comparateur')]),
-        ('marques', 'Marques', [('isinwheel', '/marques/isinwheel'), ('Elekwheels', '/marques/elekwheels'), ('Fiido', '/marques/fiido')]),
+        ('marques', 'Marques', [('isinwheel', '/marques/isinwheel'), ('Elekwheels', '/marques/elekwheels'), ('Fiido', '/marques/fiido'), ('Engwe', '/marques/engwe')]),
         ('conseils', 'Guides &amp; conseils', [('Tous les guides', '/conseils'), ('Comparatif des trottinettes', '/comparatif-trottinettes'),
                                               ('Comparatif des vélos', '/comparatif-velos')]),
     ]
@@ -62,7 +64,7 @@ def _menus():
 
 # Ordre du menu (lot L) : catalogue, gammes des marques, puis guides et vidéos.
 ORDRE_MENU = ('catalogue', 'augment', 'marques', 'conseils', 'videos')
-PARTENAIRES = ('isinwheel', 'elekwheels', 'fiido')
+PARTENAIRES = ('isinwheel', 'elekwheels', 'fiido', 'engwe')
 
 
 # Entrées sans sous-menu (lien direct) : (rubrique, libellé, adresse).
@@ -168,6 +170,7 @@ def pied():
         <li><a href="/marques/isinwheel">Gamme isinwheel</a></li>
         <li><a href="/marques/elekwheels">Gamme Elekwheels</a></li>
         <li><a href="/marques/fiido">Gamme Fiido</a></li>
+        <li><a href="/marques/engwe">Gamme Engwe</a></li>
         <li><a href="/conseils">Guides &amp; conseils</a></li>
         <li><a href="/comparatif-trottinettes">Comparatif des trottinettes</a></li>
         <li><a href="/comparatif-velos">Comparatif des vélos</a></li>
@@ -196,7 +199,7 @@ def pied():
     </details>
   </div>
   <div class="wrap footer__legal">
-    <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel, Elekwheels et Fiido sont des marques de leurs propriétaires respectifs.</p>
+    <p>© 2026 Roulelibre. Augment, Agaru, 360, isinwheel, Elekwheels, Fiido et Engwe sont des marques de leurs propriétaires respectifs.</p>
   </div>
 </footer>'''
 

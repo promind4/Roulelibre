@@ -1,0 +1,199 @@
+{
+ "slug": "engwe-m20",
+ "nom": "Engwe M20",
+ "marque": "engwe",
+ "ordre": 401,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-m20.webp",
+ "galerie": [
+  "produits/engwe-m20-g1.webp",
+  "produits/engwe-m20-g2.webp",
+  "produits/engwe-m20-g3.webp",
+  "produits/engwe-m20-g4.webp",
+  "produits/engwe-m20-g5.webp",
+  "produits/engwe-m20-g6.webp",
+  "produits/engwe-m20-g7.webp",
+  "produits/engwe-m20-g8.webp",
+  "produits/engwe-m20-g9.webp",
+  "produits/engwe-m20-g10.webp",
+  "produits/engwe-m20-g11.webp",
+  "produits/engwe-m20-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0683/8560/3641/files/M20_c6c02586-52b1-47cd-8846-e5970d67f222.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-m20",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique à gros pneus au look de moto, suspension intégrale, pneus 20 × 4,0 pouces et version à deux batteries.",
+ "specs": {
+  "autonomie": {
+   "valeur": 150,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27",
+   "note": "version à deux batteries 48 V 26 Ah"
+  },
+  "moteur": {
+   "valeur": "Sans balais, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.engwe.com/products/engwe-m20",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-m1",
+  "engwe-l20-boost"
+ ],
+ "points_forts": [
+  "Jusqu’à 150 km annoncés avec deux batteries",
+  "Suspension intégrale",
+  "Pneus larges de 20 pouces"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "1 batterie"
+     },
+     {
+      "nom": "2 batteries"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Vert",
+      "image": "produits/engwe-m20-g1.webp"
+     },
+     {
+      "nom": "Blanc Neige",
+      "image": "produits/engwe-m20-g2.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-m20-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587520987272,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Vert"
+    },
+    "prix": 109900,
+    "dispo": true
+   },
+   {
+    "id": 43587520954504,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 109900,
+    "dispo": true
+   },
+   {
+    "id": 43587521020040,
+    "opts": {
+     "Version": "1 batterie",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 109900,
+    "dispo": true
+   },
+   {
+    "id": 43587521085576,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Vert"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587521052808,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587521118344,
+    "opts": {
+     "Version": "2 batteries",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 129900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-m20-g1.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-m20-g2.webp": {
+    "Couleur": "Blanc Neige"
+   },
+   "produits/engwe-m20-g3.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-m20-g4.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-m20-g5.webp": {
+    "Couleur": "Blanc Neige"
+   },
+   "produits/engwe-m20-g6.webp": {
+    "Couleur": "Noir Onyx"
+   }
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "slug": "engwe-o20-boost",
+ "nom": "Engwe O20 Boost",
+ "marque": "engwe",
+ "ordre": 404,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-o20-boost.webp",
+ "galerie": [
+  "produits/engwe-o20-boost-g1.webp",
+  "produits/engwe-o20-boost-g2.webp",
+  "produits/engwe-o20-boost-g3.webp",
+  "produits/engwe-o20-boost-g4.webp",
+  "produits/engwe-o20-boost-g5.webp",
+  "produits/engwe-o20-boost-g6.webp",
+  "produits/engwe-o20-boost-g7.webp",
+  "produits/engwe-o20-boost-g8.webp",
+  "produits/engwe-o20-boost-g9.webp",
+  "produits/engwe-o20-boost-g10.webp",
+  "produits/engwe-o20-boost-g11.webp",
+  "produits/engwe-o20-boost-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Frame10-1.webp",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-o20-boost",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à roues de 20 pouces, moteur 250 W, batterie 48 V 15 Ah et suspension avant.",
+ "specs": {
+  "autonomie": {
+   "valeur": 140,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah (720 Wh)",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 75 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 26.5,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "20 × 2,125 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Suspension avant",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.engwe.com/products/engwe-o20-boost",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-p275-se",
+  "engwe-l20-3-0-pro"
+ ],
+ "points_forts": [
+  "Pliant",
+  "Jusqu’à 140 km d’autonomie annoncée",
+  "Transmission à 8 vitesses"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu fumé",
+      "image": "produits/engwe-o20-boost-g1.webp"
+     },
+     {
+      "nom": "Violet Glacé",
+      "image": "produits/engwe-o20-boost-g2.webp"
+     },
+     {
+      "nom": "Gris Graphite",
+      "image": "produits/engwe-o20-boost-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 45886721851528,
+    "opts": {
+     "Couleur": "Bleu fumé"
+    },
+    "prix": 119900,
+    "dispo": true
+   },
+   {
+    "id": 45914703855752,
+    "opts": {
+     "Couleur": "Violet Glacé"
+    },
+    "prix": 119900,
+    "dispo": true
+   },
+   {
+    "id": 45886721818760,
+    "opts": {
+     "Couleur": "Gris Graphite"
+    },
+    "prix": 119900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-o20-boost-g1.webp": {
+    "Couleur": "Bleu fumé"
+   },
+   "produits/engwe-o20-boost-g2.webp": {
+    "Couleur": "Violet Glacé"
+   },
+   "produits/engwe-o20-boost-g3.webp": {
+    "Couleur": "Gris Graphite"
+   }
+  }
+ }
+}

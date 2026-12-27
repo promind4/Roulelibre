@@ -1,0 +1,141 @@
+{
+ "slug": "engwe-p275-se",
+ "nom": "Engwe P275 SE",
+ "marque": "engwe",
+ "ordre": 403,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-p275-se.webp",
+ "galerie": [
+  "produits/engwe-p275-se-g1.webp",
+  "produits/engwe-p275-se-g2.webp",
+  "produits/engwe-p275-se-g3.webp",
+  "produits/engwe-p275-se-g4.webp",
+  "produits/engwe-p275-se-g5.webp",
+  "produits/engwe-p275-se-g6.webp",
+  "produits/engwe-p275-se-g7.webp",
+  "produits/engwe-p275-se-g8.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0683/8560/3641/files/P275SE_01.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-p275-se",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville, moteur 250 W, batterie amovible 36 V 13 Ah, freins à disque hydrauliques et 7 vitesses.",
+ "specs": {
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 13 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 24.4,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "27,5 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-se",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-o20-boost",
+  "engwe-l20-3-0-pro"
+ ],
+ "points_forts": [
+  "24,4 kg",
+  "Freins hydrauliques à l’avant et à l’arrière",
+  "Jusqu’à 100 km d’autonomie annoncée"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-p275-se-g1.webp"
+     },
+     {
+      "nom": "Bleu ciel",
+      "image": "produits/engwe-p275-se-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43788029657224,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 43788029624456,
+    "opts": {
+     "Couleur": "Bleu ciel"
+    },
+    "prix": 99900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-p275-se-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-p275-se-g2.webp": {
+    "Couleur": "Bleu ciel"
+   }
+  }
+ }
+}

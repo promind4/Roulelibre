@@ -1,0 +1,139 @@
+{
+ "slug": "engwe-l20-3-0-pro",
+ "nom": "Engwe L20 3.0 Pro",
+ "marque": "engwe",
+ "ordre": 406,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-l20-3-0-pro.webp",
+ "galerie": [
+  "produits/engwe-l20-3-0-pro-g1.webp",
+  "produits/engwe-l20-3-0-pro-g2.webp",
+  "produits/engwe-l20-3-0-pro-g3.webp",
+  "produits/engwe-l20-3-0-pro-g4.webp",
+  "produits/engwe-l20-3-0-pro-g5.webp",
+  "produits/engwe-l20-3-0-pro-g6.webp",
+  "produits/engwe-l20-3-0-pro-g7.webp",
+  "produits/engwe-l20-3-0-pro-g8.webp",
+  "produits/engwe-l20-3-0-pro-g9.webp",
+  "produits/engwe-l20-3-0-pro-g10.webp",
+  "produits/engwe-l20-3-0-pro-g11.webp",
+  "produits/engwe-l20-3-0-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0683/8560/3641/files/L203.0PRO_5.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/l20-3-0-pro",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique compact à moteur central de 250 W, suspension intégrale, freins hydrauliques et batterie amovible de 720 Wh.",
+ "specs": {
+  "autonomie": {
+   "valeur": 160,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "720 Wh, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W central, 100 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "20 × 3 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 24,
+   "unite": "mois",
+   "source_url": "https://fr.engwe.com/products/l20-3-0-pro",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-o20-boost",
+  "engwe-p275-se"
+ ],
+ "points_forts": [
+  "Moteur central, 100 Nm de couple",
+  "Suspension intégrale",
+  "Jusqu’à 160 km d’autonomie annoncée"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-l20-3-0-pro-g1.webp"
+     },
+     {
+      "nom": "Jaune",
+      "image": "produits/engwe-l20-3-0-pro-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587463676040,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 169900,
+    "dispo": true
+   },
+   {
+    "id": 43587463708808,
+    "opts": {
+     "Couleur": "Jaune"
+    },
+    "prix": 169900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-l20-3-0-pro-g1.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-l20-3-0-pro-g2.webp": {
+    "Couleur": "Jaune"
+   }
+  }
+ }
+}

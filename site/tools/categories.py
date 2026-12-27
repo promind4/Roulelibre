@@ -13,13 +13,14 @@ sys.path.insert(0, S + 'tools')
 from catalogue import charger, offre, lien_partenaire, marques, url_fiche, url_avis
 from composants import prix_html, carte_produit, typo, valeur_spec, url_page, voie_privee, vignette_produit
 from gabarit import gabarit, ecrire
-from textes_structure import CATEGORIES, ISINWHEEL, ELEKWHEELS, FIIDO, CATALOGUE, COMPARATIFS
+from textes_structure import CATEGORIES, ISINWHEEL, ELEKWHEELS, FIIDO, ENGWE, CATALOGUE, COMPARATIFS
 from textes_criteres import TEXTES_CRITERES, REPERES, GUIDES_CRITERES
 
 ISIN = 'marques/isinwheel.html'
 ELEK = 'marques/elekwheels.html'
 FIID = 'marques/fiido.html'
-PAGES_MARQUE = {ISIN: 'isinwheel', ELEK: 'elekwheels', FIID: 'fiido'}     # page de marque -> clé de marques.json
+ENGW = 'marques/engwe.html'
+PAGES_MARQUE = {ISIN: 'isinwheel', ELEK: 'elekwheels', FIID: 'fiido', ENGW: 'engwe'}     # page de marque -> clé de marques.json
 CAT = 'catalogue.html'          # /catalogue : tous les modèles, toutes marques, avec filtres (lot G, bouton de l'accueil)
 # (chemin, libellé court : pastille et fil d'Ariane, filtre)
 ENFANTS = ('trottinette-enfant', 'moto-enfant')
@@ -34,6 +35,7 @@ PAGES = [
     (ISIN, 'isinwheel', lambda p: p['marque'] == 'isinwheel'),
     (ELEK, 'Elekwheels', lambda p: p['marque'] == 'elekwheels'),
     (FIID, 'Fiido', lambda p: p['marque'] == 'fiido'),
+    (ENGW, 'Engwe', lambda p: p['marque'] == 'engwe'),
     ('comparatif-trottinettes.html', 'Comparatif des trottinettes', lambda p: p['categorie'] in ('trottinette', 'scooter')),
     ('comparatif-velos.html', 'Comparatif des vélos', lambda p: p['categorie'] == 'velo'),
 ]
@@ -192,6 +194,7 @@ GROUPES = {
 GROUPES[ELEK] = [('velo-ville', 'Vélos de ville', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'urbaine'),
                  ('velo-gros-pneus', 'Vélos à gros pneus', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'tout-terrain')]
 GROUPES[FIID] = GROUPES[ELEK]
+GROUPES[ENGW] = GROUPES[ELEK]
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {
     'comparatif-trottinettes.html': [], 'comparatif-velos.html': [],
@@ -206,6 +209,7 @@ GUIDES = {
     ISIN: [REG],
     ELEK: [],
     FIID: [],
+    ENGW: [],
 }
 # Liens posés dans le texte d'aide au choix là où il renvoie à une autre page :
 # (passage exact du texte, ancre du lien dans ce passage, page visée)
@@ -232,7 +236,7 @@ def cle(chemin):
 def textes(chemin):
     if chemin in TEXTES_CRITERES:
         return dict(TEXTES_CRITERES[chemin], puces=[])
-    return {ISIN: ISINWHEEL, ELEK: ELEKWHEELS, FIID: FIIDO, CAT: CATALOGUE}.get(chemin) or COMPARATIFS.get(cle(chemin)) or CATEGORIES[cle(chemin)]
+    return {ISIN: ISINWHEEL, ELEK: ELEKWHEELS, FIID: FIIDO, ENGW: ENGWE, CAT: CATALOGUE}.get(chemin) or COMPARATIFS.get(cle(chemin)) or CATEGORIES[cle(chemin)]
 
 
 def fil(chemin, libelle):
@@ -404,7 +408,7 @@ FILTRES_MARQUE = [('urbaine', 'Trottinettes urbaines', ('urbaine',)), ('tout-ter
                   ('scooter', 'Scooters électriques', ('scooter',)), ('velo', 'Vélos électriques', ('velo',)),
                   ('enfants', 'Enfants', ('trottinette-enfant', 'moto-enfant')),
                   ('velo-ville', 'Vélos de ville', ('velo-ville',)), ('velo-gros-pneus', 'Vélos à gros pneus', ('velo-gros-pneus',))]
-FILTRABLES = (CAT, ISIN, ELEK, FIID)        # pages à boutons de filtre (les autres : liens vers les pages de catégorie)
+FILTRABLES = (CAT, ISIN, ELEK, FIID, ENGW)        # pages à boutons de filtre (les autres : liens vers les pages de catégorie)
 
 
 def filtre_de(groupe):
