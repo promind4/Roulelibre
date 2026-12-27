@@ -1,0 +1,121 @@
+{
+ "slug": "engwe-e26-3-0-pro",
+ "nom": "Engwe E26 3.0 Pro",
+ "marque": "engwe",
+ "ordre": 407,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-e26-3-0-pro.webp",
+ "galerie": [
+  "produits/engwe-e26-3-0-pro-g1.webp",
+  "produits/engwe-e26-3-0-pro-g2.webp",
+  "produits/engwe-e26-3-0-pro-g3.webp",
+  "produits/engwe-e26-3-0-pro-g4.webp",
+  "produits/engwe-e26-3-0-pro-g5.webp",
+  "produits/engwe-e26-3-0-pro-g6.webp",
+  "produits/engwe-e26-3-0-pro-g7.webp",
+  "produits/engwe-e26-3-0-pro-g8.webp",
+  "produits/engwe-e26-3-0-pro-g9.webp",
+  "produits/engwe-e26-3-0-pro-g10.webp",
+  "produits/engwe-e26-3-0-pro-g11.webp",
+  "produits/engwe-e26-3-0-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Frame120-1.webp",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/e26-3-0-pro",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique à moteur central de 250 W et suspension intégrale, avec fourche hydraulique et amortisseur arrière réglables.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/e26-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 135,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/e26-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W central, 100 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e26-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 34,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/e26-3-0-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale réglable",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e26-3-0-pro",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-zip",
+  "engwe-le20"
+ ],
+ "points_forts": [
+  "Moteur central, 100 Nm de couple",
+  "Suspension avant et arrière réglable",
+  "Jusqu’à 135 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/engwe-e26-3-0-pro-g1.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-e26-3-0-pro-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 46168547623048,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 189900,
+    "dispo": true
+   },
+   {
+    "id": 46168547590280,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 189900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-e26-3-0-pro-g1.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-e26-3-0-pro-g2.webp": {
+    "Couleur": "Gris"
+   }
+  }
+ }
+}

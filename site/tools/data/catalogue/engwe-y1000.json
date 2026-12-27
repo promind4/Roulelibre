@@ -1,0 +1,151 @@
+{
+ "slug": "engwe-y1000",
+ "nom": "Engwe Y1000",
+ "marque": "engwe",
+ "ordre": 425,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-y1000.webp",
+ "galerie": [
+  "produits/engwe-y1000-g1.webp",
+  "produits/engwe-y1000-g2.webp",
+  "produits/engwe-y1000-g3.webp",
+  "produits/engwe-y1000-g4.webp",
+  "produits/engwe-y1000-g5.webp",
+  "produits/engwe-y1000-g6.webp",
+  "produits/engwe-y1000-g7.webp",
+  "produits/engwe-y1000-g8.webp",
+  "produits/engwe-y1000-g9.webp",
+  "produits/engwe-y1000-g10.webp",
+  "produits/engwe-y1000-g11.webp",
+  "produits/engwe-y1000-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/1_8de4534f-e47a-4937-9723-87911302b145.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique à deux moteurs, limitée à 25 km/h, batterie 52 V 22,5 Ah, freins hydrauliques et double suspension, 36,1 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "52 V, 22,5 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "2 × 800 W",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 36.1,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 120,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Pleins, 10 × 3,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Avant et arrière",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IPX5",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/e-scooter-for-adults-y1000",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-y700",
+  "iscooter-v5-pro"
+ ],
+ "points_forts": [
+  "Deux moteurs de 800 W",
+  "Freins hydrauliques",
+  "Jusqu’à 100 km d’autonomie annoncée"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-y1000-g1.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/engwe-y1000-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 45835236999304,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 44756310392968,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 99900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-y1000-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-y1000-g2.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
+}

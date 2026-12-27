@@ -16,7 +16,7 @@
   "maj": "2026-12-21"
  },
  "catalogue.html": {
-  "contenu": "cfab5f5cc56325ec59345a7645f2ab7bd42c230e",
+  "contenu": "fdceba7f3c0d2da90f99934e1a9f32615f23e234",
   "maj": "2026-12-27"
  },
  "circular-210-super.html": {
@@ -28,11 +28,11 @@
   "maj": "2026-12-18"
  },
  "comparatif-trottinettes.html": {
-  "contenu": "3a5721f111a2ddb4e1eb3ba92de54d887c5de0c8",
+  "contenu": "c556ea3eded7de55173d71a83f76e5a64ee6af8e",
   "maj": "2026-12-27"
  },
  "comparatif-velos.html": {
-  "contenu": "3c2d2ca9e6f74b0a495b34201122f5574ff6a120",
+  "contenu": "a88b6313a3092f0c0603e9d26c97175107f14a6b",
   "maj": "2026-12-27"
  },
  "confidentialite.html": {
@@ -124,11 +124,11 @@
   "maj": "2026-12-21"
  },
  "marques/elekwheels.html": {
-  "contenu": "ffbb4bf9428b93e949a57a4cddf879def9ab374b",
-  "maj": "2026-12-21"
+  "contenu": "59e01b0affcec870bffa38e4954009f18a8c631c",
+  "maj": "2026-12-27"
  },
  "marques/engwe.html": {
-  "contenu": "53d8643cc29cfad07ba77999e21ba83e1e37b0ab",
+  "contenu": "c11294f74d1ea2be9b0f780e9b1802973159ec7b",
   "maj": "2026-12-27"
  },
  "marques/fiido.html": {
@@ -160,7 +160,7 @@
   "maj": "2026-12-27"
  },
  "trottinettes/25-kmh.html": {
-  "contenu": "b0e7cbe758cbc009384ef2d4313ec4b040ebac01",
+  "contenu": "1833692e659ae1572514cfffa30e3493728742b3",
   "maj": "2026-12-27"
  },
  "trottinettes/45-kmh.html": {
@@ -188,7 +188,7 @@
   "maj": "2026-12-21"
  },
  "trottinettes/charge-120-kg.html": {
-  "contenu": "68fad36fc0aa061c8bf795faf6851bde4ff2b3d4",
+  "contenu": "1a8ea597971ee3c0543e0b60b677d0373c20cda8",
   "maj": "2026-12-27"
  },
  "trottinettes/charge-150-kg.html": {
@@ -200,15 +200,23 @@
   "maj": "2026-12-21"
  },
  "trottinettes/double-moteur.html": {
-  "contenu": "9047b87d6986562f1d0cacaa1d591f2c60272617",
-  "maj": "2026-12-21"
+  "contenu": "0c0ddb3c9d606fde4a6a1e63b7e9d4548783b44c",
+  "maj": "2026-12-27"
  },
  "trottinettes/double-suspension.html": {
-  "contenu": "f19983ff26b3084d7ab5ff5a47715d6097aafae4",
+  "contenu": "8a3244fa4a7fa57f226a70320891cacb67c37dba",
+  "maj": "2026-12-27"
+ },
+ "trottinettes/engwe-y1000.html": {
+  "contenu": "beb6f1d59398320efefb64e62da48d350eb73f4a",
+  "maj": "2026-12-27"
+ },
+ "trottinettes/engwe-y700.html": {
+  "contenu": "106a1682223faa5a0ed6b5c85e7c7a38dcb1cb0a",
   "maj": "2026-12-27"
  },
  "trottinettes/etanches.html": {
-  "contenu": "94f8655f257012f296ab1f1c8fabc54c3ef80c13",
+  "contenu": "3fc57cad74fe482c32aa46e02e76a8132d0ada36",
   "maj": "2026-12-27"
  },
  "trottinettes/freins-disque.html": {
@@ -216,11 +224,11 @@
   "maj": "2026-12-27"
  },
  "trottinettes/freins-hydrauliques.html": {
-  "contenu": "61f4f26878997b6762fb96b08284a0a15f445176",
-  "maj": "2026-12-21"
+  "contenu": "4c906f672bc89200130e364db923e3577420b8bf",
+  "maj": "2026-12-27"
  },
  "trottinettes/grande-autonomie.html": {
-  "contenu": "27f9062f40611335b6cbee743ce73bb76c85cf7a",
+  "contenu": "3ed738ab951e8cdcb92110fdb0cd63ceac1c9652",
   "maj": "2026-12-27"
  },
  "trottinettes/grosses-roues.html": {
@@ -228,7 +236,7 @@
   "maj": "2026-12-21"
  },
  "trottinettes/index.html": {
-  "contenu": "754d7efee2dfeb7ae3a9c396342a0a0be5d38cac",
+  "contenu": "430eef8f4fe0e78ff698f712fb6f7ab57ffb9540",
   "maj": "2026-12-27"
  },
  "trottinettes/iscooter-ix7-pro.html": {
@@ -332,7 +340,7 @@
   "maj": "2026-12-27"
  },
  "trottinettes/puissantes.html": {
-  "contenu": "ea4aadcc01e55fbc3ca8b3767f5aa2ad45d42a0c",
+  "contenu": "3d524d262fab5ceda4cf4762e9a329bb15587d48",
   "maj": "2026-12-27"
  },
  "trottinettes/tout-terrain.html": {
@@ -340,15 +348,15 @@
   "maj": "2026-12-27"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "e708f0a51b34abb569cdb2920e2910c3ce4d517e",
+  "contenu": "9c04f4a1e4060a9edb1fca5ee7246276a3da5b36",
   "maj": "2026-12-27"
  },
  "velos-electriques/avec-suspension.html": {
-  "contenu": "fa0a0829b7ff44644a0ab7f94aad1458ea051070",
+  "contenu": "213750eae8b57ebb129e5d9d497056b0f5db4344",
   "maj": "2026-12-27"
  },
  "velos-electriques/charge-150-kg.html": {
-  "contenu": "5e64bf6944ef32e275517296c173942de5e1c13a",
+  "contenu": "c235d0a5b1dc17e93fd68866d86624cdeb39b74f",
   "maj": "2026-12-27"
  },
  "velos-electriques/elekwheels-c1.html": {
@@ -364,43 +372,115 @@
   "maj": "2026-12-27"
  },
  "velos-electriques/elekwheels-e3.html": {
-  "contenu": "2529c8d26bdcac59867d827aae636608416c938c",
-  "maj": "2026-12-21"
+  "contenu": "ab97edd54f5a1ce43bfef3378012f2d6f6513095",
+  "maj": "2026-12-27"
  },
  "velos-electriques/elekwheels-e6x.html": {
-  "contenu": "72aad58a9a77e267ef3a1739e77e6b4e40d3e024",
+  "contenu": "f186e2bb2b9f193ad40239c1ec5c0051ea6d6824",
   "maj": "2026-12-27"
  },
  "velos-electriques/elekwheels-e7.html": {
-  "contenu": "b8e427b0c78384b127cf790dc6a1fa6cfe88fda0",
+  "contenu": "9cbdf3609f3bf78dfb005fe246afb5cafc84b12f",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-e26-3-0-pro.html": {
+  "contenu": "07a541cab240d34904dfab39069a095f58b7d720",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-e26.html": {
+  "contenu": "c4b96a8971593c771ceb4ecae87b69bc843c4fce",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-engine-pro-2-0.html": {
+  "contenu": "84586206c2c55bafcca0cc9c5d084839b67f9c61",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-engine-pro-3-0-boost.html": {
+  "contenu": "add07f41199729f55ef6757e584ee60c40778ce4",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-engine-x.html": {
+  "contenu": "c02ba68184fd2fc1327200fce80f399f63fb70e4",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-ep-2-3-0-boost.html": {
+  "contenu": "45e80ff6670da24b7496f12a26167e1e2203519b",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-ep-2-boost.html": {
+  "contenu": "cf63ae8a6d9c7c1d22590ba08e5347717c766d2f",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-ep-2-pro.html": {
+  "contenu": "09d7ac0e2c394f5145e583297c38835ddae1c599",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-l20-3-0-boost.html": {
+  "contenu": "61a6c23728ea2e90045f4d4c9581fc71fc2875a5",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-l20-3-0-pro.html": {
-  "contenu": "a706558ea242d450ce938f52f916fada22316248",
+  "contenu": "3908866a0feccf940ab89ce62b6aebd16c9e78aa",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-l20-boost.html": {
-  "contenu": "ca835f1dadf54febb61a36d36808579afdab6569",
+  "contenu": "956d7a2ad84767e08b8a83891883a8aa73261119",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-le20.html": {
+  "contenu": "2b637a146ccb91faa3747e4bcbdb9fb375fc3086",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-m1.html": {
-  "contenu": "d2db2a8a68050e473c451a7a266f2058c255bba5",
+  "contenu": "5ea2a3e50b2b72d60a7ea3c0c1ec23a41742c06c",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-m20.html": {
-  "contenu": "d76362a531cff515efa8cfbc0e19ba12eccd3351",
+  "contenu": "b3cdcff0f1e6bb4cd27a82a3b1e2373657078c86",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-n1-air.html": {
+  "contenu": "f7587144bec4baf5e5609586a0c476b21ed3b692",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-n1-pro.html": {
+  "contenu": "b2797d5f0eaf9ee4e4f0e751f923d4c8d89af4d5",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-o20-boost.html": {
-  "contenu": "c01ca129c055a28947c7deba9c27af0e838164e8",
+  "contenu": "dfc365d77b85c48001bc966b35a5d7559fedced0",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-p20.html": {
+  "contenu": "7f06389245bd3a10fdcdaca9f7f16ce6ca0b19a7",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-p275-pro.html": {
+  "contenu": "6a2e03c3c33031e3af77db950409ae0a7a1ffe26",
   "maj": "2026-12-27"
  },
  "velos-electriques/engwe-p275-se.html": {
-  "contenu": "63d95584292c8930e76254041327db343cea04b1",
+  "contenu": "0e5b4d0b25cfa2a8f84acbeefa8e2ca0a4b57b26",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-p275-st.html": {
+  "contenu": "530261021878881c526cb15b5c1dc25b848b0123",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-t14.html": {
+  "contenu": "d0e893916f02a812c810f6b810654554fe3c8707",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-x20-x24-x26.html": {
+  "contenu": "fc2c8a28736a75f0b73ee8bb190b12e7677d7fbd",
+  "maj": "2026-12-27"
+ },
+ "velos-electriques/engwe-zip.html": {
+  "contenu": "30626c3332bd3730c35daf25adb29a794f38addf",
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-c11-pro.html": {
-  "contenu": "f8584a73ac5996ac74e2b9d72bd1a546d9f62bdf",
+  "contenu": "435ab5c33f217d91406a29f8cf2fbc827a6f4b73",
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-c11.html": {
@@ -408,11 +488,11 @@
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-c21.html": {
-  "contenu": "9a79e6352b0cc9fe09206c9e5ea39c66a0ac029b",
+  "contenu": "6d618e1d5a2204618e784f13c5f1e8ac708cd97e",
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-d3-pro.html": {
-  "contenu": "7df26172894ce6825754dcabd0e7300aedd00f7c",
+  "contenu": "aa93a6c21a61fa7c16153df438ca85e4188c43d0",
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-m1-pro.html": {
@@ -420,27 +500,27 @@
   "maj": "2026-12-27"
  },
  "velos-electriques/fiido-t2.html": {
-  "contenu": "f18808fbc5eb908d1a4c23ccbf2a1ce0b13f97df",
+  "contenu": "077e15f1c68527a13062bab9e1e5f2d59032e602",
   "maj": "2026-12-27"
  },
  "velos-electriques/freins-hydrauliques.html": {
-  "contenu": "d47bff42a05662dffdb2a74647ed72b6ecd15388",
+  "contenu": "2e1c45013fd45aa8b82ed40b05b9bfb9896cbbf8",
   "maj": "2026-12-27"
  },
  "velos-electriques/grande-autonomie.html": {
-  "contenu": "160e363df41c4f5387f838a1f645f3d12a87147a",
+  "contenu": "6a7b3b61d76a20a3faff47e6688ac75030152b94",
   "maj": "2026-12-27"
  },
  "velos-electriques/gros-pneus.html": {
-  "contenu": "3cdbd5d24a0b8649f5974f9368c66b3b662f3022",
+  "contenu": "c89457dab355dc44fe885610d43decb71aa15efd",
   "maj": "2026-12-27"
  },
  "velos-electriques/index.html": {
-  "contenu": "c846b16345b3401057d3bce9b6c803fb30102e8c",
+  "contenu": "5e4c3ef8214c133d69c37e7d074d659bc8653d96",
   "maj": "2026-12-27"
  },
  "velos-electriques/isinwheel-eb1s.html": {
-  "contenu": "ec68605dc39f9014cba339ec465a637c97dd762d",
+  "contenu": "f0b44e4d77b8679f272d81dedff30208f0f06606",
   "maj": "2026-12-27"
  },
  "velos-electriques/isinwheel-eb3.html": {
@@ -464,19 +544,19 @@
   "maj": "2026-12-21"
  },
  "velos-electriques/moins-de-700-euros.html": {
-  "contenu": "bb1bf97a4a8b5f99106b74e5ca4ffdc950e91663",
+  "contenu": "33438d41f691d814755daa6799bc1dacddb46897",
   "maj": "2026-12-27"
  },
  "velos-electriques/pliables.html": {
-  "contenu": "e935d872529dfbcd201487582386339334309090",
+  "contenu": "ddf444f690ea152a7ec09b88f45754117bc2275f",
   "maj": "2026-12-27"
  },
  "velos-electriques/suspension-integrale.html": {
-  "contenu": "27ef72518c293f527ac8342911834623f96089bc",
+  "contenu": "f1268dcd1806314ff55cc34f6ff796490af3e39b",
   "maj": "2026-12-27"
  },
  "videos.html": {
-  "contenu": "9616bf062f5f061ba5f0681411a01dbfa86ae597",
+  "contenu": "11431064f7029d959615a33807801cdb69c7123f",
   "maj": "2026-12-27"
  }
 }

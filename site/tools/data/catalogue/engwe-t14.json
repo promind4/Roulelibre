@@ -1,0 +1,163 @@
+{
+ "slug": "engwe-t14",
+ "nom": "Engwe T14",
+ "marque": "engwe",
+ "ordre": 424,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-t14.webp",
+ "galerie": [
+  "produits/engwe-t14-g1.webp",
+  "produits/engwe-t14-g2.webp",
+  "produits/engwe-t14-g3.webp",
+  "produits/engwe-t14-g4.webp",
+  "produits/engwe-t14-g5.webp",
+  "produits/engwe-t14-g6.webp",
+  "produits/engwe-t14-g7.webp",
+  "produits/engwe-t14-g8.webp",
+  "produits/engwe-t14-g9.webp",
+  "produits/engwe-t14-g10.webp",
+  "produits/engwe-t14-g11.webp",
+  "produits/engwe-t14-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/T14_5.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-t14",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Mini vélo électrique pliant à roues de 14 pouces, moteur de 250 W et pneus tubeless, 22,7 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 42,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 10 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 30 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 22.7,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Tubeless, 14 × 2,125",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-t14",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-e26-3-0-pro",
+  "engwe-zip"
+ ],
+ "points_forts": [
+  "Pliant et compact",
+  "Pneus tubeless",
+  "Jusqu’à 42 km d’autonomie annoncée"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Orange",
+      "image": "produits/engwe-t14-g1.webp"
+     },
+     {
+      "nom": "Bleu",
+      "image": "produits/engwe-t14-g2.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-t14-g3.webp"
+     },
+     {
+      "nom": "Blanc Neige",
+      "image": "produits/engwe-t14-g11.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587494609032,
+    "opts": {
+     "Couleur": "Orange"
+    },
+    "prix": 59900,
+    "dispo": false
+   },
+   {
+    "id": 43775131156616,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 59900,
+    "dispo": false
+   },
+   {
+    "id": 43775128207496,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 59900,
+    "dispo": false
+   },
+   {
+    "id": 43587494674568,
+    "opts": {
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 59900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-t14-g1.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/engwe-t14-g2.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-t14-g3.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-t14-g11.webp": {
+    "Couleur": "Blanc Neige"
+   }
+  }
+ }
+}

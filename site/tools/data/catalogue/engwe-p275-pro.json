@@ -1,0 +1,127 @@
+{
+ "slug": "engwe-p275-pro",
+ "nom": "Engwe P275 Pro",
+ "marque": "engwe",
+ "ordre": 422,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-p275-pro.webp",
+ "galerie": [
+  "produits/engwe-p275-pro-g1.webp",
+  "produits/engwe-p275-pro-g2.webp",
+  "produits/engwe-p275-pro-g3.webp",
+  "produits/engwe-p275-pro-g4.webp",
+  "produits/engwe-p275-pro-g5.webp",
+  "produits/engwe-p275-pro-g6.webp",
+  "produits/engwe-p275-pro-g7.webp",
+  "produits/engwe-p275-pro-g8.webp",
+  "produits/engwe-p275-pro-g9.webp",
+  "produits/engwe-p275-pro-g10.webp",
+  "produits/engwe-p275-pro-g11.webp",
+  "produits/engwe-p275-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/1_6d452ca0-65fa-4a63-a387-ed537b62ecaa.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-p275-pro",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à moteur central de 250 W, courroie en carbone, boîte automatique et grande batterie 36 V 19,2 Ah.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 260,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 19,2 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W central, 65 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "27,5 × 2,4 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 180 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-pro",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-p275-st",
+  "engwe-t14"
+ ],
+ "points_forts": [
+  "Transmission par courroie",
+  "Jusqu’à 260 km d’autonomie annoncée",
+  "Freins hydrauliques de 180 mm"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir-Orange",
+      "image": "produits/engwe-p275-pro-g1.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-p275-pro-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587518038152,
+    "opts": {
+     "Couleur": "Noir-Orange"
+    },
+    "prix": 109900,
+    "dispo": false
+   },
+   {
+    "id": 43587518070920,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 109900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-p275-pro-g1.webp": {
+    "Couleur": "Noir-Orange"
+   },
+   "produits/engwe-p275-pro-g2.webp": {
+    "Couleur": "Noir Onyx"
+   }
+  }
+ }
+}

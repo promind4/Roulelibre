@@ -1,0 +1,128 @@
+{
+ "slug": "engwe-ep-2-3-0-boost",
+ "nom": "Engwe EP-2 3.0 Boost",
+ "marque": "engwe",
+ "ordre": 410,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-ep-2-3-0-boost.webp",
+ "galerie": [
+  "produits/engwe-ep-2-3-0-boost-g1.webp",
+  "produits/engwe-ep-2-3-0-boost-g2.webp",
+  "produits/engwe-ep-2-3-0-boost-g3.webp",
+  "produits/engwe-ep-2-3-0-boost-g4.webp",
+  "produits/engwe-ep-2-3-0-boost-g5.webp",
+  "produits/engwe-ep-2-3-0-boost-g6.webp",
+  "produits/engwe-ep-2-3-0-boost-g7.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/EP-23.0boost04.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/ep-2-3-0-boost",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus, moteur de 250 W avec bouton boost, batterie de 648 Wh et suspension avant.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 120,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 13,5 Ah (648 Wh)",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 75 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 32.3,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Suspension avant de 50 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-3-0-boost",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-engine-pro-3-0-boost",
+  "engwe-l20-3-0-boost"
+ ],
+ "points_forts": [
+  "Pliant",
+  "150 kg de charge maximale",
+  "Jusqu’à 120 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/engwe-ep-2-3-0-boost-g1.webp"
+     },
+     {
+      "nom": "Vert forêt",
+      "image": "produits/engwe-ep-2-3-0-boost-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 44261507367048,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 44261507399816,
+    "opts": {
+     "Couleur": "Vert forêt"
+    },
+    "prix": 129900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-ep-2-3-0-boost-g1.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/engwe-ep-2-3-0-boost-g2.webp": {
+    "Couleur": "Vert forêt"
+   }
+  }
+ }
+}

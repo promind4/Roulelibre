@@ -1,0 +1,164 @@
+{
+ "slug": "engwe-n1-pro",
+ "nom": "Engwe N1 Pro",
+ "marque": "engwe",
+ "ordre": 420,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-n1-pro.webp",
+ "galerie": [
+  "produits/engwe-n1-pro-g1.webp",
+  "produits/engwe-n1-pro-g2.webp",
+  "produits/engwe-n1-pro-g3.webp",
+  "produits/engwe-n1-pro-g4.webp",
+  "produits/engwe-n1-pro-g5.webp",
+  "produits/engwe-n1-pro-g6.webp",
+  "produits/engwe-n1-pro-g7.webp",
+  "produits/engwe-n1-pro-g8.webp",
+  "produits/engwe-n1-pro-g9.webp",
+  "produits/engwe-n1-pro-g10.webp",
+  "produits/engwe-n1-pro-g11.webp",
+  "produits/engwe-n1-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Ray-Pro_02.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-n1-pro",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à cadre en carbone, moteur central de 250 W et 80 Nm, freins hydrauliques.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 10 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W central, 80 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "700 × 38C",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-pro",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-x20-x24-x26",
+  "engwe-p275-pro"
+ ],
+ "points_forts": [
+  "Cadre en fibre de carbone",
+  "Moteur central, 80 Nm",
+  "Freins hydrauliques"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Modèle",
+    "valeurs": [
+     {
+      "nom": "Ray Pro"
+     },
+     {
+      "nom": "N1 Pro"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Vert",
+      "image": "produits/engwe-n1-pro-g1.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-n1-pro-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 68084430241928,
+    "opts": {
+     "Modèle": "Ray Pro",
+     "Couleur": "Vert"
+    },
+    "prix": 159900,
+    "dispo": true
+   },
+   {
+    "id": 68084430274696,
+    "opts": {
+     "Modèle": "Ray Pro",
+     "Couleur": "Gris"
+    },
+    "prix": 159900,
+    "dispo": true
+   },
+   {
+    "id": 43587470524552,
+    "opts": {
+     "Modèle": "N1 Pro",
+     "Couleur": "Vert"
+    },
+    "prix": 169900,
+    "dispo": false
+   },
+   {
+    "id": 43587470557320,
+    "opts": {
+     "Modèle": "N1 Pro",
+     "Couleur": "Gris"
+    },
+    "prix": 169900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-n1-pro-g1.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-n1-pro-g2.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-n1-pro-g3.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-n1-pro-g4.webp": {
+    "Couleur": "Gris"
+   }
+  }
+ }
+}

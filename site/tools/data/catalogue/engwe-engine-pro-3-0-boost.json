@@ -1,0 +1,128 @@
+{
+ "slug": "engwe-engine-pro-3-0-boost",
+ "nom": "Engwe Engine Pro 3.0 Boost",
+ "marque": "engwe",
+ "ordre": 411,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-engine-pro-3-0-boost.webp",
+ "galerie": [
+  "produits/engwe-engine-pro-3-0-boost-g1.webp",
+  "produits/engwe-engine-pro-3-0-boost-g2.webp",
+  "produits/engwe-engine-pro-3-0-boost-g3.webp",
+  "produits/engwe-engine-pro-3-0-boost-g4.webp",
+  "produits/engwe-engine-pro-3-0-boost-g5.webp",
+  "produits/engwe-engine-pro-3-0-boost-g6.webp",
+  "produits/engwe-engine-pro-3-0-boost-g7.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/EnginePro3.0Boost_4.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus et suspension intégrale, moteur de 250 W et 90 Nm, batterie amovible de 720 Wh.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 130,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah (720 Wh)",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 90 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 34.7,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-3-0-boost",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-l20-3-0-boost",
+  "engwe-ep-2-boost"
+ ],
+ "points_forts": [
+  "Suspension intégrale",
+  "90 Nm de couple",
+  "Jusqu’à 130 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/engwe-engine-pro-3-0-boost-g1.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/engwe-engine-pro-3-0-boost-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 44017435902088,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 169900,
+    "dispo": true
+   },
+   {
+    "id": 44017435869320,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 169900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-engine-pro-3-0-boost-g1.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-engine-pro-3-0-boost-g2.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
+}

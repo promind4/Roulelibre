@@ -1,0 +1,157 @@
+{
+ "slug": "engwe-ep-2-boost",
+ "nom": "Engwe EP-2 Boost",
+ "marque": "engwe",
+ "ordre": 413,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-ep-2-boost.webp",
+ "galerie": [
+  "produits/engwe-ep-2-boost-g1.webp",
+  "produits/engwe-ep-2-boost-g2.webp",
+  "produits/engwe-ep-2-boost-g3.webp",
+  "produits/engwe-ep-2-boost-g4.webp",
+  "produits/engwe-ep-2-boost-g5.webp",
+  "produits/engwe-ep-2-boost-g6.webp",
+  "produits/engwe-ep-2-boost-g7.webp",
+  "produits/engwe-ep-2-boost-g8.webp",
+  "produits/engwe-ep-2-boost-g9.webp",
+  "produits/engwe-ep-2-boost-g10.webp",
+  "produits/engwe-ep-2-boost-g11.webp",
+  "produits/engwe-ep-2-boost-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/EP-2_BOOST_5_3219dcf5-f8b2-4e77-9063-6b707ae03658.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/ep-2-boost",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus, moteur de 250 W, capteur de couple, batterie amovible et freins à disque de 180 mm.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 120,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 13 Ah (624 Wh)",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques de 180 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-boost",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-ep-2-pro",
+  "engwe-engine-pro-2-0"
+ ],
+ "points_forts": [
+  "Pliant",
+  "Pneus de 4 pouces",
+  "Jusqu’à 120 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-ep-2-boost-g1.webp"
+     },
+     {
+      "nom": "Brun",
+      "image": "produits/engwe-ep-2-boost-g2.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-ep-2-boost-g3.webp"
+     },
+     {
+      "nom": "Orange",
+      "image": "produits/engwe-ep-2-boost-g11.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587452600456,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 104900,
+    "dispo": true
+   },
+   {
+    "id": 44515285762184,
+    "opts": {
+     "Couleur": "Brun"
+    },
+    "prix": 104900,
+    "dispo": true
+   },
+   {
+    "id": 43587452633224,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 104900,
+    "dispo": true
+   },
+   {
+    "id": 43587452665992,
+    "opts": {
+     "Couleur": "Orange"
+    },
+    "prix": 104900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-ep-2-boost-g1.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-ep-2-boost-g2.webp": {
+    "Couleur": "Brun"
+   },
+   "produits/engwe-ep-2-boost-g3.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-ep-2-boost-g11.webp": {
+    "Couleur": "Orange"
+   }
+  }
+ }
+}

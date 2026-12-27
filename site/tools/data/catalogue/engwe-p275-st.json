@@ -1,0 +1,142 @@
+{
+ "slug": "engwe-p275-st",
+ "nom": "Engwe P275 ST",
+ "marque": "engwe",
+ "ordre": 423,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-p275-st.webp",
+ "galerie": [
+  "produits/engwe-p275-st-g1.webp",
+  "produits/engwe-p275-st-g2.webp",
+  "produits/engwe-p275-st-g3.webp",
+  "produits/engwe-p275-st-g4.webp",
+  "produits/engwe-p275-st-g5.webp",
+  "produits/engwe-p275-st-g6.webp",
+  "produits/engwe-p275-st-g7.webp",
+  "produits/engwe-p275-st-g8.webp",
+  "produits/engwe-p275-st-g9.webp",
+  "produits/engwe-p275-st-g10.webp",
+  "produits/engwe-p275-st-g11.webp",
+  "produits/engwe-p275-st-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/1_71b3a262-973a-4690-8f70-291d97930f15.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-p275-st",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à cadre bas, moteur central de 250 W, grande batterie Samsung 36 V 19,2 Ah et 9 vitesses.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 260,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 19,2 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W central, 70 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "27,5 × 2,4 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 180 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p275-st",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-t14",
+  "engwe-e26-3-0-pro"
+ ],
+ "points_forts": [
+  "Cadre bas",
+  "Jusqu’à 260 km d’autonomie annoncée",
+  "Freins hydrauliques de 180 mm"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Blanc-Orange",
+      "image": "produits/engwe-p275-st-g1.webp"
+     },
+     {
+      "nom": "Blanc Neige",
+      "image": "produits/engwe-p275-st-g2.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-p275-st-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587516989576,
+    "opts": {
+     "Couleur": "Blanc-Orange"
+    },
+    "prix": 119900,
+    "dispo": false
+   },
+   {
+    "id": 43587516956808,
+    "opts": {
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 119900,
+    "dispo": false
+   },
+   {
+    "id": 43587517022344,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 119900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-p275-st-g1.webp": {
+    "Couleur": "Blanc-Orange"
+   },
+   "produits/engwe-p275-st-g2.webp": {
+    "Couleur": "Blanc Neige"
+   },
+   "produits/engwe-p275-st-g3.webp": {
+    "Couleur": "Noir Onyx"
+   }
+  }
+ }
+}

@@ -196,7 +196,7 @@ GROUPES = {
 GROUPES[ELEK] = [('velo-ville', 'Vélos de ville', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'urbaine'),
                  ('velo-gros-pneus', 'Vélos à gros pneus', lambda p: p['categorie'] == 'velo' and p.get('usage') == 'tout-terrain')]
 GROUPES[FIID] = GROUPES[ELEK]
-GROUPES[ENGW] = GROUPES[ELEK]
+GROUPES[ENGW] = GROUPES[ELEK] + [('urbaine', 'Trottinettes urbaines', lambda p: p['categorie'] == 'trottinette')]
 GROUPES[ISCO] = GROUPES[ISIN]
 REG = 'conseils/trottinette-electrique-assurance-reglementation.html'
 GUIDES = {

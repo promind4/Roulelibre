@@ -1,0 +1,142 @@
+{
+ "slug": "engwe-engine-pro-2-0",
+ "nom": "Engwe Engine Pro 2.0",
+ "marque": "engwe",
+ "ordre": 415,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-engine-pro-2-0.webp",
+ "galerie": [
+  "produits/engwe-engine-pro-2-0-g1.webp",
+  "produits/engwe-engine-pro-2-0-g2.webp",
+  "produits/engwe-engine-pro-2-0-g3.webp",
+  "produits/engwe-engine-pro-2-0-g4.webp",
+  "produits/engwe-engine-pro-2-0-g5.webp",
+  "produits/engwe-engine-pro-2-0-g6.webp",
+  "produits/engwe-engine-pro-2-0-g7.webp",
+  "produits/engwe-engine-pro-2-0-g8.webp",
+  "produits/engwe-engine-pro-2-0-g9.webp",
+  "produits/engwe-engine-pro-2-0-g10.webp",
+  "produits/engwe-engine-pro-2-0-g11.webp",
+  "produits/engwe-engine-pro-2-0-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Engine_Pro_2_1.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engine-pro-2-0",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus, capteur de couple, freins hydrauliques et transmission à 8 vitesses.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 110,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "16 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "Dans le moyeu, 75 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-pro-2-0",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-engine-x",
+  "engwe-p20"
+ ],
+ "points_forts": [
+  "Pliant",
+  "Freins hydrauliques",
+  "Transmission à 8 vitesses"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu",
+      "image": "produits/engwe-engine-pro-2-0-g1.webp"
+     },
+     {
+      "nom": "Vert",
+      "image": "produits/engwe-engine-pro-2-0-g2.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-engine-pro-2-0-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587506995336,
+    "opts": {
+     "Couleur": "Bleu"
+    },
+    "prix": 139900,
+    "dispo": true
+   },
+   {
+    "id": 43587506929800,
+    "opts": {
+     "Couleur": "Vert"
+    },
+    "prix": 139900,
+    "dispo": true
+   },
+   {
+    "id": 43587506962568,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 139900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-engine-pro-2-0-g1.webp": {
+    "Couleur": "Bleu"
+   },
+   "produits/engwe-engine-pro-2-0-g2.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-engine-pro-2-0-g3.webp": {
+    "Couleur": "Noir Onyx"
+   }
+  }
+ }
+}

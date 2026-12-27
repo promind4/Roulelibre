@@ -1,0 +1,379 @@
+{
+ "slug": "engwe-le20",
+ "nom": "Engwe LE20",
+ "marque": "engwe",
+ "ordre": 409,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-le20.webp",
+ "galerie": [
+  "produits/engwe-le20-g1.webp",
+  "produits/engwe-le20-g2.webp",
+  "produits/engwe-le20-g3.webp",
+  "produits/engwe-le20-g4.webp",
+  "produits/engwe-le20-g5.webp",
+  "produits/engwe-le20-g6.webp",
+  "produits/engwe-le20-g7.webp",
+  "produits/engwe-le20-g8.webp",
+  "produits/engwe-le20-g9.webp",
+  "produits/engwe-le20-g10.webp",
+  "produits/engwe-le20-g11.webp",
+  "produits/engwe-le20-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/LE20_Single_Battery_Grey_99b23177-adf0-4c06-b73d-355778b8b727.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-le20",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique utilitaire à roues de 20 pouces, moteur de 250 W, proposé en versions passager ou cargo, avec une ou deux batteries.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "20 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 180,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27",
+   "note": "une batterie ; 350 km annoncés avec deux"
+  },
+  "batterie": {
+   "valeur": "48 V, 19,2 Ah (une ou deux)",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 36.8,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27",
+   "note": "41,5 kg avec deux batteries"
+  },
+  "charge_max": {
+   "valeur": 200,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 180 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-le20",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-ep-2-3-0-boost",
+  "engwe-engine-pro-3-0-boost"
+ ],
+ "points_forts": [
+  "200 kg de charge utile annoncée",
+  "Une ou deux batteries, jusqu’à 350 km annoncés",
+  "Versions passager et cargo"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-le20-g1.webp"
+     },
+     {
+      "nom": "Bleu"
+     }
+    ]
+   },
+   {
+    "nom": "Modèle",
+    "valeurs": [
+     {
+      "nom": "1 batterie"
+     },
+     {
+      "nom": "2 batteries"
+     }
+    ]
+   },
+   {
+    "nom": "Équipement",
+    "valeurs": [
+     {
+      "nom": "LE20 Standard"
+     },
+     {
+      "nom": "LE20 Passenger"
+     },
+     {
+      "nom": "LE20 8A FlashCharge"
+     },
+     {
+      "nom": "LE20 Cargo"
+     },
+     {
+      "nom": "LE20 Vesatile Canvas"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43756924928136,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Standard"
+    },
+    "prix": 124900,
+    "dispo": false
+   },
+   {
+    "id": 43756924960904,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Passenger"
+    },
+    "prix": 149500,
+    "dispo": false
+   },
+   {
+    "id": 43756924993672,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 8A FlashCharge"
+    },
+    "prix": 138400,
+    "dispo": false
+   },
+   {
+    "id": 43756925059208,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Cargo"
+    },
+    "prix": 138000,
+    "dispo": false
+   },
+   {
+    "id": 43756925026440,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Vesatile Canvas"
+    },
+    "prix": 148700,
+    "dispo": false
+   },
+   {
+    "id": 43756925091976,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Standard"
+    },
+    "prix": 144900,
+    "dispo": false
+   },
+   {
+    "id": 43756925124744,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Passenger"
+    },
+    "prix": 169500,
+    "dispo": false
+   },
+   {
+    "id": 43756925157512,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 8A FlashCharge"
+    },
+    "prix": 158400,
+    "dispo": false
+   },
+   {
+    "id": 43756925223048,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Cargo"
+    },
+    "prix": 158000,
+    "dispo": false
+   },
+   {
+    "id": 43756925190280,
+    "opts": {
+     "Couleur": "Gris",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Vesatile Canvas"
+    },
+    "prix": 168700,
+    "dispo": false
+   },
+   {
+    "id": 43756924600456,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Standard"
+    },
+    "prix": 124900,
+    "dispo": false
+   },
+   {
+    "id": 43756924633224,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Passenger"
+    },
+    "prix": 149500,
+    "dispo": false
+   },
+   {
+    "id": 43756924665992,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 8A FlashCharge"
+    },
+    "prix": 138400,
+    "dispo": false
+   },
+   {
+    "id": 43756924731528,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Cargo"
+    },
+    "prix": 138000,
+    "dispo": false
+   },
+   {
+    "id": 43756924698760,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "1 batterie",
+     "Équipement": "LE20 Vesatile Canvas"
+    },
+    "prix": 148700,
+    "dispo": false
+   },
+   {
+    "id": 43756924764296,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Standard"
+    },
+    "prix": 144900,
+    "dispo": false
+   },
+   {
+    "id": 43756924797064,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Passenger"
+    },
+    "prix": 169500,
+    "dispo": false
+   },
+   {
+    "id": 43756924829832,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 8A FlashCharge"
+    },
+    "prix": 158400,
+    "dispo": false
+   },
+   {
+    "id": 43756924895368,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Cargo"
+    },
+    "prix": 158000,
+    "dispo": false
+   },
+   {
+    "id": 43756924862600,
+    "opts": {
+     "Couleur": "Bleu",
+     "Modèle": "2 batteries",
+     "Équipement": "LE20 Vesatile Canvas"
+    },
+    "prix": 168700,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-le20-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g2.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g3.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g6.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g7.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g8.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g12.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g10.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g9.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-le20-g11.webp": {
+    "Couleur": "Gris"
+   }
+  }
+ }
+}

@@ -1,0 +1,248 @@
+{
+ "slug": "engwe-n1-air",
+ "nom": "Engwe N1 Air",
+ "marque": "engwe",
+ "ordre": 419,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-n1-air.webp",
+ "galerie": [
+  "produits/engwe-n1-air-g1.webp",
+  "produits/engwe-n1-air-g2.webp",
+  "produits/engwe-n1-air-g3.webp",
+  "produits/engwe-n1-air-g4.webp",
+  "produits/engwe-n1-air-g5.webp",
+  "produits/engwe-n1-air-g6.webp",
+  "produits/engwe-n1-air-g7.webp",
+  "produits/engwe-n1-air-g8.webp",
+  "produits/engwe-n1-air-g9.webp",
+  "produits/engwe-n1-air-g10.webp",
+  "produits/engwe-n1-air-g11.webp",
+  "produits/engwe-n1-air-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Ray_Air_01_1.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-n1-air",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique de ville à cadre en carbone, moteur de 250 W et batterie amovible de 36 V 10 Ah.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 10 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 40 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 15.6,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "700 × 38C",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-n1-air",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-n1-pro",
+  "engwe-x20-x24-x26"
+ ],
+ "points_forts": [
+  "Cadre en fibre de carbone",
+  "15,6 kg",
+  "Capteur de couple"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Type de frein",
+    "valeurs": [
+     {
+      "nom": "Version hydraulique"
+     },
+     {
+      "nom": "Version mécanique"
+     }
+    ]
+   },
+   {
+    "nom": "Modèle",
+    "valeurs": [
+     {
+      "nom": "Ray Air"
+     },
+     {
+      "nom": "Ray Air ST"
+     },
+     {
+      "nom": "N1 Air"
+     },
+     {
+      "nom": "N1 Air ST"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Vert",
+      "image": "produits/engwe-n1-air-g1.webp"
+     },
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-n1-air-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 68084930248840,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "Ray Air",
+     "Couleur": "Vert"
+    },
+    "prix": 134900,
+    "dispo": true
+   },
+   {
+    "id": 68084930216072,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "Ray Air",
+     "Couleur": "Gris"
+    },
+    "prix": 134900,
+    "dispo": true
+   },
+   {
+    "id": 68084930314376,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "Ray Air ST",
+     "Couleur": "Vert"
+    },
+    "prix": 134900,
+    "dispo": true
+   },
+   {
+    "id": 68084930281608,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "Ray Air ST",
+     "Couleur": "Gris"
+    },
+    "prix": 134900,
+    "dispo": true
+   },
+   {
+    "id": 43587471966344,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "N1 Air",
+     "Couleur": "Vert"
+    },
+    "prix": 139900,
+    "dispo": false
+   },
+   {
+    "id": 43587471999112,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "N1 Air",
+     "Couleur": "Gris"
+    },
+    "prix": 139900,
+    "dispo": false
+   },
+   {
+    "id": 43587472031880,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "N1 Air ST",
+     "Couleur": "Vert"
+    },
+    "prix": 139900,
+    "dispo": false
+   },
+   {
+    "id": 43587472064648,
+    "opts": {
+     "Type de frein": "Version hydraulique",
+     "Modèle": "N1 Air ST",
+     "Couleur": "Gris"
+    },
+    "prix": 139900,
+    "dispo": false
+   },
+   {
+    "id": 68194404958344,
+    "opts": {
+     "Type de frein": "Version mécanique",
+     "Modèle": "N1 Air",
+     "Couleur": "Vert"
+    },
+    "prix": 124900,
+    "dispo": true
+   },
+   {
+    "id": 68194404925576,
+    "opts": {
+     "Type de frein": "Version mécanique",
+     "Modèle": "N1 Air",
+     "Couleur": "Gris"
+    },
+    "prix": 124900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-n1-air-g1.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-n1-air-g2.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-n1-air-g3.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-n1-air-g4.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-n1-air-g10.webp": {
+    "Couleur": "Vert"
+   }
+  }
+ }
+}

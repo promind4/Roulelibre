@@ -1,0 +1,203 @@
+{
+ "slug": "engwe-x20-x24-x26",
+ "nom": "Engwe X20 / X24 / X26",
+ "marque": "engwe",
+ "ordre": 421,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-x20-x24-x26.webp",
+ "galerie": [
+  "produits/engwe-x20-x24-x26-g1.webp",
+  "produits/engwe-x20-x24-x26-g2.webp",
+  "produits/engwe-x20-x24-x26-g3.webp",
+  "produits/engwe-x20-x24-x26-g4.webp",
+  "produits/engwe-x20-x24-x26-g5.webp",
+  "produits/engwe-x20-x24-x26-g6.webp",
+  "produits/engwe-x20-x24-x26-g7.webp",
+  "produits/engwe-x20-x24-x26-g8.webp",
+  "produits/engwe-x20-x24-x26-g9.webp",
+  "produits/engwe-x20-x24-x26-g10.webp",
+  "produits/engwe-x20-x24-x26-g11.webp",
+  "produits/engwe-x20-x24-x26-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/x26_f3963c89-ad83-4ebe-aaa8-4d028903be3e.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Gamme de vélos électriques pliants à gros pneus, roues de 20, 24 ou 26 pouces. La marque ne précise pas la puissance du moteur.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 150,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, une ou deux batteries",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "Puissance non précisée, 65 à 70 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-x26-x24-x20",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-p275-pro",
+  "engwe-p275-st"
+ ],
+ "points_forts": [
+  "Trois tailles de roues",
+  "Freins hydrauliques",
+  "Jusqu’à 150 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Modèle",
+    "valeurs": [
+     {
+      "nom": "X26 Double Batterie 29.2 Ah"
+     },
+     {
+      "nom": "X20 Batterie Simple 14.4 Ah"
+     },
+     {
+      "nom": "X24 Double Batterie 29.2 Ah"
+     },
+     {
+      "nom": "X20 Double Batterie 22.2 Ah"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-x20-x24-x26-g1.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-x20-x24-x26-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587510272136,
+    "opts": {
+     "Modèle": "X26 Double Batterie 29.2 Ah",
+     "Couleur": "Gris"
+    },
+    "prix": 199900,
+    "dispo": true
+   },
+   {
+    "id": 43587510304904,
+    "opts": {
+     "Modèle": "X26 Double Batterie 29.2 Ah",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 199900,
+    "dispo": true
+   },
+   {
+    "id": 43923687243912,
+    "opts": {
+     "Modèle": "X20 Batterie Simple 14.4 Ah",
+     "Couleur": "Gris"
+    },
+    "prix": 149900,
+    "dispo": false
+   },
+   {
+    "id": 43923687276680,
+    "opts": {
+     "Modèle": "X20 Batterie Simple 14.4 Ah",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 149900,
+    "dispo": false
+   },
+   {
+    "id": 43587510337672,
+    "opts": {
+     "Modèle": "X24 Double Batterie 29.2 Ah",
+     "Couleur": "Gris"
+    },
+    "prix": 169900,
+    "dispo": false
+   },
+   {
+    "id": 43587510370440,
+    "opts": {
+     "Modèle": "X24 Double Batterie 29.2 Ah",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 169900,
+    "dispo": false
+   },
+   {
+    "id": 43587510403208,
+    "opts": {
+     "Modèle": "X20 Double Batterie 22.2 Ah",
+     "Couleur": "Gris"
+    },
+    "prix": 164900,
+    "dispo": false
+   },
+   {
+    "id": 43587510435976,
+    "opts": {
+     "Modèle": "X20 Double Batterie 22.2 Ah",
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 164900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-x20-x24-x26-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-x20-x24-x26-g2.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-x20-x24-x26-g3.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-x20-x24-x26-g4.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-x20-x24-x26-g12.webp": {
+    "Couleur": "Gris"
+   }
+  }
+ }
+}

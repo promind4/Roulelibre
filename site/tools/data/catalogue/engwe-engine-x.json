@@ -1,0 +1,145 @@
+{
+ "slug": "engwe-engine-x",
+ "nom": "Engwe Engine X",
+ "marque": "engwe",
+ "ordre": 416,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-engine-x.webp",
+ "galerie": [
+  "produits/engwe-engine-x-g1.webp",
+  "produits/engwe-engine-x-g2.webp",
+  "produits/engwe-engine-x-g3.webp",
+  "produits/engwe-engine-x-g4.webp",
+  "produits/engwe-engine-x-g5.webp",
+  "produits/engwe-engine-x-g6.webp",
+  "produits/engwe-engine-x-g7.webp",
+  "produits/engwe-engine-x-g8.webp",
+  "produits/engwe-engine-x-g9.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/Engine_X_2_ca0f95d2-ca51-4d0a-9578-5187838f1350.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engine-x",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus et suspension intégrale, moteur de 250 W et batterie amovible 48 V 13 Ah.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 120,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 13 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engine-x",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-p20",
+  "engwe-e26"
+ ],
+ "points_forts": [
+  "Suspension intégrale",
+  "Pliant",
+  "Jusqu’à 120 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-engine-x-g1.webp"
+     },
+     {
+      "nom": "Rose Flamant",
+      "image": "produits/engwe-engine-x-g2.webp"
+     },
+     {
+      "nom": "Blanc Neige",
+      "image": "produits/engwe-engine-x-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587505717384,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587505750152,
+    "opts": {
+     "Couleur": "Rose Flamant"
+    },
+    "prix": 129900,
+    "dispo": true
+   },
+   {
+    "id": 43587505782920,
+    "opts": {
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 129900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-engine-x-g1.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-engine-x-g2.webp": {
+    "Couleur": "Rose Flamant"
+   },
+   "produits/engwe-engine-x-g3.webp": {
+    "Couleur": "Blanc Neige"
+   }
+  }
+ }
+}

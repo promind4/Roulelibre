@@ -1,0 +1,159 @@
+{
+ "slug": "engwe-p20",
+ "nom": "Engwe P20",
+ "marque": "engwe",
+ "ordre": 417,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-p20.webp",
+ "galerie": [
+  "produits/engwe-p20-g1.webp",
+  "produits/engwe-p20-g2.webp",
+  "produits/engwe-p20-g3.webp",
+  "produits/engwe-p20-g4.webp",
+  "produits/engwe-p20-g5.webp",
+  "produits/engwe-p20-g6.webp",
+  "produits/engwe-p20-g7.webp",
+  "produits/engwe-p20-g8.webp",
+  "produits/engwe-p20-g9.webp",
+  "produits/engwe-p20-g10.webp",
+  "produits/engwe-p20-g11.webp",
+  "produits/engwe-p20-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/1_a16cf5a0-ac76-4808-ad40-af7014fa66df.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-p20",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant de ville, moteur de 250 W, capteur de couple, freins hydrauliques, 18,5 kg.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 100,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "36 V, 9,6 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 42 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 18.5,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "20 × 1,95 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-p20",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-e26",
+  "engwe-n1-air"
+ ],
+ "points_forts": [
+  "18,5 kg",
+  "Pliant",
+  "Freins hydrauliques"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Vert",
+      "image": "produits/engwe-p20-g1.webp"
+     },
+     {
+      "nom": "Blanc Neige",
+      "image": "produits/engwe-p20-g2.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-p20-g3.webp"
+     },
+     {
+      "nom": "Noir-Rouge"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587504668808,
+    "opts": {
+     "Couleur": "Vert"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 43587504767112,
+    "opts": {
+     "Couleur": "Blanc Neige"
+    },
+    "prix": 99900,
+    "dispo": true
+   },
+   {
+    "id": 43587504734344,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 99900,
+    "dispo": false
+   },
+   {
+    "id": 43587504701576,
+    "opts": {
+     "Couleur": "Noir-Rouge"
+    },
+    "prix": 99900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-p20-g1.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/engwe-p20-g2.webp": {
+    "Couleur": "Blanc Neige"
+   },
+   "produits/engwe-p20-g3.webp": {
+    "Couleur": "Noir Onyx"
+   }
+  }
+ }
+}

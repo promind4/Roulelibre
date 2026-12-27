@@ -124,7 +124,8 @@ def prix_html(p, o):
                 % (eur(o['achat']), eur(o['mensuel_min'])))
     if o['achat']:
         des = '<span class="price__from">dès&nbsp;</span>' if o.get('des') else ''
-        return '<p class="decision__prix"><span class="price">%s%s</span></p>' % (des, eur(o['achat']))
+        rupture = ' <span class="decision__ou">en rupture chez le marchand</span>' if o.get('stock') == 'out-of-stock' else ''
+        return '<p class="decision__prix"><span class="price">%s%s</span>%s</p>' % (des, eur(o['achat']), rupture)
     return '<p class="decision__prix"><span class="price"><span class="price__from">dès&nbsp;</span>%s<small>/mois</small></span></p>' % eur(o['mensuel_min'])
 
 

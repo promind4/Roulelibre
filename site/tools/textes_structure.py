@@ -344,11 +344,12 @@ FIIDO = {
 ENGWE = {
     'titre': 'Engwe : la marque et ses vélos électriques',
     'h1': 'Engwe : les modèles',
-    # releve_engwe.json (fiches fr.engwe.com du 27/12/2026) : 6 vélos, 25 km/h
-    'chapo': 'Vélos électriques à gros pneus, pliants et urbains de la marque Engwe, vendus sur fr.engwe.com.',
+    # releve_engwe.json (fiches fr.engwe.com du 27/12/2026) : 24 vélos et 2 trottinettes, 25 km/h
+    'chapo': 'Vélos et trottinettes électriques de la marque Engwe, vendus sur fr.engwe.com.',
     'hero': ('produits/engwe-m20-g3.webp', 'Vélo électrique Engwe M20'),
     'univers': [('velo-ville', 'Vélos de ville', 'produits/engwe-p275-se-g1.webp'),
-                ('velo-gros-pneus', 'Vélos à gros pneus', 'produits/engwe-m20-g1.webp')],
+                ('velo-gros-pneus', 'Vélos à gros pneus', 'produits/engwe-m20-g1.webp'),
+                ('urbaine', 'Trottinettes', 'produits/engwe-y1000-g1.webp')],
     'campagne': [],
     'texte': [],
     'faq': [
@@ -356,8 +357,8 @@ ENGWE = {
          'Sur fr.engwe.com, la boutique française de la marque : livraison annoncée gratuite, expédition au troisième jour ouvré. '
          'Un retour est possible sous 30 jours, avec les frais de retour à votre charge.'),
         ('Les vélos Engwe sont-ils autorisés sur la voie publique ?',
-         'Les six modèles sont annoncés à 25 km/h. Cinq fiches indiquent un moteur de 250 W ; celle du M20 ne précise pas la puissance : '
-         'faites-la confirmer par la marque avant de rouler sur la voie publique.'),
+         'Les modèles publiés ici sont annoncés à 25 km/h. Un vélo à assistance doit aussi se limiter à 250 W : quand une fiche ne précise pas la puissance, '
+         'comme pour le M20 ou la gamme X20, X24 et X26, faites-la confirmer par la marque avant de rouler sur la voie publique.'),
     ],
 }
 

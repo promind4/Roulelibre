@@ -1,0 +1,147 @@
+{
+ "slug": "engwe-ep-2-pro",
+ "nom": "Engwe EP-2 Pro",
+ "marque": "engwe",
+ "ordre": 414,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-ep-2-pro.webp",
+ "galerie": [
+  "produits/engwe-ep-2-pro-g1.webp",
+  "produits/engwe-ep-2-pro-g2.webp",
+  "produits/engwe-ep-2-pro-g3.webp",
+  "produits/engwe-ep-2-pro-g4.webp",
+  "produits/engwe-ep-2-pro-g5.webp",
+  "produits/engwe-ep-2-pro-g6.webp",
+  "produits/engwe-ep-2-pro-g7.webp",
+  "produits/engwe-ep-2-pro-g8.webp",
+  "produits/engwe-ep-2-pro-g9.webp",
+  "produits/engwe-ep-2-pro-g10.webp",
+  "produits/engwe-ep-2-pro-g11.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/EP-2_PRO_Gray-1.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/ep-2-pro",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique pliant à gros pneus, moteur de 250 W, batterie 48 V 13 Ah et transmission à 7 vitesses.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 120,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 13 Ah",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 55 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 20 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques de 160 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/ep-2-pro",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-engine-pro-2-0",
+  "engwe-engine-x"
+ ],
+ "points_forts": [
+  "Pliant",
+  "150 kg de charge maximale",
+  "Pneus de 4 pouces"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris",
+      "image": "produits/engwe-ep-2-pro-g1.webp"
+     },
+     {
+      "nom": "Noir Onyx",
+      "image": "produits/engwe-ep-2-pro-g2.webp"
+     },
+     {
+      "nom": "Orange",
+      "image": "produits/engwe-ep-2-pro-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587502473352,
+    "opts": {
+     "Couleur": "Gris"
+    },
+    "prix": 109900,
+    "dispo": false
+   },
+   {
+    "id": 43587502440584,
+    "opts": {
+     "Couleur": "Noir Onyx"
+    },
+    "prix": 109900,
+    "dispo": false
+   },
+   {
+    "id": 43587502506120,
+    "opts": {
+     "Couleur": "Orange"
+    },
+    "prix": 109900,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/engwe-ep-2-pro-g1.webp": {
+    "Couleur": "Gris"
+   },
+   "produits/engwe-ep-2-pro-g2.webp": {
+    "Couleur": "Noir Onyx"
+   },
+   "produits/engwe-ep-2-pro-g3.webp": {
+    "Couleur": "Orange"
+   }
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "slug": "engwe-e26",
+ "nom": "Engwe E26",
+ "marque": "engwe",
+ "ordre": 418,
+ "publie": true,
+ "categorie": "velo",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/engwe-e26.webp",
+ "galerie": [
+  "produits/engwe-e26-g1.webp",
+  "produits/engwe-e26-g2.webp",
+  "produits/engwe-e26-g3.webp",
+  "produits/engwe-e26-g4.webp",
+  "produits/engwe-e26-g5.webp",
+  "produits/engwe-e26-g6.webp",
+  "produits/engwe-e26-g7.webp",
+  "produits/engwe-e26-g8.webp",
+  "produits/engwe-e26-g9.webp",
+  "produits/engwe-e26-g10.webp",
+  "produits/engwe-e26-g11.webp",
+  "produits/engwe-e26-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/E26_f4f1554e-0de3-4e65-a871-14be6efbfa45.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1672,
+ "url_marchand": "https://fr.engwe.com/products/engwe-e26",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Vélo électrique à pneus de 26 × 4 pouces et suspension intégrale, moteur de 250 W et batterie amovible 48 V 16 Ah.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 140,
+   "unite": "km",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 16 Ah, amovible",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W, 70 Nm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Larges, 26 × 4,0 pouces",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques hydrauliques de 180 mm",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Intégrale",
+   "unite": "",
+   "source_url": "https://fr.engwe.com/products/engwe-e26",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "engwe-n1-air",
+  "engwe-n1-pro"
+ ],
+ "points_forts": [
+  "Roues de 26 pouces à gros pneus",
+  "Cadre haut ou cadre bas",
+  "Jusqu’à 140 km d’autonomie annoncée"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Modèle",
+    "valeurs": [
+     {
+      "nom": "Cadre Haut"
+     },
+     {
+      "nom": "Cadre Bas"
+     }
+    ]
+   },
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Gris Galaxy",
+      "image": "produits/engwe-e26-g1.webp"
+     },
+     {
+      "nom": "Jaune Bumlebee",
+      "image": "produits/engwe-e26-g2.webp"
+     },
+     {
+      "nom": "Bleu ciel",
+      "image": "produits/engwe-e26-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 43587495952520,
+    "opts": {
+     "Modèle": "Cadre Haut",
+     "Couleur": "Gris Galaxy"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 43587495985288,
+    "opts": {
+     "Modèle": "Cadre Haut",
+     "Couleur": "Jaune Bumlebee"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 43587495919752,
+    "opts": {
+     "Modèle": "Cadre Haut",
+     "Couleur": "Bleu ciel"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 43587496050824,
+    "opts": {
+     "Modèle": "Cadre Bas",
+     "Couleur": "Gris Galaxy"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 43587496083592,
+    "opts": {
+     "Modèle": "Cadre Bas",
+     "Couleur": "Jaune Bumlebee"
+    },
+    "prix": 149900,
+    "dispo": true
+   },
+   {
+    "id": 43587496018056,
+    "opts": {
+     "Modèle": "Cadre Bas",
+     "Couleur": "Bleu ciel"
+    },
+    "prix": 149900,
+    "dispo": true
+   }
+  ],
+  "images": {
+   "produits/engwe-e26-g1.webp": {
+    "Couleur": "Gris Galaxy"
+   },
+   "produits/engwe-e26-g2.webp": {
+    "Couleur": "Jaune Bumlebee"
+   },
+   "produits/engwe-e26-g3.webp": {
+    "Couleur": "Bleu ciel"
+   },
+   "produits/engwe-e26-g7.webp": {
+    "Couleur": "Gris Galaxy"
+   },
+   "produits/engwe-e26-g9.webp": {
+    "Couleur": "Jaune Bumlebee"
+   },
+   "produits/engwe-e26-g4.webp": {
+    "Couleur": "Bleu ciel"
+   }
+  }
+ }
+}
