@@ -1,0 +1,153 @@
+{
+ "slug": "iscooter-t4",
+ "nom": "iScooter T4",
+ "marque": "iscooter",
+ "ordre": 501,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-t4.webp",
+ "galerie": [
+  "produits/iscooter-t4-g1.webp",
+  "produits/iscooter-t4-g2.webp",
+  "produits/iscooter-t4-g3.webp",
+  "produits/iscooter-t4-g4.webp",
+  "produits/iscooter-t4-g5.webp",
+  "produits/iscooter-t4-g6.webp",
+  "produits/iscooter-t4-g7.webp",
+  "produits/iscooter-t4-g8.webp",
+  "produits/iscooter-t4-g9.webp",
+  "produits/iscooter-t4-g10.webp",
+  "produits/iscooter-t4-g11.webp",
+  "produits/iscooter-t4-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/t4_zhu-1.jpg",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique tout-terrain bridée à 20 km/h, moteur de 500 W, batterie 48 V 12,5 Ah, pneus de 10 pouces et double suspension.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 20,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 70,
+   "unite": "km",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27",
+   "note": "annonce : 60 à 70 km"
+  },
+  "batterie": {
+   "valeur": "48 V, 12,5 Ah (600 Wh)",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "500 W, 1 000 W en pointe",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Tubeless tout-terrain, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques mécaniques et frein électronique",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Avant et arrière",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IPX4",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "age_min": {
+   "valeur": 14,
+   "unite": "ans",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-v5-pro",
+  "iscooter-ix7-pro"
+ ],
+ "points_forts": [
+  "Suspension avant et arrière",
+  "Jusqu’à 70 km d’autonomie annoncée",
+  "Pneus tout-terrain de 10 pouces"
+ ],
+ "usage": "tout-terrain",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "T4"
+     },
+     {
+      "nom": "Ensemble premium"
+     },
+     {
+      "nom": "Lot de 2"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 59541502918920,
+    "opts": {
+     "Version": "T4"
+    },
+    "prix": 42999,
+    "dispo": true
+   },
+   {
+    "id": 59541502951688,
+    "opts": {
+     "Version": "Ensemble premium"
+    },
+    "prix": 50899,
+    "dispo": true
+   },
+   {
+    "id": 59541502984456,
+    "opts": {
+     "Version": "Lot de 2"
+    },
+    "prix": 81899,
+    "dispo": true
+   }
+  ]
+ }
+}

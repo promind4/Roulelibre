@@ -22,8 +22,9 @@ ATTENDU = {
     'marques/elekwheels.html': [p for p in P if p['marque'] == 'elekwheels'],
     'marques/fiido.html': [p for p in P if p['marque'] == 'fiido'],
     'marques/engwe.html': [p for p in P if p['marque'] == 'engwe'],
+    'marques/iscooter.html': [p for p in P if p['marque'] == 'iscooter'],
 }
-FILTRES = [c for c in ATTENDU if c not in ('marques/isinwheel.html', 'marques/elekwheels.html', 'marques/fiido.html', 'marques/engwe.html', 'catalogue.html')]
+FILTRES = [c for c in ATTENDU if c not in ('marques/isinwheel.html', 'marques/elekwheels.html', 'marques/fiido.html', 'marques/engwe.html', 'marques/iscooter.html', 'catalogue.html')]
 _CACHE = {}
 
 
@@ -212,7 +213,7 @@ def test_filtres_de_la_page_isinwheel():
 def test_voir_aussi():
     d = _gen()
     for chemin in ATTENDU:
-        if chemin not in ('velos-electriques/index.html', 'marques/elekwheels.html', 'marques/fiido.html', 'marques/engwe.html'):      # pas encore de guide vélo
+        if chemin not in ('velos-electriques/index.html', 'marques/elekwheels.html', 'marques/fiido.html', 'marques/engwe.html', 'marques/iscooter.html'):      # pas encore de guide vélo
             assert 'href="/conseils/trottinette-electrique-assurance-reglementation"' in _main(d, chemin)[1], chemin
     m = _main(d, 'scooters-electriques/index.html')[1]
     assert 'href="/conseils/scooter-electrique-pliable-45-km-h"' in m
@@ -260,7 +261,7 @@ def test_regles_des_criteres_sur_les_fiches():
     par = {c: {p['slug'] for p in P if f(p)} for c, _, f, _ in categories.CRITERES}
     assert 'agaru-smart' not in par['trottinettes/freins-disque.html']         # disque à l'arrière seulement
     assert par['trottinettes/avec-siege.html'] == {'isinwheel-h7pro', 'e-scooter-360'}
-    assert {'isinwheel-gt2-pro', 'isinwheel-gt4', 'isinwheel-gt4s'} == par['trottinettes/pneus-tubeless.html']
+    assert {'isinwheel-gt2-pro', 'isinwheel-gt4', 'isinwheel-gt4s', 'iscooter-t4', 'iscooter-v5-pro'} == par['trottinettes/pneus-tubeless.html']
     assert 'isinwheel-gt2' not in par['trottinettes/pliables.html'] and 'isinwheel-s9' in par['trottinettes/pliables.html']
     assert par['trottinettes/45-kmh.html'] and all(
         next(p for p in P if p['slug'] == s)['specs']['vitesse_max']['valeur'] >= 45 for s in par['trottinettes/45-kmh.html'])

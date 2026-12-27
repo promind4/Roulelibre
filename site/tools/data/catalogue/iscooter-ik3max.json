@@ -1,0 +1,202 @@
+{
+ "slug": "iscooter-ik3max",
+ "nom": "iScooter iK3Max",
+ "marque": "iscooter",
+ "ordre": 506,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-ik3max.webp",
+ "galerie": [
+  "produits/iscooter-ik3max-g1.webp",
+  "produits/iscooter-ik3max-g2.webp",
+  "produits/iscooter-ik3max-g3.webp",
+  "produits/iscooter-ik3max-g4.webp",
+  "produits/iscooter-ik3max-g5.webp",
+  "produits/iscooter-ik3max-g6.webp",
+  "produits/iscooter-ik3max-g7.webp",
+  "produits/iscooter-ik3max-g8.webp",
+  "produits/iscooter-ik3max-g9.webp",
+  "produits/iscooter-ik3max-g10.webp",
+  "produits/iscooter-ik3max-g11.webp",
+  "produits/iscooter-ik3max-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/ik3max_black_2.jpg",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant à partir de 8 ans, moteur de 150 W, trois vitesses jusqu’à 19 km/h, 7,8 kg. Modèle pour enfant, à utiliser sur terrain privé : la voie publique est interdite aux moins de 14 ans.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 19,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 10,
+   "unite": "km",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "21,6 V, 4,5 Ah",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "150 W, 200 W en pointe",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 7.8,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 70,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "age_min": {
+   "valeur": 8,
+   "unite": "ans",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Pleins, 6,5 pouces",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-k6",
+  "iscooter-ik5"
+ ],
+ "points_forts": [
+  "Trois vitesses : 8, 13 et 19 km/h",
+  "7,8 kg",
+  "Frein électronique et frein au pied"
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Noir",
+      "image": "produits/iscooter-ik3max-g1.webp"
+     },
+     {
+      "nom": "Orange",
+      "image": "produits/iscooter-ik3max-g4.webp"
+     }
+    ]
+   },
+   {
+    "nom": "Paquet",
+    "valeurs": [
+     {
+      "nom": "Seule"
+     },
+     {
+      "nom": "Avec casque et protections"
+     },
+     {
+      "nom": "Lot de 2"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 58815379964168,
+    "opts": {
+     "Couleur": "Noir",
+     "Paquet": "Seule"
+    },
+    "prix": 15999,
+    "dispo": true
+   },
+   {
+    "id": 59893519450376,
+    "opts": {
+     "Couleur": "Noir",
+     "Paquet": "Avec casque et protections"
+    },
+    "prix": 18999,
+    "dispo": true
+   },
+   {
+    "id": 59893519483144,
+    "opts": {
+     "Couleur": "Noir",
+     "Paquet": "Lot de 2"
+    },
+    "prix": 28999,
+    "dispo": true
+   },
+   {
+    "id": 58815379996936,
+    "opts": {
+     "Couleur": "Orange",
+     "Paquet": "Seule"
+    },
+    "prix": 15999,
+    "dispo": false
+   },
+   {
+    "id": 59893519515912,
+    "opts": {
+     "Couleur": "Orange",
+     "Paquet": "Avec casque et protections"
+    },
+    "prix": 18999,
+    "dispo": false
+   },
+   {
+    "id": 59893519548680,
+    "opts": {
+     "Couleur": "Orange",
+     "Paquet": "Lot de 2"
+    },
+    "prix": 28999,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/iscooter-ik3max-g1.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/iscooter-ik3max-g2.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/iscooter-ik3max-g3.webp": {
+    "Couleur": "Noir"
+   },
+   "produits/iscooter-ik3max-g4.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/iscooter-ik3max-g5.webp": {
+    "Couleur": "Orange"
+   },
+   "produits/iscooter-ik3max-g6.webp": {
+    "Couleur": "Orange"
+   }
+  }
+ }
+}

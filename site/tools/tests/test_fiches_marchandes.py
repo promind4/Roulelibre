@@ -52,15 +52,15 @@ def test_caracteristiques_en_pictogrammes():
 
 def test_encadre_du_marchand_source_et_garantie_du_modele():
     for mq, site in (('isinwheel', 'https://www.isinwheel.fr/'), ('elekwheels', 'https://elekwheels.com/fr/'),
-                     ('fiido', 'https://fr.fiido.com/'), ('engwe', 'https://fr.engwe.com/')):
+                     ('fiido', 'https://fr.fiido.com/'), ('engwe', 'https://fr.engwe.com/'), ('iscooter', 'https://www.iscooterglobal.eu/fr')):
         service = marques()[mq]['service']
         assert len(service) == 4 and all(s['source_url'].startswith(site) and s['verifie_le'] and s['citation'] for s in service), mq
     for p in P:
         _, m = _main(p)
-        if p['marque'] not in ('isinwheel', 'elekwheels', 'fiido', 'engwe'):
+        if p['marque'] not in ('isinwheel', 'elekwheels', 'fiido', 'engwe', 'iscooter'):
             assert 'fiche__service' not in m, p['slug']
             continue
-        assert 'class="fiche__service"' in m and 'Livraison gratuite' in m
+        assert 'class="fiche__service"' in m and ('Frais de port selon le modèle' if p['marque'] == 'iscooter' else 'Livraison gratuite') in m
         boite = m.split('fiche__service', 1)[1].split('</ul>', 1)[0]
         assert boite.count('<li>') == 4 and 'Garantie' not in boite, p['slug']   # lot I : 4 mentions fixes, 2 × 2
 
@@ -102,7 +102,7 @@ def test_videos_de_la_fiche_et_de_la_page_videos():
     for p in P:
         v = releve_marchand(p['marque'])['modeles'].get(p['slug'], {}).get('videos', [])
         _, m = _main(p)
-        if p['marque'] in ('isinwheel', 'elekwheels', 'fiido', 'engwe'):
+        if p['marque'] in ('isinwheel', 'elekwheels', 'fiido', 'engwe', 'iscooter'):
             assert ('data-videos="%s"' % p['slug'] in m) == bool(v), p['slug']
         assert ('data-videos="%s"' % p['slug'] in page) == bool(v), p['slug']
         for x in v:
@@ -115,7 +115,7 @@ def test_prix_du_releve_pour_les_modeles_hors_flux():
     for p in P:
         o = offre(p)
         assert o and (o['achat'] or o['mensuel_min']), p['slug']
-        if o.get('url') is None and p['marque'] in ('isinwheel', 'elekwheels', 'fiido', 'engwe'):
+        if o.get('url') is None and p['marque'] in ('isinwheel', 'elekwheels', 'fiido', 'engwe', 'iscooter'):
             assert o['achat'] == releve_marchand(p['marque'])['modeles'][p['slug']]['prix'], p['slug']
 
 

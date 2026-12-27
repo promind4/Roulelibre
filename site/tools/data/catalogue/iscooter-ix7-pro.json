@@ -1,0 +1,84 @@
+{
+ "slug": "iscooter-ix7-pro",
+ "nom": "iScooter iX7 Pro",
+ "marque": "iscooter",
+ "ordre": 502,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-ix7-pro.webp",
+ "galerie": [
+  "produits/iscooter-ix7-pro-g1.webp",
+  "produits/iscooter-ix7-pro-g2.webp",
+  "produits/iscooter-ix7-pro-g3.webp",
+  "produits/iscooter-ix7-pro-g4.webp",
+  "produits/iscooter-ix7-pro-g5.webp",
+  "produits/iscooter-ix7-pro-g6.webp",
+  "produits/iscooter-ix7-pro-g7.webp",
+  "produits/iscooter-ix7-pro-g8.webp",
+  "produits/iscooter-ix7-pro-g9.webp",
+  "produits/iscooter-ix7-pro-g10.webp",
+  "produits/iscooter-ix7-pro-g11.webp",
+  "produits/iscooter-ix7-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/ix7pro-app-head-bag.png",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1200,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique à deux moteurs, limitée à 25 km/h, batterie 48 V 15 Ah. Son homologation annoncée est espagnole : elle ne vaut pas homologation française.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 25,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 60,
+   "unite": "km",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  },
+  "batterie": {
+   "valeur": "48 V, 15 Ah",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "2 000 W annoncés, double moteur",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-t4",
+  "iscooter-v5-pro"
+ ],
+ "points_forts": [
+  "Double moteur, 2 000 W annoncés",
+  "Jusqu’à 60 km d’autonomie annoncée",
+  "Protection IP54"
+ ],
+ "usage": "tout-terrain"
+}

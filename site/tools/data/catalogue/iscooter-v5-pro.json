@@ -1,0 +1,170 @@
+{
+ "slug": "iscooter-v5-pro",
+ "nom": "iScooter V5 Pro",
+ "marque": "iscooter",
+ "ordre": 503,
+ "publie": true,
+ "categorie": "trottinette",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-v5-pro.webp",
+ "galerie": [
+  "produits/iscooter-v5-pro-g1.webp",
+  "produits/iscooter-v5-pro-g2.webp",
+  "produits/iscooter-v5-pro-g3.webp",
+  "produits/iscooter-v5-pro-g4.webp",
+  "produits/iscooter-v5-pro-g5.webp",
+  "produits/iscooter-v5-pro-g6.webp",
+  "produits/iscooter-v5-pro-g7.webp",
+  "produits/iscooter-v5-pro-g8.webp",
+  "produits/iscooter-v5-pro-g9.webp",
+  "produits/iscooter-v5-pro-g10.webp",
+  "produits/iscooter-v5-pro-g11.webp",
+  "produits/iscooter-v5-pro-g12.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/v5pro-nordic-20-speed.jpg",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique bridée à 20 km/h, moteur de 500 W, batterie 48 V 12,5 Ah, pneus tubeless de 10 pouces et double suspension.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 20,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 70,
+   "unite": "km",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27",
+   "note": "annonce : 60 à 70 km"
+  },
+  "batterie": {
+   "valeur": "48 V, 12,5 Ah",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "500 W, 1 000 W en pointe",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 150,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Tubeless, 10 pouces",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "freins": {
+   "valeur": "Disques avant et arrière",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Double suspension",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IPX4",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "age_min": {
+   "valeur": 14,
+   "unite": "ans",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-t4",
+  "iscooter-ix7-pro"
+ ],
+ "points_forts": [
+  "Jusqu’à 70 km d’autonomie annoncée",
+  "150 kg de charge maximale",
+  "Double suspension"
+ ],
+ "usage": "urbaine",
+ "variantes": {
+  "options": [
+   {
+    "nom": "Version",
+    "valeurs": [
+     {
+      "nom": "Seule"
+     },
+     {
+      "nom": "Avec antivol"
+     },
+     {
+      "nom": "Avec antivol et casque"
+     },
+     {
+      "nom": "Lot de 2"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 58078001496328,
+    "opts": {
+     "Version": "Seule"
+    },
+    "prix": 59999,
+    "dispo": true
+   },
+   {
+    "id": 58078001529096,
+    "opts": {
+     "Version": "Avec antivol"
+    },
+    "prix": 60999,
+    "dispo": true
+   },
+   {
+    "id": 58078001561864,
+    "opts": {
+     "Version": "Avec antivol et casque"
+    },
+    "prix": 64999,
+    "dispo": true
+   },
+   {
+    "id": 58078001594632,
+    "opts": {
+     "Version": "Lot de 2"
+    },
+    "prix": 113999,
+    "dispo": true
+   }
+  ]
+ }
+}

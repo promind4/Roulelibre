@@ -1,0 +1,213 @@
+{
+ "vu_le": "2026-12-27",
+ "source": "Fiches de iscooterglobal.eu/fr, relevé du 27/12/2026 dans le navigateur. Prix : /fr/products/<fiche>.js (« dès » si plusieurs prix). Note et nombre : pastille Judge.me de la fiche. Extraits : avis avec photo écrits sur ce modèle ; écartés : un avis du T4 qui nomme une autre marque et celui de l’iK5 qui décrit un coloris que la fiche ne vend pas.",
+ "mention_avis": "seuls les avis écrits sur ce modèle sont repris",
+ "modeles": {
+  "iscooter-t4": {
+   "prix": 42999,
+   "prix_max": 81899,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/t4-e-scooter",
+   "nb_avis": 25,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "W.meinel",
+     "note": 5,
+     "date": "2025-01-01",
+     "titre": "E-Scooter T4",
+     "texte": "Hello everyone, I was initially skeptical, but once I had the e-scooter at home and could inspect it, I was convinced I'd made the right decision. After the first ride, it was clear: everything was perfect. I'd also like to thank you for the fast delivery and the helpful service when I had questions. I wish the team continued success. Regards, Willy Meinel",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1795762771__screenshot_2026-07-23_104442_118__original.png?quality=80&width=1024",
+      "https://review-images.judgeme.com/iscooter-eu/1795762773__screenshot_2026-07-23_104451_288__original.png?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Günter K.",
+     "note": 5,
+     "date": "2024-10-13",
+     "titre": "T4 Fortune Hunter",
+     "texte": "Top scooter, excellent performance and user-friendly. Robust and stable construction, including the suspension. (Designed for 150 kg) Desirable feature: adjustable suspension for riders of average weight (70-90 kg)",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1795762832__v04__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    },
+    {
+     "auteur": "Georgie A.",
+     "note": 5,
+     "date": "2023-11-13",
+     "titre": "E-scooter with road approval.",
+     "texte": "1. Excellent delivery time; it arrived in about 3 days. 2. Easy to assemble, especially the steering wheel. 3. Thanks to the included insurance, I got the license plate quickly. 4. Drives well 👍",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1795763001__v02__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
+   "videos": [
+    {
+     "id": "Sq6pxxGto0g",
+     "titre": "iScooter T4 Offroad E-Scooter Mit Straßenzulassung",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    }
+   ],
+   "note": 4.96
+  },
+  "iscooter-ix7-pro": {
+   "prix": 64999,
+   "prix_max": 64999,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/iscooter-patinete-electrico-ix7pro-certificado-vmp-para-espana",
+   "nb_avis": 45,
+   "repartition": [],
+   "avis": [
+    {
+     "auteur": "Diego A.",
+     "note": 5,
+     "date": "2026-07-25",
+     "titre": "Una auténtica BESTIA!!!",
+     "texte": "El iX-Pro 7 de iScooter juega en otra liga. Desde el primer uso notas la calidad de sus materiales y una estructura ultra resistente y sólida que transmite seguridad total. Olvídate de holguras: es robusto, está impecablemente construido y tiene una potencia brutal para acelerar y subir cuestas sin despeinarse. ​Si buscas un patinete serio, estable, duradero y con un rendimiento impresionante, el iX-Pro 7 vale cada céntimo. ¡Recomendado al 100%! 🚀",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1784971893__b15534ad-89db-4635-a262-90ca54187595-1_a__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonymous",
+     "note": 5,
+     "date": "2026-10-12",
+     "titre": "very good",
+     "texte": "very good quality",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1791834380__1791834373757-img-20260929-wa0005__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Andres S.",
+     "note": 5,
+     "date": "2026-08-09",
+     "titre": "Excellent scooter very strong and",
+     "texte": "Excellent scooter very strong and fas",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1786284566__1786284560320-img_7406__original.jpeg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Anonymous",
+     "note": 5,
+     "date": "2026-07-23",
+     "titre": "Excelente",
+     "texte": "Excelente",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1784843318__1784843304952-img_20260715_212533716__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": true
+    },
+    {
+     "auteur": "Roman M.",
+     "note": 5,
+     "date": "2026-04-03",
+     "titre": "",
+     "texte": "Compré este patinete eléctrico para ir al trabajo y ha resultado ser una elección muy acertada. Funciona de maravilla y es perfecto para trayectos cortos. Además, está certificado, lo que me da mucha tranquilidad. Si buscas un patinete práctico para el día a día, este es sin duda el ideal.",
+     "photos": [
+      "https://review-images.judgeme.com/iscooter-eu/1776318834__1776318825699-ix7pro1__original.jpg?quality=80&width=1024",
+      "https://review-images.judgeme.com/iscooter-eu/1776318853__1776318848548-ix7pro2__original.jpg?quality=80&width=1024"
+     ],
+     "verifie": false
+    }
+   ],
+   "videos": [],
+   "note": 5.0
+  },
+  "iscooter-v5-pro": {
+   "prix": 59999,
+   "prix_max": 113999,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/iscooter-v5-pro-1000w-electric-scooter-nordic",
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "DS7UoFYMmf8",
+     "titre": "iScooter V5 Pro Electric Scooter | Versatile All-terrain with Nordic 20 km/h Legal Speed Limit",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "iscooter-ik5": {
+   "prix": 18999,
+   "prix_max": 19999,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "Ks9S-oob6I4",
+     "titre": "iScooter iK5｜Kids Electric Scooter Foldable & Front Spring Suspension 🆕",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "43swtONGIEg",
+     "titre": "How to Assemble iK5 Foldable Kids E-Scooter | iScooter iK5 Unboxing",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  },
+  "iscooter-k6": {
+   "prix": 16999,
+   "prix_max": 17999,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": []
+  },
+  "iscooter-ik3max": {
+   "prix": 15999,
+   "prix_max": 28999,
+   "disponible": true,
+   "url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik3max-200w-electric-scooter-for-kids",
+   "nb_avis": 0,
+   "repartition": [],
+   "avis": [],
+   "videos": [
+    {
+     "id": "cgdkV5XcHV4",
+     "titre": "iScooter iK3Max Electric Scooter for Kids | Lightweight & Safe Kids E-Scooter Colorful Lights",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    },
+    {
+     "id": "qzZyy7L6lUw",
+     "titre": "How to Assemble iK3Max Kids Electric Scooter | iScooter iK3Max Unboxing Video",
+     "langue": "",
+     "chaine": "iScooter",
+     "officielle": true,
+     "short": false
+    }
+   ]
+  }
+ }
+}

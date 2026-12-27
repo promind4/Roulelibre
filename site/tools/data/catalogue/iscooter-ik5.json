@@ -1,0 +1,139 @@
+{
+ "slug": "iscooter-ik5",
+ "nom": "iScooter iK5 Kids",
+ "marque": "iscooter",
+ "ordre": 504,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-ik5.webp",
+ "galerie": [
+  "produits/iscooter-ik5-g1.webp",
+  "produits/iscooter-ik5-g2.webp",
+  "produits/iscooter-ik5-g3.webp",
+  "produits/iscooter-ik5-g4.webp",
+  "produits/iscooter-ik5-g5.webp",
+  "produits/iscooter-ik5-g6.webp",
+  "produits/iscooter-ik5-g7.webp",
+  "produits/iscooter-ik5-g8.webp",
+  "produits/iscooter-ik5-g9.webp",
+  "produits/iscooter-ik5-g10.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/IK5blue.jpg",
+ "image_marchand_l": 1000,
+ "image_marchand_h": 1000,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant, moteur de 250 W, trois vitesses jusqu’à 20 km/h et pneus pleins de 7 pouces. Modèle pour enfant, à utiliser sur terrain privé : la voie publique est interdite aux moins de 14 ans.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 20,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "250 W",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 80,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Pleins, 7 pouces",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "suspensions": {
+   "valeur": "Avant à ressorts",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/iscooter-ik5-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-k6",
+  "iscooter-ik3max"
+ ],
+ "points_forts": [
+  "Trois vitesses : 10, 16 et 20 km/h",
+  "Suspension à ressorts à l’avant",
+  "Guidon réglable en hauteur"
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Bleu-Orange",
+      "image": "produits/iscooter-ik5-g1.webp"
+     },
+     {
+      "nom": "Vert",
+      "image": "produits/iscooter-ik5-g2.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/iscooter-ik5-g3.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 59266779873544,
+    "opts": {
+     "Couleur": "Bleu-Orange"
+    },
+    "prix": 18999,
+    "dispo": true
+   },
+   {
+    "id": 59266779906312,
+    "opts": {
+     "Couleur": "Vert"
+    },
+    "prix": 18999,
+    "dispo": false
+   },
+   {
+    "id": 59266779840776,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 19999,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/iscooter-ik5-g1.webp": {
+    "Couleur": "Bleu-Orange"
+   },
+   "produits/iscooter-ik5-g2.webp": {
+    "Couleur": "Vert"
+   },
+   "produits/iscooter-ik5-g3.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
+}

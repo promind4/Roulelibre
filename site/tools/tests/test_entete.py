@@ -91,7 +91,7 @@ def test_sous_menu_catalogue_et_lien_isinwheel():
     assert '#modeles' not in h and 'data-sub>Gamme Augment</button>' in h and 'data-sub>Marques</button>' in h
     mq = re.search(r'<ul class="nav__sub" id="sm-marques">(.*?)</ul>', h).group(1)
     assert re.findall(r'<a href="([^"]+)">([^<]+)</a>', mq) == [
-        ('/marques/isinwheel', 'isinwheel'), ('/marques/elekwheels', 'Elekwheels'), ('/marques/fiido', 'Fiido'), ('/marques/engwe', 'Engwe')]
+        ('/marques/isinwheel', 'isinwheel'), ('/marques/elekwheels', 'Elekwheels'), ('/marques/fiido', 'Fiido'), ('/marques/engwe', 'Engwe'), ('/marques/iscooter', 'iScooter')]
     assert entete.rubrique('velos-electriques/fiido-c11.html') == 'fiido'
 
 def test_pages_ont_l_entete_commun():

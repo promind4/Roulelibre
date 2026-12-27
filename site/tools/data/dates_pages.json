@@ -16,7 +16,7 @@
   "maj": "2026-12-21"
  },
  "catalogue.html": {
-  "contenu": "fe8082ad4ade22e8d45bb9dff551e55f66e286e6",
+  "contenu": "9c08f489ed9636bd4d3cd6aad34819bc8d3ce05d",
   "maj": "2026-12-27"
  },
  "circular-210-super.html": {
@@ -28,8 +28,8 @@
   "maj": "2026-12-18"
  },
  "comparatif-trottinettes.html": {
-  "contenu": "f618d5858568d9927c2cb41444b836e4c0deec86",
-  "maj": "2026-12-18"
+  "contenu": "3a5721f111a2ddb4e1eb3ba92de54d887c5de0c8",
+  "maj": "2026-12-27"
  },
  "comparatif-velos.html": {
   "contenu": "3c2d2ca9e6f74b0a495b34201122f5574ff6a120",
@@ -52,47 +52,59 @@
   "maj": "2026-12-21"
  },
  "enfants/des-6-ans.html": {
-  "contenu": "dee73c89e7423a3790bbe39b41df39da5475d5f3",
-  "maj": "2026-12-21"
+  "contenu": "215d75e6ec4aaa1a78e150b63179431d27ed9beb",
+  "maj": "2026-12-27"
  },
  "enfants/index.html": {
-  "contenu": "334626b9e694ece10a01fff9c6b21dfed771aa94",
-  "maj": "2026-12-21"
+  "contenu": "6239252d1a449f4e75690014af6eb022e4e160aa",
+  "maj": "2026-12-27"
+ },
+ "enfants/iscooter-ik3max.html": {
+  "contenu": "1478f4a96c3798289aa9c826cc82c13ce48c4361",
+  "maj": "2026-12-27"
+ },
+ "enfants/iscooter-ik5.html": {
+  "contenu": "f5e01c26afb4b8e418617d802ed11e81783548ff",
+  "maj": "2026-12-27"
+ },
+ "enfants/iscooter-k6.html": {
+  "contenu": "932f45a92497eba14bdf6dcccad2d420cd7f3d21",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-a12.html": {
-  "contenu": "dfe6663ca4ac775cc18eaf8643027e48454bf7fb",
-  "maj": "2026-12-21"
+  "contenu": "ca9f93ecca0d0c649f167599c133b99a5c6a424d",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-a14.html": {
-  "contenu": "f1875c72aae59220d5b066bd18ea4a4524127769",
-  "maj": "2026-12-21"
+  "contenu": "d8b3cd9f836dbf28ffb29f8b94c40f4c2e3fd22c",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-k6.html": {
-  "contenu": "654a4a33113282873f54f7071fe26aa894cc85ae",
-  "maj": "2026-12-21"
+  "contenu": "694dd7d84871e154cbe865a015d525e5814ace37",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-mini.html": {
-  "contenu": "da8125d225c2699eec66326ab2a957162566d052",
-  "maj": "2026-12-21"
+  "contenu": "5f5771b331b319516c77f132dc5cf77293683363",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-minispider.html": {
-  "contenu": "f364bf353320a58707234729f0844eee9db3e1fd",
-  "maj": "2026-12-21"
+  "contenu": "494837162a0d5dc19cfee239631dd969ea20273d",
+  "maj": "2026-12-27"
  },
  "enfants/isinwheel-s7.html": {
-  "contenu": "0e2b967fcaed7df416a649487694e165f03f1a17",
-  "maj": "2026-12-21"
+  "contenu": "64e2808185a9d587f07e7cfbc9dda0cc10d811d0",
+  "maj": "2026-12-27"
  },
  "enfants/motos-electriques.html": {
   "contenu": "56b956dee216d38fe2305db81155830a024e721f",
   "maj": "2026-12-21"
  },
  "enfants/trottinettes.html": {
-  "contenu": "6fea47e4b8d919f7481f0b6d3bcac3d0272db609",
-  "maj": "2026-12-21"
+  "contenu": "8a0ac249f70045d4c770684478e8c7711a970dfd",
+  "maj": "2026-12-27"
  },
  "index.html": {
-  "contenu": "346a7b2c420cd4bf208884ceadfdb90542e71983",
+  "contenu": "24d1eae6e3efa71079aa13c54bc3f0cdb37f0199",
   "maj": "2026-12-27"
  },
  "isinwheel-gt2.html": {
@@ -123,6 +135,10 @@
   "contenu": "34c48599c82a5c7b07c8331bbeedc8b12923cdd6",
   "maj": "2026-12-27"
  },
+ "marques/iscooter.html": {
+  "contenu": "50666d2dbb9f71b130c34fcb7c25c729727b0747",
+  "maj": "2026-12-27"
+ },
  "marques/isinwheel.html": {
   "contenu": "971f12f6392825c644fc5f4d9bdb64630ccdb1e9",
   "maj": "2026-12-21"
@@ -140,12 +156,12 @@
   "maj": "2026-12-21"
  },
  "scooters-electriques/isinwheel-h7pro.html": {
-  "contenu": "288f6bd083f2413efa5b8be2fee1d9a04947e492",
-  "maj": "2026-12-21"
+  "contenu": "0278ed6e697f7ad778d3b9df4a2caef925ea06de",
+  "maj": "2026-12-27"
  },
  "trottinettes/25-kmh.html": {
-  "contenu": "a5f02318a9ae135fa4b6d0472723af4b1b7f2ebd",
-  "maj": "2026-12-21"
+  "contenu": "b0e7cbe758cbc009384ef2d4313ec4b040ebac01",
+  "maj": "2026-12-27"
  },
  "trottinettes/45-kmh.html": {
   "contenu": "4675043c1500e1ff9d6ffa84fa8b6158f4243ae3",
@@ -164,20 +180,20 @@
   "maj": "2026-12-21"
  },
  "trottinettes/agaru-ultra.html": {
-  "contenu": "67b577c7398a30c9cc82c90f2e19ad05fb76f607",
-  "maj": "2026-12-21"
+  "contenu": "351e8d17046c41c8de8d1c828a88df6626cdcef0",
+  "maj": "2026-12-27"
  },
  "trottinettes/avec-siege.html": {
   "contenu": "1a0f357175801bd6ea580a20c26daf3ece6034e1",
   "maj": "2026-12-21"
  },
  "trottinettes/charge-120-kg.html": {
-  "contenu": "35fe9bda1035cd584d5e3261150cdb8f4ee5fde4",
-  "maj": "2026-12-21"
+  "contenu": "68fad36fc0aa061c8bf795faf6851bde4ff2b3d4",
+  "maj": "2026-12-27"
  },
  "trottinettes/charge-150-kg.html": {
-  "contenu": "14c6fe3de1ce94ceefa3aecfa70d803927d5d401",
-  "maj": "2026-12-21"
+  "contenu": "6a8b9a1697c7897b9b7fd44c300353a71f72d57c",
+  "maj": "2026-12-27"
  },
  "trottinettes/circular-210-super.html": {
   "contenu": "2feff31f0b64ae22765209859dfa7ee09aaf5637",
@@ -188,36 +204,48 @@
   "maj": "2026-12-21"
  },
  "trottinettes/double-suspension.html": {
-  "contenu": "778d732a15f8573c10a1c847a9315404713f8db4",
-  "maj": "2026-12-21"
+  "contenu": "f19983ff26b3084d7ab5ff5a47715d6097aafae4",
+  "maj": "2026-12-27"
  },
  "trottinettes/etanches.html": {
-  "contenu": "d249ce3af18ec42cb6ed77718ce6d10e815368db",
-  "maj": "2026-12-21"
+  "contenu": "94f8655f257012f296ab1f1c8fabc54c3ef80c13",
+  "maj": "2026-12-27"
  },
  "trottinettes/freins-disque.html": {
-  "contenu": "5c97f850994b3254f96c892686bd375b3e19ce84",
-  "maj": "2026-12-21"
+  "contenu": "146c4f6c7db894bece6d5c563bc257d8605eb2b3",
+  "maj": "2026-12-27"
  },
  "trottinettes/freins-hydrauliques.html": {
   "contenu": "61f4f26878997b6762fb96b08284a0a15f445176",
   "maj": "2026-12-21"
  },
  "trottinettes/grande-autonomie.html": {
-  "contenu": "510d0e3f9187b4f2bf049ac112ca53940f95f0fd",
-  "maj": "2026-12-21"
+  "contenu": "27f9062f40611335b6cbee743ce73bb76c85cf7a",
+  "maj": "2026-12-27"
  },
  "trottinettes/grosses-roues.html": {
   "contenu": "7adcd2290a38cbd0950171a0827086171bb08d4c",
   "maj": "2026-12-21"
  },
  "trottinettes/index.html": {
-  "contenu": "96d60204a2a1f6c9c8051376218de4eec76455fb",
-  "maj": "2026-12-21"
+  "contenu": "754d7efee2dfeb7ae3a9c396342a0a0be5d38cac",
+  "maj": "2026-12-27"
+ },
+ "trottinettes/iscooter-ix7-pro.html": {
+  "contenu": "5445543444c42dc7082d9af32d04c8a4e2e036b5",
+  "maj": "2026-12-27"
+ },
+ "trottinettes/iscooter-t4.html": {
+  "contenu": "05e914d9f805ac26d72e573bdf0a29f02a54dc27",
+  "maj": "2026-12-27"
+ },
+ "trottinettes/iscooter-v5-pro.html": {
+  "contenu": "25f5c633a14120171648c43efc03ace3246f39ce",
+  "maj": "2026-12-27"
  },
  "trottinettes/isinwheel-d1-l.html": {
-  "contenu": "06886b62ebdaec56cad25a66f5cdff08e43a8519",
-  "maj": "2026-12-21"
+  "contenu": "a63dc41902f801868f951a9195a7cb87cd518e53",
+  "maj": "2026-12-27"
  },
  "trottinettes/isinwheel-d1-plus.html": {
   "contenu": "f866ef24f7789a72c8d31d3408954ea8e05b3b2d",
@@ -236,8 +264,8 @@
   "maj": "2026-12-21"
  },
  "trottinettes/isinwheel-gt2-pro.html": {
-  "contenu": "b10ee9f5fc348464bf0e2c6f1b70ff2b01123fd1",
-  "maj": "2026-12-21"
+  "contenu": "54d3da344500e6e59742f8d47d061acb21bac5ad",
+  "maj": "2026-12-27"
  },
  "trottinettes/isinwheel-gt2.html": {
   "contenu": "7d28ef956dc4c38ceafeed632f4faacd9e4131d1",
@@ -260,8 +288,8 @@
   "maj": "2026-12-21"
  },
  "trottinettes/isinwheel-landturbo-pro.html": {
-  "contenu": "fec30e03d0e6994b6737e95b98e4d54111e8babb",
-  "maj": "2026-12-21"
+  "contenu": "510b4d5973e0c956e694ad29587f5d2a0c3016d6",
+  "maj": "2026-12-27"
  },
  "trottinettes/isinwheel-r3.html": {
   "contenu": "482a7ce93acfe1138a9838265f0a80929d586dfa",
@@ -292,28 +320,28 @@
   "maj": "2026-12-21"
  },
  "trottinettes/moins-de-500-euros.html": {
-  "contenu": "06d3967eabe4e181aacdb7b60835fa83c7fbe6ee",
-  "maj": "2026-12-21"
+  "contenu": "2b0c030431be65069814d2f04fcaf96afe9bab19",
+  "maj": "2026-12-27"
  },
  "trottinettes/pliables.html": {
   "contenu": "87bfc21c1bfa0e9e65717918c0b564539d36c663",
   "maj": "2026-12-21"
  },
  "trottinettes/pneus-tubeless.html": {
-  "contenu": "2b7696e5a7cb6a456c2ebcd5823a6c05dc94e5b6",
-  "maj": "2026-12-21"
+  "contenu": "ec1a9ae65c2059fbc973028ad2d993a1d13c95d0",
+  "maj": "2026-12-27"
  },
  "trottinettes/puissantes.html": {
-  "contenu": "5bc757d13b6a5bf900c1ba40c90e4b6704dfeff9",
-  "maj": "2026-12-21"
+  "contenu": "ea4aadcc01e55fbc3ca8b3767f5aa2ad45d42a0c",
+  "maj": "2026-12-27"
  },
  "trottinettes/tout-terrain.html": {
-  "contenu": "f630fd7b714271e1892824b08a09019b7b991c7a",
-  "maj": "2026-12-21"
+  "contenu": "001323c17dbe813da2d154ce4bbbd9f354b609b4",
+  "maj": "2026-12-27"
  },
  "trottinettes/urbaines.html": {
-  "contenu": "ae2c6b3fa82c0d41f72660ed78f6a6fbe02814f1",
-  "maj": "2026-12-21"
+  "contenu": "e708f0a51b34abb569cdb2920e2910c3ce4d517e",
+  "maj": "2026-12-27"
  },
  "velos-electriques/avec-suspension.html": {
   "contenu": "e955af2477fc220ac5daead9c0a540e9b7ff78e4",
@@ -448,7 +476,7 @@
   "maj": "2026-12-27"
  },
  "videos.html": {
-  "contenu": "e42d95281a42f731d65d905dde771d70c1f6f048",
+  "contenu": "9616bf062f5f061ba5f0681411a01dbfa86ae597",
   "maj": "2026-12-27"
  }
 }

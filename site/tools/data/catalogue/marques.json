@@ -161,5 +161,43 @@
     "verifie_le": "2026-12-27"
    }
   ]
+ },
+ "iscooter": {
+  "nom": "iScooter",
+  "awinmid": 116989,
+  "vendeur": {
+   "nom": "iScooter",
+   "url": "https://www.iscooterglobal.eu/fr/"
+  },
+  "service": [
+   {
+    "titre": "Transport en 3 à 5 jours ouvrés",
+    "texte": "vers la France, après 0 à 2 jours de préparation",
+    "source_url": "https://www.iscooterglobal.eu/fr/policies/shipping-policy",
+    "citation": "France, Espagne, Pologne, Portugal, Hongrie, République tchèque 3-5 jours ouvrables",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Frais de port selon le modèle",
+    "texte": "ajoutés au prix, affichés à la commande",
+    "source_url": "https://www.iscooterglobal.eu/fr/policies/shipping-policy",
+    "citation": "les frais d’expédition seront basés sur le poids volumétrique des produits sélectionnés",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Retours sous 30 jours",
+    "texte": "produit inutilisé, demande à envoyer sous 7 jours",
+    "source_url": "https://www.iscooterglobal.eu/fr/policies/refund-policy",
+    "citation": "La demande de retour s’effectue dans les 7 jours après réception",
+    "verifie_le": "2026-12-27"
+   },
+   {
+    "titre": "Modèles enfant non repris",
+    "texte": "sauf défaut : à vérifier avant de commander",
+    "source_url": "https://www.iscooterglobal.eu/fr/policies/refund-policy",
+    "citation": "Hoverboards/scooters pour enfants/tapis de marche: Non retournable",
+    "verifie_le": "2026-12-27"
+   }
+  ]
  }
 }

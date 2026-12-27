@@ -360,3 +360,25 @@ ENGWE = {
          'faites-la confirmer par la marque avant de rouler sur la voie publique.'),
     ],
 }
+
+
+ISCOOTER = {
+    'titre': 'iScooter : la marque et ses trottinettes électriques',
+    'h1': 'iScooter : les modèles',
+    # releve_iscooter.json (fiches iscooterglobal.eu/fr du 27/12/2026) : 6 trottinettes de 16 à 25 km/h
+    'chapo': 'Trottinettes électriques pour adulte et pour enfant de la marque iScooter, vendues sur iscooterglobal.eu.',
+    'hero': ('produits/iscooter-v5-pro-g10.webp', 'Trottinette électrique iScooter V5 Pro en ville'),
+    'univers': [('urbaine', 'Trottinettes urbaines', 'produits/iscooter-v5-pro-g9.webp'),
+                ('tout-terrain', 'Trottinettes tout-terrain', 'produits/iscooter-ix7-pro-g11.webp'),
+                ('trottinette-enfant', 'Enfants', 'produits/iscooter-k6-g1.webp')],
+    'campagne': [],
+    'texte': [],
+    'faq': [
+        ('Où acheter une trottinette iScooter en France ?',
+         'Sur iscooterglobal.eu, la boutique de la marque pour l’Europe. Les frais de port dépendent du modèle et s’ajoutent au prix ; '
+         'le transport vers la France est annoncé en 3 à 5 jours ouvrés.'),
+        ('Les trottinettes iScooter sont-elles autorisées sur la voie publique ?',
+         'Les six modèles sont annoncés à 25 km/h au plus. La voie publique reste interdite avant 14 ans : les modèles pour enfant sont réservés au terrain privé. '
+         'La certification de l’iX7 Pro est espagnole.'),
+    ],
+}

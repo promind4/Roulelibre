@@ -158,6 +158,12 @@
     {"id": "DV3917vvLvg", "model": "engwe-o20-boost", "channel": "ENGWE-BIKES", "title": "Introducing ENGWE O20 Boost 🎉 #ebike #engwe #foldingebike #ridewithengwe #EngweO20Boost", "official": true},
     {"id": "RLvNsES-kWQ", "model": "engwe-l20-boost", "channel": "103 mob stories", "title": "Tu vas adorer ce Fat bike, Engwe L20 boost"},
     {"id": "X_AnW3DDkz4", "model": "engwe-l20-3-0-pro", "channel": "ENGWE-BIKES", "title": "Introducing ENGWE L20 3.0 Pro🔥🔥🔥#fattirebike #ebike #engwe #ridewithengwe #engwel2030", "official": true},
+    {"id": "Sq6pxxGto0g", "model": "iscooter-t4", "channel": "iScooter", "title": "iScooter T4 Offroad E-Scooter Mit Straßenzulassung", "official": true},
+    {"id": "DS7UoFYMmf8", "model": "iscooter-v5-pro", "channel": "iScooter", "title": "iScooter V5 Pro Electric Scooter | Versatile All-terrain with Nordic 20 km/h Legal Speed Limit", "official": true},
+    {"id": "Ks9S-oob6I4", "model": "iscooter-ik5", "channel": "iScooter", "title": "iScooter iK5｜Kids Electric Scooter Foldable & Front Spring Suspension 🆕", "official": true},
+    {"id": "43swtONGIEg", "model": "iscooter-ik5", "channel": "iScooter", "title": "How to Assemble iK5 Foldable Kids E-Scooter | iScooter iK5 Unboxing", "official": true},
+    {"id": "cgdkV5XcHV4", "model": "iscooter-ik3max", "channel": "iScooter", "title": "iScooter iK3Max Electric Scooter for Kids | Lightweight & Safe Kids E-Scooter Colorful Lights", "official": true},
+    {"id": "qzZyy7L6lUw", "model": "iscooter-ik3max", "channel": "iScooter", "title": "How to Assemble iK3Max Kids Electric Scooter | iScooter iK3Max Unboxing Video", "official": true},
     // ISINWHEEL:END
   ];
 

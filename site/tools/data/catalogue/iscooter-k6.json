@@ -1,0 +1,143 @@
+{
+ "slug": "iscooter-k6",
+ "nom": "iScooter K6 Kids",
+ "marque": "iscooter",
+ "ordre": 505,
+ "publie": true,
+ "categorie": "trottinette-enfant",
+ "modes": [
+  "achat"
+ ],
+ "etat": "neuf",
+ "page": null,
+ "image": "produits/iscooter-k6.webp",
+ "galerie": [
+  "produits/iscooter-k6-g1.webp",
+  "produits/iscooter-k6-g2.webp",
+  "produits/iscooter-k6-g3.webp",
+  "produits/iscooter-k6-g4.webp",
+  "produits/iscooter-k6-g5.webp",
+  "produits/iscooter-k6-g6.webp",
+  "produits/iscooter-k6-g7.webp",
+  "produits/iscooter-k6-g8.webp",
+  "produits/iscooter-k6-g9.webp",
+  "produits/iscooter-k6-g10.webp",
+  "produits/iscooter-k6-g11.webp"
+ ],
+ "image_marchand": "https://cdn.shopify.com/s/files/1/0659/8082/5864/files/k6-kids-electric-scooter-red.jpg",
+ "image_marchand_l": 1200,
+ "image_marchand_h": 1200,
+ "url_marchand": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+ "source_prix": {
+  "type": "awin-flux"
+ },
+ "description": "Trottinette électrique pour enfant de 6 à 12 ans, moteur de 150 W, trois vitesses jusqu’à 16 km/h, double suspension, 7,1 kg. Modèle pour enfant, à utiliser sur terrain privé : la voie publique est interdite aux moins de 14 ans.",
+ "specs": {
+  "vitesse_max": {
+   "valeur": 16,
+   "unite": "km/h",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "autonomie": {
+   "valeur": 9,
+   "unite": "km",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "moteur": {
+   "valeur": "150 W",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "poids": {
+   "valeur": 7.1,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "charge_max": {
+   "valeur": 70,
+   "unite": "kg",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "age_min": {
+   "valeur": 6,
+   "unite": "ans",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "pneus": {
+   "valeur": "Pleins, 6,5 pouces",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "etancheite": {
+   "valeur": "IP54",
+   "unite": "",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  },
+  "garantie": {
+   "valeur": 12,
+   "unite": "mois",
+   "source_url": "https://www.iscooterglobal.eu/fr/products/k6-kids-electric-scooter",
+   "verifie_le": "2026-12-27"
+  }
+ },
+ "alternatives": [
+  "iscooter-ik3max",
+  "iscooter-ik5"
+ ],
+ "points_forts": [
+  "7,1 kg",
+  "Trois vitesses : 5, 10 et 16 km/h",
+  "Suspension à l’avant et à l’arrière"
+ ],
+ "variantes": {
+  "options": [
+   {
+    "nom": "Couleur",
+    "valeurs": [
+     {
+      "nom": "Rouge",
+      "image": "produits/iscooter-k6-g1.webp"
+     },
+     {
+      "nom": "Noir",
+      "image": "produits/iscooter-k6-g2.webp"
+     }
+    ]
+   }
+  ],
+  "combos": [
+   {
+    "id": 54034406998280,
+    "opts": {
+     "Couleur": "Rouge"
+    },
+    "prix": 16999,
+    "dispo": true
+   },
+   {
+    "id": 54034406965512,
+    "opts": {
+     "Couleur": "Noir"
+    },
+    "prix": 17999,
+    "dispo": false
+   }
+  ],
+  "images": {
+   "produits/iscooter-k6-g1.webp": {
+    "Couleur": "Rouge"
+   },
+   "produits/iscooter-k6-g2.webp": {
+    "Couleur": "Noir"
+   }
+  }
+ }
+}
