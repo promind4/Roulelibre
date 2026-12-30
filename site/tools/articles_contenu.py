@@ -250,7 +250,7 @@ dict(
  en_bref=[
   'L’essentiel de l’impact d’une trottinette vient de sa fabrication, pas de l’électricité qu’elle consomme.',
   'Les trottinettes en libre-service, renouvelées vite et collectées en camionnette, ont un bilan médiocre&nbsp;: environ 105&nbsp;g de CO₂ par km et par usager selon une étude menée à Paris.',
-  'Une trottinette personnelle gardée longtemps descend autour de 12 à 30&nbsp;g par km&nbsp;: bien moins que le bus, un peu plus que le métro.',
+  'Une trottinette personnelle gardée longtemps descend autour de 12 à 30&nbsp;g par km&nbsp;: bien moins que le bus, plus que le métro.',
   'Réparer plutôt que remplacer&nbsp;: c’est là que se joue vraiment l’écologie.',
  ],
  corps='''
@@ -262,7 +262,7 @@ dict(
 <p>Les trottinettes partagées ont eu une vie courte et un entretien coûteux en kilomètres de camionnette. Résultat&nbsp;: un peu plus de <strong>105&nbsp;g d’équivalent CO₂ par kilomètre et par usager</strong> sur leur cycle de vie, selon l’étude menée à Paris.</p>
 
 <h2 id="personnelle">Une trottinette à soi, c’est une autre histoire</h2>
-<p>Avec une trottinette personnelle, pas de camionnette qui tourne la nuit pour la recharger. Et surtout, on la garde. Une étude menée à Paris (de Bortoli et Christoforou) estime son bilan entre 30 et 12&nbsp;g d’équivalent CO₂ par kilomètre quand elle parcourt de 5&nbsp;200 à 15&nbsp;600&nbsp;km, hors opérations de service&nbsp;: la fabrication est alors répartie sur beaucoup plus de trajets. C’est bien moins que le bus (133&nbsp;g), mais un peu plus que le métro (7,6&nbsp;g).</p>
+<p>Avec une trottinette personnelle, pas de camionnette qui tourne la nuit pour la recharger. Et surtout, on la garde. Une étude menée à Paris (de Bortoli et Christoforou) estime son bilan entre 30 et 12&nbsp;g d’équivalent CO₂ par kilomètre quand elle parcourt de 5&nbsp;200 à 15&nbsp;600&nbsp;km, hors opérations de service&nbsp;: la fabrication est alors répartie sur beaucoup plus de trajets. C’est bien moins que le bus (133&nbsp;g), mais plus que le métro (7,6&nbsp;g).</p>
 <p>Pour comparer, l’ADEME estime l’usage d’une voiture thermique à près de 200&nbsp;g d’équivalent CO₂ par kilomètre. Remplacer quelques trajets en voiture par la trottinette, c’est donc un vrai geste, à condition de ne pas la changer tous les ans.</p>
 <figure class="art-fig">
  <img src="../img/conseils/art-ecologie-tram.webp" srcset="../img/conseils/art-ecologie-tram-800.webp 800w, ../img/conseils/art-ecologie-tram.webp 1536w" sizes="(max-width: 760px) 92vw, 720px" width="1536" height="1024" alt="Sur un quai de tram, une jeune femme attend avec sa trottinette électrique pliée à la main" loading="lazy" decoding="async">
