@@ -255,7 +255,7 @@ S360 = dict(
         ('Les réparations sont-elles comprises avec le 360 ?', 'Non, pas comme pour les trottinettes Agaru. Le 360 bénéficie d’une garantie de 2 ans (5 ans sur le cadre) et d’un service de pièces d’usure, mais pas de la réparation tout compris.'),
         ('Peut-on retirer la batterie du 360 ?', 'Oui. La batterie de 1 080 Wh pèse 5,2 kg et se retire pour être rechargée à la maison ou au bureau. Le logement sous la selle accepte une seconde batterie.'),
         ('Avez-vous testé le scooter Augment 360 ?', 'Non, nous ne l’avons pas encore essayé. Pour voir le 360 rouler, des essais vidéo publics existent, surtout ceux de la chaîne allemande Scooterhelden. Ils sont réunis sur notre page de tests en vidéo, avec des titres traduits.'),
-        ('Quel avis sur l’Augment 360 avant de commander ?', 'D’après la fiche technique, ses atouts sont le pliage, les 45 km/h, la batterie amovible et les freins à disque hydrauliques. Ses limites : 36 kg, permis AM ou B, carte grise, assurance, et pas de réparation tout compris.'),
+        ('Quel avis sur l’Augment 360 avant de commander ?', 'D’après la fiche technique, ses atouts sont le pliage, les 45 km/h, la batterie amovible et les freins à disque hydrauliques. Ses limites : 36 kg, permis AM ou B, carte grise, assurance, pas de réparation tout compris, et une location qui revient plus cher que le comptant.'),
     ],
     sources=[
         ('https://augment.eco/fr-fr/augment-360/', 'Fiche E-scooter 360 et tunnel de commande, augment.eco'),

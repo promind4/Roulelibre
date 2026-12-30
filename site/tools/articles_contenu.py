@@ -250,19 +250,19 @@ dict(
  en_bref=[
   'L’essentiel de l’impact d’une trottinette vient de sa fabrication, pas de l’électricité qu’elle consomme.',
   'Les trottinettes en libre-service, renouvelées vite et collectées en camionnette, ont un bilan médiocre&nbsp;: environ 105&nbsp;g de CO₂ par km et par usager selon une étude menée à Paris.',
-  'Une trottinette personnelle gardée plusieurs années et bien entretenue s’approche du bilan des transports en commun.',
+  'Une trottinette personnelle gardée longtemps descend autour de 12 à 30&nbsp;g par km&nbsp;: bien moins que le bus, un peu plus que le métro.',
   'Réparer plutôt que remplacer&nbsp;: c’est là que se joue vraiment l’écologie.',
  ],
  corps='''
 <h2 id="ou-est-l-impact">Impact écologique d’une trottinette électrique&nbsp;: d’où vient-il&nbsp;?</h2>
-<p>On pense souvent à l’électricité. En réalité, recharger une trottinette ne pèse presque rien, surtout en France où l’électricité est peu carbonée. Dans l’étude sur les trottinettes en libre-service à Paris, la recharge ne représente que 2,4&nbsp;% des émissions.</p>
-<p>Le gros du bilan, c’est la <strong>fabrication</strong>&nbsp;: le cadre en aluminium, le moteur et surtout la batterie lithium-ion. Dans cette même étude, matériaux et fabrication pèsent plus de la moitié des émissions (57,4&nbsp;%). Le reste vient en grande partie de la collecte des trottinettes pour les recharger, en camionnette.</p>
+<p>On pense souvent à l’électricité. En réalité, l’électricité de la recharge ne pèse presque rien, surtout en France où elle est peu carbonée. Dans l’étude d’Arcadis sur les trottinettes en libre-service à Paris, elle ne représente qu’environ 0,6&nbsp;% des émissions.</p>
+<p>Le gros du bilan, c’est la <strong>fabrication</strong>&nbsp;: le cadre en aluminium, le moteur et surtout la batterie lithium-ion. Dans cette même étude, matériaux et fabrication pèsent plus de la moitié des émissions (57,4&nbsp;%). La collecte des trottinettes en camionnette, pour les recharger, pèse environ 37&nbsp;%.</p>
 
 <h2 id="libre-service">Le libre-service, mauvais élève</h2>
-<p>Les trottinettes partagées ont eu une vie courte et un entretien coûteux en kilomètres de camionnette. Résultat&nbsp;: un peu plus de <strong>105&nbsp;g d’équivalent CO₂ par kilomètre et par usager</strong> sur leur cycle de vie, selon l’étude menée à Paris. C’est à peu près le niveau d’une voiture où l’on serait trois à bord.</p>
+<p>Les trottinettes partagées ont eu une vie courte et un entretien coûteux en kilomètres de camionnette. Résultat&nbsp;: un peu plus de <strong>105&nbsp;g d’équivalent CO₂ par kilomètre et par usager</strong> sur leur cycle de vie, selon l’étude menée à Paris.</p>
 
 <h2 id="personnelle">Une trottinette à soi, c’est une autre histoire</h2>
-<p>Avec une trottinette personnelle, pas de camionnette qui tourne la nuit pour la recharger. Et surtout, on la garde. Une trottinette personnelle bien entretenue peut parcourir environ 15&nbsp;000&nbsp;km&nbsp;: la pollution de sa fabrication est alors répartie sur beaucoup plus de trajets. Son bilan devient comparable à celui des transports en commun à Paris, et meilleur dans la plupart des autres villes.</p>
+<p>Avec une trottinette personnelle, pas de camionnette qui tourne la nuit pour la recharger. Et surtout, on la garde. Une étude menée à Paris (de Bortoli et Christoforou) estime son bilan entre 30 et 12&nbsp;g d’équivalent CO₂ par kilomètre quand elle parcourt de 5&nbsp;200 à 15&nbsp;600&nbsp;km, hors opérations de service&nbsp;: la fabrication est alors répartie sur beaucoup plus de trajets. C’est bien moins que le bus (133&nbsp;g), mais un peu plus que le métro (7,6&nbsp;g).</p>
 <p>Pour comparer, l’ADEME estime l’usage d’une voiture thermique à près de 200&nbsp;g d’équivalent CO₂ par kilomètre. Remplacer quelques trajets en voiture par la trottinette, c’est donc un vrai geste, à condition de ne pas la changer tous les ans.</p>
 <figure class="art-fig">
  <img src="../img/conseils/art-ecologie-tram.webp" srcset="../img/conseils/art-ecologie-tram-800.webp 800w, ../img/conseils/art-ecologie-tram.webp 1536w" sizes="(max-width: 760px) 92vw, 720px" width="1536" height="1024" alt="Sur un quai de tram, une jeune femme attend avec sa trottinette électrique pliée à la main" loading="lazy" decoding="async">
@@ -280,13 +280,14 @@ dict(
  cta=dict(titre='Une trottinette pensée pour durer', texte='Réparations comprises en location, batterie fixe protégée dans le plateau, étanchéité IPX5&nbsp;: découvrez l’Agaru et simulez votre location.',
           boutons=['<a class="btn btn--primary" href="../configurateur.html?model=ultra">Simuler ma location</a>', lien_partenaire(ULTRA, 'Voir l’Agaru Ultra sur augment.eco')]),
  faq=[
-  ('Une trottinette électrique pollue-t-elle moins qu’une voiture ?', 'Oui, si elle est gardée longtemps. Une trottinette personnelle bien entretenue a un bilan proche des transports en commun, alors que l’usage d’une voiture thermique est estimé à près de 200 g d’équivalent CO₂ par kilomètre.'),
-  ('Qu’est-ce qui pollue le plus dans une trottinette électrique ?', 'Sa fabrication, en particulier la batterie et le cadre en aluminium. La recharge ne représente qu’une petite part des émissions.'),
+  ('Une trottinette électrique pollue-t-elle moins qu’une voiture ?', 'Oui, si elle est gardée longtemps. Une trottinette personnelle gardée longtemps descend autour de 12 à 30 g d’équivalent CO₂ par km selon une étude parisienne, alors que l’usage d’une voiture thermique est estimé à près de 200 g d’équivalent CO₂ par kilomètre.'),
+  ('Qu’est-ce qui pollue le plus dans une trottinette électrique ?', 'Sa fabrication, en particulier la batterie et le cadre en aluminium. L’électricité de la recharge ne représente qu’une toute petite part des émissions.'),
   ('Pourquoi les trottinettes en libre-service sont-elles moins écologiques ?', 'Elles ont une durée de vie courte et doivent être collectées en camionnette pour être rechargées. Une étude menée à Paris a estimé leur bilan à un peu plus de 105 g d’équivalent CO₂ par kilomètre et par usager.'),
-  ('Quel est l’impact écologique d’une trottinette électrique ?', 'Il vient surtout de la fabrication. Dans l’étude parisienne sur le libre-service, les matériaux et la fabrication pèsent 57,4 % des émissions, la recharge seulement 2,4 %. Une trottinette personnelle gardée longtemps fait nettement mieux qu’un véhicule partagé vite remplacé.'),
+  ('Quel est l’impact écologique d’une trottinette électrique ?', 'Il vient surtout de la fabrication. Dans l’étude parisienne sur le libre-service, les matériaux et la fabrication pèsent 57,4 % des émissions, la collecte pour recharge environ 37 %, l’électricité seulement 0,6 %. Une trottinette personnelle gardée longtemps fait nettement mieux qu’un véhicule partagé vite remplacé.'),
   ('Comment réduire l’impact de sa trottinette électrique ?', 'En la gardant le plus longtemps possible : pneus gonflés à froid, batterie jamais laissée à plat des semaines, rangement au sec, et réparation plutôt que remplacement. Remplacer des trajets en voiture compte aussi.'),
  ],
- sources=[('Étude sur l’impact des trottinettes en libre-service (relayée par Connaissance des Énergies, AFP)', 'https://www.connaissancedesenergies.org/afp/la-trottinette-en-libre-service-doit-encore-prouver-quelle-est-ecologique-190705'),
+ sources=[('Arcadis : impact environnemental des trottinettes électriques, contexte parisien (extrait, novembre 2019)', 'https://media.motorbox.com/media/7/0/2/702801/702801.pdf'),
+          ('de Bortoli et Christoforou : analyse de cycle de vie des trottinettes à Paris (Journal of Cleaner Production)', 'https://doi.org/10.1016/j.jclepro.2020.122898'),
           ('ADEME : calculer les émissions de carbone de vos trajets', 'https://agirpourlatransition.ademe.fr/particuliers/evaluer-son-impact/calculer-empreinte-carbone/calculer-emissions-carbone-trajets'),
           ('Service de réparation et couverture vol : augment.eco', 'https://augment.eco/fr-fr/')],
  lies=['batterie-trottinette-electrique-duree-de-vie', 'prendre-le-train-avec-sa-trottinette-electrique', 'trottinette-ou-scooter-electrique-choisir'],
