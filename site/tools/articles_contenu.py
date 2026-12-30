@@ -240,8 +240,8 @@ dict(
 dict(
  slug='trottinette-electrique-ecologique',
  categorie='Écologie',
- titre_seo='La trottinette électrique est-elle vraiment écologique ?',
- description='Bilan carbone, fabrication, batterie, durée de vie : le point honnête sur l’impact d’une trottinette électrique, et ce qui la rend vraiment plus verte.',
+ titre_seo='Trottinette électrique et écologie : quel impact réel ?',
+ description='Impact écologique d’une trottinette électrique : fabrication, batterie, recharge, durée de vie. Les chiffres sourcés et ce qui la rend vraiment plus verte.',
  h1='La trottinette électrique est-elle vraiment écologique&nbsp;?',
  chapo='Pas de pot d’échappement, pas de bruit… mais une batterie et de l’aluminium à fabriquer. Alors, vraiment plus verte que la voiture&nbsp;? La réponse est oui, à une condition&nbsp;: la garder longtemps.',
  image=('anim-ecologie', 'Illustration animée : une éolienne tourne, des feuilles s’envolent et une personne roule en trottinette électrique dans une ville verte'),
@@ -254,7 +254,7 @@ dict(
   'Réparer plutôt que remplacer&nbsp;: c’est là que se joue vraiment l’écologie.',
  ],
  corps='''
-<h2 id="ou-est-l-impact">Où se cache l’impact d’une trottinette&nbsp;?</h2>
+<h2 id="ou-est-l-impact">Impact écologique d’une trottinette électrique&nbsp;: d’où vient-il&nbsp;?</h2>
 <p>On pense souvent à l’électricité. En réalité, recharger une trottinette ne pèse presque rien, surtout en France où l’électricité est peu carbonée. Dans l’étude sur les trottinettes en libre-service à Paris, la recharge ne représente que 2,4&nbsp;% des émissions.</p>
 <p>Le gros du bilan, c’est la <strong>fabrication</strong>&nbsp;: le cadre en aluminium, le moteur et surtout la batterie lithium-ion. Dans cette même étude, matériaux et fabrication pèsent plus de la moitié des émissions (57,4&nbsp;%). Le reste vient en grande partie de la collecte des trottinettes pour les recharger, en camionnette.</p>
 
@@ -283,6 +283,8 @@ dict(
   ('Une trottinette électrique pollue-t-elle moins qu’une voiture ?', 'Oui, si elle est gardée longtemps. Une trottinette personnelle bien entretenue a un bilan proche des transports en commun, alors que l’usage d’une voiture thermique est estimé à près de 200 g d’équivalent CO₂ par kilomètre.'),
   ('Qu’est-ce qui pollue le plus dans une trottinette électrique ?', 'Sa fabrication, en particulier la batterie et le cadre en aluminium. La recharge ne représente qu’une petite part des émissions.'),
   ('Pourquoi les trottinettes en libre-service sont-elles moins écologiques ?', 'Elles ont une durée de vie courte et doivent être collectées en camionnette pour être rechargées. Une étude menée à Paris a estimé leur bilan à un peu plus de 105 g d’équivalent CO₂ par kilomètre et par usager.'),
+  ('Quel est l’impact écologique d’une trottinette électrique ?', 'Il vient surtout de la fabrication. Dans l’étude parisienne sur le libre-service, les matériaux et la fabrication pèsent 57,4 % des émissions, la recharge seulement 2,4 %. Une trottinette personnelle gardée longtemps fait nettement mieux qu’un véhicule partagé vite remplacé.'),
+  ('Comment réduire l’impact de sa trottinette électrique ?', 'En la gardant le plus longtemps possible : pneus gonflés à froid, batterie jamais laissée à plat des semaines, rangement au sec, et réparation plutôt que remplacement. Remplacer des trajets en voiture compte aussi.'),
  ],
  sources=[('Étude sur l’impact des trottinettes en libre-service (relayée par Connaissance des Énergies, AFP)', 'https://www.connaissancedesenergies.org/afp/la-trottinette-en-libre-service-doit-encore-prouver-quelle-est-ecologique-190705'),
           ('ADEME : calculer les émissions de carbone de vos trajets', 'https://agirpourlatransition.ademe.fr/particuliers/evaluer-son-impact/calculer-empreinte-carbone/calculer-emissions-carbone-trajets'),

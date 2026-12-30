@@ -177,7 +177,7 @@ S360 = dict(
         'Il faut le permis AM ou B, une carte grise et une assurance. Nous ne l’avons pas encore essayé&nbsp;: cet avis s’appuie sur la fiche technique, les essais vidéo et les avis publics.',
     ],
     corps='''
-<h2 id="avis">Notre avis sur l’E-scooter 360</h2>
+<h2 id="avis">Notre avis sur l’Augment 360 (E-scooter 360)</h2>
 <p>Le 360 répond à un problème précis&nbsp;: rouler vite en ville sans avoir à garer un scooter dans la rue. On le replie et on le roule jusque chez soi. Pour des trajets quotidiens sur des routes à 50&nbsp;km/h, il remplace un scooter thermique.</p>
 <h3>Les points forts</h3>
 <ul class="check">
@@ -236,7 +236,7 @@ S360 = dict(
 <h2 id="permis-assurance">Permis, carte grise et assurance</h2>
 <p>Le 360 roule à 45&nbsp;km/h&nbsp;: c’est un cyclomoteur, pas une trottinette. Il faut le <strong>permis AM</strong> (l’ancien BSR) ou le <strong>permis B</strong>&nbsp;; les personnes nées avant le 1<sup>er</sup>&nbsp;janvier 1988 en sont dispensées. Il faut aussi une carte grise, une plaque et une assurance de véhicule motorisé, ainsi qu’un casque homologué et des gants. Tout est détaillé dans notre guide du <a href="/conseils/scooter-electrique-pliable-45-km-h">scooter électrique pliable 45&nbsp;km/h</a>.</p>
 
-<h2 id="avis-clients">Ce qu’en disent les clients et les essais</h2>
+<h2 id="avis-clients">Tests de l’Augment 360&nbsp;: essais vidéo et avis clients</h2>
 <p>Sur Trustpilot, Augment obtient 4,0 sur 5 sur près de 5&nbsp;300&nbsp;avis, tous modèles et tous pays confondus (le détail, critiques comprises, est dans notre <a href="/conseils/augment-avis-service-client">avis sur Augment et son service client</a>). Le 360 a d’abord été vendu en Allemagne&nbsp;: la plupart des essais vidéo viennent de la chaîne allemande Scooterhelden, qui s’intéresse à la puissance, au confort, à l’autonomie et au pliage. Retrouvez-les, titres traduits, sur notre page <a href="/videos">tests en vidéo</a>.</p>
 
 <h2 id="alternatives">E-scooter 360 ou trottinette Agaru&nbsp;?</h2>
@@ -254,6 +254,8 @@ S360 = dict(
         ('Le 360 rentre-t-il dans un ascenseur ?', 'Plié, il mesure 1 265 × 350 × 1 180 mm : il entre dans la plupart des ascenseurs et se range chez soi. Il pèse 36 kg : il se roule plutôt qu’il ne se porte.'),
         ('Les réparations sont-elles comprises avec le 360 ?', 'Non, pas comme pour les trottinettes Agaru. Le 360 bénéficie d’une garantie de 2 ans (5 ans sur le cadre) et d’un service de pièces d’usure, mais pas de la réparation tout compris.'),
         ('Peut-on retirer la batterie du 360 ?', 'Oui. La batterie de 1 080 Wh pèse 5,2 kg et se retire pour être rechargée à la maison ou au bureau. Le logement sous la selle accepte une seconde batterie.'),
+        ('Avez-vous testé le scooter Augment 360 ?', 'Non, nous ne l’avons pas encore essayé. Pour voir le 360 rouler, des essais vidéo publics existent, surtout ceux de la chaîne allemande Scooterhelden. Ils sont réunis sur notre page de tests en vidéo, avec des titres traduits.'),
+        ('Quel avis sur l’Augment 360 avant de commander ?', 'D’après la fiche technique, ses atouts sont le pliage, les 45 km/h, la batterie amovible et les freins à disque hydrauliques. Ses limites : 36 kg, permis AM ou B, carte grise, assurance, et pas de réparation tout compris.'),
     ],
     sources=[
         ('https://augment.eco/fr-fr/augment-360/', 'Fiche E-scooter 360 et tunnel de commande, augment.eco'),
